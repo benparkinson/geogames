@@ -51,11 +51,20 @@ export function CapitalDots({ cities, labelled = false }: { cities: City[]; labe
 }
 
 /** Fits the map to the country's main part and every city, so a far-off city is in view from the start. */
-export function CitiesFit({ country, cities }: { country: CountryShape; cities: City[] }): React.JSX.Element {
+export function CitiesFit({
+  country,
+  cities,
+  refitKey,
+}: {
+  country: CountryShape;
+  cities: City[];
+  refitKey?: string;
+}): React.JSX.Element {
   const { south, west, north, east } = country.focus;
   return (
     <FitBounds
       id={country.name}
+      refitKey={refitKey}
       bounds={[
         [Math.min(south, ...cities.map((city) => city.lat)), Math.min(west, ...cities.map((city) => city.lon))],
         [Math.max(north, ...cities.map((city) => city.lat)), Math.max(east, ...cities.map((city) => city.lon))],

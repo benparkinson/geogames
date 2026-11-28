@@ -14,8 +14,8 @@ import type { CountryGeoData, LineGeoData } from "../common/country";
 import type { CountryOutline, CountryShape } from "./model";
 
 /** Fits the map to the focus (the largest part and big nearby islands), so overseas parts and the antimeridian don't zoom out to the world. */
-export function FocusFit({ country }: { country: CountryShape }): React.JSX.Element {
-  return <FitBounds id={country.name} bounds={boundsToLatLng(country.focus)} />;
+export function FocusFit({ country, refitKey }: { country: CountryShape; refitKey?: string }): React.JSX.Element {
+  return <FitBounds id={country.name} bounds={boundsToLatLng(country.focus)} refitKey={refitKey} />;
 }
 
 /**

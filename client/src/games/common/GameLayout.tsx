@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 
 /** Below this share of the window's height, the visual viewport is taken to be shrunk by the on-screen keyboard. */
 const KEYBOARD_RATIO = 0.8;
@@ -52,17 +52,28 @@ export default function GameLayout({
   map,
   panel,
   mapClassName,
+  over = false,
 }: {
   topBar: ReactNode;
   map: ReactNode;
   panel: ReactNode;
   mapClassName?: string;
+  /** The round has ended: the map gives some of its room to the answers. */
+  over?: boolean;
 }) {
   const { height, keyboardOpen } = useVisualViewport();
+  const panelRef = useRef<HTMLElement>(null);
+  // The answers are at the top of a finished round's panel, which may have been scrolled while playing.
+  useEffect(() => {
+    if (over && panelRef.current) {
+      panelRef.current.scrollTop = 0;
+    }
+  }, [over]);
   return (
     <div
       className={"game-screen" + (keyboardOpen ? " game-screen--keyboard" : "")}
       data-keyboard={keyboardOpen ? "open" : undefined}
+      data-over={over ? "" : undefined}
       style={height === null ? undefined : { height }}
     >
       <header className="game-top">{topBar}</header>
@@ -72,7 +83,9 @@ export default function GameLayout({
       >
         {map}
       </main>
-      <aside className="game-panel">{panel}</aside>
+      <aside className="game-panel" ref={panelRef}>
+        {panel}
+      </aside>
     </div>
   );
 }

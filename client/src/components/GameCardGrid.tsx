@@ -1,14 +1,15 @@
 import { useEffect, useRef } from "react";
-import { MENU_OPTIONS, MenuOption } from "../games/registry";
+import { MENU_OPTIONS, MenuOption, RANDOM_OPTION } from "../games/registry";
 import { ExtraDifficultIcon } from "../ui/icons";
 
-const STANDARD_OPTIONS = MENU_OPTIONS.filter((option) => !option.extraDifficult);
+const STANDARD_OPTIONS = MENU_OPTIONS.filter((option) => !option.extraDifficult && option !== RANDOM_OPTION);
 const EXTRA_DIFFICULT_OPTIONS = MENU_OPTIONS.filter((option) => option.extraDifficult);
 
 /**
  * The games to choose from, as ruled rows. Each row is a button that opens its start panel (`renderPanel`)
  * directly under it, and closes it when pressed again; one row is open at a time. The arrow keys move the focus
- * through every row of both sections without opening anything, so the panel doesn't jump while the player looks.
+ * through every row of every section without opening anything, so the panel doesn't jump while the player looks.
+ * Mixed comes last, set apart and unnumbered: it isn't a game of its own but a mix of all of them.
  * The rows are disclosure buttons rather than a radio group because the open panel holds radios of its own.
  */
 export default function GameCardGrid({
@@ -41,8 +42,9 @@ export default function GameCardGrid({
   }
 
   function renderRow(option: MenuOption): React.JSX.Element {
-    // The position in the full list, which the arrow keys, focus refs and row numbers use.
+    // The position in the full list, which the arrow keys, focus refs and row numbers use (Mixed, last, has none).
     const index = MENU_OPTIONS.indexOf(option);
+    const numbered = option !== RANDOM_OPTION;
     const isSelected = option.type === selected;
     const panelId = `start-${option.type}`;
     return (
@@ -59,7 +61,7 @@ export default function GameCardGrid({
           onKeyDown={(e) => handleKeyDown(e, index)}
         >
           <span className="game-row__number gg-mono" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
+            {numbered && String(index + 1).padStart(2, "0")}
           </span>
           <option.Icon size={24} aria-hidden="true" />
           <span className="game-row__text">
@@ -87,6 +89,7 @@ export default function GameCardGrid({
         </h3>
         <div className="game-picker__list">{EXTRA_DIFFICULT_OPTIONS.map(renderRow)}</div>
       </div>
+      <div className="game-picker__list game-picker__mixed">{renderRow(RANDOM_OPTION)}</div>
     </div>
   );
 }

@@ -52,11 +52,11 @@ export const RANDOM_OPTION: MenuOption = {
   hasClues: true,
 };
 
-/** The home page cards in order: the standard games, the mix, then the extra difficult games. */
+/** The home page cards in order: the standard games, the extra difficult games, then the mix of them all. */
 export const MENU_OPTIONS: MenuOption[] = [
   ...GAME_MODULES.filter((module) => !module.extraDifficult),
-  RANDOM_OPTION,
   ...GAME_MODULES.filter((module) => module.extraDifficult),
+  RANDOM_OPTION,
 ];
 
 export const ROUND_OPTIONS = [3, 5, 10];

@@ -72,6 +72,7 @@ function MapGame<Type>({
       map={map}
       panel={panel}
       mapClassName={blankMap && !gameOver ? "game-map--blank" : undefined}
+      over={gameOver}
     />
   );
 }

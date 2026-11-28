@@ -17,6 +17,25 @@ describe("GameLayout", () => {
     expect(screen.getByRole("main")).toHaveAttribute("data-blank-map");
   });
 
+  it("marks the screen as over only once the round has ended", () => {
+    const { container, rerender } = render(<GameLayout topBar="t" map="m" panel="p" />);
+    expect(container.firstChild).not.toHaveAttribute("data-over");
+
+    rerender(<GameLayout topBar="t" map="m" panel="p" over />);
+
+    expect(container.firstChild).toHaveAttribute("data-over");
+  });
+
+  it("scrolls the panel back to the top when the round ends", () => {
+    const { rerender } = render(<GameLayout topBar="t" map="m" panel="p" />);
+    const panel = screen.getByRole("complementary");
+    panel.scrollTop = 120;
+
+    rerender(<GameLayout topBar="t" map="m" panel="p" over />);
+
+    expect(panel.scrollTop).toBe(0);
+  });
+
   it("uses only the base class without an extra one", () => {
     render(<GameLayout topBar="t" map="m" panel="p" />);
 

@@ -165,6 +165,17 @@ code {
   line-height: 1.15;
 }
 
+/* A finished round, below the desktop layout: the map gives some of its room to the answers, and the hints, which only
+   helped with guessing, go. */
+@media (max-width: 991.98px) {
+  .game-screen[data-over] {
+    --gg-map-min: 30%;
+  }
+  .game-screen[data-over] .round-hints {
+    display: none;
+  }
+}
+
 @media (min-width: 992px) {
   .game-screen {
     grid-template-columns: minmax(0, 1fr) var(--gg-panel-width);
@@ -246,6 +257,7 @@ code {
     }
   }
   .round-result,
+  .game-screen[data-over] .round-result > *,
   .round-brief {
     animation: result-in var(--gg-duration-slow) ease-out;
   }

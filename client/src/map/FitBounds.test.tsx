@@ -3,7 +3,7 @@ import type { GeoJsonObject } from "geojson";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { FitBounds } from "./FitBounds";
 
-const fakeMap = vi.hoisted(() => ({ fitBounds: vi.fn() }));
+const fakeMap = vi.hoisted(() => ({ fitBounds: vi.fn(), invalidateSize: vi.fn(), once: vi.fn(), off: vi.fn() }));
 vi.mock("react-leaflet", () => ({ useMap: () => fakeMap }));
 
 const line = (end: number): GeoJsonObject =>
@@ -20,7 +20,7 @@ const line = (end: number): GeoJsonObject =>
   }) as GeoJsonObject;
 
 beforeEach(() => {
-  fakeMap.fitBounds.mockClear();
+  vi.clearAllMocks();
 });
 
 describe("FitBounds", () => {
@@ -58,6 +58,35 @@ describe("FitBounds", () => {
     rerender(<FitBounds data={line(20)} id="danube" />);
 
     expect(fakeMap.fitBounds).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("FitBounds with a refit key", () => {
+  it("measures the map and fits again when the key changes", () => {
+    const { rerender } = render(<FitBounds data={line(10)} id="danube" refitKey="false" />);
+    expect(fakeMap.invalidateSize).not.toHaveBeenCalled();
+
+    rerender(<FitBounds data={line(10)} id="danube" refitKey="true" />);
+
+    expect(fakeMap.invalidateSize).toHaveBeenCalledTimes(1);
+    expect(fakeMap.fitBounds).toHaveBeenCalledTimes(2);
+    expect(fakeMap.invalidateSize.mock.invocationCallOrder[0]).toBeLessThan(
+      fakeMap.fitBounds.mock.invocationCallOrder[1],
+    );
+  });
+
+  it("fits once more at the next resize after the key changes, and stops waiting on unmount", () => {
+    const { rerender, unmount } = render(<FitBounds data={line(10)} id="danube" refitKey="false" />);
+    expect(fakeMap.once).not.toHaveBeenCalled();
+
+    rerender(<FitBounds data={line(10)} id="danube" refitKey="true" />);
+    const [event, refit] = fakeMap.once.mock.calls[0];
+    expect(event).toBe("resize");
+    refit();
+    expect(fakeMap.fitBounds).toHaveBeenCalledTimes(3);
+
+    unmount();
+    expect(fakeMap.off).toHaveBeenCalledWith("resize", refit);
   });
 });
 

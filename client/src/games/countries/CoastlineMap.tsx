@@ -17,7 +17,7 @@ function CoastlineMap({
       {!gameOver && <ClueLines data={country.coast} id={`${country.name}/coast`} />}
       {!gameOver && hintsUsed >= 1 && <HintLines data={country.landBorders} id={`${country.name}/borders`} />}
       {gameOver && <AnswerOutline country={country} gaveUp={gaveUp} />}
-      <FocusFit country={country} />
+      <FocusFit country={country} refitKey={String(gameOver)} />
     </GameMap>
   );
 }

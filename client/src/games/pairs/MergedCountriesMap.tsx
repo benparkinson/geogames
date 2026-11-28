@@ -18,7 +18,7 @@ function MergedCountriesMap({ data, gameOver, gaveUp, hintsUsed }: MapProps<Coun
       {!gameOver && <MergedShape round={data} />}
       {!gameOver && hintsUsed >= 2 && <HiddenBorder data={data.sharedBorder} id={`${id}/border`} />}
       {gameOver && <AnswerOutlines round={data} gaveUp={gaveUp} />}
-      <BoundsFit bounds={data.focus} id={id} />
+      <BoundsFit bounds={data.focus} id={id} refitKey={String(gameOver)} />
     </GameMap>
   );
 }

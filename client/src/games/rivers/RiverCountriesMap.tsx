@@ -22,9 +22,9 @@ function RiverCountriesMap({
       {/* The server's box already leaves out overseas parts and caps a huge country, so every outline
           shows at the start. A response cached before the server sent it fits the river instead. */}
       {focus ? (
-        <FitBounds id={river.id} bounds={boundsToLatLng(focus)} />
+        <FitBounds id={river.id} bounds={boundsToLatLng(focus)} refitKey={String(gameOver)} />
       ) : (
-        <FitBounds data={river.geoData} id={river.id} />
+        <FitBounds data={river.geoData} id={river.id} refitKey={String(gameOver)} />
       )}
     </GameMap>
   );

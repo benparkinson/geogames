@@ -150,3 +150,47 @@ test("on a small phone short wrong guesses sit side by side as chips", async ({ 
 
   expect((await box(guessRow(page, short[0]))).y).toBe((await box(guessRow(page, short[1]))).y);
 });
+
+test("on a small phone a lost round shows both answers and the map gives them room", async ({ page, api, request }) => {
+  const id = await startGame(page, "Merged Countries", 3);
+  await expect(answerBox(page)).toBeVisible();
+  const round = await api.round(id, 0);
+  const answers = round.answers.map(answer => answer.name);
+  const names: { name: string }[] = await (await request.get("/api/countries")).json();
+  // The longest names take the most rows.
+  const wrong = names
+    .map(place => place.name)
+    .filter(name => !answers.includes(name))
+    .sort((a, b) => b.length - a.length || a.localeCompare(b))
+    .slice(0, round.guessLimit);
+
+  const map = page.locator("main");
+  let mapHeight = 0;
+  for (const name of wrong) {
+    mapHeight = (await box(map)).height;
+    await guess(page, name);
+    await expect(guessRow(page, name)).toBeVisible();
+  }
+  const next = page.getByRole("button", { name: /Next round/ });
+  await expect(next).toBeVisible();
+
+  for (const name of answers) {
+    const row = page.getByRole("list", { name: "Answers", exact: true }).getByRole("listitem").filter({ hasText: name });
+    await expect(async () => {
+      const rowBox = await box(row);
+      expect(rowBox.y).toBeGreaterThanOrEqual(0);
+      expect(rowBox.y + rowBox.height).toBeLessThanOrEqual((await box(next)).y + 1);
+      const onTop = await row.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        return hit !== null && element.contains(hit);
+      });
+      expect(onTop).toBe(true);
+    }).toPass({ timeout: 5_000 });
+  }
+  // The continue button takes focus without scrolling the answers away.
+  await expect(next).toBeFocused();
+  const found = await box(next);
+  expect(found.y + found.height).toBeLessThanOrEqual(HEIGHT + 1);
+  expect((await box(map)).height).toBeLessThan(mapHeight);
+});

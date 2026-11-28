@@ -158,10 +158,10 @@ describe("HomePage choosing a game", () => {
       /Land Borders/,
       /Waterways/,
       /Coastlines/,
-      /Mixed/,
       /River Shapes/,
       /Lake Shapes/,
       /Border Shapes/,
+      /Mixed/,
       /Tripoints/,
     ];
     for (const [i, name] of order.entries()) {
@@ -169,7 +169,7 @@ describe("HomePage choosing a game", () => {
       expect(card(name)).toHaveFocus();
     }
 
-    for (const name of [/Border Shapes/, /Lake Shapes/, /River Shapes/, /Mixed/]) {
+    for (const name of [/Mixed/, /Border Shapes/, /Lake Shapes/, /River Shapes/]) {
       await user.keyboard("{ArrowLeft}");
       expect(card(name)).toHaveFocus();
     }
@@ -198,6 +198,16 @@ describe("HomePage choosing a game", () => {
       expect.stringContaining("Lake Shapes"),
       expect.stringContaining("Border Shapes"),
     ]);
+  });
+
+  it("puts Mixed last, on its own and without a number", () => {
+    renderHome();
+
+    const rows = within(screen.getByRole("group", { name: "Choose a game" })).getAllByRole("button");
+    expect(rows.at(-1)).toBe(card(/Mixed/));
+    expect(card(/Mixed/).textContent).not.toMatch(/\d/);
+    expect(card(/Border Shapes/).textContent).toMatch(/^11/);
+    expect(within(screen.getByRole("group", { name: "Extra difficult" })).queryByText("Mixed")).toBeNull();
   });
 
   it("puts the extra difficult games under Free play and mentions challenging a friend", () => {

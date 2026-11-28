@@ -71,7 +71,7 @@ A game whose answers are countries and whose map hides the location only sets `h
 
 Add its landing page to `games/landing.ts`, `public/sitemap.xml` and `public/llms.txt`.
 
-Then add the module to `GAME_MODULES` in `games/registry.ts`, whose order is the home page order. Set `extraDifficult: true` on the module to show it in the home page's "Extra difficult" section, after Mixed (River Shapes and Lake Shapes do this). Nothing in `games/common/`, `GameRoundPage`, `GameSummary` or `HomePage` needs to change.
+Then add the module to `GAME_MODULES` in `games/registry.ts`, whose order is the home page order. Set `extraDifficult: true` on the module to show it in the home page's "Extra difficult" section, before Mixed (River Shapes and Lake Shapes do this). Nothing in `games/common/`, `GameRoundPage`, `GameSummary` or `HomePage` needs to change.
 
 Rules for a game's words (`prompt`): it is one question. It says what kind of thing to name and how many ("Which country has these rivers?"). There is no subtitle: the panel is kept short so the map keeps its room when the keyboard is up.
 

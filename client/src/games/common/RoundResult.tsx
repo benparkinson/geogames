@@ -80,7 +80,8 @@ function ContinueButton({
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!saving) {
-      ref.current?.focus();
+      // The button is stuck in view already: scrolling to it would push the answers off a small screen.
+      ref.current?.focus({ preventScroll: true });
     }
   }, [saving]);
   return (
