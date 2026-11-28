@@ -18,6 +18,7 @@ import com.parkinson.benjamin.geogames.model.Tripoint;
 import com.parkinson.benjamin.geogames.model.TripointDefinition;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -201,6 +202,29 @@ public class TripointRoundGeneratorTest {
     verify(countryLoader, never()).loadDisplayCountry("A1");
     assertThatThrownBy(() -> service.generate(4, excluded, random))
         .isInstanceOf(IllegalArgumentException.class);
+  }
+
+  @Test
+  void neverGeneratesAmbiguousTripointsButStillRebuildsThem() {
+    TripointDefinition original = definitions.get(0);
+    TripointDefinition twin = new TripointDefinition(original.coordinate(), List.of("X", "Y", "Z"));
+    List<TripointDefinition> withTwin = new ArrayList<>(definitions);
+    withTwin.add(twin);
+    when(loader.loadTripointDefinitions()).thenReturn(withTwin);
+
+    for (int seed = 0; seed < 20; seed++) {
+      List<GameData> result = service.generate(definitions.size() - 1, Set.of(), new Random(seed));
+
+      assertThat(result)
+          .extracting(round -> ((Tripoint) round).coordinate())
+          .doesNotContain(original.coordinate());
+    }
+    assertThatThrownBy(() -> service.generate(definitions.size(), Set.of(), random))
+        .isInstanceOf(IllegalArgumentException.class);
+    for (TripointDefinition ambiguous : List.of(original, twin)) {
+      assertThat(service.rebuild(Tripoint.roundKey(ambiguous)).roundKey())
+          .isEqualTo(Tripoint.roundKey(ambiguous));
+    }
   }
 
   private List<TripointDefinition> twoOfThreeShareCountries() {

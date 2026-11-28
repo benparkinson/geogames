@@ -12,6 +12,7 @@ vi.mock("../api/version", () => ({ useUpdateAvailable: () => update.value }));
 const TEXT = "A new version of Geoggernaut is available.";
 
 beforeEach(() => {
+  vi.restoreAllMocks();
   router.pathname = "/";
   update.value = { updateAvailable: true, latestBuildId: "b" };
 });
@@ -49,8 +50,20 @@ describe("UpdateNotice", () => {
 
   it("reloads on Refresh", async () => {
     const reload = vi.spyOn(pageActions, "reload").mockImplementation(() => {});
+    const goTo = vi.spyOn(pageActions, "goTo").mockImplementation(() => {});
     render(<UpdateNotice />);
     await userEvent.click(screen.getByRole("button", { name: "Refresh" }));
     expect(reload).toHaveBeenCalledOnce();
+    expect(goTo).not.toHaveBeenCalled();
+  });
+
+  it("goes to the same page on the site's address when Refresh is pressed on the old host", async () => {
+    vi.spyOn(pageActions, "url").mockReturnValue("https://geogauntlet.onrender.com/challenge?id=abc#top");
+    const reload = vi.spyOn(pageActions, "reload").mockImplementation(() => {});
+    const goTo = vi.spyOn(pageActions, "goTo").mockImplementation(() => {});
+    render(<UpdateNotice />);
+    await userEvent.click(screen.getByRole("button", { name: "Refresh" }));
+    expect(goTo).toHaveBeenCalledExactlyOnceWith("https://geoggernaut.com/challenge?id=abc#top");
+    expect(reload).not.toHaveBeenCalled();
   });
 });

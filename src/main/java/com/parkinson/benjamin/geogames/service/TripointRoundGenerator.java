@@ -1,6 +1,7 @@
 package com.parkinson.benjamin.geogames.service;
 
 import com.parkinson.benjamin.geogames.helper.RandomPicker;
+import com.parkinson.benjamin.geogames.helper.TripointEligibility;
 import com.parkinson.benjamin.geogames.model.Country;
 import com.parkinson.benjamin.geogames.model.GameData;
 import com.parkinson.benjamin.geogames.model.GameType;
@@ -35,9 +36,11 @@ public class TripointRoundGenerator implements RoundGenerator {
   @Override
   public List<GameData> generate(int count, Set<String> excludedSubjects, Random random) {
     // Seven country triples have two tripoints: pick distinct subjects, not distinct definitions,
-    // so a game never asks for the same three countries twice.
+    // so a game never asks for the same three countries twice. Ambiguous tripoints are left out
+    // here but not in rebuild, so stored rounds still load.
     Map<String, List<TripointDefinition>> bySubject = new LinkedHashMap<>();
-    for (TripointDefinition definition : tripointLoaderService.loadTripointDefinitions()) {
+    for (TripointDefinition definition :
+        TripointEligibility.eligible(tripointLoaderService.loadTripointDefinitions())) {
       String subject = Tripoint.subjectId(definition.countryNames());
       if (!excludedSubjects.contains(subject)) {
         bySubject.computeIfAbsent(subject, k -> new ArrayList<>()).add(definition);

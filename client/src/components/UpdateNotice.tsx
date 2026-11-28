@@ -1,11 +1,22 @@
-import { SITE_NAME } from "../siteName";
+import { OLD_SITE_HOST, SITE_NAME, SITE_URL } from "../siteName";
 import { useState } from "react";
 import { useRouter } from "next/router";
 import { useUpdateAvailable } from "../api/version";
 import { Button, Toast } from "../ui";
 
-/** A wrapper so a test can replace the reload. */
-export const pageActions = { reload: (): void => window.location.reload() };
+/** A wrapper so a test can replace the address and the navigation. */
+export const pageActions = {
+  url: (): string => window.location.href,
+  reload: (): void => window.location.reload(),
+  goTo: (url: string): void => window.location.replace(url),
+};
+
+/** Loads the new build: a reload, except on the old host, which is left for the same page on the site's address. */
+function refresh(): void {
+  const { host, pathname, search, hash } = new URL(pageActions.url());
+  if (host === OLD_SITE_HOST) pageActions.goTo(SITE_URL + pathname + search + hash);
+  else pageActions.reload();
+}
 
 /**
  * Offers a refresh when a newer build is deployed. Never shown on a game page: it would interrupt a
@@ -23,7 +34,7 @@ export function UpdateNotice(): React.JSX.Element | null {
     <Toast
       onDismiss={() => setDismissedId(latestBuildId)}
       action={
-        <Button variant="primary" size="sm" onClick={() => pageActions.reload()}>
+        <Button variant="primary" size="sm" onClick={refresh}>
           Refresh
         </Button>
       }

@@ -66,10 +66,11 @@
   --gg-color-on-hints: var(--gg-color-on-hint);
   /* Some points: ordinary text, so only misses read as red. */
   --gg-color-hints-text: var(--gg-color-text);
-  /* The three parts of a round's score bar. */
+  /* The three parts of a round's score bar, from the UI kit: Found for the answer, Highlighter for no hints,
+     and Ink for lives (the kit draws lives as ink tally boxes). */
   --gg-color-part-answer: var(--gg-found);
   --gg-color-part-no-hints: var(--gg-highlighter);
-  --gg-color-part-no-misses: var(--gg-cornflower-400);
+  --gg-color-part-no-misses: var(--gg-ink);
   --gg-color-missed: var(--gg-marker);
   --gg-color-on-missed: var(--gg-white);
   --gg-color-missed-text: var(--gg-marker-text);
@@ -179,5 +180,5 @@
   --gg-color-danger-subtle: var(--gg-dark-panel);
   --gg-color-part-answer: var(--gg-found);
   --gg-color-part-no-hints: var(--gg-highlighter);
-  --gg-color-part-no-misses: var(--gg-cornflower-400);
+  --gg-color-part-no-misses: var(--gg-ink);
 }

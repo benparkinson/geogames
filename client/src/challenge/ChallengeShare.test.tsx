@@ -28,20 +28,20 @@ describe("ChallengeShare", () => {
       { url: TABLE, body: makeChallengeTableResponse({ creator: true }) },
     ]);
 
-    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} />);
+    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} gameTitle="City Map" />);
     await waitFor(() => expect(screen.getByRole("button", { name: "Challenge a friend" })).toBeEnabled());
     await userEvent.click(screen.getByRole("button", { name: "Challenge a friend" }));
 
     expect(callsTo(fetchMock).filter((c) => c.url === CREATE)).toHaveLength(1);
     const text = writeText.mock.calls[0][0] as string;
-    expect(text).toContain("can you beat my score?");
+    expect(text).toContain("this City Map round of Geoggernaut, can you beat my score?");
     expect(text).toContain("https://geoggernaut.com/challenge?id=abc");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument());
-    expect(screen.queryByRole("button", { name: "Reply" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Copy result" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Pass it on" })).toBeNull();
   });
 
-  it("gives a challenger Reply and Pass it on, both with the original link", async () => {
+  it("gives a challenger Copy result and Pass it on, both with the original link", async () => {
     // Set up first: userEvent.setup() would otherwise put its own clipboard over the mock.
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -51,13 +51,15 @@ describe("ChallengeShare", () => {
       { url: TABLE, body: makeChallengeTableResponse() },
     ]);
 
-    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} />);
-    await user.click(await screen.findByRole("button", { name: "Reply" }));
+    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} gameTitle="City Map" />);
+    await user.click(await screen.findByRole("button", { name: "Copy result" }));
     await user.click(screen.getByRole("button", { name: "Pass it on" }));
 
     const [reply, passOn] = writeText.mock.calls.map((call) => call[0] as string);
+    expect(reply).toContain("your Geoggernaut City Map challenge");
     expect(reply).toContain("6th of 6.");
     expect(reply).toContain("https://geoggernaut.com/challenge?id=abc");
+    expect(passOn).toContain("this Geoggernaut City Map challenge");
     expect(passOn).toContain("The top score is 320 / ");
     expect(passOn).toContain("https://geoggernaut.com/challenge?id=abc");
     expect(screen.queryByRole("button", { name: "Challenge a friend" })).toBeNull();
@@ -69,7 +71,7 @@ describe("ChallengeShare", () => {
       { url: TABLE, status: 500, body: {} },
     ]);
 
-    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} />);
+    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} gameTitle="City Map" />);
 
     await waitFor(() => expect(screen.getByRole("button", { name: "Challenge a friend" })).toBeEnabled());
   });
@@ -77,7 +79,7 @@ describe("ChallengeShare", () => {
   it("is disabled while the challenge is being made", async () => {
     mockFetch([{ method: "POST", url: CREATE, body: () => new Promise(() => {}) }]);
 
-    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} />);
+    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} gameTitle="City Map" />);
 
     expect(await screen.findByRole("button", { name: "Challenge a friend" })).toBeDisabled();
   });
@@ -85,7 +87,7 @@ describe("ChallengeShare", () => {
   it("says so, with no button, when the challenge can't be made", async () => {
     mockFetch([{ method: "POST", url: CREATE, status: 500, body: {} }]);
 
-    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} />);
+    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} gameTitle="City Map" />);
 
     expect(await screen.findByText("Couldn't make a challenge link")).toBeInTheDocument();
     expect(screen.queryByRole("button")).toBeNull();

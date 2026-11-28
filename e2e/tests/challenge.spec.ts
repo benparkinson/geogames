@@ -63,7 +63,7 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   await friendPage.getByRole("button", { name: "Save" }).click();
   await expect(table.getByRole("listitem").nth(1)).toContainText("ABC");
   await expect(friendPage.getByRole("button", { name: "Pass it on" })).toBeVisible();
-  await friendPage.getByRole("button", { name: "Reply" }).click();
+  await friendPage.getByRole("button", { name: "Copy result" }).click();
   await expect(friendPage.getByRole("button", { name: "Copied" })).toBeVisible();
   const reply = await friendPage.evaluate(() => navigator.clipboard.readText());
   expect(reply).toContain("0 / 30, 2nd of 2.");
