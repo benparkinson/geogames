@@ -4,12 +4,12 @@ import type { CountryRiversRound } from "./model";
 import CountryRiversMapWrapper from "./CountryRiversMapWrapper";
 import { hintsFrom } from "../common/hints";
 import { coastHint, firstLetterHint, longestRiverHint, namedLongestRiver } from "./countryHints";
-import { RiverIcon } from "../../ui/icons";
+import { WaterwaysIcon } from "../../ui/icons";
 
 export default defineGame({
   type: "COUNTRIES_BY_RIVERS",
   description: "Name a country from its rivers and lakes.",
-  Icon: RiverIcon,
+  Icon: WaterwaysIcon,
   hasClues: true,
   Component: makeCountryGame<CountryRiversRound>({
     MapComponent: CountryRiversMapWrapper,

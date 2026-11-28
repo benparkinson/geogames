@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { challengePassOnText, challengeReplyText, challengeShareText } from "./shareText";
 
+const LINK = "https://geoggernaut.com/challenge?id=abc";
+const result = { score: 72, maxScore: 100, rounds: ["full" as const, "missed" as const] };
+const fullMarks = { ...result, score: 100 };
+
 describe("challengeShareText", () => {
   it("is the invitation, the score, one emoji per round and the challenge link", () => {
     const text = challengeShareText(
@@ -9,13 +13,19 @@ describe("challengeShareText", () => {
       "abc-123",
     );
     expect(text).toBe(
-      "I just played this round of Geoggernaut, can you beat my score?\n43 / 50\n🟩🟨🟩🟥🟧\nhttps://geoggernaut.com/challenge?id=abc-123",
+      "I just played a game of Geoggernaut, can you beat my score?\n43 / 50\n🟩🟨🟩🟥🟧\nhttps://geoggernaut.com/challenge?id=abc-123",
     );
   });
 
   it("names the game type", () => {
     expect(challengeShareText(result, "City Map", "abc")).toContain(
-      "I just played this City Map round of Geoggernaut, can you beat my score?\n",
+      "I just played a City Map game of Geoggernaut, can you beat my score?\n",
+    );
+  });
+
+  it("asks to match full marks, which can't be beaten", () => {
+    expect(challengeShareText(fullMarks, "City Map", "abc")).toBe(
+      `I got full marks in a City Map game of Geoggernaut, can you match it?\n100 / 100\n🟩🟥\n${LINK}`,
     );
   });
 
@@ -26,19 +36,30 @@ describe("challengeShareText", () => {
   });
 });
 
-const result = { score: 72, maxScore: 100, rounds: ["full" as const, "missed" as const] };
-
 describe("challengeReplyText", () => {
-  it("is the score and place, one emoji per round and the challenge link", () => {
-    expect(challengeReplyText(result, null, 2, 6, "abc")).toBe(
-      "I took your Geoggernaut challenge: 72 / 100, 2nd of 6.\n🟩🟥\nhttps://geoggernaut.com/challenge?id=abc",
+  it("says the challenger won when they beat the score they were set", () => {
+    expect(challengeReplyText(result, null, 60, 1, 6, "abc")).toBe(
+      `I beat you! I took your Geoggernaut challenge.\n72 / 100, 1st of 6\n🟩🟥\n${LINK}`,
     );
   });
 
-  it("names the game type", () => {
-    expect(challengeReplyText(result, "City Map", 2, 6, "abc")).toContain(
-      "I took your Geoggernaut City Map challenge: ",
+  it("says the sender won when the challenger scored less", () => {
+    expect(challengeReplyText(result, "City Map", 80, 3, 6, "abc")).toBe(
+      `You beat me! I took your Geoggernaut City Map challenge.\n72 / 100, 3rd of 6\n🟩🟥\n${LINK}`,
     );
+  });
+
+  it("says so when the challenger matched the score", () => {
+    expect(challengeReplyText(result, null, 72, 2, 6, "abc")).toContain(
+      "I matched your score on your Geoggernaut challenge!\n",
+    );
+    expect(challengeReplyText(fullMarks, null, 100, 2, 6, "abc")).toContain(
+      "I matched you with full marks on your Geoggernaut challenge!\n",
+    );
+  });
+
+  it("only says the challenge was taken when the score to beat isn't known", () => {
+    expect(challengeReplyText(result, null, null, 2, 6, "abc")).toContain("I took your Geoggernaut challenge!\n");
   });
 
   it.each([
@@ -52,27 +73,40 @@ describe("challengeReplyText", () => {
     [21, "21st"],
     [111, "111th"],
   ])("calls place %i %s", (rank, word) => {
-    expect(challengeReplyText(result, null, rank, 200, "abc")).toContain(`, ${word} of 200.`);
+    expect(challengeReplyText(result, null, 80, rank, 200, "abc")).toContain(`, ${word} of 200\n`);
   });
 });
 
 describe("challengePassOnText", () => {
-  it("gives the player's score and the one to beat", () => {
-    expect(challengePassOnText(result, null, 80, false, "abc")).toBe(
-      "I scored 72 / 100 on this Geoggernaut challenge. The top score is 80 / 100, can you beat it?\nhttps://geoggernaut.com/challenge?id=abc",
+  it("gives the player's place, asks to beat them and gives the top score", () => {
+    expect(challengePassOnText(result, null, 3, 6, 80, "abc")).toBe(
+      `I'm 3rd of 6 on this Geoggernaut challenge with 72 / 100, can you beat me? The top score is 80 / 100.\n🟩🟥\n${LINK}`,
     );
   });
 
-  it("says so when the player tops the table", () => {
-    expect(challengePassOnText({ ...result, score: 80 }, null, 80, true, "abc")).toBe(
-      "I top the table with 80 / 100, can you beat it?\nhttps://geoggernaut.com/challenge?id=abc",
+  it("says when someone got full marks", () => {
+    expect(challengePassOnText(result, null, 3, 6, 100, "abc")).toContain("can you beat me? Someone got full marks!\n");
+  });
+
+  it("says the player topped the table", () => {
+    expect(challengePassOnText(result, "City Map", 1, 6, 60, "abc")).toBe(
+      `I topped the table on this Geoggernaut City Map challenge with 72 / 100, can you beat me?\n🟩🟥\n${LINK}`,
+    );
+    expect(challengePassOnText(result, null, 1, 1, null, "abc")).toContain("I topped the table on ");
+  });
+
+  it("asks to match full marks at the top", () => {
+    expect(challengePassOnText(fullMarks, null, 1, 6, 90, "abc")).toContain(
+      "I topped the table on this Geoggernaut challenge with full marks, can you match me?\n",
     );
   });
 
-  it("names the game type", () => {
-    expect(challengePassOnText(result, "City Map", 80, false, "abc")).toContain(
-      "on this Geoggernaut City Map challenge. ",
+  it("says the player is joint top when they tie the best score", () => {
+    expect(challengePassOnText(result, null, 2, 6, 72, "abc")).toContain(
+      "I'm joint top of the table on this Geoggernaut challenge with 72 / 100, can you beat us?\n",
     );
-    expect(challengePassOnText(result, "City Map", 80, true, "abc")).toContain("I top the City Map table with ");
+    expect(challengePassOnText(fullMarks, null, 2, 6, 100, "abc")).toContain(
+      "I'm joint top of the table on this Geoggernaut challenge with full marks, can you match us?\n",
+    );
   });
 });

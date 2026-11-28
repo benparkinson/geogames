@@ -3,6 +3,7 @@ import type { GameRoundView } from "../api/types";
 import ShareButton from "../daily/ShareButton";
 import { resultFromGame } from "../daily/result";
 import { Button, Notice, Spinner } from "../ui";
+import { useChallengeScore } from "./challengeStorage";
 import { challengePassOnText, challengeReplyText, challengeShareText } from "./shareText";
 
 /**
@@ -23,6 +24,8 @@ export default function ChallengeShare({
   const { data, isError } = useCreateChallenge(gameId);
   // The league table says whether the player made the challenge or took it.
   const table = useChallengeTable(gameId, !!data);
+  // The score this player was set, kept when they opened the challenge.
+  const friend = useChallengeScore(gameId);
 
   if (isError) {
     return <Notice>Couldn&apos;t make a challenge link</Notice>;
@@ -42,11 +45,15 @@ export default function ChallengeShare({
     return <ShareButton text={challengeShareText(result, gameTitle, data.id)} label="Challenge a friend" />;
   }
   const { entries, entryCount } = table.data;
+  // The entries are in rank order, so the first that isn't this game's is the best of the others.
+  const bestOther = entries.find((e) => !e.you)?.score ?? null;
   return (
     <div className="gg-share__choices">
-      <ShareButton text={challengeReplyText(result, gameTitle, own.rank, entryCount, data.id)} />
       <ShareButton
-        text={challengePassOnText(result, gameTitle, entries[0].score, own.rank === 1, data.id)}
+        text={challengeReplyText(result, gameTitle, friend?.score ?? bestOther, own.rank, entryCount, data.id)}
+      />
+      <ShareButton
+        text={challengePassOnText(result, gameTitle, own.rank, entryCount, bestOther, data.id)}
         label="Pass it on"
       />
     </div>

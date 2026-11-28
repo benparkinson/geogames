@@ -66,7 +66,8 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   await friendPage.getByRole("button", { name: "Copy result" }).click();
   await expect(friendPage.getByRole("button", { name: "Copied" })).toBeVisible();
   const reply = await friendPage.evaluate(() => navigator.clipboard.readText());
-  expect(reply).toContain("0 / 30, 2nd of 2.");
+  expect(reply).toContain("I matched your score on your Geoggernaut Tripoints challenge!");
+  expect(reply).toContain("0 / 30, 2nd of 2\n");
   expect(reply).toContain(link.href);
   await friend.close();
 });

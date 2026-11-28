@@ -88,7 +88,9 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
         <h2 className="gg-ticket__heading">A friend challenged you</h2>
         <p className="gg-daily__text gg-mono">{settings.join(" · ")}</p>
         <p className="gg-daily__text">
-          The score to beat is {data.score} / {data.maxScore}. Can you beat it?
+          {data.score === data.maxScore
+            ? `The top score is full marks, ${data.score} / ${data.maxScore}. Can you match it?`
+            : `The score to beat is ${data.score} / ${data.maxScore}. Can you beat it?`}
         </p>
         {!!data.entries?.length && <LeagueTable entries={data.entries} topLabel="To beat" />}
         <div aria-live="polite" className="gg-daily__status">
