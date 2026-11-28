@@ -3,12 +3,14 @@ import { OUTCOME_STYLES } from "../games/common/outcome";
 import type { DailyResult } from "../daily/dailyStorage";
 
 /**
- * The spoiler-free text for challenging a friend: the score, one emoji per round and the link. No answers and no
- * game types.
+ * The spoiler-free text for challenging a friend: the game, the score, one emoji per round and the link. No answers.
+ * In all these texts `gameTitle` names the type of the challenge's rounds, and is null for a Mixed game, which names
+ * none.
  */
-export function challengeShareText(result: DailyResult, challengeId: string): string {
+export function challengeShareText(result: DailyResult, gameTitle: string | null, challengeId: string): string {
+  const played = gameTitle ? `this ${gameTitle} round` : "this round";
   return [
-    `I just played this round of ${SITE_NAME}, can you beat my score?`,
+    `I just played ${played} of ${SITE_NAME}, can you beat my score?`,
     `${result.score} / ${result.maxScore}`,
     emojiRow(result),
     challengeLink(challengeId),
@@ -16,9 +18,16 @@ export function challengeShareText(result: DailyResult, challengeId: string): st
 }
 
 /** What a challenger sends back to whoever sent them the link: their score and place, spoiler-free. */
-export function challengeReplyText(result: DailyResult, rank: number, entryCount: number, challengeId: string): string {
+export function challengeReplyText(
+  result: DailyResult,
+  gameTitle: string | null,
+  rank: number,
+  entryCount: number,
+  challengeId: string,
+): string {
+  const score = `${result.score} / ${result.maxScore}`;
   return [
-    `I took your ${SITE_NAME} challenge: ${result.score} / ${result.maxScore}, ${ordinal(rank)} of ${entryCount}.`,
+    `I took your ${challengeName(gameTitle)}: ${score}, ${ordinal(rank)} of ${entryCount}.`,
     emojiRow(result),
     challengeLink(challengeId),
   ].join("\n");
@@ -27,15 +36,22 @@ export function challengeReplyText(result: DailyResult, rank: number, entryCount
 /** What a challenger sends to someone new. `isTop` is whether theirs is the first entry in the table. */
 export function challengePassOnText(
   result: DailyResult,
+  gameTitle: string | null,
   topScore: number,
   isTop: boolean,
   challengeId: string,
 ): string {
+  const table = gameTitle ? `${gameTitle} table` : "table";
   const invitation = isTop
-    ? `I top the table with ${topScore} / ${result.maxScore}, can you beat it?`
-    : `I scored ${result.score} / ${result.maxScore} on this ${SITE_NAME} challenge. ` +
+    ? `I top the ${table} with ${topScore} / ${result.maxScore}, can you beat it?`
+    : `I scored ${result.score} / ${result.maxScore} on this ${challengeName(gameTitle)}. ` +
       `The top score is ${topScore} / ${result.maxScore}, can you beat it?`;
   return [invitation, challengeLink(challengeId)].join("\n");
+}
+
+/** "Geoggernaut City Map challenge", or "Geoggernaut challenge" for a Mixed game. */
+function challengeName(gameTitle: string | null): string {
+  return [SITE_NAME, gameTitle, "challenge"].filter(Boolean).join(" ");
 }
 
 function emojiRow(result: DailyResult): string {
