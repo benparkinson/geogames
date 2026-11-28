@@ -2,12 +2,12 @@ import { defineGame } from "../types";
 import { makeRiverGame } from "./RiverGame";
 import RiverShapesMapWrapper from "./RiverShapesMapWrapper";
 import { continentHint, mainCountryHint, firstLetterHint, textHints } from "./riverHints";
-import { RiverIcon } from "../../ui/icons";
+import { RiverShapesIcon } from "../../ui/icons";
 
 export default defineGame({
   type: "RIVERS_BY_SHAPE",
   description: "Name a river from its shape alone.",
-  Icon: RiverIcon,
+  Icon: RiverShapesIcon,
   extraDifficult: true,
   hasClues: true,
   Component: makeRiverGame({

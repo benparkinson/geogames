@@ -3,12 +3,12 @@ import { makeRiverGame } from "./RiverGame";
 import RiverCountriesMapWrapper from "./RiverCountriesMapWrapper";
 import { hintsFrom, mapHint } from "../common/hints";
 import { firstLetterHint } from "./riverHints";
-import { ContinentIcon } from "../../ui/icons";
+import { FollowTheRiverIcon } from "../../ui/icons";
 
 export default defineGame({
   type: "RIVERS_BY_COUNTRIES",
   description: "Name a river from the countries it flows through.",
-  Icon: ContinentIcon,
+  Icon: FollowTheRiverIcon,
   hasClues: true,
   Component: makeRiverGame({
     MapComponent: RiverCountriesMapWrapper,
