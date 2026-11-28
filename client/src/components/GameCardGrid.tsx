@@ -80,7 +80,7 @@ export default function GameCardGrid({
     <div role="group" aria-label="Choose a game" className="game-picker">
       <h2 className="game-picker__heading">Free play</h2>
       <p className="game-picker__intro gg-text-muted">
-        Every game below, as often as you like. Finish one to challenge a friend to the same rounds.
+        Finish a game to challenge a friend to the same rounds.
       </p>
       <div className="game-picker__list">{STANDARD_OPTIONS.map(renderRow)}</div>
       <div role="group" aria-labelledby="extra-difficult-label" className="game-picker__extra">
