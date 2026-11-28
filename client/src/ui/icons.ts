@@ -21,6 +21,7 @@ export {
   Lightbulb as HintIcon,
   LightningChargeFill as StreakIcon,
   PuzzleFill as NeighboursIcon,
+  ShareFill as ShareIcon,
   Shuffle as RandomIcon,
   Tsunami as CoastlineIcon,
   Union as MergedCountriesIcon,

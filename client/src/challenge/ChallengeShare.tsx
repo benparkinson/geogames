@@ -7,7 +7,7 @@ import { challengePassOnText, challengeReplyText, challengeShareText } from "./s
 
 /**
  * The share buttons for a finished game that isn't a daily: "Challenge a friend" for whoever made the challenge,
- * "Reply" and "Pass it on" for whoever took it. Mounting it makes the challenge (once per page load), so by the
+ * "Copy result" (a reply) and "Pass it on" for whoever took it. Mounting it makes the challenge (once per page load), so by the
  * time the player clicks the link is ready and the click can copy straight away.
  */
 export default function ChallengeShare({ gameId, round }: { gameId: string; round: GameRoundView }): React.JSX.Element {
@@ -35,12 +35,8 @@ export default function ChallengeShare({ gameId, round }: { gameId: string; roun
   const { entries, entryCount } = table.data;
   return (
     <div className="gg-share__choices">
-      <ShareButton text={challengeReplyText(result, own.rank, entryCount, data.id)} label="Reply" />
-      <ShareButton
-        text={challengePassOnText(result, entries[0].score, own.rank === 1, data.id)}
-        label="Pass it on"
-        variant="secondary"
-      />
+      <ShareButton text={challengeReplyText(result, own.rank, entryCount, data.id)} />
+      <ShareButton text={challengePassOnText(result, entries[0].score, own.rank === 1, data.id)} label="Pass it on" />
     </div>
   );
 }

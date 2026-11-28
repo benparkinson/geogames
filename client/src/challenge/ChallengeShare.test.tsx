@@ -37,11 +37,11 @@ describe("ChallengeShare", () => {
     expect(text).toContain("can you beat my score?");
     expect(text).toContain("https://geoggernaut.com/challenge?id=abc");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument());
-    expect(screen.queryByRole("button", { name: "Reply" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Copy result" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Pass it on" })).toBeNull();
   });
 
-  it("gives a challenger Reply and Pass it on, both with the original link", async () => {
+  it("gives a challenger Copy result and Pass it on, both with the original link", async () => {
     // Set up first: userEvent.setup() would otherwise put its own clipboard over the mock.
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -52,7 +52,7 @@ describe("ChallengeShare", () => {
     ]);
 
     renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} />);
-    await user.click(await screen.findByRole("button", { name: "Reply" }));
+    await user.click(await screen.findByRole("button", { name: "Copy result" }));
     await user.click(screen.getByRole("button", { name: "Pass it on" }));
 
     const [reply, passOn] = writeText.mock.calls.map((call) => call[0] as string);
