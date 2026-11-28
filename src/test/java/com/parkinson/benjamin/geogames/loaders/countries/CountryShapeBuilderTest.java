@@ -146,6 +146,40 @@ class CountryShapeBuilderTest {
   }
 
   @Test
+  void aPartCutOffAtTheAntimeridianIsJoinedBackOnItsEasternSide() {
+    // Natural Earth cuts Russia's far east at 180: the rest is stored at -180..-170.
+    Country russia = multi("Russia", square(170, 60, 180, 70), square(-180, 60, -170, 70));
+
+    CountryShape shape = CountryShapeBuilder.build(List.of(russia)).get(0);
+
+    List<?> parts = (List<?>) shape.outline().geometry().coordinates();
+    assertThat(parts).hasSize(1); // one shape, with no seam along 180
+    Set<String> points = pointSet(parts);
+    assertThat(points).contains("190.0,60.0", "190.0,70.0", "170.0,60.0");
+    assertThat(points).noneMatch(point -> point.startsWith("-"));
+    assertThat(lines(shape.coast())).hasSize(1); // one closed coast all the way round
+    assertThat(shape.focus().west()).isEqualTo(170);
+    assertThat(shape.focus().east()).isEqualTo(190);
+    // Two meridians of 1,111 km, 20 degrees of the 60th parallel (1,111) and of the 70th (760),
+    // and nothing for the cut.
+    assertThat(shape.coastKm()).isBetween(4090.0, 4100.0);
+  }
+
+  @Test
+  void aPartAcrossTheAntimeridianMovesNextToTheLargestPartOnItsWesternSide() {
+    // Kiribati: the largest part east of 180, the Gilbert Islands west of it.
+    Country kiribati = multi("Kiribati", square(-158, 1, -156, 3), square(173, 1, 174, 2));
+
+    CountryShape shape = CountryShapeBuilder.build(List.of(kiribati)).get(0);
+
+    Set<String> points = pointSet(shape.outline().geometry().coordinates());
+    assertThat(points).contains("-187.0,1.0", "-186.0,2.0").doesNotContain("173.0,1.0");
+    // Shifted past -180, its edges are still coast and not the seam.
+    assertThat(lines(shape.coast())).hasSize(2);
+    assertThat(pointSet(lines(shape.coast()))).contains("-187.0,1.0");
+  }
+
+  @Test
   void anEnclaveSharesItsRingWithTheHoleOfItsHost() {
     // The hole runs clockwise and the enclave counter-clockwise, with different start points.
     List<List<Double>> hole = ring(p(4, 4), p(4, 5), p(4, 6), p(5, 6), p(6, 6), p(6, 4));

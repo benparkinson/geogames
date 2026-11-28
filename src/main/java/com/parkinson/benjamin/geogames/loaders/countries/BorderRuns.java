@@ -20,8 +20,6 @@ final class BorderRuns {
   static final String COAST = "\u0000coast";
   static final String SEAM = "\u0000seam";
 
-  private static final double SEAM_LON = 179.9999;
-
   /** A stretch of a ring whose edges all have one label. */
   record Run(String label, List<double[]> points) {}
 
@@ -34,9 +32,7 @@ final class BorderRuns {
   static String[] labels(Source source, Ring ring, Map<String, Set<String>> users) {
     String[] labels = new String[ring.size()];
     for (int i = 0; i < labels.length; i++) {
-      double[] a = ring.points().get(i);
-      double[] b = end(ring, i);
-      if (Math.abs(a[0]) >= SEAM_LON && Math.abs(b[0]) >= SEAM_LON && a[0] * b[0] > 0) {
+      if (Antimeridian.seamEdge(ring, i)) {
         labels[i] = SEAM;
         continue;
       }
@@ -44,7 +40,7 @@ final class BorderRuns {
       if (using.size() > 2) {
         throw new IllegalStateException(
             "More than two countries share an edge near %s: %s"
-                .formatted(vertexKey(a), String.join(", ", using)));
+                .formatted(vertexKey(ring.points().get(i)), String.join(", ", using)));
       }
       labels[i] =
           using.size() == 2

@@ -41,7 +41,8 @@ final class CountryRings {
         addPart(parts, (List<?>) part);
       }
     }
-    return new Source(country.name(), country.additionalNames(), polygon, parts);
+    return new Source(
+        country.name(), country.additionalNames(), polygon, Antimeridian.unwrap(parts));
   }
 
   private static void addPart(List<Part> parts, List<?> rings) {
