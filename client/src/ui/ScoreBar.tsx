@@ -86,12 +86,18 @@ export function ScoreBar({
   );
 }
 
+/**
+ * The colour key's names. It wraps, so it has room to say what the answer part is for; the bar labels and column
+ * headers are fixed-width columns that a phone fits only with the short names.
+ */
+const KEY_NAMES: Record<Part, string> = { ...SCORE_PART_NAMES, answer: "Correct answer" };
+
 /** A part's name after a swatch of its colour. */
-function PartName({ part }: { part: Part }): React.JSX.Element {
+function PartName({ part, names = SCORE_PART_NAMES }: { part: Part; names?: Record<Part, string> }): React.JSX.Element {
   return (
     <>
       <span className="gg-score-key__swatch" data-part={part} aria-hidden="true" />
-      {SCORE_PART_NAMES[part]}
+      {names[part]}
     </>
   );
 }
@@ -115,7 +121,7 @@ export function ScoreKey(): React.JSX.Element {
     <ul className="gg-score-key gg-mono gg-text-muted">
       {PARTS.map(({ part }) => (
         <li key={part}>
-          <PartName part={part} />
+          <PartName part={part} names={KEY_NAMES} />
         </li>
       ))}
     </ul>

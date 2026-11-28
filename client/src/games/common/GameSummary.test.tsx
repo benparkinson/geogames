@@ -356,7 +356,7 @@ describe("GameSummary", () => {
     expect(rows[1]).toHaveTextContent("+0");
     expect(rows[2]).toHaveTextContent("+9");
     expect(rows[2]).not.toHaveTextContent("1 hint");
-    for (const name of ["Answer", "Hints", "Lives"]) expect(screen.getByText(name)).toBeInTheDocument();
+    for (const name of ["Correct answer", "Hints", "Lives"]) expect(screen.getByText(name)).toBeInTheDocument();
   });
 
   it("adds Hard mode to the meta line of a hard game, and does not mention it otherwise", async () => {

@@ -97,7 +97,11 @@ describe("ScoreBar", () => {
   it("names the three parts in the colour key", () => {
     render(<ScoreKey />);
 
-    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(["Answer", "Hints", "Lives"]);
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      "Correct answer",
+      "Hints",
+      "Lives",
+    ]);
   });
 
   it("hides the column headers from screen readers", () => {
