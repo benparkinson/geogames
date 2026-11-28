@@ -10,7 +10,16 @@ import { challengePassOnText, challengeReplyText, challengeShareText } from "./s
  * "Copy result" (a reply) and "Pass it on" for whoever took it. Mounting it makes the challenge (once per page load), so by the
  * time the player clicks the link is ready and the click can copy straight away.
  */
-export default function ChallengeShare({ gameId, round }: { gameId: string; round: GameRoundView }): React.JSX.Element {
+export default function ChallengeShare({
+  gameId,
+  round,
+  gameTitle,
+}: {
+  gameId: string;
+  round: GameRoundView;
+  /** The type of the game's rounds, named in the copied text; null for a Mixed game. */
+  gameTitle: string | null;
+}): React.JSX.Element {
   const { data, isError } = useCreateChallenge(gameId);
   // The league table says whether the player made the challenge or took it.
   const table = useChallengeTable(gameId, !!data);
@@ -30,13 +39,16 @@ export default function ChallengeShare({ gameId, round }: { gameId: string; roun
   const own = table.data?.entries.find((e) => e.you) ?? table.data?.yours;
   // Without a table, the plain invitation still shares the right link.
   if (!table.data || table.data.creator || !own) {
-    return <ShareButton text={challengeShareText(result, data.id)} label="Challenge a friend" />;
+    return <ShareButton text={challengeShareText(result, gameTitle, data.id)} label="Challenge a friend" />;
   }
   const { entries, entryCount } = table.data;
   return (
     <div className="gg-share__choices">
-      <ShareButton text={challengeReplyText(result, own.rank, entryCount, data.id)} />
-      <ShareButton text={challengePassOnText(result, entries[0].score, own.rank === 1, data.id)} label="Pass it on" />
+      <ShareButton text={challengeReplyText(result, gameTitle, own.rank, entryCount, data.id)} />
+      <ShareButton
+        text={challengePassOnText(result, gameTitle, entries[0].score, own.rank === 1, data.id)}
+        label="Pass it on"
+      />
     </div>
   );
 }
