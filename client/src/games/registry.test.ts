@@ -124,7 +124,7 @@ describe("findGameModule", () => {
 });
 
 describe("MENU_OPTIONS", () => {
-  it("offers the standard games, then a mix of every game, then the extra difficult games", () => {
+  it("offers the standard games, then the extra difficult games, then a mix of every game", () => {
     expect(MENU_OPTIONS.map((o) => o.type)).toEqual([
       "TRIPOINT",
       "COUNTRIES_BY_CITIES",
@@ -134,10 +134,10 @@ describe("MENU_OPTIONS", () => {
       "COUNTRIES_BY_LAND_BORDERS",
       "COUNTRIES_BY_RIVERS",
       "COUNTRIES_BY_COASTLINE",
-      "RANDOM",
       "RIVERS_BY_SHAPE",
       "LAKES_BY_SHAPE",
       "BORDERS_BY_SHAPE",
+      "RANDOM",
     ]);
     expect(MENU_OPTIONS).toContain(RANDOM_OPTION);
   });

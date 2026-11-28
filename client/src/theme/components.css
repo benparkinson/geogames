@@ -750,6 +750,9 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .game-picker__extra {
   margin-top: var(--gg-space-3);
 }
+.game-picker__mixed {
+  margin-top: var(--gg-space-4);
+}
 .game-row {
   border-bottom: 1px solid var(--gg-color-rule-light);
 }
