@@ -13,6 +13,7 @@ import com.parkinson.benjamin.geogames.helper.CountryShapeEligibility;
 import com.parkinson.benjamin.geogames.helper.PolygonCentroid;
 import com.parkinson.benjamin.geogames.helper.RiverCountriesEligibility;
 import com.parkinson.benjamin.geogames.helper.RiverPosition;
+import com.parkinson.benjamin.geogames.helper.TripointEligibility;
 import com.parkinson.benjamin.geogames.loaders.features.AliasBuilder;
 import com.parkinson.benjamin.geogames.loaders.features.Geo;
 import com.parkinson.benjamin.geogames.model.Bounds;
@@ -38,6 +39,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
@@ -68,6 +70,25 @@ public class ProcessedDataIT {
       assertEquals(3, names.size(), "expected 3 distinct countries in " + definition);
       assertFalse(DROPPED.contains(names), "dropped tripoint is back: " + names);
     }
+  }
+
+  @Test
+  public void onlyTheKnownTripointsAreAmbiguous() {
+    List<TripointDefinition> all = tripointLoaderService.loadTripointDefinitions();
+    Set<TripointDefinition> eligible = new HashSet<>(TripointEligibility.eligible(all));
+
+    assertEquals(
+        Stream.of(
+                List.of("Botswana", "Namibia", "Zambia"),
+                List.of("Botswana", "Zambia", "Zimbabwe"),
+                List.of("Armenia", "Türkiye", "Azerbaijan"),
+                List.of("Türkiye", "Azerbaijan", "Iran"))
+            .map(Tripoint::subjectId)
+            .collect(Collectors.toSet()),
+        all.stream()
+            .filter(definition -> !eligible.contains(definition))
+            .map(definition -> Tripoint.subjectId(definition.countryNames()))
+            .collect(Collectors.toSet()));
   }
 
   @Test
