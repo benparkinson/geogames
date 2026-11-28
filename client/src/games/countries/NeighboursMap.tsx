@@ -18,7 +18,7 @@ function NeighboursMap({
       {!gameOver && <CountryPin country={country} />}
       {!gameOver && hintsUsed >= 1 && <ClueLines data={country.coast} id={`${country.name}/coast`} />}
       {gameOver && <AnswerOutline country={country} gaveUp={gaveUp} />}
-      <FocusFit country={country} />
+      <FocusFit country={country} refitKey={String(gameOver)} />
     </GameMap>
   );
 }

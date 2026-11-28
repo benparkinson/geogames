@@ -25,7 +25,7 @@ function CountryCitiesMap({
       {!gameOver && hintsUsed >= 2 && hasCoast && <ClueLines data={country.coast} id={`${country.name}/coast`} />}
       <CityDots cities={cities} labelled={gameOver} />
       {(gameOver || hintsUsed >= 1) && <CapitalDots cities={cities} labelled={gameOver} />}
-      <CitiesFit country={country} cities={cities} />
+      <CitiesFit country={country} cities={cities} refitKey={String(gameOver)} />
     </GameMap>
   );
 }

@@ -24,7 +24,7 @@ function CountryRiversMap({
       {!gameOver && hintsUsed >= 2 && hasCoast && <HintLines data={country.coast} id={`${country.name}/coast`} />}
       {!gameOver && <RiverLines major={major} minor={minor} id={country.name} />}
       {gameOver && <AnswerOutline country={country} gaveUp={gaveUp} />}
-      <FocusFit country={country} />
+      <FocusFit country={country} refitKey={String(gameOver)} />
     </GameMap>
   );
 }

@@ -23,3 +23,15 @@ export function guessListRows(state: GuessState, allAnswers: string[]): GuessRow
   missed.forEach((text) => rows.push({ kind: "missed", text }));
   return rows;
 }
+
+/**
+ * The two groups of a finished round's guess list: every answer, in the order of `allAnswers`, then the wrong guesses
+ * in the order they were made. The answers come first so a small screen never hides them.
+ */
+export function finishedRows(state: GuessState, allAnswers: string[]): { answers: GuessRow[]; wrong: GuessRow[] } {
+  const found = foundAnswers(state);
+  return {
+    answers: allAnswers.map((text) => ({ kind: found.includes(text) ? "found" : "missed", text })),
+    wrong: guessListRows(state, allAnswers).filter((row) => row.kind === "wrong"),
+  };
+}

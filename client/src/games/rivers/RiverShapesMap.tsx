@@ -10,7 +10,7 @@ function RiverShapesMap({ data: { river }, gaveUp, gameOver }: MapProps<RiverRou
     <GameMap minZoom={3} maxZoom={7}>
       <RevealTiles show={gameOver} />
       <RiverLine river={river} gaveUp={gaveUp} />
-      <FitBounds data={river.geoData} id={river.id} />
+      <FitBounds data={river.geoData} id={river.id} refitKey={String(gameOver)} />
     </GameMap>
   );
 }

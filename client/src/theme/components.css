@@ -1166,6 +1166,41 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .guess-list__clue {
   margin-right: var(--gg-space-1);
 }
+/* A finished round lists every answer in full: the panel scrolls if anything has to, never the list. */
+.round-panel__body > .guess-list[data-over],
+.guess-list[data-over] .guess-list__rows {
+  flex-shrink: 0;
+  max-height: none;
+  overflow: visible;
+}
+.game-screen[data-over] .game-panel > .round-panel__body {
+  flex-shrink: 0;
+}
+/* The continue button sticks to the bottom of the panel even while the rest of the result is still below it: without a
+   box of its own, the result doesn't hold the button down. */
+.game-screen[data-over] .round-result {
+  display: contents;
+}
+/* Covers the panel's bottom padding under the stuck button, so the list scrolling behind it doesn't show there. */
+.game-screen[data-over] .round-result__continue {
+  box-shadow: 0 calc(var(--gg-space-2) + env(safe-area-inset-bottom)) 0 var(--gg-color-panel-bg);
+}
+.game-screen[data-over] .round-result__continue:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--gg-color-page-bg),
+    0 0 0 4px var(--gg-btn-ring),
+    0 calc(var(--gg-space-2) + env(safe-area-inset-bottom)) 0 var(--gg-color-panel-bg);
+}
+.guess-list[data-over] .guess-list__rows + .guess-list__rows {
+  margin-top: var(--gg-space-2);
+}
+/* What a finished round's group holds: a ruled caption above it. */
+.guess-list__label {
+  padding: var(--gg-space-1) var(--gg-space-2);
+  border-bottom: 1px solid var(--gg-color-rule);
+  color: var(--gg-color-text-muted);
+  font-size: var(--gg-font-size-mono-sm);
+}
 /* Below the desktop layout the panel sits under the map: guesses are chips that share rows. */
 @media (max-width: 991.98px) {
   .guess-list__rows {
@@ -1186,6 +1221,12 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   }
   .game-screen--keyboard .guess-list__rows {
     max-height: 4.5rem;
+  }
+  /* The label sits in line with its group's chips. */
+  .guess-list__label {
+    align-self: center;
+    padding: 0 var(--gg-space-1) 0 0;
+    border: 0;
   }
 }
 
@@ -1440,6 +1481,15 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .round-result__continue {
   position: relative;
+}
+/* Tighter below the desktop layout, where the answers above need the room. */
+@media (max-width: 991.98px) {
+  .game-screen[data-over] .round-result__banner {
+    margin: var(--gg-space-2) 0;
+  }
+  .game-screen[data-over] .round-result__bar {
+    margin-bottom: var(--gg-space-2);
+  }
 }
 .gg-game-error {
   padding: var(--gg-space-4);

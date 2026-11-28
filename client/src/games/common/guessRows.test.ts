@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guessListRows } from "./guessRows";
+import { finishedRows, guessListRows } from "./guessRows";
 import type { Guess, GuessState } from "./guessReducer";
 
 function stateOf(guesses: Guess[], overrides: Partial<GuessState> = {}): GuessState {
@@ -39,5 +39,57 @@ describe("guessListRows", () => {
     expect(guessListRows(stateOf([{ text: "peru", answer: null }]), ["France"])).toEqual([
       { kind: "wrong", text: "peru" },
     ]);
+  });
+});
+
+describe("finishedRows", () => {
+  it("lists every answer in the answers' order when out of guesses with one found", () => {
+    const state = stateOf(
+      [
+        { text: "peru", answer: null },
+        { text: "spain", answer: "Spain" },
+      ],
+      { gaveUp: true, outOfGuesses: true, over: true },
+    );
+
+    expect(finishedRows(state, ["France", "Spain"])).toEqual({
+      answers: [
+        { kind: "missed", text: "France" },
+        { kind: "found", text: "Spain" },
+      ],
+      wrong: [{ kind: "wrong", text: "peru" }],
+    });
+  });
+
+  it("has every answer found in a won round, with its wrong guesses apart", () => {
+    const state = stateOf(
+      [
+        { text: "spain", answer: "Spain" },
+        { text: "Chile", answer: null, clue: { km: 10, bearing: 90 } },
+        { text: "france", answer: "France" },
+      ],
+      { over: true },
+    );
+
+    expect(finishedRows(state, ["France", "Spain"])).toEqual({
+      answers: [
+        { kind: "found", text: "France" },
+        { kind: "found", text: "Spain" },
+      ],
+      wrong: [{ kind: "wrong", text: "Chile", clue: { km: 10, bearing: 90 } }],
+    });
+  });
+
+  it("puts a single missed answer apart from the wrong guesses after a give up", () => {
+    const wrong = ["a", "b", "c"].map((text) => ({ text, answer: null }));
+
+    const rows = finishedRows(stateOf(wrong, { gaveUp: true, over: true }), ["France"]);
+
+    expect(rows.answers).toEqual([{ kind: "missed", text: "France" }]);
+    expect(rows.wrong.map((row) => row.text)).toEqual(["a", "b", "c"]);
+  });
+
+  it("has no wrong rows without wrong guesses", () => {
+    expect(finishedRows(stateOf([], { gaveUp: true, over: true }), ["France"]).wrong).toEqual([]);
   });
 });

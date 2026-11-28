@@ -13,8 +13,16 @@ export function pairId(round: CountryPairRound): string {
 }
 
 /** Fits the map to `bounds`, and again whenever `id` changes. */
-export function BoundsFit({ bounds, id }: { bounds: Bounds; id: string }): React.JSX.Element {
-  return <FitBounds id={id} bounds={boundsToLatLng(bounds)} />;
+export function BoundsFit({
+  bounds,
+  id,
+  refitKey,
+}: {
+  bounds: Bounds;
+  id: string;
+  refitKey?: string;
+}): React.JSX.Element {
+  return <FitBounds id={id} bounds={boundsToLatLng(bounds)} refitKey={refitKey} />;
 }
 
 /** Each country's whole outline, with its name on hover. Re-created when the round is given up so the colour changes. */

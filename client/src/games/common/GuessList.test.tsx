@@ -121,6 +121,37 @@ describe("GuessList", () => {
     expect(missed.map((li) => within(li).getByText(/France|Spain/).textContent)).toEqual(["France", "Spain"]);
   });
 
+  it("lists every answer before the wrong guesses once the round is over", () => {
+    const state = stateOf(
+      [
+        { text: "Peru", answer: null },
+        { text: "italy", answer: "Italy" },
+      ],
+      { gaveUp: true, over: true },
+    );
+
+    renderList(state, 3, ["France", "Spain", "Italy"]);
+
+    const answers = screen.getByRole("list", { name: "Answers" });
+    const wrong = screen.getByRole("list", { name: "Wrong guesses" });
+    expect(answers.compareDocumentPosition(wrong) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const rows = within(answers).getAllByRole("listitem");
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toHaveTextContent("Francemissed (revealed)");
+    expect(rows[1]).toHaveTextContent("Spainmissed (revealed)");
+    expect(rows[2]).toHaveTextContent("Italy found");
+    expect(within(wrong).getByRole("listitem")).toHaveTextContent("Peru");
+    expect(within(answers).getByText("Answers")).toHaveAttribute("aria-hidden", "true");
+    expect(within(wrong).getByText("Wrong guesses 1")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("has no wrong guess list on a finished round without wrong guesses", () => {
+    renderList(stateOf([{ text: "france", answer: "France" }], { over: true }), 1, ["France"]);
+
+    expect(within(screen.getByRole("list", { name: "Answers" })).getByText("Answer")).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Wrong guesses" })).toBeNull();
+  });
+
   it("takes no room for a round with one answer until a guess is made", () => {
     const { container } = renderList(stateOf([]), 1, ["France"]);
 

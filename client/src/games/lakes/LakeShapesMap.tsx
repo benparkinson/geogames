@@ -18,7 +18,7 @@ function LakeShapesMap({ data: { lake }, gaveUp, gameOver }: MapProps<LakeRound>
     <GameMap maxZoom={12}>
       <RevealTiles show={gameOver} />
       <GeoJSON pathOptions={answerFillOptions(gaveUp)} data={lake.geoData} key={lake.id + (gaveUp ? "gaveUp" : "")} />
-      <FitBounds data={lake.geoData} id={lake.id} maxZoom={LAKE_MAX_FIT_ZOOM} />
+      <FitBounds data={lake.geoData} id={lake.id} maxZoom={LAKE_MAX_FIT_ZOOM} refitKey={String(gameOver)} />
     </GameMap>
   );
 }

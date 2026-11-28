@@ -27,7 +27,11 @@ function BorderShapesMap({ data, gameOver, gaveUp, hintsUsed }: MapProps<Country
         ))}
       {!gameOver && <ClueLines data={data.sharedBorder} id={`${id}/border`} />}
       {gameOver && <AnswerOutlines round={data} gaveUp={gaveUp} />}
-      <BoundsFit bounds={wide ? data.focus : data.borderBounds} id={`${id}/${wide ? "focus" : "border"}`} />
+      <BoundsFit
+        bounds={wide ? data.focus : data.borderBounds}
+        id={`${id}/${wide ? "focus" : "border"}`}
+        refitKey={String(gameOver)}
+      />
     </GameMap>
   );
 }

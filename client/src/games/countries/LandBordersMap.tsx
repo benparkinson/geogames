@@ -20,7 +20,7 @@ function LandBordersMap({
       {!gameOver && <ClueLines data={country.landBorders} id={`${country.name}/borders`} />}
       {!gameOver && hintsUsed >= 1 && <HintLines data={country.coast} id={`${country.name}/coast`} />}
       {gameOver && <AnswerOutline country={country} gaveUp={gaveUp} />}
-      <FocusFit country={country} />
+      <FocusFit country={country} refitKey={String(gameOver)} />
     </GameMap>
   );
 }
