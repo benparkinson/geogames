@@ -6,11 +6,13 @@ import { makeChallengeCreationResponse, makeChallengeTableResponse, makeGameRoun
 import { renderWithClient } from "../test/render";
 import { toRoundView } from "../api/games";
 import ChallengeShare from "./ChallengeShare";
+import { resetChallengeStorageForTests, saveChallengeScore } from "./challengeStorage";
 
 const CREATE = "http://localhost:8080/api/games/g1/challenges";
 const TABLE = "http://localhost:8080/api/games/g1/challenge-table";
 
 afterEach(() => {
+  resetChallengeStorageForTests();
   Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
 });
 
@@ -34,7 +36,7 @@ describe("ChallengeShare", () => {
 
     expect(callsTo(fetchMock).filter((c) => c.url === CREATE)).toHaveLength(1);
     const text = writeText.mock.calls[0][0] as string;
-    expect(text).toContain("this City Map round of Geoggernaut, can you beat my score?");
+    expect(text).toContain("I just played a City Map game of Geoggernaut, can you beat my score?");
     expect(text).toContain("https://geoggernaut.com/challenge?id=abc");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument());
     expect(screen.queryByRole("button", { name: "Copy result" })).toBeNull();
@@ -56,13 +58,29 @@ describe("ChallengeShare", () => {
     await user.click(screen.getByRole("button", { name: "Pass it on" }));
 
     const [reply, passOn] = writeText.mock.calls.map((call) => call[0] as string);
-    expect(reply).toContain("your Geoggernaut City Map challenge");
-    expect(reply).toContain("6th of 6.");
+    expect(reply).toContain("You beat me! I took your Geoggernaut City Map challenge.");
+    expect(reply).toContain(", 6th of 6\n");
     expect(reply).toContain("https://geoggernaut.com/challenge?id=abc");
-    expect(passOn).toContain("this Geoggernaut City Map challenge");
-    expect(passOn).toContain("The top score is 320 / ");
+    expect(passOn).toContain("I'm 6th of 6 on this Geoggernaut City Map challenge with ");
+    expect(passOn).toContain("can you beat me? The top score is 320 / ");
     expect(passOn).toContain("https://geoggernaut.com/challenge?id=abc");
     expect(screen.queryByRole("button", { name: "Challenge a friend" })).toBeNull();
+  });
+
+  it("says the challenger beat the score they were set, even when others have beaten it since", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    saveChallengeScore({ gameId: "g1", score: 1, maxScore: 500 });
+    mockFetch([
+      { method: "POST", url: CREATE, body: makeChallengeCreationResponse({ id: "abc" }) },
+      { url: TABLE, body: makeChallengeTableResponse() },
+    ]);
+
+    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} gameTitle="City Map" />);
+    await user.click(await screen.findByRole("button", { name: "Copy result" }));
+
+    expect(writeText.mock.calls[0][0]).toContain("I beat you! I took your Geoggernaut City Map challenge.");
   });
 
   it("keeps the single button when the table can't be loaded", async () => {

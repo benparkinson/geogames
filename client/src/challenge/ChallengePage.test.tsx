@@ -34,6 +34,14 @@ describe("ChallengePage", () => {
     expect(callsTo(fetchMock).filter((c) => c.method === "POST")).toHaveLength(0);
   });
 
+  it("asks to match full marks, which can't be beaten", async () => {
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, maxScore: 500 }) }, wake]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(await screen.findByText("The top score is full marks, 500 / 500. Can you match it?")).toBeInTheDocument();
+  });
+
   it("shows the league table with the score to beat labelled", async () => {
     mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
 
