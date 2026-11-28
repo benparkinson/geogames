@@ -119,7 +119,7 @@ export default function GameSummary({
           )}
           {freePlayFinished && (
             <div className="gg-summary__share">
-              <ChallengeShare gameId={gameId} round={all[0]} />
+              <ChallengeShare gameId={gameId} round={all[0]} gameTitle={gameTitle} />
             </div>
           )}
           {offerDaily && (
