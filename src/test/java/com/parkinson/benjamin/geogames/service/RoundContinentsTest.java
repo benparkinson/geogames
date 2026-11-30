@@ -9,6 +9,7 @@ import com.parkinson.benjamin.geogames.model.CountryCitiesRound;
 import com.parkinson.benjamin.geogames.model.CountryPairRound;
 import com.parkinson.benjamin.geogames.model.CountryRiversRound;
 import com.parkinson.benjamin.geogames.model.CountryShapeRound;
+import com.parkinson.benjamin.geogames.model.CountryTrioRound;
 import com.parkinson.benjamin.geogames.model.GameData;
 import com.parkinson.benjamin.geogames.model.GameType;
 import com.parkinson.benjamin.geogames.model.Lake;
@@ -93,6 +94,20 @@ class RoundContinentsTest {
             null);
 
     assertThat(continents.of(pair)).containsExactly("Europe");
+  }
+
+  @Test
+  void aTrioShowsEveryContinentOfItsCountries() {
+    CountryTrioRound trio =
+        new CountryTrioRound(
+            GameType.MERGED_COUNTRIES_TRIO,
+            List.of(
+                shapes.loadShape("Egypt"), shapes.loadShape("Israel"), shapes.loadShape("Jordan")),
+            null,
+            List.of(),
+            null);
+
+    assertThat(continents.of(trio)).containsExactly("Africa", "Asia");
   }
 
   @Test

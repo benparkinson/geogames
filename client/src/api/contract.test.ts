@@ -16,6 +16,7 @@ import {
   makeCountryPairRound,
   makeCountryRiversRound,
   makeCountryShapeRound,
+  makeCountryTrioRound,
   makeLakeRound,
   makeRiverRound,
   makeRiverRoundData,
@@ -71,6 +72,7 @@ function roundFixtures(): Record<string, GameRoundResponse> {
     MERGED_COUNTRIES: makeCountryPairRound("MERGED_COUNTRIES"),
     COUNTRIES_BY_CITIES: makeCountryCitiesRound(),
     COUNTRIES_BY_RIVERS: makeCountryRiversRound(),
+    MERGED_COUNTRIES_TRIO: makeCountryTrioRound(),
   };
 }
 

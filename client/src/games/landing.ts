@@ -168,6 +168,23 @@ export const LANDING: Record<LandingType, Landing> = {
     ],
     howToPlay: ["Examine the twists of the line.", "Type the two countries on either side of it.", CLUES, HINTS],
   },
+  MERGED_COUNTRIES_TRIO: {
+    slug: "merged-countries-trio",
+    title: "Merged countries trio: split the shape | Geoggernaut",
+    description:
+      "A hard map quiz: three neighbouring countries are fused into one shape with no borders inside. Can you name all three?",
+    heading: "Merged Countries Trio: name the three countries in one shape",
+    intro: [
+      "Three neighbouring countries lose the borders between them and become a single filled shape.",
+      "Find the outlines you know inside it, then work out which country fills the rest.",
+    ],
+    howToPlay: [
+      "Look for coastlines and corners you recognise.",
+      "Type all three countries, in any order.",
+      CLUES,
+      HINTS,
+    ],
+  },
 };
 
 /** The path of a game's landing page. */

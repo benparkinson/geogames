@@ -14,7 +14,7 @@ import type {
 import type { AnswerState, Round } from "../games/common/Model";
 import { roundPoints } from "../games/common/scoring";
 import type { CountryCitiesRound, CountryRiversRound, CountryShape, CountryShapeRound } from "../games/countries/model";
-import type { CountryPairRound } from "../games/pairs/model";
+import type { CountryPairRound, CountryTrioRound } from "../games/pairs/model";
 import type { Lake, LakeRound } from "../games/lakes/model";
 import type { River, RiverRound } from "../games/rivers/model";
 import type { TripointModel } from "../games/tripoint/model";
@@ -263,6 +263,32 @@ export function makeCountryPairRoundData(overrides: Partial<CountryPairRound> = 
   } as unknown as CountryPairRound;
 }
 
+/**
+ * The data of a round of Merged Countries Trio: Belgium, Luxembourg and the Netherlands. The layers
+ * start at: Belgium 1,1 to 3,3 and the Netherlands 4,4 to 6,6 as in the pair; Luxembourg outline 10,10,
+ * coast 11,11, land borders 12,12; the shared borders 7,7; the neighbours 8,8 (Germany) and 9,9 (France).
+ */
+export function makeCountryTrioRoundData(overrides: Partial<CountryTrioRound> = {}): CountryTrioRound {
+  const [belgium, netherlands] = makeCountryPairRoundData().countries;
+  const luxembourg = makeCountryShapeData({
+    name: "Luxembourg",
+    additionalNames: [],
+    outline: square(10),
+    coast: lines(11),
+    landBorders: lines(12),
+  } as Partial<CountryShape>);
+  return {
+    countries: [belgium, luxembourg, netherlands],
+    sharedBorders: lines(7),
+    neighbours: [
+      { name: "Germany", outline: square(8) },
+      { name: "France", outline: square(9) },
+    ],
+    focus: { west: 2.5, south: 49.4, east: 7.2, north: 53.6 },
+    ...overrides,
+  } as unknown as CountryTrioRound;
+}
+
 export function makeRound(overrides: Partial<GameRoundResponse> = {}): GameRoundResponse {
   return {
     jsonBlob: JSON.stringify(makeTripointData()),
@@ -426,6 +452,15 @@ export function makeCountryPairRound(
   return makeRound({
     jsonBlob: JSON.stringify(makeCountryPairRoundData()),
     gameType: { name: type, answerCount: 2, hintCount: 3, guessLimit: 5 },
+    ...overrides,
+  });
+}
+
+/** The server's response for a round of Merged Countries Trio. */
+export function makeCountryTrioRound(overrides: Partial<GameRoundResponse> = {}): GameRoundResponse {
+  return makeRound({
+    jsonBlob: JSON.stringify(makeCountryTrioRoundData()),
+    gameType: { name: "MERGED_COUNTRIES_TRIO", answerCount: 3, hintCount: 3, guessLimit: 5 },
     ...overrides,
   });
 }

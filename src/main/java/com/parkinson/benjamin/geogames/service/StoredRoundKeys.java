@@ -1,6 +1,7 @@
 package com.parkinson.benjamin.geogames.service;
 
 import com.parkinson.benjamin.geogames.model.CountryPairRound;
+import com.parkinson.benjamin.geogames.model.CountryTrioRound;
 import com.parkinson.benjamin.geogames.model.SubjectIds;
 import com.parkinson.benjamin.geogames.model.Tripoint;
 import java.util.Arrays;
@@ -27,6 +28,10 @@ final class StoredRoundKeys {
     if (roundKey.startsWith(PAIR)) {
       List<String> names = names(roundKey.substring(PAIR.length()), currentName);
       return names.size() == 2 ? CountryPairRound.subjectId(names.get(0), names.get(1)) : roundKey;
+    }
+    if (roundKey.startsWith(CountryTrioRound.PREFIX)) {
+      List<String> names = names(roundKey.substring(CountryTrioRound.PREFIX.length()), currentName);
+      return names.size() == 3 ? CountryTrioRound.subjectId(names) : roundKey;
     }
     int coordinate = roundKey.indexOf('@');
     if (roundKey.startsWith(TRIPOINT) && coordinate >= 0) {

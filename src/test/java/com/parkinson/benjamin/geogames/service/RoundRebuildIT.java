@@ -59,6 +59,11 @@ class RoundRebuildIT {
           case COUNTRIES_BY_CITIES, COUNTRIES_BY_RIVERS -> shapes.loadShapes().size();
           case BORDERS_BY_SHAPE, MERGED_COUNTRIES ->
               shapes.loadShapes().stream().mapToInt(s -> s.neighbours().size()).sum() / 2;
+          // Every trio has a country bordering the other two: at most n(n-1)/2 per country.
+          case MERGED_COUNTRIES_TRIO ->
+              shapes.loadShapes().stream()
+                  .mapToInt(s -> s.neighbours().size() * (s.neighbours().size() - 1) / 2)
+                  .sum();
         };
     for (int count = candidates; count > 0; count--) {
       try {

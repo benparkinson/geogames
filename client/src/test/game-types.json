@@ -108,5 +108,15 @@
     "placeKind": "COUNTRIES",
     "extraDifficult": true,
     "record": "CountryPairRound"
+  },
+  {
+    "type": "MERGED_COUNTRIES_TRIO",
+    "title": "Merged Countries Trio",
+    "answerCount": 3,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": true,
+    "record": "CountryTrioRound"
   }
 ]

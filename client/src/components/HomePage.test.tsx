@@ -29,7 +29,10 @@ function renderHome() {
 
 const cards = () => within(screen.getByRole("group", { name: "Choose a game" }));
 const card = (name: RegExp) => cards().getByRole("button", { name });
-const titled = (title: string) => new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** A row by its title and description, so "Merged Countries" doesn't also match "Merged Countries Trio". */
+const titled = (option: { title: string; description: string }) =>
+  new RegExp(`^${escaped(option.title)}\\s*${escaped(option.description)}`);
 /** The game rows, before any is opened (an open row adds its start panel's buttons). */
 const rows = () => cards().getAllByRole("button");
 const startButton = () => screen.getByRole("button", { name: /Start game|Starting/ });
@@ -150,7 +153,7 @@ describe("HomePage choosing a game", () => {
   it("moves the focus with the arrow keys across both sections, wrapping around, without opening a row", async () => {
     const user = userEvent.setup();
     renderHome();
-    const [first, ...rest] = MENU_OPTIONS.map((option) => titled(option.title));
+    const [first, ...rest] = MENU_OPTIONS.map(titled);
     card(first).focus();
 
     const order = [...rest, first];
@@ -188,6 +191,7 @@ describe("HomePage choosing a game", () => {
       expect.stringContaining("River Shapes"),
       expect.stringContaining("Lake Shapes"),
       expect.stringContaining("Border Shapes"),
+      expect.stringContaining("Merged Countries Trio"),
     ]);
   });
 
@@ -390,7 +394,7 @@ describe("HomePage difficulty", () => {
     renderHome();
     expect(screen.queryByRole("group", { name: "Difficulty" })).toBeNull();
 
-    for (const game of [/Tripoints/, /Mixed/, /River Shapes/, /Merged Countries/]) {
+    for (const game of [/Tripoints/, /Mixed/, /River Shapes/, /Merged Countries Trio/]) {
       await user.click(card(game));
       expect(screen.getByRole("group", { name: "Difficulty" })).toBeInTheDocument();
     }

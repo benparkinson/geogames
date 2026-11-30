@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   makeCountryCitiesRoundData,
   makeCountryPairRoundData,
+  makeCountryTrioRoundData,
   makeCountryRiversRoundData,
   makeCountryShapeRoundData,
   makeLakeRoundData,
@@ -95,6 +96,14 @@ describe("pair games", () => {
         ?.answers(makeCountryPairRoundData())
         .map((a) => a.name),
     ).toEqual(["Belgium", "Netherlands"]);
+  });
+
+  it("lists the three countries of a trio, in name order", () => {
+    expect(
+      findGameModule("MERGED_COUNTRIES_TRIO")
+        ?.answers(makeCountryTrioRoundData())
+        .map((a) => a.name),
+    ).toEqual(["Belgium", "Luxembourg", "Netherlands"]);
   });
 });
 

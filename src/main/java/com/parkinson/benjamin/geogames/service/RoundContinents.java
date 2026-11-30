@@ -6,6 +6,7 @@ import com.parkinson.benjamin.geogames.model.CountryPairRound;
 import com.parkinson.benjamin.geogames.model.CountryRiversRound;
 import com.parkinson.benjamin.geogames.model.CountryShape;
 import com.parkinson.benjamin.geogames.model.CountryShapeRound;
+import com.parkinson.benjamin.geogames.model.CountryTrioRound;
 import com.parkinson.benjamin.geogames.model.GameData;
 import com.parkinson.benjamin.geogames.model.LakeRound;
 import com.parkinson.benjamin.geogames.model.RiverRound;
@@ -37,6 +38,7 @@ public class RoundContinents {
       case CountryCitiesRound round -> addAll(continents, round.country());
       case CountryRiversRound round -> addAll(continents, round.country());
       case CountryPairRound round -> round.countries().forEach(c -> addAll(continents, c));
+      case CountryTrioRound round -> round.countries().forEach(c -> addAll(continents, c));
       case Tripoint tripoint ->
           tripoint.countries().forEach(c -> addAll(continents, shapes.loadShape(c.name())));
       case RiverRound round -> continents.add(Continent.fromLabel(round.river().continent()));
