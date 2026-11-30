@@ -8,16 +8,18 @@ import Ticket from "../components/Ticket";
 import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
 import { GAME_NAMES, type GameTypeName } from "../games/names";
 import { Button, buttonClass, Notice, Spinner } from "../ui";
-import { saveChallengeScore } from "./challengeStorage";
+import { saveChallengeScore, useChallengePlayed } from "./challengeStorage";
 import Leaderboard from "./Leaderboard";
 
 /**
  * A friend's challenge: what they played and what to beat, and a Play button. A game is only made on the click,
- * never on load, because crawlers fetch the page.
+ * never on load, because crawlers fetch the page. A browser that has already finished (or made) the challenge is
+ * shown its result instead.
  */
 export default function ChallengePage({ id }: { id: string | null }): React.JSX.Element {
   const { data, error, isPending } = useChallenge(id);
   const play = useCreateChallengeGame();
+  const played = useChallengePlayed(id);
   // Start waking a cold server while the player reads.
   useWakeServer();
 
@@ -59,6 +61,33 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
     `${data.roundCount} ${data.roundCount === 1 ? "round" : "rounds"}`,
     ...DIFFICULTY_LABEL[data.difficulty],
   ];
+
+  if (played) {
+    return (
+      <PageShell bare>
+        <Ticket
+          stripTag="h1"
+          label="Challenge"
+          date={null}
+          footerBar
+          footer={
+            <Link href="/" className={buttonClass({ variant: "primary", block: true })}>
+              Home
+            </Link>
+          }
+        >
+          <h2 className="gg-ticket__heading">You&apos;ve played this challenge</h2>
+          <p className="gg-daily__text gg-mono">{settings.join(" · ")}</p>
+          <p className="gg-daily__text">
+            {`You scored ${played.score} / ${played.maxScore}. The top score is ${
+              data.score === data.maxScore ? "full marks, " : ""
+            }${data.score} / ${data.maxScore}.`}
+          </p>
+          {!!data.entries?.length && <LeagueTable entries={data.entries} topLabel="Top" />}
+        </Ticket>
+      </PageShell>
+    );
+  }
 
   function start(): void {
     const { score, maxScore } = challenge;

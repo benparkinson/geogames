@@ -12,6 +12,7 @@ import {
 import { renderWithClient } from "../../test/render";
 import { GameRoundResponse } from "../../api/types";
 import GameSummary from "./GameSummary";
+import { resetChallengeStorageForTests } from "../../challenge/challengeStorage";
 import { localDateString } from "../../api/daily";
 import { resetDailyStorageForTests, writeDaily, type DailyEntry } from "../../daily/dailyStorage";
 
@@ -38,6 +39,7 @@ vi.mock("../../challenge/ChallengeShare", () => ({ default: () => <div>challenge
 
 afterEach(() => {
   localStorage.clear();
+  resetChallengeStorageForTests();
   resetDailyStorageForTests();
   Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
 });
@@ -329,6 +331,48 @@ describe("GameSummary", () => {
 
     await waitFor(() => expect(screen.queryByRole("textbox", { name: "Your initials" })).not.toBeInTheDocument());
     focusManager.setFocused(undefined);
+  });
+
+  const playedEntries = () => JSON.parse(localStorage.getItem("gg-challenges-played") ?? "[]");
+  const { challengeId } = makeChallengeTableResponse();
+
+  it("records the challenge as played once the creator's table has loaded", async () => {
+    mockFetch([
+      roundsRoute(mixed),
+      { method: "POST", url: "http://localhost:8080/api/games/g1/challenges", body: makeChallengeCreationResponse() },
+      tableRoute({ creator: true, entries: [{ rank: 1, score: 190, initials: null, you: true }], yours: null }),
+    ]);
+    renderSummary();
+
+    await waitFor(() => expect(playedEntries()).toEqual([{ challengeId, score: 190, maxScore: 500 }]));
+  });
+
+  it("records a friend's challenge with the score of the row below the top", async () => {
+    localStorage.setItem("gg-challenges", JSON.stringify([{ gameId: "g1", score: 320, maxScore: 500 }]));
+    mockFetch([roundsRoute(mixed), tableRoute()]);
+    renderSummary();
+
+    await waitFor(() => expect(playedEntries()).toEqual([{ challengeId, score: 120, maxScore: 500 }]));
+  });
+
+  it("records nothing when the table has no row of the player's", async () => {
+    localStorage.setItem("gg-challenges", JSON.stringify([{ gameId: "g1", score: 320, maxScore: 500 }]));
+    mockFetch([roundsRoute(mixed), tableRoute({ yours: null })]);
+    renderSummary();
+
+    await screen.findByRole("list", { name: "League table" });
+    expect(localStorage.getItem("gg-challenges-played")).toBeNull();
+  });
+
+  it("records no challenge for a daily game", async () => {
+    const fetchMock = mockFetch([roundsRoute(mixed), tableRoute()]);
+    renderWithClient(
+      <GameSummary gameId="g1" totalRoundCount={3} onOpenRound={vi.fn()} daily={{ date: "2026-11-18" }} />,
+    );
+
+    await screen.findByRole("heading", { name: "Your result" });
+    expect(callsTo(fetchMock).some((c) => c.url.endsWith("/challenge-table"))).toBe(false);
+    expect(localStorage.getItem("gg-challenges-played")).toBeNull();
   });
 
   it("has no Copy result button and offers Play another in an ordinary game", async () => {

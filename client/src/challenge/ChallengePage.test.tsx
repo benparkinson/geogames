@@ -5,7 +5,7 @@ import { callsTo, mockFetch } from "../test/fetchMock";
 import { makeChallengeResponse } from "../test/fixtures";
 import { renderWithClient } from "../test/render";
 import ChallengePage from "./ChallengePage";
-import { resetChallengeStorageForTests } from "./challengeStorage";
+import { recordChallengePlayed, resetChallengeStorageForTests } from "./challengeStorage";
 
 const router = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn(), query: {} }));
 vi.mock("next/router", () => ({ useRouter: () => router }));
@@ -67,6 +67,50 @@ describe("ChallengePage", () => {
 
     expect(await screen.findByRole("heading", { name: "This challenge has expired" })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Home" }).every((l) => l.getAttribute("href") === "/")).toBe(true);
+  });
+
+  it("shows the result, with no Play button, for a challenge already played", async () => {
+    recordChallengePlayed({ challengeId: "c1", score: 120, maxScore: 500 });
+    mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(await screen.findByRole("heading", { name: "You've played this challenge" })).toBeInTheDocument();
+    expect(screen.getByText("You scored 120 / 500. The top score is 320 / 500.")).toBeInTheDocument();
+    expect(screen.getByText("Mixed · 5 rounds")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "League table" })).toHaveTextContent("1 ABC Top 320");
+    expect(screen.getAllByRole("link", { name: "Home" }).every((l) => l.getAttribute("href") === "/")).toBe(true);
+    expect(screen.queryByRole("button", { name: "Play" })).not.toBeInTheDocument();
+  });
+
+  it("says when the top score of a played challenge is full marks", async () => {
+    recordChallengePlayed({ challengeId: "c1", score: 500, maxScore: 500 });
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, entries: undefined }) }, wake]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(
+      await screen.findByText("You scored 500 / 500. The top score is full marks, 500 / 500."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "League table" })).not.toBeInTheDocument();
+  });
+
+  it("still offers Play when only another challenge was played", async () => {
+    recordChallengePlayed({ challengeId: "c2", score: 120, maxScore: 500 });
+    mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(await screen.findByRole("button", { name: "Play" })).toBeInTheDocument();
+  });
+
+  it("says a played challenge has expired on a 404", async () => {
+    recordChallengePlayed({ challengeId: "c1", score: 120, maxScore: 500 });
+    mockFetch([{ url: INFO, status: 404, body: {} }, wake]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(await screen.findByRole("heading", { name: "This challenge has expired" })).toBeInTheDocument();
   });
 
   it("Play makes a game, remembers the score to beat and replaces the route", async () => {
