@@ -16,6 +16,8 @@ public final class GameTypeFixtures {
 
   /**
    * @param record the simple name of the type's {@code GameData} class in {@code model}
+   * @param frontendPending true for a type the frontend has no module for yet, so its tests and the
+   *     browser tests skip the line; absent otherwise
    */
   public record Fixture(
       String type,
@@ -25,7 +27,13 @@ public final class GameTypeFixtures {
       int guessLimit,
       PlaceKind placeKind,
       boolean extraDifficult,
-      String record) {}
+      String record,
+      Boolean frontendPending) {
+
+    public boolean isFrontendPending() {
+      return Boolean.TRUE.equals(frontendPending);
+    }
+  }
 
   private GameTypeFixtures() {}
 

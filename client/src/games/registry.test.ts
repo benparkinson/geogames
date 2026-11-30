@@ -8,11 +8,15 @@ import {
   makeRiverRoundData,
   makeTripointData,
 } from "../test/fixtures";
-import gameTypes from "../test/game-types.json";
+import allGameTypes from "../test/game-types.json";
 import { GAME_NAMES } from "./names";
 import { findGameModule, GAME_MODULES, MENU_OPTIONS, RANDOM_OPTION, ROUND_OPTIONS } from "./registry";
 
 // The shared fixture is in home page order; the extra difficult games get their own section.
+// A line marked frontendPending is a type that only the backend has so far.
+const gameTypes = (allGameTypes as ((typeof allGameTypes)[number] & { frontendPending?: boolean })[]).filter(
+  (g) => !g.frontendPending,
+);
 const EXTRA_TYPES = gameTypes.filter((g) => g.extraDifficult).map((g) => g.type);
 
 describe("GAME_MODULES", () => {

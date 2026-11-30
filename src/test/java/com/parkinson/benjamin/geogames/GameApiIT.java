@@ -388,6 +388,28 @@ class GameApiIT {
   }
 
   @Test
+  void aRandomGameMixesOnlyTheTypesTheClientKnows() throws Exception {
+    String id =
+        TestFixtures.createGame(
+            mockMvc, "RANDOM", 5, ",\"gameTypes\":[\"LAKES_BY_SHAPE\",\"NOPE\"]");
+
+    for (int i = 0; i < 5; i++) {
+      assertThat((String) JsonPath.read(getRound(id, i), "$.gameType.name"))
+          .isEqualTo("LAKES_BY_SHAPE");
+    }
+  }
+
+  @Test
+  void aRandomGameWithNoKnownTypeIsABadRequest() throws Exception {
+    mockMvc
+        .perform(
+            post("/api/games")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"gameType\":\"RANDOM\",\"numberOfRounds\":1,\"gameTypes\":[\"NOPE\"]}"))
+        .andExpect(status().isBadRequest());
+  }
+
+  @Test
   void listsEveryCountrySortedByName() throws Exception {
     String body =
         mockMvc

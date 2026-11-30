@@ -214,7 +214,7 @@ class DailyChallengeIT {
       assertThat(rounds).hasSize(5);
       assertThat(rounds).extracting(GameData::gameType).doesNotHaveDuplicates();
       assertThat(rounds).extracting(GameData::subjectId).doesNotHaveDuplicates();
-      assertThat(rounds).extracting(GameData::gameType).noneMatch(GameType::extraDifficult);
+      assertThat(rounds).extracting(GameData::gameType).allMatch(GameType::inDaily);
       if (!days.isEmpty()) {
         Set<GameType> yesterday = typesOf(days.get(days.size() - 1));
         assertThat(typesOf(rounds)).as("day %s", date).isNotEqualTo(yesterday);
@@ -260,7 +260,7 @@ class DailyChallengeIT {
   }
 
   private static List<GameType> pool() {
-    return Arrays.stream(GameType.values()).filter(type -> !type.extraDifficult()).toList();
+    return Arrays.stream(GameType.values()).filter(GameType::inDaily).toList();
   }
 
   private static Set<GameType> typesOf(List<GameData> rounds) {

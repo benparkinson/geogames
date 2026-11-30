@@ -45,7 +45,7 @@ Read the closest existing family in the backend `CLAUDE.md` ("Game families") an
 
 ## 3. Build it
 
-Work on a worktree as `/ship-plan` describes (steps 2 to 6: worktree, checks, draft PR, stop), one release PR per session. The backend PR is "Backend", "Backend tests" and the `api-shapes.json` regeneration; the frontend PR is everything else (it is based on `main` once the backend is deployed). The files, in order:
+Work on a worktree as `/ship-plan` describes (steps 2 to 6: worktree, checks, draft PR, stop), one release PR per session. The backend PR is "Backend", "The game list", "Backend tests" and the `api-shapes.json` regeneration; the frontend PR is everything else (it is based on `main` once the backend is deployed). The files, in order:
 
 **Backend** (`src/main/java/com/parkinson/benjamin/geogames/`)
 - `model/GameType.java`: the constant (at the end), with `Trait.NEW`.
@@ -55,13 +55,13 @@ Work on a worktree as `/ship-plan` describes (steps 2 to 6: worktree, checks, dr
 - `service/RoundContinents.java`: a case for a new round record (otherwise Easy fails at run time; only `GameApiIT` catches it).
 
 **The game list** (`client/src/test/game-types.json`)
-- One line in `client/src/test/game-types.json`, at the game's home page position. The Java, Vitest and Playwright tests that need the list of games read it, so none of them is edited by hand.
+- One line in `client/src/test/game-types.json`, at the game's home page position. The Java, Vitest and Playwright tests that need the list of games read it, so none of them is edited by hand. The backend PR adds the line with `"frontendPending": true` (Vitest and Playwright skip it); the frontend PR removes that field.
 
 **Backend tests** (`src/test/java/com/parkinson/benjamin/geogames/`)
 - `model/GameTypeTest.java`: only with `firstHintIsContinent`, `easyDropsTheContinentHint...`.
 - `service/RoundRebuildIT.everyRound`: one case (a compile error points at it).
 - `service/RoundContinentsTest.java` for a new record; a generator test like `CountryRiversRoundGeneratorTest`.
-- A non-extra-difficult type joins the daily rotation: seeded daily tests (`service/daily/`) may pick different rounds. Update their expectations; don't change the picker.
+- The last release PR (removing `NEW`) lets a non-extra-difficult type into the daily rotation: seeded daily tests (`service/daily/`) may pick different rounds. Update their expectations; don't change the picker.
 
 **Contract**: regenerate `client/src/test/api-shapes.json` (root `CLAUDE.md`, "Contract test"), then add `make<X>Round()` / `make<X>RoundData()` to `client/src/test/fixtures.ts` and the type to `roundFixtures()` in `client/src/api/contract.test.ts`.
 
