@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { pageActions } from "../../components/UpdateNotice";
 import { callsTo, mockFetch } from "../../test/fetchMock";
 import { countryNames, riverNames, makeGameRounds, makeRound } from "../../test/fixtures";
 import { AnswerState } from "./Model";
@@ -150,10 +151,14 @@ describe("GameRoundPage game types", () => {
         body: makeRound({ gameType: { name: "MYSTERY", answerCount: 1, hintCount: 3, guessLimit: 5 } }),
       },
     ]);
+    const reload = vi.spyOn(pageActions, "reload").mockImplementation(() => {});
     renderPage();
 
-    expect(await screen.findByText("Unknown game type...")).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Geoggernaut has been updated.");
     expect(title()).toBe("Unknown game! | Geoggernaut");
+    await userEvent.setup().click(screen.getByRole("button", { name: "Refresh" }));
+    expect(reload).toHaveBeenCalledOnce();
+    reload.mockRestore();
   });
 });
 

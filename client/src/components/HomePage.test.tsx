@@ -256,6 +256,7 @@ describe("HomePage starting a game", () => {
       gameType: "RANDOM",
       numberOfRounds: 10,
       difficulty: "NORMAL",
+      gameTypes: expect.any(Array),
     });
   });
 
