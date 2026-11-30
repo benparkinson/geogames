@@ -1,25 +1,14 @@
 import type { Locator, Page } from "@playwright/test";
-import { answerBox, expect, guess, startGame, test } from "../fixtures";
+import { answerBox, expect, GAME_TYPES, guess, startGame, test } from "../fixtures";
 
 const WIDTH = 360;
 const HEIGHT = 640;
 const KEYBOARD_HEIGHT = 352;
 
-// Every game type, with the list its guesses come from. Games are started from the home page, never as the daily,
-// so a run doesn't depend on its date. The rounds are random, so the layout has to hold for any of them.
-const GAMES = [
-  { type: "TRIPOINT", title: "Tripoints", list: "countries" },
-  { type: "RIVERS_BY_SHAPE", title: "River Shapes", list: "rivers" },
-  { type: "RIVERS_BY_COUNTRIES", title: "Follow the River", list: "rivers" },
-  { type: "COUNTRIES_BY_NEIGHBOURS", title: "Missing Country", list: "countries" },
-  { type: "COUNTRIES_BY_COASTLINE", title: "Coastlines", list: "countries" },
-  { type: "COUNTRIES_BY_LAND_BORDERS", title: "Land Borders", list: "countries" },
-  { type: "LAKES_BY_SHAPE", title: "Lake Shapes", list: "lakes" },
-  { type: "BORDERS_BY_SHAPE", title: "Border Shapes", list: "countries" },
-  { type: "MERGED_COUNTRIES", title: "Merged Countries", list: "countries" },
-  { type: "COUNTRIES_BY_CITIES", title: "City Map", list: "countries" },
-  { type: "COUNTRIES_BY_RIVERS", title: "Waterways", list: "countries" },
-] as const;
+// Every game type (client/src/test/game-types.json), with the list its guesses come from. Games are started from the
+// home page, never as the daily, so a run doesn't depend on its date. The rounds are random, so the layout has to hold
+// for any of them.
+const GAMES = GAME_TYPES.map(({ type, title, placeKind }) => ({ type, title, list: placeKind.toLowerCase() }));
 
 test.use({ viewport: { width: WIDTH, height: HEIGHT } });
 

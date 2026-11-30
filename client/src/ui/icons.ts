@@ -32,6 +32,7 @@ export {
   LandBordersIcon,
   MergedCountriesIcon,
   NeighboursIcon,
+  PlaceholderGameIcon,
   RandomIcon,
   RiverShapesIcon,
   TripointIcon,

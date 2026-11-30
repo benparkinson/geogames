@@ -95,8 +95,8 @@ public enum GameType {
 
   /**
    * The "Extra difficult" types, which the daily challenge never uses. Keep in step with {@code
-   * extraDifficult: true} in the frontend game modules ({@code registry.test.ts} holds the same
-   * list).
+   * extraDifficult: true} in the frontend game modules ({@code client/src/test/game-types.json} is
+   * checked against both).
    */
   public boolean extraDifficult() {
     return extraDifficult;

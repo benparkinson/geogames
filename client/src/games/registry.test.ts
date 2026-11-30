@@ -8,24 +8,16 @@ import {
   makeRiverRoundData,
   makeTripointData,
 } from "../test/fixtures";
+import gameTypes from "../test/game-types.json";
 import { GAME_NAMES } from "./names";
 import { findGameModule, GAME_MODULES, MENU_OPTIONS, RANDOM_OPTION, ROUND_OPTIONS } from "./registry";
 
+// The shared fixture is in home page order; the extra difficult games get their own section.
+const EXTRA_TYPES = gameTypes.filter((g) => g.extraDifficult).map((g) => g.type);
+
 describe("GAME_MODULES", () => {
-  it("uses the names the backend understands", () => {
-    expect(GAME_MODULES.map((m) => m.type)).toEqual([
-      "TRIPOINT",
-      "COUNTRIES_BY_CITIES",
-      "MERGED_COUNTRIES",
-      "COUNTRIES_BY_NEIGHBOURS",
-      "RIVERS_BY_COUNTRIES",
-      "COUNTRIES_BY_LAND_BORDERS",
-      "COUNTRIES_BY_RIVERS",
-      "COUNTRIES_BY_COASTLINE",
-      "RIVERS_BY_SHAPE",
-      "LAKES_BY_SHAPE",
-      "BORDERS_BY_SHAPE",
-    ]);
+  it("uses the names the backend understands, in home page order", () => {
+    expect(GAME_MODULES.map((m) => m.type)).toEqual(gameTypes.map((g) => g.type));
   });
 
   it("has a unique type per module", () => {
@@ -34,7 +26,7 @@ describe("GAME_MODULES", () => {
 
   it("gives every module a title, description and icon", () => {
     for (const game of GAME_MODULES) {
-      expect(game.title).not.toBe("");
+      expect(game.title).toBe(gameTypes.find((g) => g.type === game.type)?.title);
       expect(game.title).toBe(GAME_NAMES[game.type]);
       expect(game.description).not.toBe("");
       expect(game.Icon).toBeDefined();
@@ -126,38 +118,16 @@ describe("findGameModule", () => {
 describe("MENU_OPTIONS", () => {
   it("offers the standard games, then the extra difficult games, then a mix of every game", () => {
     expect(MENU_OPTIONS.map((o) => o.type)).toEqual([
-      "TRIPOINT",
-      "COUNTRIES_BY_CITIES",
-      "MERGED_COUNTRIES",
-      "COUNTRIES_BY_NEIGHBOURS",
-      "RIVERS_BY_COUNTRIES",
-      "COUNTRIES_BY_LAND_BORDERS",
-      "COUNTRIES_BY_RIVERS",
-      "COUNTRIES_BY_COASTLINE",
-      "RIVERS_BY_SHAPE",
-      "LAKES_BY_SHAPE",
-      "BORDERS_BY_SHAPE",
+      ...gameTypes.filter((g) => !g.extraDifficult).map((g) => g.type),
+      ...EXTRA_TYPES,
       "RANDOM",
     ]);
     expect(MENU_OPTIONS).toContain(RANDOM_OPTION);
   });
 
-  it("marks only the shape games, where the answer is a lone shape on a blank map, as extra difficult", () => {
-    expect(MENU_OPTIONS.filter((o) => o.extraDifficult).map((o) => o.type)).toEqual([
-      "RIVERS_BY_SHAPE",
-      "LAKES_BY_SHAPE",
-      "BORDERS_BY_SHAPE",
-    ]);
-  });
-
-  // Keep in step with GameTypeTest.theExtraDifficultTypesAreRiverLakeAndBorderShapes in the backend, which
-  // decides what the daily challenge leaves out.
-  it("has the extra difficult modules the backend leaves out of the daily challenge", () => {
-    expect(
-      GAME_MODULES.filter((m) => m.extraDifficult)
-        .map((m) => m.type)
-        .sort(),
-    ).toEqual(["BORDERS_BY_SHAPE", "LAKES_BY_SHAPE", "RIVERS_BY_SHAPE"]);
+  // The backend's GameTypeTest checks the same fixture, which decides what the daily challenge leaves out.
+  it("marks as extra difficult the games the backend leaves out of the daily challenge", () => {
+    expect(MENU_OPTIONS.filter((o) => o.extraDifficult).map((o) => o.type)).toEqual(EXTRA_TYPES);
   });
 
   it("gives every option a title, description and icon", () => {
