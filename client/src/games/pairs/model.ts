@@ -16,3 +16,15 @@ export interface CountryPairRound {
   /** The bounding box of the shared border. */
   borderBounds: Bounds;
 }
+
+/** The data of a round of Merged Countries Trio: three countries that make one shape. */
+export interface CountryTrioRound {
+  /** The three countries, sorted by name. */
+  countries: CountryShape[];
+  /** Every line where two of the three meet. */
+  sharedBorders: LineGeoData;
+  /** The mainland neighbours of any of the three, except the trio. */
+  neighbours: CountryOutline[];
+  /** The union of the three countries' focus boxes. */
+  focus: Bounds;
+}

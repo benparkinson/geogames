@@ -10,6 +10,7 @@ import com.parkinson.benjamin.geogames.helper.CountryCitiesEligibility;
 import com.parkinson.benjamin.geogames.helper.CountryPairEligibility;
 import com.parkinson.benjamin.geogames.helper.CountryRiversEligibility;
 import com.parkinson.benjamin.geogames.helper.CountryShapeEligibility;
+import com.parkinson.benjamin.geogames.helper.CountryTrioEligibility;
 import com.parkinson.benjamin.geogames.helper.PolygonCentroid;
 import com.parkinson.benjamin.geogames.helper.RiverCountriesEligibility;
 import com.parkinson.benjamin.geogames.helper.RiverPosition;
@@ -24,6 +25,7 @@ import com.parkinson.benjamin.geogames.model.CountryPairRound;
 import com.parkinson.benjamin.geogames.model.CountryRivers;
 import com.parkinson.benjamin.geogames.model.CountryRiversIndexEntry;
 import com.parkinson.benjamin.geogames.model.CountryShape;
+import com.parkinson.benjamin.geogames.model.CountryTrioRound;
 import com.parkinson.benjamin.geogames.model.Lake;
 import com.parkinson.benjamin.geogames.model.LocatedPlaceName;
 import com.parkinson.benjamin.geogames.model.PlaceName;
@@ -113,6 +115,29 @@ public class ProcessedDataIT {
         pairs(CountryPairEligibility.borders()).stream()
             .map(p -> CountryPairRound.subjectId(p[0].name(), p[1].name()))
             .toList());
+    assertUniqueAndShort("trio", trioKeys());
+  }
+
+  /** Every Merged Countries Trio key: a country and two of its neighbours, eligible. */
+  private List<String> trioKeys() {
+    java.util.Set<String> keys = new java.util.TreeSet<>();
+    for (CountryShape middle : shapeService.loadShapes()) {
+      List<CountryShape> around =
+          middle.neighbours().stream()
+              .map(n -> shapeService.findShape(n.name()))
+              .flatMap(java.util.Optional::stream)
+              .toList();
+      for (int i = 0; i < around.size(); i++) {
+        for (int j = i + 1; j < around.size(); j++) {
+          List<CountryShape> trio = List.of(middle, around.get(i), around.get(j));
+          if (CountryTrioEligibility.mergedCountriesTrio().test(trio)) {
+            keys.add(CountryTrioRound.subjectId(trio.stream().map(CountryShape::name).toList()));
+          }
+        }
+      }
+    }
+    assertTrue(keys.size() >= 100, "too few trios for a game: " + keys.size());
+    return List.copyOf(keys);
   }
 
   /** Every pair, the country that comes first by name first, for which the test passes. */

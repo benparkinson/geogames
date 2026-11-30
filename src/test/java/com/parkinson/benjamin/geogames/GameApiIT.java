@@ -380,6 +380,9 @@ class GameApiIT {
       } else if (type.equals("BORDERS_BY_SHAPE") || type.equals("MERGED_COUNTRIES")) {
         List<String> names = JsonPath.read(blob, "$.countries[*].name");
         subjects.add("pair:" + names.stream().sorted().collect(Collectors.joining("|")));
+      } else if (type.equals("MERGED_COUNTRIES_TRIO")) {
+        List<String> names = JsonPath.read(blob, "$.countries[*].name");
+        subjects.add("trio:" + names.stream().sorted().collect(Collectors.joining("|")));
       } else {
         subjects.add("river:" + JsonPath.read(blob, "$.river.id"));
       }

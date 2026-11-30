@@ -22,6 +22,7 @@ class StoredRoundKeysTest {
     "country:France, country:France",
     "pair:Mozambique|Swaziland, pair:Eswatini|Mozambique",
     "pair:Greece|Turkey, pair:Greece|Türkiye",
+    "trio:Mozambique|South Africa|Swaziland, trio:Eswatini|Mozambique|South Africa",
     "'tripoint:Mozambique|South Africa|Swaziland@-25.9,32.0',"
         + " 'tripoint:Eswatini|Mozambique|South Africa@-25.9,32.0'"
   })
@@ -36,7 +37,8 @@ class StoredRoundKeysTest {
   }
 
   @Test
-  void leavesAMalformedPairForTheGeneratorToReject() {
+  void leavesAMalformedPairOrTrioForTheGeneratorToReject() {
     assertThat(update("pair:Swaziland")).isEqualTo("pair:Swaziland");
+    assertThat(update("trio:Greece|Swaziland")).isEqualTo("trio:Greece|Swaziland");
   }
 }

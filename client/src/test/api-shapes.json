@@ -1086,6 +1086,145 @@
       "points" : "number",
       "totalRoundCount" : "number"
     },
+    "MERGED_COUNTRIES_TRIO" : {
+      "answerState" : "string",
+      "continents" : {
+        "array" : "empty"
+      },
+      "difficulty" : "string",
+      "gameResult" : {
+        "firstGuessRounds" : "number",
+        "gameState" : "string",
+        "maxScore" : "number",
+        "roundAnswerStates" : {
+          "array" : "string"
+        },
+        "roundFirstGuess" : {
+          "array" : "boolean"
+        },
+        "roundHintsUsed" : {
+          "array" : "number"
+        },
+        "roundPoints" : {
+          "array" : "number"
+        },
+        "roundsCorrect" : "number",
+        "roundsUnanswered" : "number",
+        "score" : "number"
+      },
+      "gameType" : {
+        "answerCount" : "number",
+        "guessLimit" : "number",
+        "hintCount" : "number",
+        "name" : "string"
+      },
+      "guesses" : {
+        "array" : {
+          "correct" : "boolean",
+          "text" : "string"
+        }
+      },
+      "hintsTakenAt" : {
+        "array" : "number"
+      },
+      "hintsUsed" : "number",
+      "jsonBlob" : {
+        "countries" : {
+          "array" : {
+            "additionalNames" : {
+              "array" : "string"
+            },
+            "areaKm2" : "number",
+            "coast" : {
+              "geometry" : {
+                "coordinates" : "coordinates",
+                "type" : "string"
+              },
+              "properties" : {
+                "name" : "string"
+              },
+              "type" : "string"
+            },
+            "coastKm" : "number",
+            "continents" : {
+              "array" : "string"
+            },
+            "focus" : {
+              "east" : "number",
+              "north" : "number",
+              "south" : "number",
+              "west" : "number"
+            },
+            "landBorderKm" : "number",
+            "landBorders" : {
+              "geometry" : {
+                "coordinates" : "coordinates",
+                "type" : "string"
+              },
+              "properties" : {
+                "name" : "string"
+              },
+              "type" : "string"
+            },
+            "name" : "string",
+            "neighbours" : {
+              "array" : {
+                "km" : "number",
+                "lines" : {
+                  "array" : "number"
+                },
+                "mainland" : "boolean",
+                "name" : "string"
+              }
+            },
+            "outline" : {
+              "geometry" : {
+                "coordinates" : "coordinates",
+                "type" : "string"
+              },
+              "properties" : {
+                "name" : "string"
+              },
+              "type" : "string"
+            }
+          }
+        },
+        "focus" : {
+          "east" : "number",
+          "north" : "number",
+          "south" : "number",
+          "west" : "number"
+        },
+        "gameType" : "string",
+        "neighbours" : {
+          "array" : {
+            "name" : "string",
+            "outline" : {
+              "geometry" : {
+                "coordinates" : "coordinates",
+                "type" : "string"
+              },
+              "properties" : {
+                "name" : "string"
+              },
+              "type" : "string"
+            }
+          }
+        },
+        "sharedBorders" : {
+          "geometry" : {
+            "coordinates" : "coordinates",
+            "type" : "string"
+          },
+          "properties" : {
+            "name" : "string"
+          },
+          "type" : "string"
+        }
+      },
+      "points" : "number",
+      "totalRoundCount" : "number"
+    },
     "RIVERS_BY_COUNTRIES" : {
       "answerState" : "string",
       "continents" : {
