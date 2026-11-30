@@ -2,8 +2,12 @@ import { useDailyScore } from "../api/daily";
 import type { Difficulty } from "../api/types";
 import { MIN_PLAYERS, scoreBucket, topPercent } from "./dailyScore";
 
-/** Who the average is of, when it isn't the Normal league. */
-const LEAGUE_NAMES: Record<Difficulty, string> = { EASY: " (Easy players)", NORMAL: "", HARD: " (Hard mode players)" };
+/** Who the average is of, when it isn't the Normal leaderboard. */
+const LEADERBOARD_NAMES: Record<Difficulty, string> = {
+  EASY: " (Easy players)",
+  NORMAL: "",
+  HARD: " (Hard mode players)",
+};
 
 /** The lower bound of each of the 11 bands; the last is a perfect score. */
 function bandLabel(bucket: number, maxScore: number): string {
@@ -55,7 +59,7 @@ function Comparison({
   return (
     <div className="gg-daily-comparison">
       <p className="gg-daily-comparison__average gg-mono">
-        Today&apos;s average{LEAGUE_NAMES[difficulty]}: {averageScore!.toFixed(1)} / {maxScore}
+        Today&apos;s average{LEADERBOARD_NAMES[difficulty]}: {averageScore!.toFixed(1)} / {maxScore}
       </p>
       <p className="gg-daily-comparison__top gg-mono">Top {topPercent(buckets, mine, players)}%</p>
       <div role="img" aria-label={alt}>

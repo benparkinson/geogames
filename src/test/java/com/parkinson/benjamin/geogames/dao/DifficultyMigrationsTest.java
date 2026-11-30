@@ -49,11 +49,11 @@ class DifficultyMigrationsTest {
     assertThat(games)
         .extracting(g -> g.get("HARD_MODE") + ":" + g.get("DIFFICULTY"))
         .containsExactlyInAnyOrder("true:HARD", "false:NORMAL", "null:null");
-    Map<String, Object> league =
+    Map<String, Object> leaderboard =
         jdbc.queryForMap(
             "select difficulty, players, score_total, bucket_3, bucket_10"
                 + " from daily_score_by_difficulty where challenge_date = date '2026-11-18'");
-    assertThat(league)
+    assertThat(leaderboard)
         .containsEntry("DIFFICULTY", "NORMAL")
         .containsEntry("PLAYERS", 4)
         .containsEntry("SCORE_TOTAL", 900)

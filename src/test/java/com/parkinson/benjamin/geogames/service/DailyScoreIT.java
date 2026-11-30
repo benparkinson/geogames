@@ -180,7 +180,7 @@ class DailyScoreIT {
   }
 
   @Test
-  void eachDifficultyIsItsOwnLeague() throws Exception {
+  void eachDifficultyIsItsOwnLeaderboard() throws Exception {
     finish(createDaily(",\"difficulty\":\"EASY\""), AnswerState.CORRECT, 5);
     finish(createDaily(",\"difficulty\":\"HARD\""), AnswerState.GAVE_UP, 5);
     finish(createDaily(",\"difficulty\":\"HARD\""), AnswerState.GAVE_UP, 5);
@@ -197,7 +197,7 @@ class DailyScoreIT {
   }
 
   @Test
-  void theDefaultLeagueIsNormalAndAnUnknownDifficultyCountsThere() throws Exception {
+  void theDefaultLeaderboardIsNormalAndAnUnknownDifficultyCountsThere() throws Exception {
     // The request names no difficulty, so the game's difficulty is unknown.
     finish(createDaily(), AnswerState.CORRECT, 5);
 

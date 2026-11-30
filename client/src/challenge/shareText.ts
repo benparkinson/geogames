@@ -52,8 +52,8 @@ export function challengeReplyText(
 }
 
 /**
- * What a challenger sends to someone new: their place in the table, and the score to beat. `bestOther` is the best
- * score in the table but theirs, or null when theirs is the only entry.
+ * What a challenger sends to someone new: their place on the leaderboard, and the score to beat. `bestOther` is the best
+ * score on the leaderboard but theirs, or null when theirs is the only entry.
  */
 export function challengePassOnText(
   result: DailyResult,
@@ -67,9 +67,9 @@ export function challengePassOnText(
   const mine = isFullMarks(result) ? "full marks" : scoreLine(result);
   let invitation: string;
   if (bestOther === null || result.score > bestOther) {
-    invitation = `I topped the table on ${challenge} with ${mine}, ${isFullMarks(result) ? "can you match me?" : "can you beat me?"}`;
+    invitation = `I topped the leaderboard on ${challenge} with ${mine}, ${isFullMarks(result) ? "can you match me?" : "can you beat me?"}`;
   } else if (result.score === bestOther) {
-    invitation = `I'm joint top of the table on ${challenge} with ${mine}, ${isFullMarks(result) ? "can you match us?" : "can you beat us?"}`;
+    invitation = `I'm joint top of the leaderboard on ${challenge} with ${mine}, ${isFullMarks(result) ? "can you match us?" : "can you beat us?"}`;
   } else {
     const top =
       bestOther === result.maxScore ? "Someone got full marks!" : `The top score is ${bestOther} / ${result.maxScore}.`;

@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Arcade-style initials for a challenge's league table: one to three letters, A to Z. The only free
+ * Arcade-style initials for a challenge's leaderboard: one to three letters, A to Z. The only free
  * text the server keeps, and shown to anyone with the link, hence the blocklist. More words can be
  * blocked without a release: set {@code BLOCKED_INITIALS} (comma separated) and restart.
  */

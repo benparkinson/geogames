@@ -88,25 +88,25 @@ describe("challengePassOnText", () => {
     expect(challengePassOnText(result, null, 3, 6, 100, "abc")).toContain("can you beat me? Someone got full marks!\n");
   });
 
-  it("says the player topped the table", () => {
+  it("says the player topped the leaderboard", () => {
     expect(challengePassOnText(result, "City Map", 1, 6, 60, "abc")).toBe(
-      `I topped the table on this Geoggernaut City Map challenge with 72 / 100, can you beat me?\n🟩🟥\n${LINK}`,
+      `I topped the leaderboard on this Geoggernaut City Map challenge with 72 / 100, can you beat me?\n🟩🟥\n${LINK}`,
     );
-    expect(challengePassOnText(result, null, 1, 1, null, "abc")).toContain("I topped the table on ");
+    expect(challengePassOnText(result, null, 1, 1, null, "abc")).toContain("I topped the leaderboard on ");
   });
 
   it("asks to match full marks at the top", () => {
     expect(challengePassOnText(fullMarks, null, 1, 6, 90, "abc")).toContain(
-      "I topped the table on this Geoggernaut challenge with full marks, can you match me?\n",
+      "I topped the leaderboard on this Geoggernaut challenge with full marks, can you match me?\n",
     );
   });
 
   it("says the player is joint top when they tie the best score", () => {
     expect(challengePassOnText(result, null, 2, 6, 72, "abc")).toContain(
-      "I'm joint top of the table on this Geoggernaut challenge with 72 / 100, can you beat us?\n",
+      "I'm joint top of the leaderboard on this Geoggernaut challenge with 72 / 100, can you beat us?\n",
     );
     expect(challengePassOnText(fullMarks, null, 2, 6, 100, "abc")).toContain(
-      "I'm joint top of the table on this Geoggernaut challenge with full marks, can you match us?\n",
+      "I'm joint top of the leaderboard on this Geoggernaut challenge with full marks, can you match us?\n",
     );
   });
 });

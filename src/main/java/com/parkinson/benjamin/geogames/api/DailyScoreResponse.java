@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * One day's totals for the daily challenge. {@code averageScore} is rounded to one decimal place,
  * and null when no one has finished. {@code buckets} always has 11 entries: tenths of {@code
- * maxScore}, the last one a perfect score. {@code difficulty} is the league the totals are for
+ * maxScore}, the last one a perfect score. {@code difficulty} is the leaderboard the totals are for
  * ({@code EASY}, {@code NORMAL} or {@code HARD}). Nothing here is about one player.
  */
 public record DailyScoreResponse(

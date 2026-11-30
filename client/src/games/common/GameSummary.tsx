@@ -19,7 +19,7 @@ import SummaryRow from "./SummaryRow";
 import ChallengeShare from "../../challenge/ChallengeShare";
 import { useChallengeScore } from "../../challenge/challengeStorage";
 import InitialsForm from "../../challenge/InitialsForm";
-import LeagueTable from "../../challenge/LeagueTable";
+import Leaderboard from "../../challenge/Leaderboard";
 import { useChallengeTable, useCreateChallenge } from "../../api/challenges";
 import { FINISHED } from "./Model";
 
@@ -87,7 +87,7 @@ export default function GameSummary({
               <span>Hints used</span> <span>{summary.hintsUsed}</span>
             </li>
           </ul>
-          {table && <LeagueTable entries={table.entries} yours={table.yours} />}
+          {table && <Leaderboard entries={table.entries} yours={table.yours} />}
           {table?.canEnterInitials && <InitialsForm gameId={gameId} />}
           {daily && <DailyComparison date={daily.date} difficulty={all[0].difficulty} score={score} />}
         </div>

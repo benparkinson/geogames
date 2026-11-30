@@ -30,7 +30,7 @@ export interface RecordedGuess {
 export interface DailyScore {
   /** The challenge date, `YYYY-MM-DD`. */
   date: string;
-  /** The league the totals are for. */
+  /** The leaderboard the totals are for. */
   difficulty: Difficulty;
   /** Finished games counted. */
   players: number;
@@ -65,12 +65,12 @@ export interface ChallengeResponse {
   /** The score to beat: the best entry's. */
   score: number;
   maxScore: number;
-  /** The top of the league table, without `you`. Optional: an older server doesn't send it. */
+  /** The top of the leaderboard, without `you`. Optional: an older server doesn't send it. */
   entries?: ChallengeEntry[];
   entryCount?: number;
 }
 
-/** One row of a challenge's league table. */
+/** One row of a challenge's leaderboard. */
 export interface ChallengeEntry {
   rank: number;
   score: number;

@@ -22,7 +22,7 @@ export default function ChallengeShare({
   gameTitle: string | null;
 }): React.JSX.Element {
   const { data, isError } = useCreateChallenge(gameId);
-  // The league table says whether the player made the challenge or took it.
+  // The leaderboard says whether the player made the challenge or took it.
   const table = useChallengeTable(gameId, !!data);
   // The score this player was set, kept when they opened the challenge.
   const friend = useChallengeScore(gameId);
