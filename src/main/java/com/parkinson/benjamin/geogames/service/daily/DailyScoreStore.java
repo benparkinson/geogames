@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Running totals of each day's finished daily challenges: one row per date and difficulty (a
- * league), no per-player rows. A game of unknown difficulty counts as NORMAL.
+ * leaderboard), no per-player rows. A game of unknown difficulty counts as NORMAL.
  *
  * <p>{@link #ensureDay} is deliberately not {@code @Transactional}, for the same reason as {@link
  * DailyChallengeStore}: on Postgres a failed insert aborts its transaction. {@link
@@ -32,7 +32,7 @@ public class DailyScoreStore {
   }
 
   /**
-   * Makes sure the league's row for the day exists, so it is there before any game for the date can
+   * Makes sure the leaderboard's row for the day exists, so it is there before any game for the date can
    * finish.
    */
   public void ensureDay(LocalDate date, Difficulty difficulty) {
@@ -41,7 +41,7 @@ public class DailyScoreStore {
                     "select count(*) from daily_score_by_difficulty"
                         + " where challenge_date = :date and difficulty = :difficulty")
                 .param("date", date)
-                .param("difficulty", league(difficulty))
+                .param("difficulty", leaderboard(difficulty))
                 .query(Integer.class)
                 .single()
             > 0;
@@ -53,7 +53,7 @@ public class DailyScoreStore {
               "insert into daily_score_by_difficulty (challenge_date, difficulty)"
                   + " values (:date, :difficulty)")
           .param("date", date)
-          .param("difficulty", league(difficulty))
+          .param("difficulty", leaderboard(difficulty))
           .update();
     } catch (DuplicateKeyException lostTheRace) {
       // Another instance made the row first.
@@ -79,17 +79,17 @@ public class DailyScoreStore {
                     + " + 1 where challenge_date = :date and difficulty = :difficulty")
             .param("score", score)
             .param("date", date)
-            .param("difficulty", league(difficulty))
+            .param("difficulty", leaderboard(difficulty))
             .update();
     if (updated == 0) {
       log.warn(
           "No daily score row for {} ({}); a finished game was not counted",
           date,
-          league(difficulty));
+          leaderboard(difficulty));
     }
   }
 
-  /** The league's totals for the day, or zeros when there is no row. */
+  /** The leaderboard's totals for the day, or zeros when there is no row. */
   public DailyScore find(LocalDate date, Difficulty difficulty) {
     Optional<DailyScore> row =
         jdbc.sql(
@@ -98,7 +98,7 @@ public class DailyScoreStore {
                     + " from daily_score_by_difficulty"
                     + " where challenge_date = :date and difficulty = :difficulty")
             .param("date", date)
-            .param("difficulty", league(difficulty))
+            .param("difficulty", leaderboard(difficulty))
             .query(
                 (rs, rowNum) -> {
                   List<Integer> buckets = new ArrayList<>(DailyScore.BUCKETS);
@@ -111,8 +111,8 @@ public class DailyScoreStore {
     return row.orElseGet(DailyScore::empty);
   }
 
-  /** The league a game counts in: unknown (null) is NORMAL. */
-  private static String league(Difficulty difficulty) {
+  /** The leaderboard a game counts in: unknown (null) is NORMAL. */
+  private static String leaderboard(Difficulty difficulty) {
     return Difficulty.orNormal(difficulty).name();
   }
 

@@ -5,7 +5,7 @@ import { Button, Notice, Spinner } from "../ui";
 
 const MAX_LENGTH = 3;
 
-/** Arcade-style initials for a score near the top of a league table. They are entered once: saving removes the box. */
+/** Arcade-style initials for a score near the top of a leaderboard. They are entered once: saving removes the box. */
 export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.Element | null {
   const inputId = useId();
   const [value, setValue] = useState("");

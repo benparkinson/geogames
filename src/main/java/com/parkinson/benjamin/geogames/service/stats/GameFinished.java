@@ -9,7 +9,7 @@ import com.parkinson.benjamin.geogames.model.GameOrigin;
  *
  * @param difficulty null when unknown
  * @param challengeScore the score to beat for a game started from a challenge, otherwise null
- * @param challengeEntry the league table entry this finish added, or null if it added none
+ * @param challengeEntry the leaderboard entry this finish added, or null if it added none
  */
 public record GameFinished(
     GameOrigin origin,

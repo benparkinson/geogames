@@ -57,7 +57,7 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   // the same link.
   await friend.grantPermissions(["clipboard-read", "clipboard-write"]);
   await giveUpEveryRound(friendPage);
-  const table = friendPage.getByRole("list", { name: "League table" });
+  const table = friendPage.getByRole("list", { name: "Leaderboard" });
   await expect(table.getByRole("listitem")).toHaveCount(2);
   await friendPage.getByRole("textbox", { name: "Your initials" }).fill("abc");
   await friendPage.getByRole("button", { name: "Save" }).click();

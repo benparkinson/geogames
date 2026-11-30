@@ -1495,47 +1495,47 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   padding: var(--gg-space-4);
 }
 
-/* ---- A challenge's league table, and the form for a top score's initials ---- */
-.gg-league {
+/* ---- A challenge's leaderboard, and the form for a top score's initials ---- */
+.gg-leaderboard {
   margin-bottom: var(--gg-space-3);
 }
-.gg-league__heading {
+.gg-leaderboard__heading {
   margin-bottom: var(--gg-space-1);
   font-size: var(--gg-font-size-sm);
 }
-.gg-league__list {
+.gg-leaderboard__list {
   padding-left: 0;
   margin-bottom: 0;
   list-style: none;
   border-top: 2px solid var(--gg-color-rule);
 }
-.gg-league__row {
+.gg-leaderboard__row {
   display: flex;
   align-items: baseline;
   gap: var(--gg-space-2);
   padding: var(--gg-space-1);
   border-bottom: 1px solid var(--gg-color-rule-light);
 }
-.gg-league__row[data-you] {
+.gg-leaderboard__row[data-you] {
   color: var(--gg-color-on-hint);
   background: var(--gg-color-hint);
 }
 /* The player's own row below the top of the table. */
-.gg-league__row[data-gap] {
+.gg-leaderboard__row[data-gap] {
   margin-top: var(--gg-space-3);
   border-top: 1px solid var(--gg-color-rule-light);
 }
-.gg-league__rank {
+.gg-leaderboard__rank {
   min-width: 2ch;
   text-align: right;
 }
-.gg-league__initials {
+.gg-leaderboard__initials {
   min-width: 3ch;
 }
-.gg-league__note {
+.gg-leaderboard__note {
   font-size: var(--gg-font-size-sm);
 }
-.gg-league__score {
+.gg-leaderboard__score {
   margin-left: auto;
 }
 .gg-initials {

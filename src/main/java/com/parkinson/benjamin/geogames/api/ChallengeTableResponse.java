@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The league table as one game sees it.
+ * The leaderboard as one game sees it.
  *
  * @param challengeId the challenge's public id
  * @param creator whether this game made the challenge

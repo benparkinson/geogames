@@ -88,7 +88,7 @@ public class DailyChallengeService {
   }
 
   /**
-   * The day's totals for one league: zeros when no game has finished. The date is checked like a
+   * The day's totals for one leaderboard: zeros when no game has finished. The date is checked like a
    * new game's.
    *
    * @throws BadRequestException if the date is out of range

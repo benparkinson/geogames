@@ -4,7 +4,7 @@ import { queryKeys } from "./queryKeys";
 import type { DailyChallenge, DailyGameResponse, DailyScore, Difficulty } from "./types";
 
 /**
- * The day's totals for one difficulty league of the daily challenge. They go stale after a minute as others finish;
+ * The day's totals for one difficulty leaderboard of the daily challenge. They go stale after a minute as others finish;
  * no polling.
  */
 export function useDailyScore(date: string, difficulty: Difficulty) {

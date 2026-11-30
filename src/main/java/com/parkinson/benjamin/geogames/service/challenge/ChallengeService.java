@@ -28,7 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ChallengeService {
 
-  /** The rows of the league table, and the ranks that may enter initials. */
+  /** The rows of the leaderboard, and the ranks that may enter initials. */
   public static final int TABLE_SIZE = 5;
 
   private final Clock clock;
@@ -107,7 +107,7 @@ public class ChallengeService {
   }
 
   /**
-   * The league table of the game's challenge.
+   * The leaderboard of the game's challenge.
    *
    * @throws ChallengeNotFoundException for an unknown game, or one with no challenge (or an expired
    *     one)

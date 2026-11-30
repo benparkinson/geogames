@@ -160,7 +160,7 @@ describe("GameSummary for a daily challenge", () => {
     expect((await copiedText(done)).value).not.toContain("Hard mode");
   });
 
-  it("compares an easy daily with the Easy league", async () => {
+  it("compares an easy daily with the Easy leaderboard", async () => {
     mockFetch([
       roundsRoute(easy(done)),
       {
@@ -274,7 +274,7 @@ describe("GameSummary", () => {
     body: makeChallengeTableResponse(overrides),
   });
 
-  it("shows the league table once the game has made its challenge", async () => {
+  it("shows the leaderboard once the game has made its challenge", async () => {
     mockFetch([
       roundsRoute(mixed),
       { method: "POST", url: "http://localhost:8080/api/games/g1/challenges", body: makeChallengeCreationResponse() },
@@ -282,7 +282,7 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    const table = await screen.findByRole("list", { name: "League table" });
+    const table = await screen.findByRole("list", { name: "Leaderboard" });
     expect(within(table).getAllByRole("listitem")).toHaveLength(3);
     expect(screen.queryByRole("textbox", { name: "Your initials" })).not.toBeInTheDocument();
   });
@@ -299,7 +299,7 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    expect(await screen.findByRole("list", { name: "League table" })).toHaveTextContent("You 320");
+    expect(await screen.findByRole("list", { name: "Leaderboard" })).toHaveTextContent("You 320");
     expect(screen.getByRole("textbox", { name: "Your initials" })).toHaveValue("");
   });
 
@@ -315,7 +315,7 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    expect(await screen.findByRole("list", { name: "League table" })).toHaveTextContent("1 ZZ You 320");
+    expect(await screen.findByRole("list", { name: "Leaderboard" })).toHaveTextContent("1 ZZ You 320");
     expect(screen.queryByRole("textbox", { name: "Your initials" })).not.toBeInTheDocument();
   });
 
@@ -360,7 +360,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed), tableRoute({ yours: null })]);
     renderSummary();
 
-    await screen.findByRole("list", { name: "League table" });
+    await screen.findByRole("list", { name: "Leaderboard" });
     expect(localStorage.getItem("gg-challenges-played")).toBeNull();
   });
 

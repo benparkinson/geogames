@@ -162,7 +162,7 @@ public class GameMetrics {
     }
   }
 
-  /** A score joined a league table, which now holds {@code tableSize} entries. */
+  /** A score joined a leaderboard, which now holds {@code tableSize} entries. */
   public void challengeEntryAdded(int tableSize) {
     counter(CHALLENGES_ENTRIES, "table_size", tableSizeBand(tableSize)).increment();
   }

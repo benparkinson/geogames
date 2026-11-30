@@ -92,7 +92,7 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
 
   // The summary.
   await expect(page.getByRole("heading", { name: "Your result" })).toBeVisible();
-  // The whole line: the league table below it shows the score too.
+  // The whole line: the leaderboard below it shows the score too.
   await expect(page.getByRole("paragraph").filter({ hasText: "/ 30" })).toHaveText("11 / 30");
   await expect(page.getByRole("listitem").filter({ hasText: "Perfect rounds" })).toHaveText("Perfect rounds 0 of 3");
   const rounds = page.getByRole("button").filter({ hasText: /\+\d+/ });

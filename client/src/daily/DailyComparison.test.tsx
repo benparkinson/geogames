@@ -50,11 +50,12 @@ describe("DailyComparison", () => {
     expect(screen.getByRole("img")).toHaveAttribute("aria-label", expect.stringContaining("Your band: 450–499."));
   });
 
-  it("asks for the player's own league and names it unless it is Normal", async () => {
-    const league = (difficulty: string) => `http://localhost:8080/api/daily-scores/2026-11-18?difficulty=${difficulty}`;
+  it("asks for the player's own leaderboard and names it unless it is Normal", async () => {
+    const leaderboard = (difficulty: string) =>
+      `http://localhost:8080/api/daily-scores/2026-11-18?difficulty=${difficulty}`;
     mockFetch([
-      { url: league("EASY"), body: makeDailyScore({ difficulty: "EASY", players: 5, averageScore: 400 }) },
-      { url: league("HARD"), body: makeDailyScore({ difficulty: "HARD", players: 5, averageScore: 200 }) },
+      { url: leaderboard("EASY"), body: makeDailyScore({ difficulty: "EASY", players: 5, averageScore: 400 }) },
+      { url: leaderboard("HARD"), body: makeDailyScore({ difficulty: "HARD", players: 5, averageScore: 200 }) },
     ]);
     const easy = renderComparison(450, "EASY");
     expect(await screen.findByText("Today's average (Easy players): 400.0 / 500")).toBeInTheDocument();

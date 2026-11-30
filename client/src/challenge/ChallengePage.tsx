@@ -9,7 +9,7 @@ import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
 import { GAME_NAMES, type GameTypeName } from "../games/names";
 import { Button, buttonClass, Notice, Spinner } from "../ui";
 import { saveChallengeScore, useChallengePlayed } from "./challengeStorage";
-import LeagueTable from "./LeagueTable";
+import Leaderboard from "./Leaderboard";
 
 /**
  * A friend's challenge: what they played and what to beat, and a Play button. A game is only made on the click,
@@ -83,7 +83,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
               data.score === data.maxScore ? "full marks, " : ""
             }${data.score} / ${data.maxScore}.`}
           </p>
-          {!!data.entries?.length && <LeagueTable entries={data.entries} topLabel="Top" />}
+          {!!data.entries?.length && <Leaderboard entries={data.entries} topLabel="Top" />}
         </Ticket>
       </PageShell>
     );
@@ -121,7 +121,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
             ? `The top score is full marks, ${data.score} / ${data.maxScore}. Can you match it?`
             : `The score to beat is ${data.score} / ${data.maxScore}. Can you beat it?`}
         </p>
-        {!!data.entries?.length && <LeagueTable entries={data.entries} topLabel="To beat" />}
+        {!!data.entries?.length && <Leaderboard entries={data.entries} topLabel="To beat" />}
         <div aria-live="polite" className="gg-daily__status">
           {!!play.error && !play.isPending && (
             <Notice>{creationErrorMessage(play.error, "Couldn't start. The server may be down. Try again.")}</Notice>

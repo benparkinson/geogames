@@ -80,7 +80,7 @@ describe("useDailyScore", () => {
     expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8080/api/daily-scores/2026-11-18?difficulty=NORMAL");
   });
 
-  it("asks for the league of the game's difficulty, and keeps the leagues apart", async () => {
+  it("asks for the leaderboard of the game's difficulty, and keeps the leaderboards apart", async () => {
     const fetchMock = stubFetch(
       { status: 200, body: makeDailyScore({ difficulty: "EASY" }) },
       { status: 200, body: makeDailyScore({ difficulty: "HARD" }) },
