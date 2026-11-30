@@ -4,6 +4,7 @@ import countryRivers from "./countries/countryRivers";
 import landBorders from "./countries/landBorders";
 import borderShapes from "./pairs/borderShapes";
 import mergedCountries from "./pairs/mergedCountries";
+import mergedCountriesTrio from "./pairs/mergedCountriesTrio";
 import lakeShapes from "./lakes";
 import countriesByNeighbours from "./countries/neighbours";
 import riverCountries from "./rivers/countries";
@@ -26,6 +27,7 @@ export const GAME_MODULES: AnyGameModule[] = [
   riverShapes,
   lakeShapes,
   borderShapes,
+  mergedCountriesTrio,
 ];
 
 export function findGameModule(type: string): AnyGameModule | undefined {

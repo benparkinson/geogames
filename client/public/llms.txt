@@ -19,6 +19,7 @@ There is no public API. To send someone to a game, link them to one of the pages
 - [River Shapes](https://geoggernaut.com/play/river-shapes): Name a river from its shape alone.
 - [Lake Shapes](https://geoggernaut.com/play/lake-shapes): Name a lake from its shape alone.
 - [Border Shapes](https://geoggernaut.com/play/border-shapes): Name the two countries a border separates, from its shape alone.
+- [Merged Countries Trio](https://geoggernaut.com/play/merged-countries-trio): Name the three neighbouring countries merged into one shape.
 
 ## Pages
 

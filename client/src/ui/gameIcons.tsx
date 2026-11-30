@@ -53,6 +53,13 @@ export const MergedCountriesIcon = gameIcon("MergedCountriesIcon", [
   { d: "M16 14l10-5 9 5v12l-7 8-10-2-2-8Z" },
 ]);
 
+/** The Merged Countries shapes, smaller, with a "3" in the bottom right corner. */
+export const MergedCountriesTrioIcon = gameIcon("MergedCountriesTrioIcon", [
+  { d: "M4 9 12 6l6 3 1 10-6 6-7-1-3-7Z" },
+  { d: "M13 11l8-4 7 4v10l-6 6-8-1-1-7Z" },
+  { d: "M29 26h6l-3.5 4a3.5 3.5 0 1 1-3 5.5", width: 2 },
+]);
+
 export const NeighboursIcon = gameIcon("NeighboursIcon", [
   { d: "M7 11h7a4 4 0 1 1 8 0h7v7a4 4 0 1 1 0 8v7H7v-7a4 4 0 1 0 0-8Z" },
   { d: "M15.5 18.5a2.5 2.5 0 1 1 3.5 2.3c-1 .5-1 1.2-1 2.2", width: 2 },

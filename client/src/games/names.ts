@@ -14,6 +14,7 @@ export const GAME_NAMES = {
   MERGED_COUNTRIES: "Merged Countries",
   COUNTRIES_BY_CITIES: "City Map",
   COUNTRIES_BY_RIVERS: "Waterways",
+  MERGED_COUNTRIES_TRIO: "Merged Countries Trio",
   /** The request-only type that mixes every game. */
   RANDOM: "Mixed",
 } as const;

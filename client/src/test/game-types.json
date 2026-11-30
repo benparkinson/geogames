@@ -117,7 +117,6 @@
     "guessLimit": 5,
     "placeKind": "COUNTRIES",
     "extraDifficult": true,
-    "record": "CountryTrioRound",
-    "frontendPending": true
+    "record": "CountryTrioRound"
   }
 ]
