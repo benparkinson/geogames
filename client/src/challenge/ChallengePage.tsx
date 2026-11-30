@@ -83,7 +83,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
               data.score === data.maxScore ? "full marks, " : ""
             }${data.score} / ${data.maxScore}.`}
           </p>
-          {!!data.entries?.length && <LeagueTable entries={data.entries} topLabel="Top" />}
+          {!!data.entries?.length && <Leaderboard entries={data.entries} topLabel="Top" />}
         </Ticket>
       </PageShell>
     );

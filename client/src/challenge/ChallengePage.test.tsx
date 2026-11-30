@@ -78,7 +78,7 @@ describe("ChallengePage", () => {
     expect(await screen.findByRole("heading", { name: "You've played this challenge" })).toBeInTheDocument();
     expect(screen.getByText("You scored 120 / 500. The top score is 320 / 500.")).toBeInTheDocument();
     expect(screen.getByText("Mixed · 5 rounds")).toBeInTheDocument();
-    expect(screen.getByRole("list", { name: "League table" })).toHaveTextContent("1 ABC Top 320");
+    expect(screen.getByRole("list", { name: "Leaderboard" })).toHaveTextContent("1 ABC Top 320");
     expect(screen.getAllByRole("link", { name: "Home" }).every((l) => l.getAttribute("href") === "/")).toBe(true);
     expect(screen.queryByRole("button", { name: "Play" })).not.toBeInTheDocument();
   });
@@ -92,7 +92,7 @@ describe("ChallengePage", () => {
     expect(
       await screen.findByText("You scored 500 / 500. The top score is full marks, 500 / 500."),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("list", { name: "League table" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Leaderboard" })).not.toBeInTheDocument();
   });
 
   it("still offers Play when only another challenge was played", async () => {

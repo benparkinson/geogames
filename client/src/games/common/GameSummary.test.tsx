@@ -360,7 +360,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed), tableRoute({ yours: null })]);
     renderSummary();
 
-    await screen.findByRole("list", { name: "League table" });
+    await screen.findByRole("list", { name: "Leaderboard" });
     expect(localStorage.getItem("gg-challenges-played")).toBeNull();
   });
 
