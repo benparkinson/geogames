@@ -59,10 +59,10 @@ public class DailyRoundPicker {
   public DailyRoundPicker(RoundGenerators generators, RoundContinents continents) {
     this.generators = generators;
     this.continents = continents;
-    this.pool = Arrays.stream(GameType.values()).filter(type -> !type.extraDifficult()).toList();
+    this.pool = Arrays.stream(GameType.values()).filter(GameType::inDaily).toList();
     if (pool.size() < DAILY_ROUNDS) {
       throw new IllegalStateException(
-          "The daily challenge needs %d game types that aren't extra difficult, found %d"
+          "The daily challenge needs %d game types it may use, found %d"
               .formatted(DAILY_ROUNDS, pool.size()));
     }
   }

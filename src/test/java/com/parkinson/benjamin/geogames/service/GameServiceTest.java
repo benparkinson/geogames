@@ -196,7 +196,7 @@ class GameServiceTest {
   }
 
   private GameCreationResponse createGame(String gameType, int rounds) {
-    return service.createGame(gameType, rounds, Difficulty.NORMAL);
+    return service.createGame(gameType, null, rounds, Difficulty.NORMAL);
   }
 
   private static Country square(String name) {
@@ -329,7 +329,7 @@ class GameServiceTest {
   void aDifficultyReachesTheEntityAndTheRoundResponse() {
     when(tripointGenerator.generate(eq(1), eq(Set.of()), any())).thenReturn(tripoints(1));
 
-    service.createGame("TRIPOINT", 1, Difficulty.HARD);
+    service.createGame("TRIPOINT", null, 1, Difficulty.HARD);
 
     GameEntity saved = savedGame();
     assertThat(saved.getDifficulty()).isEqualTo(Difficulty.HARD);
@@ -508,6 +508,35 @@ class GameServiceTest {
     }
   }
 
+  @RepeatedTest(20)
+  void aMixedGameUsesOnlyTheKnownTypesItIsGiven() {
+    service = allGeneratorsService(new Random());
+
+    service.createGame(
+        "RANDOM", List.of("RIVERS_BY_SHAPE", "TRIPOINT", "NOPE"), 6, Difficulty.NORMAL);
+
+    assertThat(savedGame().getRounds())
+        .hasSize(6)
+        .extracting(GameRoundEntity::getGameType)
+        .isSubsetOf(GameType.TRIPOINT, GameType.RIVERS_BY_SHAPE);
+  }
+
+  @Test
+  void aMixedGameWithNoKnownTypeIsABadRequestAndNothingIsSaved() {
+    for (List<String> types : List.of(List.<String>of(), List.of("NOPE"))) {
+      assertThatThrownBy(() -> service.createGame("RANDOM", types, 3, Difficulty.NORMAL))
+          .isInstanceOf(BadRequestException.class);
+    }
+    verify(gameRepository, never()).save(any());
+  }
+
+  @Test
+  void aSingleTypeGameIgnoresTheTypesToMix() {
+    service.createGame("RIVERS_BY_SHAPE", List.of("NOPE"), 1, Difficulty.NORMAL);
+
+    assertThat(savedGame().getGameMode()).isEqualTo("RIVERS_BY_SHAPE");
+  }
+
   @Test
   void refusesToStartWithoutAGeneratorForEveryGameType() {
     assertThatThrownBy(() -> serviceWith(new Random(1), tripointGenerator))
@@ -558,7 +587,7 @@ class GameServiceTest {
               challengeEntries,
               mock(RoundContinents.class),
               mock(GameMetrics.class))
-          .createGame("RANDOM", 10, Difficulty.NORMAL);
+          .createGame("RANDOM", null, 10, Difficulty.NORMAL);
       ArgumentCaptor<GameEntity> captor = ArgumentCaptor.forClass(GameEntity.class);
       verify(repository).save(captor.capture());
       mixes.add(captor.getValue().getRounds().stream().map(GameRoundEntity::getGameType).toList());

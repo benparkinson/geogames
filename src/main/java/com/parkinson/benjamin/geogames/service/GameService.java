@@ -16,6 +16,7 @@ import com.parkinson.benjamin.geogames.model.AnswerState;
 import com.parkinson.benjamin.geogames.model.Difficulty;
 import com.parkinson.benjamin.geogames.model.GameData;
 import com.parkinson.benjamin.geogames.model.GameState;
+import com.parkinson.benjamin.geogames.model.GameType;
 import com.parkinson.benjamin.geogames.service.challenge.ChallengeConflictException;
 import com.parkinson.benjamin.geogames.service.challenge.ChallengeEntryStore;
 import com.parkinson.benjamin.geogames.service.challenge.ChallengeService;
@@ -27,6 +28,7 @@ import com.parkinson.benjamin.geogames.service.stats.RoundAnswered;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -83,7 +85,7 @@ public class GameService {
 
   @Transactional
   public GameCreationResponse createGame(
-      String gameType, int numberOfRounds, Difficulty difficulty) {
+      String gameType, List<String> mixedTypes, int numberOfRounds, Difficulty difficulty) {
     if (numberOfRounds < 1 || numberOfRounds > MAX_ROUNDS) {
       throw new BadRequestException(
           "Number of rounds must be between 1 and %d, was %d!"
@@ -93,7 +95,7 @@ public class GameService {
     GameSelection selection = GameSelection.parse(gameType);
     List<GameData> gameData =
         selection.isRandom()
-            ? generators.generateMixed(numberOfRounds, random)
+            ? generators.generateMixed(numberOfRounds, typesToMix(mixedTypes), random)
             : generators.generate(selection.type(), numberOfRounds, Set.of(), random);
 
     return createGame(
@@ -101,6 +103,23 @@ public class GameService {
         selection.isRandom() ? "RANDOM" : selection.type().name(),
         difficulty,
         null);
+  }
+
+  /**
+   * The types a mixed game picks from: those named, or every type when {@code names} is null. Names
+   * this server doesn't know are ignored, so that a frontend ahead of it still works.
+   *
+   * @throws BadRequestException if none of the names is a game type
+   */
+  private static List<GameType> typesToMix(List<String> names) {
+    List<GameType> types =
+        Arrays.stream(GameType.values())
+            .filter(type -> names == null || names.contains(type.name()))
+            .toList();
+    if (types.isEmpty()) {
+      throw new BadRequestException("None of the game types to mix is known!");
+    }
+    return types;
   }
 
   /** Makes a game from rounds that were chosen earlier (a daily challenge's pinned rounds). */

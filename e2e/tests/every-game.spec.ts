@@ -1,21 +1,7 @@
-import { answerBox, expect, guess, roundResult, startGame, test } from "../fixtures";
+import { answerBox, expect, GAME_TYPES, guess, roundResult, startGame, test } from "../fixtures";
 
-// Every game type the backend has (GameType) with its title on the home page, plus RANDOM, the mix of all
-// of them. A new game type needs a line here: the contract test already fails until it has a fixture.
-const GAMES = [
-  { type: "TRIPOINT", title: "Tripoints" },
-  { type: "RIVERS_BY_SHAPE", title: "River Shapes" },
-  { type: "RIVERS_BY_COUNTRIES", title: "Follow the River" },
-  { type: "COUNTRIES_BY_NEIGHBOURS", title: "Missing Country" },
-  { type: "COUNTRIES_BY_COASTLINE", title: "Coastlines" },
-  { type: "COUNTRIES_BY_LAND_BORDERS", title: "Land Borders" },
-  { type: "LAKES_BY_SHAPE", title: "Lake Shapes" },
-  { type: "BORDERS_BY_SHAPE", title: "Border Shapes" },
-  { type: "MERGED_COUNTRIES", title: "Merged Countries" },
-  { type: "COUNTRIES_BY_CITIES", title: "City Map" },
-  { type: "COUNTRIES_BY_RIVERS", title: "Waterways" },
-  { type: "RANDOM", title: "Mixed" },
-];
+// Every game type (client/src/test/game-types.json) plus RANDOM, the mix of all of them.
+const GAMES = [...GAME_TYPES, { type: "RANDOM", title: "Mixed" }];
 
 // The home page's smallest game is 3 rounds, so each game is played for 3 rounds (30 points).
 const ROUNDS = 3;

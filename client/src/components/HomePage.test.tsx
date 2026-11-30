@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { callsTo, mockFetch } from "../test/fetchMock";
 import { renderWithClient } from "../test/render";
 import HomePage from "./HomePage";
+import { MENU_OPTIONS } from "../games/registry";
 import { localDateString } from "../api/daily";
 import { DailyEntry, resetDailyStorageForTests, writeDaily } from "../daily/dailyStorage";
 import { previousDay, resetDailyStreakForTests } from "../daily/dailyStreak";
@@ -28,6 +29,7 @@ function renderHome() {
 
 const cards = () => within(screen.getByRole("group", { name: "Choose a game" }));
 const card = (name: RegExp) => cards().getByRole("button", { name });
+const titled = (title: string) => new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 /** The game rows, before any is opened (an open row adds its start panel's buttons). */
 const rows = () => cards().getAllByRole("button");
 const startButton = () => screen.getByRole("button", { name: /Start game|Starting/ });
@@ -148,34 +150,23 @@ describe("HomePage choosing a game", () => {
   it("moves the focus with the arrow keys across both sections, wrapping around, without opening a row", async () => {
     const user = userEvent.setup();
     renderHome();
-    card(/Tripoints/).focus();
+    const [first, ...rest] = MENU_OPTIONS.map((option) => titled(option.title));
+    card(first).focus();
 
-    const order = [
-      /City Map/,
-      /Merged Countries/,
-      /Missing Country/,
-      /Follow the River/,
-      /Land Borders/,
-      /Waterways/,
-      /Coastlines/,
-      /River Shapes/,
-      /Lake Shapes/,
-      /Border Shapes/,
-      /Mixed/,
-      /Tripoints/,
-    ];
+    const order = [...rest, first];
     for (const [i, name] of order.entries()) {
       await user.keyboard(i % 2 === 0 ? "{ArrowRight}" : "{ArrowDown}");
       expect(card(name)).toHaveFocus();
     }
 
-    for (const name of [/Mixed/, /Border Shapes/, /Lake Shapes/, /River Shapes/]) {
+    // Back round the end of the list, then up one.
+    for (const name of rest.slice(-4).reverse()) {
       await user.keyboard("{ArrowLeft}");
       expect(card(name)).toHaveFocus();
     }
 
     await user.keyboard("{ArrowUp}");
-    expect(card(/Coastlines/)).toHaveFocus();
+    expect(card(rest[rest.length - 5])).toHaveFocus();
     expect(screen.queryByRole("complementary", { name: "Start a game" })).toBeNull();
   });
 
@@ -265,6 +256,7 @@ describe("HomePage starting a game", () => {
       gameType: "RANDOM",
       numberOfRounds: 10,
       difficulty: "NORMAL",
+      gameTypes: expect.any(Array),
     });
   });
 

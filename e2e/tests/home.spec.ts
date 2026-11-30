@@ -1,21 +1,7 @@
-import { expect, test } from "../fixtures";
+import { expect, GAME_TYPES, test } from "../fixtures";
 
-// These mirror GAME_MODULES in client/src/games/registry.ts, in order, followed by the Mixed (RANDOM)
-// option. Adding a game there means adding its title here.
-const GAME_TITLES = [
-  "Tripoints",
-  "City Map",
-  "Merged Countries",
-  "Missing Country",
-  "Follow the River",
-  "Land Borders",
-  "Waterways",
-  "Coastlines",
-  "River Shapes",
-  "Lake Shapes",
-  "Border Shapes",
-  "Mixed",
-];
+// Every game's title (client/src/test/game-types.json), followed by the Mixed (RANDOM) option.
+const GAME_TITLES = [...GAME_TYPES.map((game) => game.title), "Mixed"];
 
 test("the home page offers every game and the round counts", async ({ page }) => {
   await page.goto("/");

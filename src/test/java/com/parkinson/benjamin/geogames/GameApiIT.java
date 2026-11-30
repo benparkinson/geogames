@@ -10,15 +10,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
-import com.parkinson.benjamin.geogames.model.CountryCitiesRound;
-import com.parkinson.benjamin.geogames.model.CountryPairRound;
-import com.parkinson.benjamin.geogames.model.CountryRiversRound;
-import com.parkinson.benjamin.geogames.model.CountryShapeRound;
 import com.parkinson.benjamin.geogames.model.GameData;
 import com.parkinson.benjamin.geogames.model.GameType;
-import com.parkinson.benjamin.geogames.model.LakeRound;
-import com.parkinson.benjamin.geogames.model.RiverRound;
-import com.parkinson.benjamin.geogames.model.Tripoint;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -395,6 +388,28 @@ class GameApiIT {
   }
 
   @Test
+  void aRandomGameMixesOnlyTheTypesTheClientKnows() throws Exception {
+    String id =
+        TestFixtures.createGame(
+            mockMvc, "RANDOM", 5, ",\"gameTypes\":[\"LAKES_BY_SHAPE\",\"NOPE\"]");
+
+    for (int i = 0; i < 5; i++) {
+      assertThat((String) JsonPath.read(getRound(id, i), "$.gameType.name"))
+          .isEqualTo("LAKES_BY_SHAPE");
+    }
+  }
+
+  @Test
+  void aRandomGameWithNoKnownTypeIsABadRequest() throws Exception {
+    mockMvc
+        .perform(
+            post("/api/games")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"gameType\":\"RANDOM\",\"numberOfRounds\":1,\"gameTypes\":[\"NOPE\"]}"))
+        .andExpect(status().isBadRequest());
+  }
+
+  @Test
   void listsEveryCountrySortedByName() throws Exception {
     String body =
         mockMvc
@@ -551,18 +566,16 @@ class GameApiIT {
         .andExpect(status().isForbidden());
   }
 
-  /** The record a round of this type is stored as. No default, so a new type fails to compile. */
-  private static Class<? extends GameData> dataClass(GameType type) {
-    return switch (type) {
-      case TRIPOINT -> Tripoint.class;
-      case RIVERS_BY_SHAPE, RIVERS_BY_COUNTRIES -> RiverRound.class;
-      case COUNTRIES_BY_NEIGHBOURS, COUNTRIES_BY_COASTLINE, COUNTRIES_BY_LAND_BORDERS ->
-          CountryShapeRound.class;
-      case LAKES_BY_SHAPE -> LakeRound.class;
-      case BORDERS_BY_SHAPE, MERGED_COUNTRIES -> CountryPairRound.class;
-      case COUNTRIES_BY_CITIES -> CountryCitiesRound.class;
-      case COUNTRIES_BY_RIVERS -> CountryRiversRound.class;
-    };
+  /** The record a round of this type is stored as, as named in the shared fixture. */
+  private static Class<? extends GameData> dataClass(GameType type) throws ClassNotFoundException {
+    String record =
+        GameTypeFixtures.all().stream()
+            .filter(fixture -> fixture.type().equals(type.name()))
+            .findFirst()
+            .orElseThrow()
+            .record();
+    return Class.forName("com.parkinson.benjamin.geogames.model." + record)
+        .asSubclass(GameData.class);
   }
 
   @ParameterizedTest

@@ -2,61 +2,57 @@ package com.parkinson.benjamin.geogames.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.parkinson.benjamin.geogames.GameTypeFixtures;
+import com.parkinson.benjamin.geogames.GameTypeFixtures.Fixture;
+import com.parkinson.benjamin.geogames.model.GameType.Trait;
 import java.util.Arrays;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 
 class GameTypeTest {
 
   @Test
-  void valuesContainsExactlyTheKnownTypes() {
-    assertThat(GameType.values())
-        .containsExactly(
-            GameType.TRIPOINT,
-            GameType.RIVERS_BY_SHAPE,
-            GameType.RIVERS_BY_COUNTRIES,
-            GameType.COUNTRIES_BY_NEIGHBOURS,
-            GameType.COUNTRIES_BY_COASTLINE,
-            GameType.COUNTRIES_BY_LAND_BORDERS,
-            GameType.LAKES_BY_SHAPE,
-            GameType.BORDERS_BY_SHAPE,
-            GameType.MERGED_COUNTRIES,
-            GameType.COUNTRIES_BY_CITIES,
-            GameType.COUNTRIES_BY_RIVERS);
+  void theTypesAreThoseOfTheSharedFixture() {
+    assertThat(Arrays.stream(GameType.values()).map(GameType::name))
+        .containsExactlyInAnyOrderElementsOf(
+            GameTypeFixtures.all().stream().map(Fixture::type).toList());
   }
 
   @Test
-  void answerCounts() {
-    assertThat(GameType.TRIPOINT.answerCount()).isEqualTo(3);
-    assertThat(GameType.RIVERS_BY_SHAPE.answerCount()).isEqualTo(1);
-    assertThat(GameType.RIVERS_BY_COUNTRIES.answerCount()).isEqualTo(1);
-    assertThat(GameType.COUNTRIES_BY_NEIGHBOURS.answerCount()).isEqualTo(1);
-    assertThat(GameType.COUNTRIES_BY_COASTLINE.answerCount()).isEqualTo(1);
-    assertThat(GameType.COUNTRIES_BY_LAND_BORDERS.answerCount()).isEqualTo(1);
-    assertThat(GameType.LAKES_BY_SHAPE.answerCount()).isEqualTo(1);
-    assertThat(GameType.BORDERS_BY_SHAPE.answerCount()).isEqualTo(2);
-    assertThat(GameType.MERGED_COUNTRIES.answerCount()).isEqualTo(2);
-    assertThat(GameType.COUNTRIES_BY_CITIES.answerCount()).isEqualTo(1);
-    assertThat(GameType.COUNTRIES_BY_RIVERS.answerCount()).isEqualTo(1);
+  void everyTypeHasTheValuesOfTheSharedFixture() {
+    for (Fixture fixture : GameTypeFixtures.all()) {
+      GameType type = GameType.valueOf(fixture.type());
+      assertThat(type.answerCount()).as(fixture.type()).isEqualTo(fixture.answerCount());
+      assertThat(type.hintCount()).as(fixture.type()).isEqualTo(fixture.hintCount());
+      assertThat(type.guessLimit()).as(fixture.type()).isEqualTo(fixture.guessLimit());
+      assertThat(type.placeKind()).as(fixture.type()).isEqualTo(fixture.placeKind());
+      assertThat(type.extraDifficult()).as(fixture.type()).isEqualTo(fixture.extraDifficult());
+    }
   }
 
-  @ParameterizedTest
-  @CsvSource({
-    "TRIPOINT, 3",
-    "RIVERS_BY_SHAPE, 3",
-    "RIVERS_BY_COUNTRIES, 2",
-    "COUNTRIES_BY_NEIGHBOURS, 3",
-    "COUNTRIES_BY_COASTLINE, 3",
-    "COUNTRIES_BY_LAND_BORDERS, 3",
-    "LAKES_BY_SHAPE, 3",
-    "BORDERS_BY_SHAPE, 3",
-    "MERGED_COUNTRIES, 3",
-    "COUNTRIES_BY_CITIES, 3",
-    "COUNTRIES_BY_RIVERS, 3"
-  })
-  void hintCounts(GameType type, int hintCount) {
-    assertThat(type.hintCount()).isEqualTo(hintCount);
+  /** A type whose frontend isn't written yet must be one the daily leaves out. */
+  @Test
+  void onlyNewTypesAreWaitingForTheirFrontend() {
+    for (Fixture fixture : GameTypeFixtures.all()) {
+      if (fixture.isFrontendPending()) {
+        assertThat(GameType.valueOf(fixture.type()).isNew()).as(fixture.type()).isTrue();
+      }
+    }
+  }
+
+  @Test
+  void theDailyUsesTheTypesThatAreNeitherExtraDifficultNorNew() {
+    for (GameType type : GameType.values()) {
+      assertThat(type.inDaily()).as(type.name()).isEqualTo(!type.extraDifficult() && !type.isNew());
+    }
+  }
+
+  @Test
+  void aNewOrExtraDifficultTypeIsKeptOutOfTheDaily() {
+    assertThat(GameType.inDaily(Set.of())).isTrue();
+    assertThat(GameType.inDaily(Set.of(Trait.FIRST_HINT_IS_CONTINENT))).isTrue();
+    assertThat(GameType.inDaily(Set.of(Trait.NEW))).isFalse();
+    assertThat(GameType.inDaily(Set.of(Trait.EXTRA_DIFFICULT))).isFalse();
   }
 
   @Test
@@ -74,36 +70,10 @@ class GameTypeTest {
   }
 
   @Test
-  void namesAreTheStableWireAndDatabaseNames() {
-    assertThat(GameType.TRIPOINT.name()).isEqualTo("TRIPOINT");
-    assertThat(GameType.RIVERS_BY_SHAPE.name()).isEqualTo("RIVERS_BY_SHAPE");
-    assertThat(GameType.RIVERS_BY_COUNTRIES.name()).isEqualTo("RIVERS_BY_COUNTRIES");
-    assertThat(GameType.COUNTRIES_BY_NEIGHBOURS.name()).isEqualTo("COUNTRIES_BY_NEIGHBOURS");
-    assertThat(GameType.COUNTRIES_BY_COASTLINE.name()).isEqualTo("COUNTRIES_BY_COASTLINE");
-    assertThat(GameType.COUNTRIES_BY_LAND_BORDERS.name()).isEqualTo("COUNTRIES_BY_LAND_BORDERS");
-    assertThat(GameType.LAKES_BY_SHAPE.name()).isEqualTo("LAKES_BY_SHAPE");
-    assertThat(GameType.BORDERS_BY_SHAPE.name()).isEqualTo("BORDERS_BY_SHAPE");
-    assertThat(GameType.MERGED_COUNTRIES.name()).isEqualTo("MERGED_COUNTRIES");
-    assertThat(GameType.COUNTRIES_BY_CITIES.name()).isEqualTo("COUNTRIES_BY_CITIES");
-    assertThat(GameType.COUNTRIES_BY_RIVERS.name()).isEqualTo("COUNTRIES_BY_RIVERS");
-  }
-
-  @Test
   void randomIsARequestOnlyValueNotAGameType() {
     for (GameType type : GameType.values()) {
       assertThat(type.name()).isNotEqualTo("RANDOM");
     }
-  }
-
-  /**
-   * The daily challenge never uses these. Keep in step with {@code registry.test.ts}, which lists
-   * the frontend modules with {@code extraDifficult: true}.
-   */
-  @Test
-  void theExtraDifficultTypesAreRiverLakeAndBorderShapes() {
-    assertThat(Arrays.stream(GameType.values()).filter(GameType::extraDifficult))
-        .containsExactly(
-            GameType.RIVERS_BY_SHAPE, GameType.LAKES_BY_SHAPE, GameType.BORDERS_BY_SHAPE);
   }
 
   @Test

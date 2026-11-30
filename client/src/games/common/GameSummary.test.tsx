@@ -101,7 +101,7 @@ describe("GameSummary for a daily challenge", () => {
         callsTo(fetchMock)
           .filter((c) => isGameCreation(c))
           .map((c) => c.body),
-      ).toEqual([{ gameType: "RANDOM", numberOfRounds: 5, difficulty: "NORMAL" }]),
+      ).toEqual([{ gameType: "RANDOM", numberOfRounds: 5, difficulty: "NORMAL", gameTypes: expect.any(Array) }]),
     );
   });
 
@@ -136,6 +136,7 @@ describe("GameSummary for a daily challenge", () => {
         gameType: "RANDOM",
         numberOfRounds: 5,
         difficulty: "HARD",
+        gameTypes: expect.any(Array),
       }),
     );
   });
@@ -495,6 +496,7 @@ describe("GameSummary", () => {
       gameType: "RANDOM",
       numberOfRounds: 3,
       difficulty: "NORMAL",
+      gameTypes: expect.any(Array),
     });
   });
 
@@ -651,7 +653,12 @@ describe("GameSummary", () => {
 
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/games/0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d"));
     const post = callsTo(fetchMock).find((c) => isGameCreation(c))!;
-    expect(post.body).toEqual({ gameType: "RANDOM", numberOfRounds: 3, difficulty: "NORMAL" });
+    expect(post.body).toEqual({
+      gameType: "RANDOM",
+      numberOfRounds: 3,
+      difficulty: "NORMAL",
+      gameTypes: expect.any(Array),
+    });
   });
 
   it("plays again with the same type when every round shared it", async () => {

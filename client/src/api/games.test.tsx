@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { GAME_MODULES } from "../games/registry";
 import { callsTo, mockFetch } from "../test/fetchMock";
 import {
   makeAnswerResponse,
@@ -360,6 +361,23 @@ describe("useCreateGame", () => {
     expect(call.method).toBe("POST");
     expect(call.body).toEqual({ gameType: "TRIPOINT", numberOfRounds: 5, difficulty: "EASY" });
     expect(new Headers(call.init?.headers).get("Content-Type")).toBe("application/json");
+  });
+
+  it("lists every game the page has when creating a Mixed game", async () => {
+    const fetchMock = mockFetch([
+      { method: "POST", url: "http://localhost:8080/api/games", body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
+    ]);
+    const { result } = renderHook(() => useCreateGame(), { wrapper: clientWrapper() });
+
+    act(() => result.current.createGame("RANDOM", 10, "NORMAL"));
+
+    await waitFor(() => expect(callsTo(fetchMock)).toHaveLength(1));
+    expect(callsTo(fetchMock)[0].body).toEqual({
+      gameType: "RANDOM",
+      numberOfRounds: 10,
+      difficulty: "NORMAL",
+      gameTypes: GAME_MODULES.map((module) => module.type),
+    });
   });
 
   it("is loading while the request is pending", async () => {

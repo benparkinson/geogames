@@ -1,6 +1,7 @@
 import { useRouter } from "next/router";
 import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { RoundAnswer } from "../games/common/Model";
+import { GAME_MODULES, RANDOM_OPTION } from "../games/registry";
 import { fetchJson, postJson } from "./http";
 import { queryKeys } from "./queryKeys";
 import {
@@ -179,7 +180,11 @@ export function useCreateGame(): {
   const router = useRouter();
   const { mutate, isPending, error } = useMutation({
     mutationFn: (request: { gameType: string; numberOfRounds: number; difficulty: Difficulty }) =>
-      postJson<{ id: string }>("/api/games", "create game", request),
+      postJson<{ id: string }>("/api/games", "create game", {
+        ...request,
+        // The backend deploys first, so Mixed names the games this page can show.
+        ...(request.gameType === RANDOM_OPTION.type && { gameTypes: GAME_MODULES.map((module) => module.type) }),
+      }),
     onSuccess: (data) => {
       router.push("/games/" + data.id);
     },

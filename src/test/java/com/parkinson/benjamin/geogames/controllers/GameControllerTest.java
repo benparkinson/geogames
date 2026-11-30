@@ -96,7 +96,8 @@ class GameControllerTest {
 
   @Test
   void createsAGame() throws Exception {
-    when(gameService.createGame("TRIPOINT", 3, null)).thenReturn(new GameCreationResponse(GAME_ID));
+    when(gameService.createGame("TRIPOINT", null, 3, null))
+        .thenReturn(new GameCreationResponse(GAME_ID));
 
     mockMvc
         .perform(
@@ -106,7 +107,7 @@ class GameControllerTest {
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id").value(GAME_ID.toString()));
 
-    verify(gameService).createGame("TRIPOINT", 3, null);
+    verify(gameService).createGame("TRIPOINT", null, 3, null);
   }
 
   @Test
@@ -142,7 +143,7 @@ class GameControllerTest {
 
   @Test
   void aDifficultyIsPassedToTheService() throws Exception {
-    when(gameService.createGame("TRIPOINT", 3, Difficulty.HARD))
+    when(gameService.createGame("TRIPOINT", null, 3, Difficulty.HARD))
         .thenReturn(new GameCreationResponse(GAME_ID));
 
     mockMvc
@@ -153,12 +154,31 @@ class GameControllerTest {
                     "{\"gameType\":\"TRIPOINT\",\"numberOfRounds\":3,\"difficulty\":\"HARD\"}"))
         .andExpect(status().isOk());
 
-    verify(gameService).createGame("TRIPOINT", 3, Difficulty.HARD);
+    verify(gameService).createGame("TRIPOINT", null, 3, Difficulty.HARD);
+  }
+
+  @Test
+  void theTypesToMixArePassedToTheService() throws Exception {
+    List<String> types = List.of("TRIPOINT", "LAKES_BY_SHAPE");
+    when(gameService.createGame("RANDOM", types, 3, null))
+        .thenReturn(new GameCreationResponse(GAME_ID));
+
+    mockMvc
+        .perform(
+            post("/api/games")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    "{\"gameType\":\"RANDOM\",\"numberOfRounds\":3,"
+                        + "\"gameTypes\":[\"TRIPOINT\",\"LAKES_BY_SHAPE\"]}"))
+        .andExpect(status().isOk());
+
+    verify(gameService).createGame("RANDOM", types, 3, null);
   }
 
   @Test
   void createGameWithInvalidArgumentsIsABadRequestWithAProblemBody() throws Exception {
-    when(gameService.createGame("FOO", 3, null)).thenThrow(new BadRequestException("Unknown"));
+    when(gameService.createGame("FOO", null, 3, null))
+        .thenThrow(new BadRequestException("Unknown"));
 
     mockMvc
         .perform(

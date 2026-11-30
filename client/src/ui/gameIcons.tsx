@@ -80,6 +80,13 @@ export const CoastlineIcon = gameIcon("CoastlineIcon", [
   { d: "M24 10c2-1.5 4-1.5 6 0s4 1.5 6 0M27 19c1.5-1 3-1 4.5 0s3 1 4.5 0", width: 2 },
 ]);
 
+/** For a game whose own icon isn't drawn yet. */
+export const PlaceholderGameIcon = gameIcon("PlaceholderGameIcon", [
+  { d: "M12 7h16a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5Z", dash: DASH },
+  { d: "M16 16a4 4 0 1 1 6 3.5c-1.3.8-2 1.6-2 3" },
+  { d: "M18.6 27.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z", filled: true },
+]);
+
 export const RandomIcon = gameIcon("RandomIcon", [
   { d: "M12 7h16a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5Z" },
   {

@@ -7,8 +7,10 @@ import type { DailyInfo } from "../../daily/dailyStorage";
 import GameSummary from "./GameSummary";
 import { FINISHED, Round, RoundAnswer, UNANSWERED } from "./Model";
 import LoadingSpinner from "../../components/LoadingSpinner";
+import { pageActions } from "../../components/UpdateNotice";
 import { findGameModule } from "../registry";
 import { SITE_NAME } from "../../siteName";
+import { Button, Notice } from "../../ui";
 
 /** The callbacks of the page that a `Round` hands to the game. */
 type RoundActions = Pick<
@@ -121,7 +123,17 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
 
   function renderGame(data: GameRoundView) {
     if (!gameModule) {
-      return <div>Unknown game type...</div>;
+      // An old open tab can be given a game added since it loaded.
+      return (
+        <div className="gg-game-error">
+          <Notice>
+            <p>{SITE_NAME} has been updated. Refresh to play this round.</p>
+            <Button variant="primary" onClick={pageActions.reload}>
+              Refresh
+            </Button>
+          </Notice>
+        </div>
+      );
     }
     const kind = { title: gameModule.title, Icon: gameModule.Icon };
     const round = buildRound(data, currentRound, kind, !!gameModule.hasClues, daily?.date, {

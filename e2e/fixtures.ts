@@ -1,4 +1,13 @@
 import { expect, test as base, type APIRequestContext, type Page } from "@playwright/test";
+import gameTypes from "../client/src/test/game-types.json";
+
+/**
+ * Every game type with its Normal values, in home page order: the list the other test suites read too. A line
+ * marked frontendPending is a type that only the backend has so far.
+ */
+export const GAME_TYPES = (gameTypes as ((typeof gameTypes)[number] & { frontendPending?: boolean })[]).filter(
+  (game) => !game.frontendPending,
+);
 
 /** A place the player has to name, with the aliases that also count. */
 export interface Answer {
@@ -28,7 +37,12 @@ export class Api {
     const blob = JSON.parse(body.jsonBlob);
     const gameType: string = body.gameType.name;
     // A river round also lists the countries the river flows through, so the river comes first.
-    const places: Answer[] = blob.river ? [blob.river] : (blob.countries ?? [blob.lake ?? blob.country]);
+    const places: Answer[] | undefined = blob.river
+      ? [blob.river]
+      : (blob.countries ?? (blob.lake || blob.country ? [blob.lake ?? blob.country] : undefined));
+    if (!places) {
+      throw new Error(`Api.round doesn't know where the answers of a ${gameType} round are`);
+    }
     return {
       gameType,
       guessLimit: body.gameType.guessLimit,

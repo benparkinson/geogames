@@ -1,0 +1,112 @@
+[
+  {
+    "type": "TRIPOINT",
+    "title": "Tripoints",
+    "answerCount": 3,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": false,
+    "record": "Tripoint"
+  },
+  {
+    "type": "COUNTRIES_BY_CITIES",
+    "title": "City Map",
+    "answerCount": 1,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": false,
+    "record": "CountryCitiesRound"
+  },
+  {
+    "type": "MERGED_COUNTRIES",
+    "title": "Merged Countries",
+    "answerCount": 2,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": false,
+    "record": "CountryPairRound"
+  },
+  {
+    "type": "COUNTRIES_BY_NEIGHBOURS",
+    "title": "Missing Country",
+    "answerCount": 1,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": false,
+    "record": "CountryShapeRound"
+  },
+  {
+    "type": "RIVERS_BY_COUNTRIES",
+    "title": "Follow the River",
+    "answerCount": 1,
+    "hintCount": 2,
+    "guessLimit": 5,
+    "placeKind": "RIVERS",
+    "extraDifficult": false,
+    "record": "RiverRound"
+  },
+  {
+    "type": "COUNTRIES_BY_LAND_BORDERS",
+    "title": "Land Borders",
+    "answerCount": 1,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": false,
+    "record": "CountryShapeRound"
+  },
+  {
+    "type": "COUNTRIES_BY_RIVERS",
+    "title": "Waterways",
+    "answerCount": 1,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": false,
+    "record": "CountryRiversRound"
+  },
+  {
+    "type": "COUNTRIES_BY_COASTLINE",
+    "title": "Coastlines",
+    "answerCount": 1,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": false,
+    "record": "CountryShapeRound"
+  },
+  {
+    "type": "RIVERS_BY_SHAPE",
+    "title": "River Shapes",
+    "answerCount": 1,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "RIVERS",
+    "extraDifficult": true,
+    "record": "RiverRound"
+  },
+  {
+    "type": "LAKES_BY_SHAPE",
+    "title": "Lake Shapes",
+    "answerCount": 1,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "LAKES",
+    "extraDifficult": true,
+    "record": "LakeRound"
+  },
+  {
+    "type": "BORDERS_BY_SHAPE",
+    "title": "Border Shapes",
+    "answerCount": 2,
+    "hintCount": 3,
+    "guessLimit": 5,
+    "placeKind": "COUNTRIES",
+    "extraDifficult": true,
+    "record": "CountryPairRound"
+  }
+]

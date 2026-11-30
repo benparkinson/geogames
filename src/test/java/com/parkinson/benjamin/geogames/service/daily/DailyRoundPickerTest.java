@@ -31,7 +31,7 @@ class DailyRoundPickerTest {
   private static final LocalDate DATE = LocalDate.of(2026, 11, 18);
 
   private static final List<GameType> POOL =
-      Arrays.stream(GameType.values()).filter(type -> !type.extraDifficult()).toList();
+      Arrays.stream(GameType.values()).filter(GameType::inDaily).toList();
 
   private final List<Set<String>> exclusionsSeen = new ArrayList<>();
 
@@ -120,7 +120,7 @@ class DailyRoundPickerTest {
 
       assertThat(rounds).hasSize(DailyRoundPicker.DAILY_ROUNDS);
       assertThat(rounds).extracting(GameData::gameType).doesNotHaveDuplicates();
-      assertThat(rounds).extracting(GameData::gameType).noneMatch(GameType::extraDifficult);
+      assertThat(rounds).extracting(GameData::gameType).allMatch(GameType::inDaily);
       assertThat(rounds).extracting(GameData::subjectId).doesNotHaveDuplicates();
     }
   }

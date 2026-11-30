@@ -1,21 +1,35 @@
 package com.parkinson.benjamin.geogames.model;
 
+import java.util.Collections;
+import java.util.EnumSet;
+import java.util.Set;
+
 /**
  * The kinds of game a round can be. Stored by name in the database and sent to the client as a
  * {@link GameTypeResponse}, so renaming a constant changes both.
  */
 public enum GameType {
-  TRIPOINT(3, 3, 5, PlaceKind.COUNTRIES, false),
-  RIVERS_BY_SHAPE(1, 3, 5, PlaceKind.RIVERS, true, true),
-  RIVERS_BY_COUNTRIES(1, 2, 5, PlaceKind.RIVERS, false),
-  COUNTRIES_BY_NEIGHBOURS(1, 3, 5, PlaceKind.COUNTRIES, false),
-  COUNTRIES_BY_COASTLINE(1, 3, 5, PlaceKind.COUNTRIES, false),
-  COUNTRIES_BY_LAND_BORDERS(1, 3, 5, PlaceKind.COUNTRIES, false),
-  LAKES_BY_SHAPE(1, 3, 5, PlaceKind.LAKES, true, true),
-  BORDERS_BY_SHAPE(2, 3, 5, PlaceKind.COUNTRIES, true),
-  MERGED_COUNTRIES(2, 3, 5, PlaceKind.COUNTRIES, false),
-  COUNTRIES_BY_CITIES(1, 3, 5, PlaceKind.COUNTRIES, false),
-  COUNTRIES_BY_RIVERS(1, 3, 5, PlaceKind.COUNTRIES, false);
+  TRIPOINT(3, 3, 5, PlaceKind.COUNTRIES),
+  RIVERS_BY_SHAPE(1, 3, 5, PlaceKind.RIVERS, Trait.EXTRA_DIFFICULT, Trait.FIRST_HINT_IS_CONTINENT),
+  RIVERS_BY_COUNTRIES(1, 2, 5, PlaceKind.RIVERS),
+  COUNTRIES_BY_NEIGHBOURS(1, 3, 5, PlaceKind.COUNTRIES),
+  COUNTRIES_BY_COASTLINE(1, 3, 5, PlaceKind.COUNTRIES),
+  COUNTRIES_BY_LAND_BORDERS(1, 3, 5, PlaceKind.COUNTRIES),
+  LAKES_BY_SHAPE(1, 3, 5, PlaceKind.LAKES, Trait.EXTRA_DIFFICULT, Trait.FIRST_HINT_IS_CONTINENT),
+  BORDERS_BY_SHAPE(2, 3, 5, PlaceKind.COUNTRIES, Trait.EXTRA_DIFFICULT),
+  MERGED_COUNTRIES(2, 3, 5, PlaceKind.COUNTRIES),
+  COUNTRIES_BY_CITIES(1, 3, 5, PlaceKind.COUNTRIES),
+  COUNTRIES_BY_RIVERS(1, 3, 5, PlaceKind.COUNTRIES);
+
+  /** What sets a type apart from the usual one. */
+  enum Trait {
+    /** In the home page's "Extra difficult" section, and never in the daily challenge. */
+    EXTRA_DIFFICULT,
+    /** The first hint is the continent, which an Easy game shows from the start. */
+    FIRST_HINT_IS_CONTINENT,
+    /** Its frontend may not be live yet, so it is kept out of the daily challenge. */
+    NEW
+  }
 
   /** The extra wrong guesses Easy allows on top of the Normal limit. */
   static final int EASY_EXTRA_GUESSES = 3;
@@ -24,25 +38,9 @@ public enum GameType {
   private final int hintCount;
   private final int guessLimit;
   private final PlaceKind placeKind;
-  private final boolean extraDifficult;
-  private final boolean firstHintIsContinent;
+  private final Set<Trait> traits;
 
-  GameType(
-      int answerCount, int hintCount, int guessLimit, PlaceKind placeKind, boolean extraDifficult) {
-    this(answerCount, hintCount, guessLimit, placeKind, extraDifficult, false);
-  }
-
-  /**
-   * @param firstHintIsContinent whether the first hint is the continent, which an Easy game shows
-   *     from the start, so it has one hint fewer
-   */
-  GameType(
-      int answerCount,
-      int hintCount,
-      int guessLimit,
-      PlaceKind placeKind,
-      boolean extraDifficult,
-      boolean firstHintIsContinent) {
+  GameType(int answerCount, int hintCount, int guessLimit, PlaceKind placeKind, Trait... traits) {
     if (guessLimit < 1) {
       throw new IllegalArgumentException("guessLimit must be at least 1: " + guessLimit);
     }
@@ -50,8 +48,8 @@ public enum GameType {
     this.hintCount = hintCount;
     this.guessLimit = guessLimit;
     this.placeKind = placeKind;
-    this.extraDifficult = extraDifficult;
-    this.firstHintIsContinent = firstHintIsContinent;
+    this.traits = EnumSet.noneOf(Trait.class);
+    Collections.addAll(this.traits, traits);
   }
 
   /** How many things the player has to name to get a round of this type right. */
@@ -80,7 +78,9 @@ public enum GameType {
 
   /** The hints a game of this difficulty offers: Easy drops a continent hint it already shows. */
   public int hintCount(Difficulty difficulty) {
-    return difficulty == Difficulty.EASY && firstHintIsContinent ? hintCount - 1 : hintCount;
+    return difficulty == Difficulty.EASY && traits.contains(Trait.FIRST_HINT_IS_CONTINENT)
+        ? hintCount - 1
+        : hintCount;
   }
 
   /** The wrong guesses a game of this difficulty allows: Easy adds {@link #EASY_EXTRA_GUESSES}. */
@@ -94,11 +94,23 @@ public enum GameType {
   }
 
   /**
-   * The "Extra difficult" types, which the daily challenge never uses. Keep in step with {@code
-   * extraDifficult: true} in the frontend game modules ({@code registry.test.ts} holds the same
-   * list).
+   * The "Extra difficult" types. Keep in step with {@code extraDifficult: true} in the frontend game
+   * modules ({@code client/src/test/game-types.json} is checked against both).
    */
   public boolean extraDifficult() {
-    return extraDifficult;
+    return traits.contains(Trait.EXTRA_DIFFICULT);
+  }
+
+  /** Whether the daily challenge may use this type: not if it is extra difficult or new. */
+  public boolean inDaily() {
+    return inDaily(traits);
+  }
+
+  static boolean inDaily(Set<Trait> traits) {
+    return !traits.contains(Trait.EXTRA_DIFFICULT) && !traits.contains(Trait.NEW);
+  }
+
+  boolean isNew() {
+    return traits.contains(Trait.NEW);
   }
 }

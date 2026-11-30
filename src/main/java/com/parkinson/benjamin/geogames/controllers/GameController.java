@@ -47,6 +47,7 @@ public class GameController {
     return ResponseEntity.ok(
         gameService.createGame(
             request.gameType(),
+            request.gameTypes(),
             request.numberOfRounds(),
             Difficulty.resolve(request.difficulty())));
   }

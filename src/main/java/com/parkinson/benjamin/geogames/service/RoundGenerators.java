@@ -40,12 +40,14 @@ public class RoundGenerators {
     return generators.get(type).generate(count, excludedSubjects, random);
   }
 
-  /** Gives each round a random game type, then shuffles so the types come in a random order. */
-  public List<GameData> generateMixed(int numberOfRounds, Random random) {
-    GameType[] types = GameType.values();
+  /**
+   * Gives each round a random one of {@code types}, then shuffles so the types come in a random
+   * order.
+   */
+  public List<GameData> generateMixed(int numberOfRounds, List<GameType> types, Random random) {
     Map<GameType, Integer> roundsPerType = new EnumMap<>(GameType.class);
     for (int i = 0; i < numberOfRounds; i++) {
-      roundsPerType.merge(types[random.nextInt(types.length)], 1, Integer::sum);
+      roundsPerType.merge(types.get(random.nextInt(types.size())), 1, Integer::sum);
     }
 
     List<GameData> allGameData = new ArrayList<>(numberOfRounds);
