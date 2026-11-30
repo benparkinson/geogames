@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Link from "next/link";
 import { Button, buttonClass, ScoreKey, Spinner } from "../../ui";
 import KofiBadge from "../../components/KofiBadge";
@@ -17,7 +18,7 @@ import { useToday } from "../../daily/useToday";
 import PageShell from "../../components/PageShell";
 import SummaryRow from "./SummaryRow";
 import ChallengeShare from "../../challenge/ChallengeShare";
-import { useChallengeScore } from "../../challenge/challengeStorage";
+import { recordChallengePlayed, useChallengeScore } from "../../challenge/challengeStorage";
 import InitialsForm from "../../challenge/InitialsForm";
 import LeagueTable from "../../challenge/LeagueTable";
 import { useChallengeTable, useCreateChallenge } from "../../api/challenges";
@@ -51,6 +52,11 @@ export default function GameSummary({
   // start in a game that came from one.
   const challenge = useCreateChallenge(gameId, freePlayFinished);
   const { data: table } = useChallengeTable(gameId, freePlayFinished && (!!challenge.data || friend !== null));
+  // Remember the challenge as played, so that opening its link again shows this result instead of Play.
+  useEffect(() => {
+    const own = table && (table.yours ?? table.entries.find((e) => e.you));
+    if (own) recordChallengePlayed({ challengeId: table.challengeId, score: own.score, maxScore: table.maxScore });
+  }, [table]);
 
   if (all.length < totalRoundCount) {
     return <LoadingSpinner fullPage className="page-bg" />;

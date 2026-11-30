@@ -42,7 +42,9 @@ describe("PrivacyPage", () => {
     expect(screen.getByText("gg-daily")).toBeInTheDocument();
     expect(screen.getByText("gg-daily-streak")).toBeInTheDocument();
     expect(screen.getByText("gg-daily-played")).toBeInTheDocument();
-    expect(screen.getByText(/up to six items/)).toBeInTheDocument();
+    expect(screen.getByText("gg-challenges")).toBeInTheDocument();
+    expect(screen.getByText("gg-challenges-played")).toBeInTheDocument();
+    expect(screen.getByText(/up to eight items/)).toBeInTheDocument();
   });
 
   it("says what a challenge to a friend stores and for how long", () => {
