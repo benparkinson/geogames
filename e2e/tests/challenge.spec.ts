@@ -62,8 +62,9 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   await friendPage.getByRole("textbox", { name: "Your initials" }).fill("abc");
   await friendPage.getByRole("button", { name: "Save" }).click();
   await expect(table.getByRole("listitem").nth(1)).toContainText("ABC");
+  await friendPage.getByRole("button", { name: "Share", exact: true }).click();
   await expect(friendPage.getByRole("button", { name: "Pass it on" })).toBeVisible();
-  await friendPage.getByRole("button", { name: "Copy result" }).click();
+  await friendPage.getByRole("button", { name: "Reply with your score" }).click();
   await expect(friendPage.getByRole("button", { name: "Copied" })).toBeVisible();
   const reply = await friendPage.evaluate(() => navigator.clipboard.readText());
   expect(reply).toContain("I matched your score on your Geoggernaut Tripoints challenge!");
