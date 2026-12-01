@@ -1,18 +1,31 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Button } from "../ui";
+import { Button, type ButtonVariant } from "../ui";
 import { ShareIcon } from "../ui/icons";
 
-const COPIED_MS = 4000;
+const COPIED_MS = 2000;
+
+/** A touch device with a share sheet: sharing there beats copying. */
+function prefersShareSheet(): boolean {
+  return (
+    typeof navigator !== "undefined" &&
+    typeof navigator.share === "function" &&
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(pointer: coarse)").matches
+  );
+}
 
 /**
- * Copies the share text; the button briefly says Copied. `navigator.clipboard` needs a secure context and a click, so it is called straight from
+ * One button. On a touch device it opens the share sheet; elsewhere it copies the share text and briefly says Copied. `navigator.clipboard` needs a secure context and a click, so it is called straight from
  * the handler. If it is missing or refuses, the text is shown selected so the player can copy it by hand.
  */
 export default function ShareButton({
   text,
   label = "Copy result",
+  variant = "primary",
 }: {
   text: string;
+  variant?: ButtonVariant;
   /** What the copy button says before it is clicked. */
   label?: string;
 }): React.JSX.Element {
@@ -21,7 +34,6 @@ export default function ShareButton({
   const [manual, setManual] = useState(false);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
@@ -29,6 +41,11 @@ export default function ShareButton({
   }, [manual]);
 
   function copy(): void {
+    if (prefersShareSheet()) {
+      // Cancelling the share sheet rejects, which is not an error worth showing.
+      navigator.share({ text }).catch(() => {});
+      return;
+    }
     if (typeof navigator === "undefined" || !navigator.clipboard) {
       setManual(true);
       return;
@@ -44,31 +61,17 @@ export default function ShareButton({
     );
   }
 
-  function share(): void {
-    // Cancelling the share sheet rejects, which is not an error worth showing.
-    navigator.share({ text }).catch(() => {});
-  }
-
   return (
     <div>
-      <div className="gg-share__row">
-        <Button variant="primary" onClick={copy}>
-          {/* Both labels share one grid cell, so the button keeps the wider width while the other is hidden. */}
-          <span style={{ display: "inline-grid" }}>
-            <span style={{ gridArea: "1 / 1", visibility: copied ? "hidden" : "visible" }}>
-              <span aria-hidden="true">📋</span> {label}
-            </span>
-            <span style={{ gridArea: "1 / 1", visibility: copied ? "visible" : "hidden" }}>
-              <span aria-hidden="true">✅</span> Copied
-            </span>
+      <Button variant={variant} onClick={copy}>
+        {/* Both labels share one grid cell, so the button keeps the wider width while the other is hidden. */}
+        <span style={{ display: "inline-grid" }}>
+          <span style={{ gridArea: "1 / 1", visibility: copied ? "hidden" : "visible" }}>
+            <ShareIcon aria-hidden="true" /> {label}
           </span>
-        </Button>
-        {canShare && (
-          <Button variant="secondary" onClick={share} aria-label="Share" title="Share">
-            <ShareIcon aria-hidden="true" />
-          </Button>
-        )}
-      </div>
+          <span style={{ gridArea: "1 / 1", visibility: copied ? "visible" : "hidden" }}>Copied</span>
+        </span>
+      </Button>
       {manual && (
         <div className="gg-share__manual">
           <label htmlFor={textareaId} className="gg-share__label gg-text-muted">

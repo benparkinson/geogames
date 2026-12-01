@@ -32,8 +32,34 @@ function missedAnswers(round: GameRoundView, answers: AnswerCandidate[]): string
   return answers.map((a) => a.name).filter((name) => !found.has(name));
 }
 
+function plural(count: number, one: string, many: string): string {
+  return `${count} ${count === 1 ? one : many}`;
+}
+
+/** The note under a round's answers: "2 hints · 3 wrong guesses", "Out of lives", "Gave up"; null for a perfect round. */
+function roundNote(
+  hintsUsed: number,
+  outOfGuesses: boolean,
+  result: RoundResultKind,
+  wrongGuesses: number,
+): string | null {
+  const parts = [
+    hintsUsed > 0 ? plural(hintsUsed, "hint", "hints") : null,
+    outOfGuesses
+      ? "Out of lives"
+      : result === "revealed"
+        ? "Gave up"
+        : wrongGuesses > 0
+          ? plural(wrongGuesses, "wrong guess", "wrong guesses")
+          : null,
+  ].filter((part) => part !== null);
+  return parts.length > 0 ? parts.join(" · ") : null;
+}
+
 /** One round of the results page. */
 export interface SummaryRowView {
+  /** The round's game type (the backend name), for its icon. */
+  type: string;
   /** The round's type name, for a mixed game. */
   label: string;
   answers: string[];
@@ -45,8 +71,10 @@ export interface SummaryRowView {
   outOfGuesses: boolean;
   points: number;
   breakdown: PointsBreakdown;
-  /** The round's recorded guesses that were not answers, in the order they were made. */
-  wrongGuessNames: string[];
+  /** How many of the round's recorded guesses were not answers. */
+  wrongGuesses: number;
+  /** The muted line under the answers: hints, then how the round ended or its wrong guesses; null when perfect. */
+  note: string | null;
 }
 
 export interface GameSummaryView {
@@ -78,24 +106,27 @@ export function summariseGame(rounds: GameRoundView[]): GameSummaryView {
     const result = roundResultKind(round.answerState);
     const answers = roundAnswers(round);
     const missed = missedAnswers(round, answers);
-    const wrongGuessNames = round.guesses.filter((g) => !g.correct).map((g) => g.text);
+    const wrongGuesses = round.guesses.filter((g) => !g.correct).length;
+    const outOfGuesses = round.answerState === OUT_OF_GUESSES;
     return {
+      type: round.gameType.name,
       label: roundLabel(round),
       answers: answers.map((a) => a.name),
       missed,
       outcome,
       result,
       hintsUsed: round.hintsUsed,
-      outOfGuesses: round.answerState === OUT_OF_GUESSES,
+      outOfGuesses,
       points: round.points,
       breakdown: pointsBreakdown(
         round.answerState,
         round.hintsUsed,
         answers.length - missed.length,
         answers.length,
-        wrongGuessNames.length,
+        wrongGuesses,
       ),
-      wrongGuessNames,
+      wrongGuesses,
+      note: roundNote(round.hintsUsed, outOfGuesses, result, wrongGuesses),
     };
   });
   return {

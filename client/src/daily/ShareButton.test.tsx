@@ -50,23 +50,41 @@ describe("ShareButton", () => {
     expect(await screen.findByRole("textbox", { name: "Copy this text" })).toHaveValue("the text");
   });
 
-  it("offers the system share sheet as well when there is one", async () => {
+  it("opens the share sheet on a touch device instead of copying", async () => {
     const share = vi.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "share", { value: share, configurable: true });
+    setClipboard(writeText);
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(pointer: coarse)", media: query }));
     render(<ShareButton text="the text" />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Share" }));
+    await userEvent.click(screen.getByRole("button", { name: "Copy result" }));
 
     expect(share).toHaveBeenCalledWith({ text: "the text" });
-    expect(screen.getByRole("button", { name: "Copy result" })).toBeInTheDocument();
+    expect(writeText).not.toHaveBeenCalled();
+  });
+
+  it("copies on a fine pointer even when navigator.share exists", async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "share", { value: share, configurable: true });
+    setClipboard(writeText);
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: false, media: query }));
+    render(<ShareButton text="the text" />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Copy result" }));
+
+    expect(writeText).toHaveBeenCalledWith("the text");
+    expect(share).not.toHaveBeenCalled();
   });
 
   it("ignores a cancelled share sheet", async () => {
     const share = vi.fn().mockRejectedValue(new DOMException("cancelled", "AbortError"));
     Object.defineProperty(navigator, "share", { value: share, configurable: true });
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: true, media: query }));
     render(<ShareButton text="the text" />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Share" }));
+    await userEvent.click(screen.getByRole("button", { name: "Copy result" }));
 
     expect(share).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("textbox")).toBeNull();
@@ -96,18 +114,12 @@ describe("ShareButton", () => {
       });
       expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
       act(() => {
-        vi.advanceTimersByTime(5000);
+        vi.advanceTimersByTime(2000);
       });
 
       expect(screen.queryByRole("button", { name: "Copied" })).toBeNull();
     } finally {
       vi.useRealTimers();
     }
-  });
-
-  it("has no Share button without navigator.share", () => {
-    render(<ShareButton text="the text" />);
-
-    expect(screen.queryByRole("button", { name: "Share" })).toBeNull();
   });
 });

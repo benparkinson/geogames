@@ -9,19 +9,28 @@ export default function Leaderboard({
   entries,
   yours,
   topLabel,
+  entryCount,
 }: {
   entries: ChallengeEntry[];
   yours?: ChallengeEntry | null;
   topLabel?: string;
+  /** The players in the league, which can be more than the rows shown. */
+  entryCount?: number;
 }): React.JSX.Element {
   const headingId = useId();
+  const count = entryCount ?? entries.length + (yours ? 1 : 0);
   const rows = yours ? [...entries, yours] : entries;
   return (
     <section className="gg-leaderboard">
-      <h2 id={headingId} className="gg-leaderboard__heading gg-mono">
-        Leaderboard
-      </h2>
-      <ol className="gg-leaderboard__list gg-mono" aria-labelledby={headingId}>
+      <div className="gg-leaderboard__head">
+        <h2 id={headingId} className="gg-leaderboard__heading">
+          League
+        </h2>
+        <span className="gg-leaderboard__count gg-mono">
+          {count} {count === 1 ? "player" : "players"}
+        </span>
+      </div>
+      <ol className="gg-leaderboard__list" aria-labelledby={headingId}>
         {rows.map((entry, i) => (
           <li
             key={entry.rank}
@@ -29,11 +38,13 @@ export default function Leaderboard({
             data-you={entry.you || undefined}
             data-gap={(!!yours && i === entries.length) || undefined}
           >
-            <span className="gg-leaderboard__rank">{entry.rank}</span>{" "}
-            <span className="gg-leaderboard__initials">{entry.initials ?? "???"}</span>{" "}
-            {entry.you && <span className="gg-leaderboard__note">You</span>}
+            <span className="gg-leaderboard__rank gg-mono">{entry.rank}</span>{" "}
+            <span className="gg-leaderboard__initials" data-anonymous={!entry.initials || undefined}>
+              {entry.initials ?? "Anonymous"}
+              {entry.you && <span className="gg-leaderboard__you"> (you)</span>}
+            </span>{" "}
             {i === 0 && topLabel && <span className="gg-leaderboard__note">{topLabel}</span>}{" "}
-            <span className="gg-leaderboard__score">{entry.score}</span>
+            <span className="gg-leaderboard__score gg-mono">{entry.score}</span>
           </li>
         ))}
       </ol>

@@ -433,48 +433,6 @@
   }
 }
 
-/* ---- Daily challenge: score distribution ---- */
-.gg-daily-chart {
-  display: flex;
-  align-items: stretch;
-  gap: 3px;
-  height: 5.5rem;
-  padding-bottom: 1.1rem;
-}
-.gg-daily-chart__column {
-  position: relative;
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-width: 0;
-}
-.gg-daily-chart__bar {
-  background: var(--gg-color-text);
-  border: 1px solid var(--gg-color-rule);
-  border-radius: 0;
-}
-.gg-daily-chart__bar[data-mine="true"] {
-  background: var(--gg-color-hint);
-  border-color: var(--gg-color-rule);
-}
-.gg-daily-chart__label {
-  position: absolute;
-  bottom: -1.1rem;
-  left: 50%;
-  font-family: var(--gg-font-mono);
-  font-size: 0.75rem;
-  font-weight: var(--gg-font-weight-mono);
-  color: var(--gg-color-text-muted);
-  transform: translateX(-50%);
-}
-/* Every other label is hidden on a narrow screen, where eleven would overlap. */
-@media (max-width: 480px) {
-  .gg-daily-chart__label[data-sparse="true"] {
-    display: none;
-  }
-}
-
 /* A button whose label is replaced by a spinner while it waits, keeping its size and name. */
 .gg-btn__label--hidden {
   visibility: hidden;
@@ -977,15 +935,6 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .gg-share__text {
   width: 100%;
-}
-.gg-daily-comparison {
-  margin-bottom: var(--gg-space-3);
-}
-.gg-daily-comparison__average {
-  margin-bottom: var(--gg-space-1);
-}
-.gg-daily-comparison__top {
-  margin-bottom: var(--gg-space-2);
 }
 
 /* ---- Game screens: top bar, panel, results ---- */
@@ -1495,65 +1444,209 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   padding: var(--gg-space-4);
 }
 
-/* ---- A challenge's leaderboard, and the form for a top score's initials ---- */
+/* ---- A challenge's league, and the form for a top score's initials ---- */
 .gg-leaderboard {
-  margin-bottom: var(--gg-space-3);
+  margin-bottom: var(--gg-space-4);
+}
+.gg-leaderboard__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: var(--gg-space-2);
+  border-bottom: 1.5px solid var(--gg-color-rule);
 }
 .gg-leaderboard__heading {
-  margin-bottom: var(--gg-space-1);
+  margin: 0;
+  font-family: var(--gg-font-display);
+  font-stretch: var(--gg-font-stretch-display);
+  font-size: var(--gg-font-size-h4);
+  font-weight: var(--gg-font-weight-display);
+}
+.gg-leaderboard__count {
   font-size: var(--gg-font-size-sm);
+  color: var(--gg-color-text-muted);
 }
 .gg-leaderboard__list {
   padding-left: 0;
   margin-bottom: 0;
   list-style: none;
-  border-top: 2px solid var(--gg-color-rule);
 }
 .gg-leaderboard__row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto auto;
   align-items: baseline;
   gap: var(--gg-space-2);
-  padding: var(--gg-space-1);
+  padding: 0.7rem 0;
   border-bottom: 1px solid var(--gg-color-rule-light);
 }
 .gg-leaderboard__row[data-you] {
+  padding-inline: var(--gg-space-2);
+  margin-inline: calc(-1 * var(--gg-space-2));
+  font-weight: 600;
   color: var(--gg-color-on-hint);
-  background: var(--gg-color-hint);
+  background: var(--gg-color-accent-subtle);
+  border-bottom-color: transparent;
 }
 /* The player's own row below the top of the table. */
 .gg-leaderboard__row[data-gap] {
   margin-top: var(--gg-space-3);
-  border-top: 1px solid var(--gg-color-rule-light);
 }
 .gg-leaderboard__rank {
-  min-width: 2ch;
-  text-align: right;
+  font-size: var(--gg-font-size-sm);
+  color: var(--gg-color-text-muted);
 }
-.gg-leaderboard__initials {
-  min-width: 3ch;
+.gg-leaderboard__row[data-you] .gg-leaderboard__rank {
+  color: inherit;
+}
+.gg-leaderboard__initials[data-anonymous] {
+  font-style: italic;
+  color: var(--gg-color-text-muted);
+}
+.gg-leaderboard__row[data-you] .gg-leaderboard__initials[data-anonymous] {
+  color: inherit;
+}
+.gg-leaderboard__you {
+  font-weight: 400;
 }
 .gg-leaderboard__note {
   font-size: var(--gg-font-size-sm);
 }
 .gg-leaderboard__score {
-  margin-left: auto;
+  text-align: end;
 }
 .gg-initials {
-  margin-bottom: var(--gg-space-3);
+  margin-bottom: var(--gg-space-4);
 }
 .gg-initials__label {
   display: block;
-  margin-bottom: var(--gg-space-1);
-  font-size: var(--gg-font-size-sm);
+  margin-bottom: var(--gg-space-2);
+  font-weight: 600;
 }
 .gg-initials__row {
   display: flex;
-  gap: var(--gg-space-2);
 }
 .gg-initials__row .gg-input {
-  width: 7em;
+  width: 6em;
+  font-family: var(--gg-font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-color: var(--gg-color-rule);
+  border-right: 0;
+}
+.gg-initials__save {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.gg-initials__caption {
+  margin: var(--gg-space-2) 0 0;
+  font-size: var(--gg-font-size-sm);
 }
 .gg-initials .gg-notice {
+  margin-top: var(--gg-space-2);
+}
+
+/* ---- The score at the top of a results screen ---- */
+.gg-score-head__title {
+  margin-bottom: var(--gg-space-3);
+  font-size: var(--gg-font-size-h3);
+}
+.gg-score-head__body {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+.gg-score-head__score {
+  font-family: var(--gg-font-display);
+  font-size: 7rem;
+  font-stretch: var(--gg-font-stretch-score);
+  font-weight: var(--gg-font-weight-score);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+}
+.gg-score-head__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gg-space-2);
+}
+.gg-score-head__max {
+  font-size: var(--gg-font-size-sm);
+  color: var(--gg-color-text-muted);
+}
+.gg-score-head__tag {
+  font-weight: 600;
+}
+
+/* ---- Free-play results: one column ---- */
+.gg-results {
+  display: flex;
+  flex-direction: column;
+}
+.gg-results__difficulty {
+  margin: var(--gg-space-2) 0 0;
+  font-size: var(--gg-font-size-sm);
+}
+.gg-results__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: var(--gg-space-4) 0 var(--gg-space-3);
+  border-top: 1px solid var(--gg-color-rule-light);
+  border-bottom: 1px solid var(--gg-color-rule-light);
+}
+.gg-results__stats div {
+  padding: 0.6rem 0;
+}
+.gg-results__stats div + div {
+  padding-left: var(--gg-space-3);
+  border-left: 1px solid var(--gg-color-rule-light);
+}
+.gg-results__stats dt {
+  font-size: var(--gg-font-size-sm);
+  font-weight: 400;
+  color: var(--gg-color-text-muted);
+}
+.gg-results__stats dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.125rem;
+}
+.gg-results__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.gg-results__actions > .gg-btn,
+.gg-results__actions > .gg-summary__error {
+  min-height: 3.25rem;
+}
+.gg-results__actions > .gg-summary__error {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+.gg-results__caption {
+  margin: 0.6rem 0 0;
+  font-size: var(--gg-font-size-sm);
+  line-height: 1.4;
+}
+.gg-results__daily {
+  margin: var(--gg-space-2) 0 0;
+}
+.gg-results__daily a,
+.gg-results__nav-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.gg-results__nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--gg-font-size-sm);
+  font-weight: 500;
+}
+.gg-results > .gg-initials,
+.gg-results > .gg-leaderboard {
+  margin-top: var(--gg-space-4);
+}
+.gg-results > .gg-summary__list {
   margin-top: var(--gg-space-2);
 }
 
@@ -1628,7 +1721,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .gg-summary__row {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) 5rem;
+  grid-template-columns: 2rem minmax(0, 1fr) 3rem;
   align-items: baseline;
   gap: var(--gg-space-2);
   width: 100%;
@@ -1654,30 +1747,24 @@ button.gg-summary__row:focus-visible {
   display: flex;
   flex-direction: column;
 }
+.gg-summary__no {
+  font-size: var(--gg-font-size-sm);
+  color: var(--gg-color-text-muted);
+}
+.gg-summary__type,
 .gg-summary__note {
   font-size: var(--gg-font-size-sm);
 }
-.gg-summary__note svg {
-  margin-right: var(--gg-space-1);
-  vertical-align: -0.125em;
-}
-.gg-summary__wrong {
-  display: none;
-  font-size: var(--gg-font-size-sm);
-  text-align: start;
+.gg-summary__row--total {
+  font-weight: 600;
+  border-bottom: 0;
 }
 .gg-summary__points {
   text-align: end;
   white-space: nowrap;
 }
-.gg-summary__points[data-missed] {
-  color: var(--gg-color-missed-text);
-}
-.gg-summary__bar {
-  max-width: 14rem;
-  margin: var(--gg-space-1) 0;
-}
-.gg-summary__row[data-outcome="missed"] .gg-summary__names {
+.gg-summary__row[data-outcome="missed"] .gg-summary__names,
+.gg-summary__row[data-outcome="missed"] .gg-summary__points {
   color: var(--gg-color-missed-text);
 }
 @media (max-width: 899.98px) {
@@ -1716,12 +1803,6 @@ button.gg-summary__row:focus-visible {
     grid-row: 1 / span 2;
     align-self: start;
     margin-bottom: 0;
-  }
-  .gg-summary__row {
-    grid-template-columns: 2rem minmax(0, 1fr) 10rem 5rem;
-  }
-  .gg-summary__wrong {
-    display: block;
   }
 }
 
@@ -1815,42 +1896,50 @@ button.gg-summary__row:focus-visible {
   display: block;
   margin: var(--gg-space-3) 0 0 auto;
 }
-.gg-reveal__bars {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gg-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.gg-dialog--sheet {
+  width: 100%;
+  max-width: none;
+  margin: auto 0 0;
+  border: 0;
+  border-top: 1.5px solid var(--gg-color-rule);
+  border-radius: 0;
 }
-.gg-reveal__bar {
+.gg-dialog--sheet::backdrop {
+  background: var(--gg-color-backdrop);
+}
+.gg-dialog__header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--gg-space-2);
+  margin-bottom: var(--gg-space-3);
 }
-.gg-reveal__bar .gg-score-bar {
-  flex: 1;
+.gg-dialog__header .gg-dialog__title {
+  margin: 0;
+  font-family: var(--gg-font-display);
 }
-/* A fixed width, so the empty label above the bars indents the column headers to match. */
-.gg-reveal__label {
-  flex: none;
-  width: 1ch;
+.gg-dialog__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--gg-color-text);
+  font-size: 1.5rem;
+  cursor: pointer;
 }
-.gg-reveal__header {
+.gg-share__choice {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--gg-space-2);
-  margin-bottom: var(--gg-space-1);
+  margin-bottom: var(--gg-space-3);
 }
-.gg-reveal__header .gg-score-bar__labels {
-  flex: 1;
+.gg-share__choice > p {
   margin: 0;
 }
-.gg-reveal__total {
-  margin: var(--gg-space-3) 0 0;
-  font-size: var(--gg-font-size-lead);
-  text-align: center;
-}
-
 /* ---- Footer: the list of games, closed until asked for, so a footer stuck to the screen stays small ---- */
 .gg-footer {
   display: flex;
@@ -1886,4 +1975,122 @@ button.gg-summary__row:focus-visible {
 }
 .gg-landing__games {
   margin-bottom: var(--gg-space-3);
+}
+
+/* ---- Daily results page and the Daily done sheet ---- */
+.gg-daily-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gg-space-2);
+  margin: 0 0 var(--gg-space-4);
+  padding: var(--gg-space-2) var(--gg-space-3);
+  background: var(--gg-color-accent-subtle);
+  color: var(--gg-color-on-hint);
+  font-size: var(--gg-font-size-sm);
+  font-weight: var(--gg-font-weight-bold);
+}
+.gg-daily-results > .gg-daily-comparison,
+.gg-daily-results > div[aria-live] {
+  margin-top: var(--gg-space-4);
+}
+.gg-daily-results .gg-results__actions {
+  margin-top: var(--gg-space-3);
+}
+.gg-daily-results > .gg-summary__list {
+  margin-top: var(--gg-space-4);
+}
+.gg-daily-comparison {
+  margin: 0;
+}
+.gg-daily-comparison__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gg-space-2);
+  margin-bottom: var(--gg-space-2);
+  font-size: var(--gg-font-size-sm);
+  color: var(--gg-color-text-muted);
+}
+.gg-daily-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 0;
+}
+.gg-daily-chart__column {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+.gg-daily-chart__bar {
+  background: var(--gg-color-neutral);
+  border-radius: 0;
+}
+.gg-daily-chart__bar[data-mine="true"] {
+  background: var(--gg-color-accent-subtle);
+}
+.gg-daily-chart__axis {
+  display: flex;
+  gap: 3px;
+  margin-top: var(--gg-space-1);
+  font-size: 0.75rem;
+  color: var(--gg-color-text-muted);
+}
+.gg-daily-chart__axis > span {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  overflow: visible;
+  white-space: nowrap;
+}
+.gg-next-daily {
+  margin: var(--gg-space-3) 0 0;
+  font-size: var(--gg-font-size-sm);
+  color: var(--gg-color-text-muted);
+  text-align: center;
+}
+.gg-next-daily a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.gg-daily-done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gg-space-3);
+}
+.gg-daily-done .gg-score-head__score {
+  font-size: 6rem;
+}
+.gg-daily-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--gg-color-rule-light);
+  border-bottom: 1px solid var(--gg-color-rule-light);
+}
+.gg-daily-tiles > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gg-space-1);
+  padding: var(--gg-space-2) 0;
+}
+.gg-daily-tiles > li + li {
+  border-left: 1px solid var(--gg-color-rule-light);
+}
+.gg-daily-done__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.gg-daily-done__actions .gg-btn {
+  width: 100%;
+  min-height: 3.25rem;
 }

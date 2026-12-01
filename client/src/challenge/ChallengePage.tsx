@@ -83,7 +83,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
               data.score === data.maxScore ? "full marks, " : ""
             }${data.score} / ${data.maxScore}.`}
           </p>
-          {!!data.entries?.length && <Leaderboard entries={data.entries} topLabel="Top" />}
+          {!!data.entries?.length && <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="Top" />}
         </Ticket>
       </PageShell>
     );
@@ -121,7 +121,9 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
             ? `The top score is full marks, ${data.score} / ${data.maxScore}. Can you match it?`
             : `The score to beat is ${data.score} / ${data.maxScore}. Can you beat it?`}
         </p>
-        {!!data.entries?.length && <Leaderboard entries={data.entries} topLabel="To beat" />}
+        {!!data.entries?.length && (
+          <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="To beat" />
+        )}
         <div aria-live="polite" className="gg-daily__status">
           {!!play.error && !play.isPending && (
             <Notice>{creationErrorMessage(play.error, "Couldn't start. The server may be down. Try again.")}</Notice>

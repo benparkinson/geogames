@@ -75,12 +75,12 @@ describe("summariseGame totals", () => {
     expect([s.perfectRounds, s.hintsUsed]).toEqual([0, 0]);
   });
 
-  it("lists each round's wrong guesses in order, leaving out correct ones", () => {
+  it("counts each round's wrong guesses, leaving out correct ones", () => {
     const rounds = makeGameRounds([
       { answerState: "CORRECT", wrongGuesses: ["France", "Spain"] },
       { answerState: "CORRECT" },
     ]).map((r, i) => toRoundView(i === 0 ? { ...r, guesses: [...r.guesses, { text: "Belgium", correct: true }] } : r));
-    expect(summariseGame(rounds).rows.map((r) => r.wrongGuessNames)).toEqual([["France", "Spain"], []]);
+    expect(summariseGame(rounds).rows.map((r) => r.wrongGuesses)).toEqual([2, 0]);
   });
 
   it("lists the answers a revealed round didn't find, matching a guess by its alias", () => {
@@ -91,5 +91,29 @@ describe("summariseGame totals", () => {
     expect(rows[0].answers).toEqual(["Belgium", "Netherlands", "Germany"]);
     expect(rows[0].missed).toEqual(["Belgium", "Germany"]);
     expect(rows[1].missed).toEqual([]);
+  });
+});
+
+describe("summariseGame notes", () => {
+  const notes = (specs: RoundSpec[]) => summary(specs).rows.map((r) => r.note);
+
+  it("has no note for a perfect round", () => {
+    expect(notes([{ answerState: "CORRECT", firstGuess: true }])).toEqual([null]);
+  });
+
+  it.each([
+    ["hints only", { answerState: "CORRECT", hintsUsed: 1 }, "1 hint"],
+    ["several hints", { answerState: "CORRECT", hintsUsed: 2 }, "2 hints"],
+    ["wrong guesses only", { answerState: "CORRECT", wrongGuesses: ["France"] }, "1 wrong guess"],
+    [
+      "both",
+      { answerState: "CORRECT", hintsUsed: 2, wrongGuesses: ["France", "Spain", "Italy"] },
+      "2 hints · 3 wrong guesses",
+    ],
+    ["out of lives", { answerState: "OUT_OF_GUESSES" }, "Out of lives"],
+    ["gave up", { answerState: "GAVE_UP" }, "Gave up"],
+    ["gave up after hints", { answerState: "GAVE_UP", hintsUsed: 1 }, "1 hint · Gave up"],
+  ] as [string, RoundSpec, string][])("writes the note for %s", (_name, spec, note) => {
+    expect(notes([spec])).toEqual([note]);
   });
 });

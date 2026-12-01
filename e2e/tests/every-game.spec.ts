@@ -26,9 +26,13 @@ for (const { type, title } of GAMES) {
         .click();
     }
 
+    // Full marks, and every round perfect.
+    const max = ROUNDS * 10;
+    await expect(page.getByRole("region", { name: "Your score" })).toContainText(
+      new RegExp(`${max}\\s*out of ${max}`),
+    );
     await expect(
-      page.getByRole("heading", { name: "Perfect game!" }),
+      page.getByRole("definition").filter({ hasText: `${ROUNDS} of ${ROUNDS}` }),
     ).toBeVisible();
-    await expect(page.getByText(`/ ${ROUNDS * 10}`, { exact: true })).toBeVisible();
   });
 }
