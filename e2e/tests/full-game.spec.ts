@@ -91,15 +91,15 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
   await page.getByRole("button", { name: "See results" }).click();
 
   // The summary.
-  await expect(page.getByRole("heading", { name: "Your result" })).toBeVisible();
-  // The whole line: the leaderboard below it shows the score too.
-  await expect(page.getByRole("paragraph").filter({ hasText: "/ 30" })).toHaveText("11 / 30");
-  await expect(page.getByRole("listitem").filter({ hasText: "Perfect rounds" })).toHaveText("Perfect rounds 0 of 3");
-  const rounds = page.getByRole("button").filter({ hasText: /\+\d+/ });
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Your score" })).toHaveText(/11\s*out of 30/);
+  await expect(page.getByText("Perfect rounds")).toBeVisible();
+  await expect(page.getByText("0 of 3")).toBeVisible();
+  const rounds = page.getByRole("button").filter({ hasText: /^\d\d/ });
   await expect(rounds).toHaveCount(3);
-  await expect(rounds.nth(0)).not.toContainText("1 hint");
-  await expect(rounds.nth(0)).toContainText("+9");
-  await expect(rounds.nth(1)).toContainText("+2");
-  await expect(rounds.nth(2)).toContainText("Ran out of lives");
-  await expect(rounds.nth(2)).toContainText("+0");
+  await expect(rounds.nth(0)).toContainText("1 hint");
+  await expect(rounds.nth(0)).toContainText(/9$/);
+  await expect(rounds.nth(1)).toContainText(/2$/);
+  await expect(rounds.nth(2)).toContainText("Out of lives");
+  await expect(rounds.nth(2)).toContainText(/0$/);
 });

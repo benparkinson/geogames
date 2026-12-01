@@ -51,6 +51,16 @@ function renderSummary(onOpenRound = vi.fn(), totalRoundCount = 3) {
   return { ...view, onOpenRound };
 }
 
+/** The big score at the top, not the same number in the total row. */
+async function findScore(text: string) {
+  return within(await screen.findByRole("region", { name: "Your score" })).findByText(text);
+}
+
+/** The "label value" pairs of the stats. */
+function stats(): string[] {
+  return [...screen.getByText("Hints used").closest("dl")!.children].map((d) => d.textContent ?? "");
+}
+
 const isGameCreation = (c: { method: string; url: string }) => c.method === "POST" && c.url.endsWith("/api/games");
 
 /** Makes creating a game hang, so the pending state can be seen. */
@@ -200,7 +210,7 @@ describe("GameSummary for a daily challenge", () => {
     const fetchMock = mockFetch([roundsRoute(mixed), scoresRoute]);
     renderSummary();
 
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
     expect(callsTo(fetchMock).filter((c) => c.url.includes("daily-scores"))).toEqual([]);
   });
 });
@@ -214,7 +224,7 @@ describe("GameSummary", () => {
     renderSummary();
 
     expect(screen.getByRole("status")).toBeTruthy();
-    expect(screen.queryByRole("heading", { name: "Your result" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
   });
 
   const dailyLink = () => screen.queryByRole("link", { name: "Play today's daily" });
@@ -246,7 +256,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
 
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
     expect(dailyLink()).not.toBeInTheDocument();
   });
 
@@ -254,7 +264,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT" }, { answerState: "UNANSWERED" }]))]);
     renderSummary(vi.fn(), 2);
 
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
     expect(dailyLink()).not.toBeInTheDocument();
   });
 
@@ -266,7 +276,7 @@ describe("GameSummary", () => {
 
     mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT" }, { answerState: "UNANSWERED" }]))]);
     renderSummary(vi.fn(), 2);
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
     expect(screen.queryByText("challenge share")).not.toBeInTheDocument();
   });
 
@@ -283,9 +293,9 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    const table = await screen.findByRole("list", { name: "Leaderboard" });
+    const table = await screen.findByRole("list", { name: "League" });
     expect(within(table).getAllByRole("listitem")).toHaveLength(3);
-    expect(screen.queryByRole("textbox", { name: "Your initials" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Your initials for the league" })).not.toBeInTheDocument();
   });
 
   it("shows the table in a game from a challenge, and asks a top score for initials", async () => {
@@ -300,8 +310,8 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    expect(await screen.findByRole("list", { name: "Leaderboard" })).toHaveTextContent("You 320");
-    expect(screen.getByRole("textbox", { name: "Your initials" })).toHaveValue("");
+    expect(await screen.findByRole("list", { name: "League" })).toHaveTextContent("(you) 320");
+    expect(screen.getByRole("textbox", { name: "Your initials for the league" })).toHaveValue("");
   });
 
   it("shows saved initials in the table without the box", async () => {
@@ -316,22 +326,90 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    expect(await screen.findByRole("list", { name: "Leaderboard" })).toHaveTextContent("1 ZZ You 320");
-    expect(screen.queryByRole("textbox", { name: "Your initials" })).not.toBeInTheDocument();
+    expect(await screen.findByRole("list", { name: "League" })).toHaveTextContent("1 ZZ (you) 320");
+    expect(screen.queryByRole("textbox", { name: "Your initials for the league" })).not.toBeInTheDocument();
   });
 
   it("takes the box away when returning to the tab shows the player was pushed out of the top", async () => {
     localStorage.setItem("gg-challenges", JSON.stringify([{ gameId: "g1", score: 320, maxScore: 500 }]));
     mockFetch([roundsRoute(mixed), tableRoute({ canEnterInitials: true })]);
     renderSummary();
-    await screen.findByRole("textbox", { name: "Your initials" });
+    await screen.findByRole("textbox", { name: "Your initials for the league" });
 
     mockFetch([roundsRoute(mixed), tableRoute({ canEnterInitials: false })]);
     focusManager.setFocused(false);
     focusManager.setFocused(true);
 
-    await waitFor(() => expect(screen.queryByRole("textbox", { name: "Your initials" })).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.queryByRole("textbox", { name: "Your initials for the league" })).not.toBeInTheDocument(),
+    );
     focusManager.setFocused(undefined);
+  });
+
+  describe("the tag under the score", () => {
+    const gameChallenge = () =>
+      localStorage.setItem("gg-challenges", JSON.stringify([{ gameId: "g1", score: 320, maxScore: 500 }]));
+
+    it("says first to finish when yours is the only entry", async () => {
+      gameChallenge();
+      mockFetch([
+        roundsRoute(mixed),
+        tableRoute({ entryCount: 1, entries: [{ rank: 1, score: 19, initials: "AB", you: true }], yours: null }),
+      ]);
+      renderSummary();
+
+      expect(await screen.findByText("First to finish")).toBeInTheDocument();
+      expect(screen.getByText(/these rounds/)).toBeInTheDocument();
+    });
+
+    it("says your place among the players", async () => {
+      gameChallenge();
+      mockFetch([
+        roundsRoute(mixed),
+        tableRoute({ entryCount: 6, yours: { rank: 3, score: 19, initials: null, you: true } }),
+      ]);
+      renderSummary();
+
+      expect(await screen.findByText("3rd of 6")).toBeInTheDocument();
+      expect(screen.getByText(/on this game/)).toBeInTheDocument();
+    });
+
+    it("has no tag without a table", async () => {
+      mockFetch([roundsRoute(mixed)]);
+      renderSummary();
+      await findScore("19");
+
+      expect(screen.queryByText(/on this game/)).not.toBeInTheDocument();
+      expect(screen.queryByText("First to finish")).not.toBeInTheDocument();
+    });
+  });
+
+  it("shows the initials form instead of a one-row league to the first player", async () => {
+    localStorage.setItem("gg-challenges", JSON.stringify([{ gameId: "g1", score: 320, maxScore: 500 }]));
+    mockFetch([
+      roundsRoute(mixed),
+      tableRoute({
+        entryCount: 1,
+        entries: [{ rank: 1, score: 19, initials: null, you: true }],
+        yours: null,
+        canEnterInitials: true,
+      }),
+    ]);
+    renderSummary();
+
+    expect(await screen.findByRole("textbox", { name: "Your initials for the league" })).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "League" })).not.toBeInTheDocument();
+  });
+
+  it("has one filled button", async () => {
+    mockFetch([roundsRoute(mixed)]);
+    renderSummary();
+    await findScore("19");
+
+    // The challenge button (mocked here) is the one filled button; the rest are outlined or text links.
+    expect(document.querySelectorAll(".gg-btn--primary")).toHaveLength(0);
+    expect(screen.getByRole("button", { name: "Play another" })).toHaveClass("gg-btn--secondary");
+    expect(screen.getByRole("link", { name: "Play today's daily" })).not.toHaveClass("gg-btn");
   });
 
   const playedEntries = () => JSON.parse(localStorage.getItem("gg-challenges-played") ?? "[]");
@@ -361,7 +439,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed), tableRoute({ yours: null })]);
     renderSummary();
 
-    await screen.findByRole("list", { name: "Leaderboard" });
+    await screen.findByRole("list", { name: "League" });
     expect(localStorage.getItem("gg-challenges-played")).toBeNull();
   });
 
@@ -371,7 +449,7 @@ describe("GameSummary", () => {
       <GameSummary gameId="g1" totalRoundCount={3} onOpenRound={vi.fn()} daily={{ date: "2026-11-18" }} />,
     );
 
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
     expect(callsTo(fetchMock).some((c) => c.url.endsWith("/challenge-table"))).toBe(false);
     expect(localStorage.getItem("gg-challenges-played")).toBeNull();
   });
@@ -388,31 +466,30 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
 
-    expect(await screen.findByText("19")).toBeInTheDocument();
+    expect(await findScore("19")).toBeInTheDocument();
 
-    const rows = screen.getAllByRole("button").filter((b) => /^\d\./.test(b.textContent ?? ""));
+    const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
     expect(rows).toHaveLength(3);
     expect(within(rows[0]).getByText("Tripoints")).toBeInTheDocument();
     expect(rows[0]).toHaveTextContent("Belgium · Netherlands · Germany");
-    expect(rows[0]).toHaveTextContent("+10");
+    expect(rows[0]).toHaveTextContent(/10$/);
     expect(rows[0]).not.toHaveTextContent("hint");
     expect(within(rows[1]).getByText("River Shapes")).toBeInTheDocument();
     expect(rows[1]).toHaveTextContent("Danube");
-    expect(rows[1]).toHaveTextContent("+0");
-    expect(rows[2]).toHaveTextContent("+9");
-    expect(rows[2]).not.toHaveTextContent("1 hint");
-    for (const name of ["Correct answer", "Hints", "Lives"]) expect(screen.getByText(name)).toBeInTheDocument();
+    expect(rows[1]).toHaveTextContent(/0$/);
+    expect(rows[2]).toHaveTextContent(/9$/);
+    expect(rows[2]).toHaveTextContent("1 hint");
   });
 
   it("adds Hard mode to the meta line of a hard game, and does not mention it otherwise", async () => {
     mockFetch([roundsRoute(hard(mixed))]);
     const { unmount } = renderSummary();
-    expect(await screen.findByText("Mixed · Hard mode")).toBeInTheDocument();
+    expect(await screen.findByText("Hard mode")).toBeInTheDocument();
     unmount();
 
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
-    expect(await screen.findByText("Mixed")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Mixed" })).toBeInTheDocument();
     expect(screen.queryByText(/Hard mode/)).not.toBeInTheDocument();
   });
 
@@ -420,26 +497,23 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(easy(mixed))]);
     renderSummary();
 
-    expect(await screen.findByText("Mixed · Easy")).toBeInTheDocument();
+    expect(await screen.findByText("Easy")).toBeInTheDocument();
   });
 
   it("names the game type before the difficulty when every round is one type", async () => {
     mockFetch([roundsRoute(hard(makeGameRounds([{ answerState: "CORRECT" }, { answerState: "CORRECT" }])))]);
     renderSummary(vi.fn(), 2);
 
-    expect(await screen.findByText(/^.+ · Hard mode$/)).toHaveClass("gg-summary__meta");
+    expect(await screen.findByText("Hard mode")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent("Mixed");
   });
 
   it("shows only Perfect rounds and Hints used in the stats", async () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
 
-    expect(
-      within(screen.getByText("Hints used").closest("ul")!)
-        .getAllByRole("listitem")
-        .map((li) => li.textContent),
-    ).toEqual(["Perfect rounds 1 of 3", "Hints used 1"]);
+    expect(stats()).toEqual(["Perfect rounds1 of 3", "Hints used1"]);
     expect(screen.queryByText(/first guess/)).not.toBeInTheDocument();
   });
 
@@ -449,7 +523,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary();
-    await screen.findByText("19");
+    await findScore("19");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -461,7 +535,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(hard(makeGameRounds([{ answerState: "UNANSWERED" }])))]);
     renderSummary(vi.fn(), 1);
 
-    expect(await screen.findByText(/· Hard mode$/)).toBeInTheDocument();
+    expect(await screen.findByText("Hard mode")).toBeInTheDocument();
     expect(screen.getByText("0 of 1")).toBeInTheDocument();
   });
 
@@ -471,7 +545,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary();
-    await screen.findByText("19");
+    await findScore("19");
     holdGameCreation();
     const button = screen.getByRole("button", { name: "Play another" });
     await userEvent.setup().click(button);
@@ -487,7 +561,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary();
-    await screen.findByText("19");
+    await findScore("19");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -504,7 +578,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
 
-    await screen.findByText("19");
+    await findScore("19");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
@@ -516,7 +590,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(unknown)]);
     renderSummary(vi.fn(), 1);
 
-    const row = (await screen.findAllByRole("button")).find((b) => /^1\./.test(b.textContent ?? ""))!;
+    const row = (await screen.findAllByRole("button")).find((b) => /^01/.test(b.textContent ?? ""))!;
 
     expect(screen.getByText("MYSTERY_GAME")).toBeInTheDocument();
     expect(row).not.toHaveTextContent("Belgium");
@@ -533,7 +607,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(same)]);
     renderSummary(vi.fn(), 2);
 
-    const rows = (await screen.findAllByRole("button")).filter((b) => /^\d\./.test(b.textContent ?? ""));
+    const rows = (await screen.findAllByRole("button")).filter((b) => /^\d\d/.test(b.textContent ?? ""));
 
     expect(screen.getAllByText("MYSTERY_GAME")).toHaveLength(1);
     expect(rows).toHaveLength(2);
@@ -551,8 +625,8 @@ describe("GameSummary", () => {
     ]);
     renderSummary(vi.fn(), 2);
 
-    expect(await screen.findByText("10")).toBeInTheDocument();
-    expect(screen.getByText("Ran out of lives")).toBeInTheDocument();
+    expect(await findScore("10")).toBeInTheDocument();
+    expect(screen.getByText("Out of lives")).toBeInTheDocument();
   });
 
   it("celebrates a perfect game", async () => {
@@ -566,7 +640,7 @@ describe("GameSummary", () => {
     ]);
     renderSummary(vi.fn(), 2);
 
-    expect(await screen.findByRole("heading", { name: "Perfect game!" })).toBeInTheDocument();
+    expect(await screen.findByText("Perfect game")).toBeInTheDocument();
     expect(screen.getByText("Perfect rounds")).toBeInTheDocument();
     expect(screen.getByText("2 of 2")).toBeInTheDocument();
   });
@@ -577,7 +651,7 @@ describe("GameSummary", () => {
     ]);
     renderSummary(vi.fn(), 2);
 
-    expect(await screen.findByRole("heading", { name: "Your result" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1 })).toBeInTheDocument();
     expect(screen.queryByText(/Perfect game/)).not.toBeInTheDocument();
     expect(screen.getByText("1 of 2")).toBeInTheDocument();
   });
@@ -598,47 +672,35 @@ describe("GameSummary", () => {
 
     expect(await screen.findByText("Perfect rounds")).toBeInTheDocument();
     expect(screen.getByText("2 of 5")).toBeInTheDocument();
-    expect(screen.getByText("34")).toBeInTheDocument();
+    expect(await findScore("34")).toBeInTheDocument();
   });
 
   it("counts the perfect rounds and the hints of a mixed result", async () => {
     mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT", hintsUsed: 3 }, { answerState: "GAVE_UP" }]))]);
     renderSummary(vi.fn(), 2);
 
-    expect(await screen.findByText("7")).toBeInTheDocument();
+    expect(await findScore("7")).toBeInTheDocument();
     expect(screen.getByText("0 of 2")).toBeInTheDocument();
-    expect(screen.getByText("Hints used").parentElement).toHaveTextContent("Hints used 3");
-    expect(screen.queryByText(/3 hints/)).not.toBeInTheDocument();
-  });
-
-  it("draws a score bar for each round, with its parts as text", async () => {
-    mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT", hintsUsed: 1 }, { answerState: "GAVE_UP" }]))]);
-    renderSummary(vi.fn(), 2);
-
-    expect(
-      await screen.findByRole("img", { name: "9 of 10: answer 4 of 4, hints 2 of 3, lives 3 of 3" }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "0 of 10: answer 0 of 4, hints 0 of 3, lives 0 of 3" })).toBeInTheDocument();
+    expect(screen.getByText("Hints used").parentElement).toHaveTextContent("Hints used3");
+    expect(screen.getByText("3 hints")).toBeInTheDocument();
   });
 
   it("opens the round that was clicked", async () => {
     mockFetch([roundsRoute(mixed)]);
     const { onOpenRound } = renderSummary();
-    await screen.findByText("19");
+    await findScore("19");
 
     await userEvent.setup().click(screen.getByRole("button", { name: /River Shapes/ }));
 
     expect(onOpenRound).toHaveBeenCalledWith(1);
   });
 
-  it("links home from the header and from the button", async () => {
+  it("links to every game from the header", async () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
-    await screen.findByText("19");
+    await findScore("19");
 
-    const links = screen.getAllByRole("link", { name: "Home" });
-    expect(links).toHaveLength(2);
-    links.forEach((link) => expect(link).toHaveAttribute("href", "/"));
+    expect(screen.getByRole("link", { name: "All games" })).toHaveAttribute("href", "/");
   });
 
   it("plays again with a random mix when the game had different types", async () => {
@@ -647,7 +709,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary();
-    await screen.findByText("19");
+    await findScore("19");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -671,7 +733,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary(vi.fn(), 2);
-    await screen.findByRole("heading", { name: "Perfect game!" });
+    await screen.findByText("Perfect game");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -686,7 +748,7 @@ describe("GameSummary", () => {
   it("tells the player when a new game could not be started", async () => {
     mockFetch([roundsRoute(mixed), { method: "POST", url: /\/api\/games$/, status: 500, body: {} }]);
     renderSummary();
-    await screen.findByText("19");
+    await findScore("19");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -696,7 +758,7 @@ describe("GameSummary", () => {
   it("says when too many games were started from the network", async () => {
     mockFetch([roundsRoute(mixed), { method: "POST", url: /\/api\/games$/, status: 429, body: {} }]);
     renderSummary();
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -715,15 +777,16 @@ describe("GameSummary with partly correct rounds", () => {
     mockFetch([roundsRoute(partly)]);
     renderSummary();
 
-    expect(await screen.findByText("15")).toBeInTheDocument();
+    expect(await findScore("15")).toBeInTheDocument();
   });
 
   it("shows the partly correct round as a yellow gain, not as missed", async () => {
     mockFetch([roundsRoute(partly)]);
     renderSummary();
 
-    const row = await screen.findByText("+5");
-    expect(row.closest("[data-outcome]")).toHaveAttribute("data-outcome", "partial");
+    await findScore("15");
+    const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
+    expect(rows[1]).toHaveAttribute("data-outcome", "partial");
   });
 });
 
@@ -739,16 +802,14 @@ describe("GameSummary stats and table", () => {
       ),
     ]);
     renderSummary();
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
 
-    const stats = within(screen.getByText("Hints used").closest("ul")!)
-      .getAllByRole("listitem")
-      .map((li) => li.textContent);
-    expect(stats).toEqual(["Perfect rounds 1 of 3", "Hints used 1"]);
-    const rows = screen.getAllByRole("button").filter((b) => /^\d\./.test(b.textContent ?? ""));
-    expect(rows[1]).toHaveTextContent("Rhine, Elbe");
+    expect(stats()).toEqual(["Perfect rounds1 of 3", "Hints used1"]);
+    const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
     expect(rows[1]).toHaveTextContent("Gave up");
-    expect(rows[0]).toHaveTextContent("–");
+    expect(rows[1]).not.toHaveTextContent("Rhine");
+    expect(rows[2]).toHaveTextContent("1 hint");
+    expect(rows[0]).not.toHaveTextContent("hint");
   });
 
   it("marks each answer a revealed round didn't find", async () => {
@@ -756,9 +817,9 @@ describe("GameSummary stats and table", () => {
     rounds[0] = { ...rounds[0], guesses: [{ text: "Holland", correct: true }] };
     mockFetch([roundsRoute(rounds)]);
     renderSummary(vi.fn(), 2);
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1 });
 
-    const row = screen.getAllByRole("button").find((b) => /^1\./.test(b.textContent ?? ""))!;
+    const row = screen.getAllByRole("button").find((b) => /^01/.test(b.textContent ?? ""))!;
     const missed = row.querySelectorAll('[data-outcome="missed"]');
     expect([...missed].map((el) => el.textContent)).toEqual(["Belgium (not found)", "Germany (not found)"]);
   });

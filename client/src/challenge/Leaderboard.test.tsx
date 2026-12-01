@@ -7,15 +7,15 @@ const entries = [
   { rank: 2, score: 300, initials: null, you: false },
 ];
 
-const rows = () => within(screen.getByRole("list", { name: "Leaderboard" })).getAllByRole("listitem");
+const rows = () => within(screen.getByRole("list", { name: "League" })).getAllByRole("listitem");
 
 describe("Leaderboard", () => {
-  it("lists rank, initials or ???, and score in order", () => {
+  it("lists rank, initials or Anonymous, and score in order", () => {
     render(<Leaderboard entries={entries} />);
 
     expect(rows()).toHaveLength(2);
     expect(rows()[0]).toHaveTextContent("1 ABC 320");
-    expect(rows()[1]).toHaveTextContent("2 ??? 300");
+    expect(rows()[1]).toHaveTextContent("2 Anonymous 300");
     expect(rows().some((r) => r.hasAttribute("data-you"))).toBe(false);
   });
 
@@ -23,7 +23,7 @@ describe("Leaderboard", () => {
     render(<Leaderboard entries={entries} yours={{ rank: 6, score: 120, initials: null, you: true }} />);
 
     const last = rows()[2];
-    expect(last).toHaveTextContent("6 ??? You 120");
+    expect(last).toHaveTextContent("6 Anonymous (you) 120");
     expect(last).toHaveAttribute("data-you");
     expect(last).toHaveAttribute("data-gap");
     expect(rows()[1]).not.toHaveAttribute("data-gap");
@@ -34,6 +34,18 @@ describe("Leaderboard", () => {
 
     expect(rows()[1]).toHaveAttribute("data-you");
     expect(rows()[1]).not.toHaveAttribute("data-gap");
+  });
+
+  it("counts the players, from the entry count when it is given", () => {
+    const { rerender } = render(<Leaderboard entries={entries} />);
+    expect(screen.getByText("2 players")).toBeInTheDocument();
+    rerender(<Leaderboard entries={entries} entryCount={7} />);
+    expect(screen.getByText("7 players")).toBeInTheDocument();
+  });
+
+  it("shows a missing initials as Anonymous, in its own style", () => {
+    render(<Leaderboard entries={entries} />);
+    expect(screen.getByText("Anonymous")).toHaveAttribute("data-anonymous");
   });
 
   it("labels the first row", () => {

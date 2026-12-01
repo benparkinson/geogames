@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import Link from "next/link";
-import { Button, buttonClass, ScoreKey, Spinner } from "../../ui";
+import { Button, buttonClass, Spinner } from "../../ui";
 import KofiBadge from "../../components/KofiBadge";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { useQueries } from "@tanstack/react-query";
@@ -17,12 +17,58 @@ import { useDailyShareText } from "../../daily/useDailyShareText";
 import { useToday } from "../../daily/useToday";
 import PageShell from "../../components/PageShell";
 import SummaryRow from "./SummaryRow";
+import ScoreHead from "./ScoreHead";
+import type { GameSummaryView } from "./summaryView";
+import { ordinal } from "../../challenge/shareText";
+import type { ChallengeTableResponse } from "../../api/types";
 import ChallengeShare from "../../challenge/ChallengeShare";
 import { recordChallengePlayed, useChallengeScore } from "../../challenge/challengeStorage";
 import InitialsForm from "../../challenge/InitialsForm";
 import Leaderboard from "../../challenge/Leaderboard";
 import { useChallengeTable, useCreateChallenge } from "../../api/challenges";
 import { FINISHED } from "./Model";
+
+/** The tag under the big score: where the player stands in the game's league. */
+function leagueTag(
+  table: ChallengeTableResponse | undefined,
+  perfect: boolean,
+): { highlight: string; rest?: string } | null {
+  const own = table && (table.entries.find((e) => e.you) ?? table.yours);
+  if (table && own) {
+    return table.entryCount <= 1
+      ? { highlight: "First to finish", rest: "these rounds" }
+      : { highlight: `${ordinal(own.rank)} of ${table.entryCount}`, rest: "on this game" };
+  }
+  return perfect ? { highlight: "Perfect game" } : null;
+}
+
+/** The round table: a header row, a button per round and the total. */
+function RoundTable({
+  summary,
+  onOpenRound,
+}: {
+  summary: GameSummaryView;
+  onOpenRound: (round: number) => void;
+}): React.JSX.Element {
+  return (
+    <div className="gg-summary__list">
+      <h2 className="gg-summary__table-heading">Round by round</h2>
+      <div className="gg-summary__row gg-summary__row--head gg-mono" aria-hidden="true">
+        <span>No.</span>
+        <span>Answers</span>
+        <span className="gg-summary__points">Pts</span>
+      </div>
+      {summary.rows.map((row, i) => (
+        <SummaryRow key={i} row={row} index={i} mixed={summary.mixed} onOpen={() => onOpenRound(i)} />
+      ))}
+      <div className="gg-summary__row gg-summary__row--total">
+        <span />
+        <span>Total</span>
+        <span className="gg-summary__points gg-mono">{summary.score}</span>
+      </div>
+    </div>
+  );
+}
 
 export default function GameSummary({
   gameId,
@@ -63,14 +109,79 @@ export default function GameSummary({
   }
 
   const summary = summariseGame(all);
-  const { score, maxScore, heading, gameTitle, mixed } = summary;
+  const { score, maxScore, heading, gameTitle } = summary;
   const gameType = summary.playAgainType;
-  const meta = [
-    daily ? `Daily ${daily.date}` : (gameTitle ?? GAME_NAMES.RANDOM),
-    ...DIFFICULTY_LABEL[summary.difficulty],
-  ].join(" · ");
+  const difficultyNote = DIFFICULTY_LABEL[summary.difficulty];
   // A daily that was started but not finished still counts as not done.
   const offerDaily = freePlayFinished && today !== null && !todaysDaily?.result;
+  const createErrorNotice = !!createError && (
+    <div className="gg-summary__error gg-text-danger" role="alert">
+      {creationErrorMessage(createError, "Couldn't start a new game. Try again.")}
+    </div>
+  );
+
+  if (!daily) {
+    // The only player so far: the initials come before there is a league worth showing.
+    const initialsOnly = !!table?.canEnterInitials && table.entryCount <= 1;
+    return (
+      <PageShell topBarEnd={<ResultsNav />}>
+        <div className="gg-results">
+          <ScoreHead
+            title={gameTitle ?? GAME_NAMES.RANDOM}
+            score={score}
+            maxScore={maxScore}
+            tag={leagueTag(table, heading === "perfect")}
+          />
+          {difficultyNote.length > 0 && (
+            <p className="gg-results__difficulty gg-text-muted">{difficultyNote.join(" · ")}</p>
+          )}
+          <dl className="gg-results__stats">
+            <div>
+              <dt>Perfect rounds</dt>
+              <dd className="gg-mono">
+                {summary.perfectRounds} of {summary.rows.length}
+              </dd>
+            </div>
+            <div>
+              <dt>Hints used</dt>
+              <dd className="gg-mono">{summary.hintsUsed}</dd>
+            </div>
+          </dl>
+
+          <div className="gg-results__actions">
+            {createErrorNotice}
+            {freePlayFinished && <ChallengeShare gameId={gameId} round={all[0]} gameTitle={gameTitle} />}
+            <Button
+              variant="secondary"
+              onClick={() => createGame(gameType, totalRoundCount, all[0].difficulty)}
+              disabled={creating}
+            >
+              {creating ? <Spinner size="sm" /> : "Play another"}
+            </Button>
+          </div>
+          {freePlayFinished && (
+            <p className="gg-results__caption gg-text-muted">
+              Sends your score with a link so friends can play these same rounds and join the league.
+            </p>
+          )}
+          {offerDaily && (
+            <p className="gg-results__daily">
+              <Link href="/daily">Play today&apos;s daily</Link>
+            </p>
+          )}
+
+          {table?.canEnterInitials && <InitialsForm gameId={gameId} />}
+          {table && !initialsOnly && (
+            <Leaderboard entries={table.entries} yours={table.yours} entryCount={table.entryCount} />
+          )}
+
+          <RoundTable summary={summary} onOpenRound={onOpenRound} />
+        </div>
+      </PageShell>
+    );
+  }
+
+  const meta = [`Daily ${daily.date}`, ...difficultyNote].join(" · ");
   return (
     <PageShell wide topBarEnd={<KofiBadge />}>
       <div className="gg-summary">
@@ -93,66 +204,26 @@ export default function GameSummary({
               <span>Hints used</span> <span>{summary.hintsUsed}</span>
             </li>
           </ul>
-          {table && <Leaderboard entries={table.entries} yours={table.yours} />}
-          {table?.canEnterInitials && <InitialsForm gameId={gameId} />}
-          {daily && <DailyComparison date={daily.date} difficulty={all[0].difficulty} score={score} />}
+          <DailyComparison date={daily.date} difficulty={all[0].difficulty} score={score} />
         </div>
 
-        <div className="gg-summary__list">
-          <h2 className="gg-summary__table-heading">Round by round</h2>
-          <ScoreKey />
-          <div className="gg-summary__row gg-summary__row--head gg-mono" aria-hidden="true">
-            <span>No.</span>
-            <span>Answers</span>
-            <span className="gg-summary__wrong">Wrong guesses</span>
-            <span className="gg-summary__points">Points</span>
-          </div>
-          {summary.rows.map((row, i) => (
-            <SummaryRow key={i} row={row} index={i} mixed={mixed} onOpen={() => onOpenRound(i)} />
-          ))}
-        </div>
+        <RoundTable summary={summary} onOpenRound={onOpenRound} />
 
         <div className="gg-summary__actions">
-          {!!createError && (
-            <div className="gg-summary__error gg-text-danger" role="alert">
-              {creationErrorMessage(createError, "Couldn't start a new game. Try again.")}
-            </div>
-          )}
+          {createErrorNotice}
           {share !== null && (
             <div className="gg-summary__share">
               <ShareButton text={share} />
             </div>
           )}
-          {freePlayFinished && (
-            <div className="gg-summary__share">
-              <ChallengeShare gameId={gameId} round={all[0]} gameTitle={gameTitle} />
-            </div>
-          )}
-          {offerDaily && (
-            <div className="gg-summary__share">
-              <Link href="/daily" className={buttonClass({ variant: "primary", block: true })}>
-                Play today&apos;s daily
-              </Link>
-            </div>
-          )}
           <div className="gg-summary__buttons">
-            {daily ? (
-              <Button
-                variant="secondary"
-                onClick={() => createGame(RANDOM_OPTION.type, 5, all[0].difficulty)}
-                disabled={creating}
-              >
-                {creating ? <Spinner size="sm" /> : "Play a Mixed game"}
-              </Button>
-            ) : (
-              <Button
-                variant="quiet"
-                onClick={() => createGame(gameType, totalRoundCount, all[0].difficulty)}
-                disabled={creating}
-              >
-                {creating ? <Spinner size="sm" /> : "Play another"}
-              </Button>
-            )}
+            <Button
+              variant="secondary"
+              onClick={() => createGame(RANDOM_OPTION.type, 5, all[0].difficulty)}
+              disabled={creating}
+            >
+              {creating ? <Spinner size="sm" /> : "Play a Mixed game"}
+            </Button>
             <Link href="/" className={buttonClass({ variant: "quiet" })}>
               Home
             </Link>
@@ -160,5 +231,17 @@ export default function GameSummary({
         </div>
       </div>
     </PageShell>
+  );
+}
+
+/** The results header: Ko-fi, then a link to every game. */
+function ResultsNav(): React.JSX.Element {
+  return (
+    <>
+      <KofiBadge />
+      <Link href="/" className="gg-results__nav-link">
+        All games
+      </Link>
+    </>
   );
 }

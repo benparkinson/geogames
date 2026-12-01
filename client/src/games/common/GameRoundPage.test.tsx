@@ -320,7 +320,7 @@ describe("GameRoundPage playing", () => {
     fakeServer(["TRIPOINT", "RIVERS_BY_SHAPE"], ["CORRECT", "GAVE_UP"]);
     renderPage();
 
-    expect(await screen.findByRole("heading", { name: "Your result" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Mixed" })).toBeInTheDocument();
     expect(screen.queryByText(TRIPOINT_PROMPT)).not.toBeInTheDocument();
   });
 
@@ -341,19 +341,19 @@ describe("GameRoundPage results", () => {
     fakeServer(["TRIPOINT", "RIVERS_BY_SHAPE"], ["CORRECT", "GAVE_UP"]);
     const user = userEvent.setup();
     renderPage();
-    expect(await screen.findByRole("heading", { name: "Your result" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Mixed" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Belgium/ }));
 
     expect(await screen.findByText(TRIPOINT_PROMPT)).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Your result" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1, name: "Mixed" })).not.toBeInTheDocument();
   });
 
   it("returns to the results from a round with See results", async () => {
     fakeServer(["TRIPOINT", "RIVERS_BY_SHAPE"], ["CORRECT", "GAVE_UP"]);
     const user = userEvent.setup();
     renderPage();
-    await screen.findByRole("heading", { name: "Your result" });
+    await screen.findByRole("heading", { level: 1, name: "Mixed" });
 
     await user.click(screen.getByRole("button", { name: /Belgium/ }));
     await screen.findByText(TRIPOINT_PROMPT);
@@ -361,6 +361,6 @@ describe("GameRoundPage results", () => {
     await screen.findByText(RIVER_PROMPT);
     await user.click(screen.getByRole("button", { name: "See results" }));
 
-    expect(await screen.findByRole("heading", { name: "Your result" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Mixed" })).toBeInTheDocument();
   });
 });

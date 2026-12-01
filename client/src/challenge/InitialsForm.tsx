@@ -27,8 +27,8 @@ export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.
 
   return (
     <form className="gg-initials" onSubmit={handleSubmit}>
-      <label className="gg-initials__label gg-mono" htmlFor={inputId}>
-        Your initials
+      <label className="gg-initials__label" htmlFor={inputId}>
+        Your initials for the league
       </label>
       <div className="gg-initials__row">
         <input
@@ -43,10 +43,11 @@ export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.
           value={value}
           onChange={handleChange}
         />
-        <Button type="submit" variant="secondary" disabled={!value || save.isPending}>
+        <Button type="submit" variant="secondary" className="gg-initials__save" disabled={!value || save.isPending}>
           {save.isPending ? <Spinner size="sm" /> : "Save"}
         </Button>
       </div>
+      <p className="gg-initials__caption gg-text-muted">So friends you challenge know who to beat.</p>
       {save.isError && (
         <Notice>
           {hasStatus(save.error, 400)
