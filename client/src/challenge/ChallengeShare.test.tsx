@@ -86,6 +86,22 @@ describe("ChallengeShare", () => {
     expect(writeText.mock.calls[0][0]).toContain("I beat you! I took your Geoggernaut City Map challenge.");
   });
 
+  it("closes the sheet with its close button", async () => {
+    const user = userEvent.setup();
+    mockFetch([
+      { method: "POST", url: CREATE, body: makeChallengeCreationResponse({ id: "abc" }) },
+      { url: TABLE, body: makeChallengeTableResponse() },
+    ]);
+
+    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} gameTitle="City Map" />);
+    await user.click(await screen.findByRole("button", { name: "Share" }));
+    const sheet = screen.getByRole("dialog", { name: "Share your result" });
+    await user.click(within(sheet).getByRole("button", { name: "Close" }));
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "Share" })).toBeInTheDocument();
+  });
+
   it("keeps the single button when the table can't be loaded", async () => {
     mockFetch([
       { method: "POST", url: CREATE, body: makeChallengeCreationResponse() },
