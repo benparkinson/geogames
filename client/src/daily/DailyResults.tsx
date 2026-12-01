@@ -1,0 +1,69 @@
+import Link from "next/link";
+import type { Difficulty } from "../api/types";
+import KofiBadge from "../components/KofiBadge";
+import PageShell from "../components/PageShell";
+import { ticketDate } from "../components/Ticket";
+import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
+import RoundTable from "../games/common/RoundTable";
+import ScoreHead from "../games/common/ScoreHead";
+import type { GameSummaryView } from "../games/common/summaryView";
+import { buttonClass } from "../ui";
+import DailyComparison, { useDailyStanding } from "./DailyComparison";
+import NextDaily from "./NextDaily";
+import ShareButton from "./ShareButton";
+
+/**
+ * The daily page of a finished daily: the date strip, the score with its standing, the histogram, share and free
+ * play, the countdown and the round table. `summary` is missing when the game is gone from the server: the page then
+ * has no round table.
+ */
+export default function DailyResults({
+  date,
+  difficulty,
+  score,
+  maxScore,
+  share,
+  summary,
+  onOpenRound,
+}: {
+  date: string;
+  difficulty: Difficulty;
+  score: number;
+  maxScore: number;
+  share: string | null;
+  summary?: GameSummaryView;
+  onOpenRound?: (round: number) => void;
+}): React.JSX.Element {
+  const standing = useDailyStanding(date, difficulty, score);
+  // The date of the finished game, from its stored `YYYY-MM-DD`.
+  const [year, month, day] = date.split("-").map(Number);
+  const difficultyNote = DIFFICULTY_LABEL[difficulty];
+  return (
+    <PageShell topBarEnd={<KofiBadge />}>
+      <div className="gg-results gg-daily-results">
+        <p className="gg-daily-strip">
+          <span>Daily challenge</span>
+          <span className="gg-mono">{ticketDate(new Date(year, month - 1, day))}</span>
+        </p>
+        <ScoreHead
+          title="Today's five"
+          score={score}
+          maxScore={maxScore}
+          tag={standing && { highlight: `Top ${standing.topPercent}%`, rest: "today" }}
+        />
+        {difficultyNote.length > 0 && (
+          <p className="gg-results__difficulty gg-text-muted">{difficultyNote.join(" · ")}</p>
+        )}
+        <DailyComparison date={date} difficulty={difficulty} score={score} height={90} />
+        <div className="gg-results__actions">
+          {share !== null && <ShareButton text={share} label="Share result" />}
+          <Link href="/" className={buttonClass({ variant: "secondary" })}>
+            Free play
+          </Link>
+        </div>
+        <NextDaily date={date} />
+        {summary && <RoundTable summary={{ ...summary, mixed: true }} onOpenRound={onOpenRound ?? (() => {})} />}
+      </div>
+    </PageShell>
+  );
+}

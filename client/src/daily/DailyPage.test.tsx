@@ -55,44 +55,6 @@ describe("DailyPage intro", () => {
   });
 });
 
-describe("DailyPage score popup", () => {
-  const withParts = {
-    score: 10,
-    maxScore: 20,
-    rounds: ["full", "missed"] as ("full" | "missed")[],
-    parts: [
-      { answer: 4, noHints: 3, noMisses: 3 },
-      { answer: 0, noHints: 0, noMisses: 0 },
-    ],
-  };
-
-  it("shows once for a finished daily and not again on reload", async () => {
-    vi.stubGlobal("matchMedia", (query: string) => ({ matches: true, media: query }));
-    writeDaily({ ...entry, result: withParts });
-    mockFetch([SCORE]);
-    const first = renderWithClient(<DailyPage />);
-
-    expect(await screen.findByRole("heading", { name: "Your daily score" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "See results" }));
-    expect(readDaily()?.revealSeen).toBe(true);
-    first.unmount();
-
-    renderWithClient(<DailyPage />);
-    expect(await screen.findByLabelText("Your result")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Your daily score" })).not.toBeInTheDocument();
-    vi.unstubAllGlobals();
-  });
-
-  it("is skipped for a result stored before it existed", async () => {
-    writeDaily({ ...entry, result: { score: 10, maxScore: 20, rounds: ["full", "missed"] } });
-    mockFetch([SCORE]);
-    renderWithClient(<DailyPage />);
-
-    expect(await screen.findByLabelText("Your result")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Your daily score" })).not.toBeInTheDocument();
-  });
-});
-
 describe("DailyPage with no game for today", () => {
   it("offers to play and creates nothing until it is clicked", async () => {
     const fetchMock = mockFetch([
@@ -260,9 +222,6 @@ describe("DailyPage with a game for today", () => {
     await waitFor(() => expect(readDaily()?.difficulty).toBe("HARD"));
     expect(readDaily()?.result).toBeDefined();
     unmount();
-
-    renderWithClient(<DailyPage />);
-    expect(await screen.findByLabelText("Your result")).toHaveTextContent(`Geoggernaut Daily ${today} · Hard mode`);
   });
 
   it("does not take the difficulty from the preference alone", async () => {
@@ -275,43 +234,32 @@ describe("DailyPage with a game for today", () => {
     expect(readDaily()?.difficulty).toBe("NORMAL");
   });
 
-  it("shows a finished entry's result without fetching the game", async () => {
-    const result = {
-      score: 33,
-      maxScore: 50,
-      rounds: ["full", "partial", "good", "missed", "full"] as const,
-    };
-    writeDaily({ ...entry, number: 42, difficulty: "HARD", result: { ...result, rounds: [...result.rounds] } });
-    const hardScore = { ...SCORE, url: SCORE.url.replace("NORMAL", "HARD") };
-    const fetchMock = mockFetch([hardScore]);
-    renderWithClient(<DailyPage />);
-
-    expect(await screen.findByText("You scored 33 / 50")).toBeInTheDocument();
-    expect(screen.getByLabelText("Your result")).toHaveTextContent(`Geoggernaut Daily ${today} · Hard mode`);
-    expect(screen.getByLabelText("Your result")).toHaveTextContent("🟩🟧🟨🟥🟩");
-    expect(screen.getByRole("button", { name: "Copy result" })).toBeInTheDocument();
-    // Only the optional comparison is fetched, from the game's own leaderboard, never the game.
-    expect(callsTo(fetchMock).map((c) => c.url)).toEqual([hardScore.url]);
-  });
-
-  it("opens the rounds of a finished entry", async () => {
+  it("shows the game, which is the Daily page, for a finished entry", async () => {
     writeDaily({ ...entry, result: { score: 100, maxScore: 200, rounds: ["full", "missed"] } });
     mockFetch([{ url: ROUND_0, body: finishedGame[0] }, SCORE]);
     renderWithClient(<DailyPage />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "See the rounds" }));
-
     expect(await screen.findByText(`game g1 (daily ${today})`)).toBeInTheDocument();
   });
 
-  it("keeps a finished entry's result even if the game has been deleted", async () => {
-    writeDaily({ ...entry, result: { score: 100, maxScore: 200, rounds: ["full", "missed"] } });
-    mockFetch([{ url: ROUND_0, status: 404 }, SCORE]);
+  it("keeps a finished entry's result and shows the daily page with no round table if the game has been deleted", async () => {
+    writeDaily({
+      ...entry,
+      difficulty: "HARD",
+      result: { score: 33, maxScore: 50, rounds: ["full", "partial", "good", "missed", "full"] },
+    });
+    mockFetch([
+      { url: ROUND_0, status: 404 },
+      { ...SCORE, url: SCORE.url.replace("NORMAL", "HARD") },
+    ]);
     renderWithClient(<DailyPage />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "See the rounds" }));
-    await screen.findByText(`game g1 (daily ${today})`);
-
+    expect(await screen.findByRole("heading", { level: 1, name: "Today's five" })).toBeInTheDocument();
+    expect(screen.queryByText("Round by round")).not.toBeInTheDocument();
+    expect(await screen.findByText("average 312.5 (Hard mode players)")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Share result" }));
+    const text = (await screen.findByRole("textbox", { name: "Copy this text" })) as HTMLTextAreaElement;
+    expect(text.value).toContain(`Geoggernaut Daily ${today} · Hard mode`);
     expect(readDaily()?.result).toBeDefined();
   });
 });
@@ -358,19 +306,8 @@ describe("DailyPage streak", () => {
     mockFetch([{ url: ROUND_0, body: finishedGame[0] }, SCORE]);
     renderWithClient(<DailyPage />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "See the rounds" }));
     await screen.findByText(`game g1 (daily ${today})`);
     expect(localStorage.getItem("gg-daily-streak")).toBe(stored);
-  });
-});
-
-describe("DailyPage finished view", () => {
-  it("shows the day's average", async () => {
-    writeDaily({ ...entry, result: { score: 100, maxScore: 200, rounds: ["full", "missed"] } });
-    mockFetch([SCORE]);
-    renderWithClient(<DailyPage />);
-
-    expect(await screen.findByText(/Today.s average: 312\.5/)).toBeInTheDocument();
   });
 });
 
@@ -391,20 +328,6 @@ describe("DailyPage countdown", () => {
   afterEach(() => {
     resetClockForTests();
     vi.useRealTimers();
-  });
-
-  it("shows the countdown on the finished screen, then a link to play the new day", () => {
-    writeDaily(finishedEntry);
-    mockFetch([]);
-    renderWithClient(<DailyPage />);
-
-    expect(screen.getByText("Next daily in 0:00:02")).toBeInTheDocument();
-    act(() => {
-      vi.advanceTimersByTime(2000);
-    });
-
-    expect(screen.getByText(/Today's challenge is ready/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Play it" })).toHaveAttribute("href", "/daily");
   });
 
   it("keeps a game in progress at midnight", () => {

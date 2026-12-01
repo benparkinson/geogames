@@ -38,24 +38,25 @@ test("the daily: play, share, come back, and a second player gets the same round
   const gameId = await storedGameId(page);
   const firstRound = await api.round(gameId, 0);
 
-  // 2. The summary shares a spoiler-free text that links to /daily.
-  await expect(page.getByText(/^Daily \d{4}-\d{2}-\d{2}$/)).toBeVisible();
-  await expect(page.getByText("/ 50", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Copy result" }).click();
-  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  // 2. The Daily done sheet opens once, and shares a spoiler-free text that links to /daily.
+  const sheet = page.getByRole("dialog", { name: "Daily done" });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByText("out of 50")).toBeVisible();
+  await sheet.getByRole("button", { name: "Share result" }).click();
+  await expect(sheet.getByRole("button", { name: "Copied" })).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain("Geoggernaut Daily 20");
   expect(copied).toContain("🟥🟥🟥🟥🟥");
   expect(copied).toContain("/daily");
   expect(copied).not.toContain("/games/");
+  await sheet.getByRole("button", { name: "See answers" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.getByRole("heading", { name: "Today's five" })).toBeVisible();
 
-  // 3. Reloading /daily works in the jar, shows the result, and creates no game.
+  // 3. Reloading /daily works in the jar, shows the page with no sheet, and creates no game.
   await page.reload();
-  // The score popup shows once, on the first visit to the finished page.
-  await expect(page.getByRole("heading", { name: "Your daily score" })).toBeVisible();
-  await page.getByRole("button", { name: "See results" }).click();
-  await expect(page.getByRole("heading", { name: "Your daily score" })).toBeHidden();
-  await expect(page.getByText("You scored 0 / 50")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Today's five" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.getByText(/Next daily in [0-9]+:[0-9][0-9]:[0-9][0-9]/)).toBeVisible();
   expect(dailyPosts).toHaveLength(1);
 

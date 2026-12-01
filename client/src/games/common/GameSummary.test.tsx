@@ -14,7 +14,7 @@ import { GameRoundResponse } from "../../api/types";
 import GameSummary from "./GameSummary";
 import { resetChallengeStorageForTests } from "../../challenge/challengeStorage";
 import { localDateString } from "../../api/daily";
-import { resetDailyStorageForTests, writeDaily, type DailyEntry } from "../../daily/dailyStorage";
+import { readDaily, resetDailyStorageForTests, writeDaily, type DailyEntry } from "../../daily/dailyStorage";
 
 const router = vi.hoisted(() => ({ push: vi.fn(), query: {} }));
 vi.mock("next/router", () => ({ useRouter: () => router }));
@@ -81,80 +81,85 @@ describe("GameSummary for a daily challenge", () => {
     url: "http://localhost:8080/api/daily-scores/2026-11-18?difficulty=NORMAL",
     body: makeDailyScore(),
   };
+  const finishedEntry: DailyEntry = {
+    v: 1,
+    date: "2026-11-18",
+    number: 1,
+    gameId: "g1",
+    difficulty: "NORMAL",
+    result: { score: 14, maxScore: 20, rounds: ["full", "missed"] },
+  };
 
   function renderDaily() {
     return renderWithClient(<GameSummary gameId="g1" totalRoundCount={2} onOpenRound={vi.fn()} daily={daily} />);
   }
 
-  it("offers Copy result and a Mixed game instead of Play another", async () => {
+  it("is the Daily page: the date strip, Today's five, Share result and a Free play link", async () => {
     mockFetch([roundsRoute(done), scoresRoute]);
     renderDaily();
 
-    expect(await screen.findByRole("button", { name: "Copy result" })).toBeInTheDocument();
-    expect(screen.getByText(/Daily 2026-11-18/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Today's five" })).toBeInTheDocument();
+    expect(screen.getByText("Daily challenge")).toBeInTheDocument();
+    expect(screen.getByText("Wed 18 Nov 2026")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Share result" })).toHaveClass("gg-btn--primary");
+    expect(screen.getByRole("link", { name: "Free play" })).toHaveAttribute("href", "/");
     expect(screen.queryByRole("button", { name: "Play another" })).not.toBeInTheDocument();
     expect(screen.queryByText("challenge share")).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("starts a five round Mixed game", async () => {
-    const fetchMock = mockFetch([
-      roundsRoute(done),
-      scoresRoute,
-      { method: "POST", url: "http://localhost:8080/api/games", body: { id: "new" } },
-    ]);
+  it("labels each round of the table with its game", async () => {
+    mockFetch([roundsRoute(done), scoresRoute]);
     renderDaily();
 
-    await userEvent.click(await screen.findByRole("button", { name: "Play a Mixed game" }));
-
-    await waitFor(() =>
-      expect(
-        callsTo(fetchMock)
-          .filter((c) => isGameCreation(c))
-          .map((c) => c.body),
-      ).toEqual([{ gameType: "RANDOM", numberOfRounds: 5, difficulty: "NORMAL", gameTypes: expect.any(Array) }]),
-    );
+    const rows = await screen.findAllByRole("button", { name: /^0\d/ });
+    expect(rows[1]).toHaveTextContent("River Shapes");
   });
 
-  it("disables the Mixed game button and shows a spinner while the game is created", async () => {
-    mockFetch([
-      roundsRoute(done),
-      scoresRoute,
-      { method: "POST", url: "http://localhost:8080/api/games", body: { id: "new" } },
-    ]);
+  it("tags the score with the player's standing", async () => {
+    mockFetch([roundsRoute(done), scoresRoute]);
     renderDaily();
-    holdGameCreation();
 
-    const button = await screen.findByRole("button", { name: "Play a Mixed game" });
-    await userEvent.click(button);
-
-    expect(button).toBeDisabled();
-    expect(within(button).getByRole("status")).toBeInTheDocument();
+    expect(await screen.findByText(/^Top \d+%$/)).toBeInTheDocument();
   });
 
-  it("starts the Mixed game in Hard mode after a hard daily, whatever the preference", async () => {
-    const fetchMock = mockFetch([
-      roundsRoute(hard(done)),
-      scoresRoute,
-      { method: "POST", url: "http://localhost:8080/api/games", body: { id: "new" } },
-    ]);
+  it("opens the Daily done sheet once, and closing it stores that", async () => {
+    writeDaily(finishedEntry);
+    mockFetch([roundsRoute(done), scoresRoute]);
     renderDaily();
 
-    await userEvent.click(await screen.findByRole("button", { name: "Play a Mixed game" }));
+    const sheet = await screen.findByRole("dialog");
+    expect(within(sheet).getByRole("heading", { name: "Daily done" })).toBeInTheDocument();
+    await userEvent.click(within(sheet).getByRole("button", { name: "See answers" }));
 
-    await waitFor(() =>
-      expect(callsTo(fetchMock).find((c) => isGameCreation(c))!.body).toEqual({
-        gameType: "RANDOM",
-        numberOfRounds: 5,
-        difficulty: "HARD",
-        gameTypes: expect.any(Array),
-      }),
-    );
+    expect(readDaily()?.revealSeen).toBe(true);
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("does not open the sheet again once it has been seen", async () => {
+    writeDaily({ ...finishedEntry, revealSeen: true });
+    mockFetch([roundsRoute(done), scoresRoute]);
+    renderDaily();
+
+    await screen.findByRole("heading", { level: 1, name: "Today's five" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("names each tile of the sheet by its game and points", async () => {
+    writeDaily(finishedEntry);
+    mockFetch([roundsRoute(done), scoresRoute]);
+    renderDaily();
+
+    const tiles = within(await screen.findByRole("dialog")).getAllByRole("listitem");
+    expect(tiles).toHaveLength(2);
+    expect(tiles[0]).toHaveTextContent(/^.+, 10 points/);
+    expect(tiles[1]).toHaveTextContent("River Shapes, 0 points");
   });
 
   async function copiedText(rounds: GameRoundResponse[]) {
     mockFetch([roundsRoute(rounds), scoresRoute]);
     renderDaily();
-    await userEvent.click(await screen.findByRole("button", { name: "Copy result" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Share result" }));
     return (await screen.findByRole("textbox", { name: "Copy this text" })) as HTMLTextAreaElement;
   }
 
@@ -181,29 +186,21 @@ describe("GameSummary for a daily challenge", () => {
     ]);
     renderDaily();
 
-    expect(await screen.findByText(/Today's average \(Easy players\)/)).toBeInTheDocument();
+    expect(await screen.findByText(/average 300\.0 \(Easy players\)/)).toBeInTheDocument();
   });
 
-  it("adds Hard mode to the meta line of a hard daily", async () => {
+  it("adds Hard mode under the score of a hard daily", async () => {
     mockFetch([roundsRoute(hard(done)), scoresRoute]);
     renderDaily();
 
-    expect(await screen.findByText("Daily 2026-11-18 · Hard mode")).toBeInTheDocument();
-  });
-
-  it("has no Copy result button until the game is finished", async () => {
-    mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT" }, { answerState: "UNANSWERED" }])), scoresRoute]);
-    renderDaily();
-
-    expect(await screen.findByRole("heading", { name: "Your result" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Copy result" })).not.toBeInTheDocument();
+    expect(await screen.findByText("Hard mode")).toBeInTheDocument();
   });
 
   it("shows the day's average from three players", async () => {
     mockFetch([roundsRoute(done), scoresRoute]);
     renderDaily();
 
-    expect(await screen.findByText("Today's average: 312.5 / 500")).toBeInTheDocument();
+    expect(await screen.findByText("average 312.5")).toBeInTheDocument();
   });
 
   it("makes no daily-scores request for a game that is not the daily", async () => {

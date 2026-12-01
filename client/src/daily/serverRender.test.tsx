@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import DailyCard from "../components/DailyCard";
 import SiteHeader from "../components/SiteHeader";
 import { newTestClient } from "../test/render";
-import DailyFinished from "./DailyFinished";
+import DailyResults from "./DailyResults";
 import DailyIntro from "./DailyIntro";
 import DailyPage from "./DailyPage";
 import { writeDaily } from "./dailyStorage";
@@ -64,16 +64,9 @@ describe("the daily pages and the header on the server", () => {
   });
 
   it("renders a finished daily with no countdown and no date of today", () => {
-    const entry = {
-      v: 1 as const,
-      date: "2026-01-02",
-      number: 9,
-      gameId: "g1",
-      difficulty: "NORMAL" as const,
-      result: { score: 1, maxScore: 5, rounds: ["good" as const] },
-    };
-
-    const html = renderToString(withClient(<DailyFinished entry={entry} onOpenGame={() => {}} />));
+    const html = renderToString(
+      withClient(<DailyResults date="2026-01-02" difficulty="NORMAL" score={1} maxScore={5} share="x" />),
+    );
 
     expect(html).toContain("Fri 2 Jan 2026");
     expect(html).not.toContain("data-countdown");

@@ -1,24 +1,22 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Button, buttonClass, Spinner } from "../../ui";
+import { Button, Spinner } from "../../ui";
 import KofiBadge from "../../components/KofiBadge";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { useQueries } from "@tanstack/react-query";
 import { roundQuery, useCreateGame } from "../../api/games";
 import { creationErrorMessage } from "../../api/http";
-import { RANDOM_OPTION } from "../registry";
 import { GAME_NAMES } from "../names";
 import { summariseGame } from "./summaryView";
 import { DIFFICULTY_LABEL } from "./difficultyLabel";
-import DailyComparison from "../../daily/DailyComparison";
-import ShareButton from "../../daily/ShareButton";
-import { entryFor, useDailyEntry, type DailyInfo } from "../../daily/dailyStorage";
+import DailyDoneDialog from "../../daily/DailyDoneDialog";
+import DailyResults from "../../daily/DailyResults";
+import { entryFor, useDailyEntry, writeDaily, type DailyInfo } from "../../daily/dailyStorage";
 import { useDailyShareText } from "../../daily/useDailyShareText";
 import { useToday } from "../../daily/useToday";
 import PageShell from "../../components/PageShell";
-import SummaryRow from "./SummaryRow";
+import RoundTable from "./RoundTable";
 import ScoreHead from "./ScoreHead";
-import type { GameSummaryView } from "./summaryView";
 import { ordinal } from "../../challenge/shareText";
 import type { ChallengeTableResponse } from "../../api/types";
 import ChallengeShare from "../../challenge/ChallengeShare";
@@ -42,34 +40,6 @@ function leagueTag(
   return perfect ? { highlight: "Perfect game" } : null;
 }
 
-/** The round table: a header row, a button per round and the total. */
-function RoundTable({
-  summary,
-  onOpenRound,
-}: {
-  summary: GameSummaryView;
-  onOpenRound: (round: number) => void;
-}): React.JSX.Element {
-  return (
-    <div className="gg-summary__list">
-      <h2 className="gg-summary__table-heading">Round by round</h2>
-      <div className="gg-summary__row gg-summary__row--head gg-mono" aria-hidden="true">
-        <span>No.</span>
-        <span>Answers</span>
-        <span className="gg-summary__points">Pts</span>
-      </div>
-      {summary.rows.map((row, i) => (
-        <SummaryRow key={i} row={row} index={i} mixed={summary.mixed} onOpen={() => onOpenRound(i)} />
-      ))}
-      <div className="gg-summary__row gg-summary__row--total">
-        <span />
-        <span>Total</span>
-        <span className="gg-summary__points gg-mono">{summary.score}</span>
-      </div>
-    </div>
-  );
-}
-
 export default function GameSummary({
   gameId,
   totalRoundCount,
@@ -79,7 +49,7 @@ export default function GameSummary({
   gameId: string;
   totalRoundCount: number;
   onOpenRound: (round: number) => void;
-  /** Set for a daily challenge: the buttons share the result instead of starting the same game again. */
+  /** Set for a daily challenge: the Daily page, with the Daily done sheet once. */
   daily?: DailyInfo;
 }): React.JSX.Element {
   const results = useQueries({
@@ -92,7 +62,16 @@ export default function GameSummary({
   const share = useDailyShareText(daily, all[0]);
   const friend = useChallengeScore(gameId);
   const today = useToday();
-  const todaysDaily = entryFor(useDailyEntry(), today);
+  const stored = useDailyEntry();
+  const todaysDaily = entryFor(stored, today);
+  // The Daily done sheet opens once: closing it stores `revealSeen`, and `dismissed` hides it until that lands.
+  const [dismissed, setDismissed] = useState(false);
+  const dailyEntry = daily ? entryFor(stored, daily.date) : null;
+  const doneOpen = !!dailyEntry?.result && dailyEntry.revealSeen !== true && !dismissed;
+  const closeDone = () => {
+    setDismissed(true);
+    if (dailyEntry) writeDaily({ ...dailyEntry, revealSeen: true });
+  };
   const freePlayFinished = !daily && all[0]?.gameResult.gameState === FINISHED;
   // The table exists once this game has made its challenge (ChallengeShare shares this request), and from the
   // start in a game that came from one.
@@ -181,56 +160,29 @@ export default function GameSummary({
     );
   }
 
-  const meta = [`Daily ${daily.date}`, ...difficultyNote].join(" · ");
   return (
-    <PageShell wide topBarEnd={<KofiBadge />}>
-      <div className="gg-summary">
-        <div className="gg-summary__head">
-          <p className="gg-summary__meta gg-mono gg-text-muted">{meta}</p>
-          <p className="gg-summary__score">
-            <span>{score}</span> <span className="gg-summary__max gg-mono">/ {maxScore}</span>
-          </p>
-          <h1 className="gg-summary__heading">
-            {heading === "perfect" ? <mark className="gg-mark">Perfect game!</mark> : "Your result"}
-          </h1>
-          <ul className="gg-summary__stats gg-mono">
-            <li>
-              <span>Perfect rounds</span>{" "}
-              <span>
-                {summary.perfectRounds} of {summary.rows.length}
-              </span>
-            </li>
-            <li>
-              <span>Hints used</span> <span>{summary.hintsUsed}</span>
-            </li>
-          </ul>
-          <DailyComparison date={daily.date} difficulty={all[0].difficulty} score={score} />
-        </div>
-
-        <RoundTable summary={summary} onOpenRound={onOpenRound} />
-
-        <div className="gg-summary__actions">
-          {createErrorNotice}
-          {share !== null && (
-            <div className="gg-summary__share">
-              <ShareButton text={share} />
-            </div>
-          )}
-          <div className="gg-summary__buttons">
-            <Button
-              variant="secondary"
-              onClick={() => createGame(RANDOM_OPTION.type, 5, all[0].difficulty)}
-              disabled={creating}
-            >
-              {creating ? <Spinner size="sm" /> : "Play a Mixed game"}
-            </Button>
-            <Link href="/" className={buttonClass({ variant: "quiet" })}>
-              Home
-            </Link>
-          </div>
-        </div>
-      </div>
-    </PageShell>
+    <>
+      <DailyResults
+        date={daily.date}
+        difficulty={all[0].difficulty}
+        score={score}
+        maxScore={maxScore}
+        share={share}
+        summary={summary}
+        onOpenRound={onOpenRound}
+      />
+      {doneOpen && (
+        <DailyDoneDialog
+          date={daily.date}
+          difficulty={all[0].difficulty}
+          score={score}
+          maxScore={maxScore}
+          rows={summary.rows}
+          share={share}
+          onClose={closeDone}
+        />
+      )}
+    </>
   );
 }
 

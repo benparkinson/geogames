@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { callsTo, mockFetch } from "../test/fetchMock";
 import { makeDailyScore } from "../test/fixtures";
 import { renderWithClient } from "../test/render";
-import DailyComparison from "./DailyComparison";
+import DailyComparison, { useDailyStanding } from "./DailyComparison";
 
 const URL = "http://localhost:8080/api/daily-scores/2026-11-18?difficulty=NORMAL";
 
@@ -38,15 +38,16 @@ describe("DailyComparison", () => {
     await expectNothing(fetchMock);
   });
 
-  it("shows the average, the top share and the chart for exactly 3 players", async () => {
+  it("shows the average and the chart for exactly 3 players", async () => {
     mockFetch([
       { url: URL, body: makeDailyScore({ players: 3, averageScore: 250, buckets: [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0] }) },
     ]);
     renderComparison(450);
 
-    expect(await screen.findByText("Today's average: 250.0 / 500")).toBeInTheDocument();
-    // Bucket 9 of 11: one of three players is in it or above.
-    expect(screen.getByText("Top 34%")).toBeInTheDocument();
+    expect(await screen.findByText("average 250.0")).toBeInTheDocument();
+    expect(screen.getByText("Everyone's scores today")).toBeInTheDocument();
+    // The player's band is marked under the axis.
+    expect(screen.getByText("you")).toBeInTheDocument();
     expect(screen.getByRole("img")).toHaveAttribute("aria-label", expect.stringContaining("Your band: 450–499."));
   });
 
@@ -58,18 +59,18 @@ describe("DailyComparison", () => {
       { url: leaderboard("HARD"), body: makeDailyScore({ difficulty: "HARD", players: 5, averageScore: 200 }) },
     ]);
     const easy = renderComparison(450, "EASY");
-    expect(await screen.findByText("Today's average (Easy players): 400.0 / 500")).toBeInTheDocument();
+    expect(await screen.findByText("average 400.0 (Easy players)")).toBeInTheDocument();
     easy.unmount();
 
     renderComparison(450, "HARD");
-    expect(await screen.findByText("Today's average (Hard mode players): 200.0 / 500")).toBeInTheDocument();
+    expect(await screen.findByText("average 200.0 (Hard mode players)")).toBeInTheDocument();
   });
 
   it("highlights the player's bar only", async () => {
     mockFetch([{ url: URL, body: makeDailyScore() }]);
     const { container } = renderComparison(300);
 
-    await screen.findByText(/Today's average/);
+    await screen.findByText(/^average/);
     const bars = container.querySelectorAll("[data-mine]");
     expect(bars).toHaveLength(11);
     const mine = [...bars].flatMap((b, i) => (b.getAttribute("data-mine") === "true" ? [i] : []));
@@ -85,5 +86,30 @@ describe("DailyComparison", () => {
     expect(label).toContain("150–199: 25%");
     expect(label).toContain("250–299: 50%");
     expect(label).toContain("500 (perfect): 25%");
+  });
+});
+
+function Standing({ score }: { score: number }) {
+  const standing = useDailyStanding("2026-11-18", "NORMAL", score);
+  return <p>{standing ? `Top ${standing.topPercent}%` : "no standing"}</p>;
+}
+
+describe("useDailyStanding", () => {
+  it("gives the share of players in your band or higher", async () => {
+    mockFetch([
+      { url: URL, body: makeDailyScore({ players: 3, averageScore: 250, buckets: [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0] }) },
+    ]);
+    renderWithClient(<Standing score={450} />);
+
+    expect(await screen.findByText("Top 34%")).toBeInTheDocument();
+  });
+
+  it("is null below the minimum number of players", async () => {
+    const fetchMock = mockFetch([{ url: URL, body: makeDailyScore({ players: 2, averageScore: 300 }) }]);
+    renderWithClient(<Standing score={450} />);
+
+    await waitFor(() => expect(callsTo(fetchMock)).toHaveLength(1));
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.getByText("no standing")).toBeInTheDocument();
   });
 });

@@ -58,6 +58,8 @@ function roundNote(
 
 /** One round of the results page. */
 export interface SummaryRowView {
+  /** The round's game type (the backend name), for its icon. */
+  type: string;
   /** The round's type name, for a mixed game. */
   label: string;
   answers: string[];
@@ -107,6 +109,7 @@ export function summariseGame(rounds: GameRoundView[]): GameSummaryView {
     const wrongGuesses = round.guesses.filter((g) => !g.correct).length;
     const outOfGuesses = round.answerState === OUT_OF_GUESSES;
     return {
+      type: round.gameType.name,
       label: roundLabel(round),
       answers: answers.map((a) => a.name),
       missed,
