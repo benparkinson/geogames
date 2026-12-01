@@ -14,7 +14,7 @@ import ShareButton from "./ShareButton";
 
 /**
  * The daily page of a finished daily: the date strip, the score with its standing, the histogram, share and free
- * play, the countdown and the round table. `summary` is missing when the game is gone from the server: the page then
+ * play, the countdown and the round table. `rounds` is missing when the game is gone from the server: the page then
  * has no round table.
  */
 export default function DailyResults({
@@ -23,16 +23,14 @@ export default function DailyResults({
   score,
   maxScore,
   share,
-  summary,
-  onOpenRound,
+  rounds,
 }: {
   date: string;
   difficulty: Difficulty;
   score: number;
   maxScore: number;
   share: string | null;
-  summary?: GameSummaryView;
-  onOpenRound?: (round: number) => void;
+  rounds?: { summary: GameSummaryView; onOpenRound: (round: number) => void };
 }): React.JSX.Element {
   const standing = useDailyStanding(date, difficulty, score);
   // The date of the finished game, from its stored `YYYY-MM-DD`.
@@ -62,7 +60,7 @@ export default function DailyResults({
           </Link>
         </div>
         <NextDaily date={date} />
-        {summary && <RoundTable summary={{ ...summary, mixed: true }} onOpenRound={onOpenRound ?? (() => {})} />}
+        {rounds && <RoundTable summary={{ ...rounds.summary, mixed: true }} onOpenRound={rounds.onOpenRound} />}
       </div>
     </PageShell>
   );

@@ -86,6 +86,23 @@ describe("ChallengeShare", () => {
     expect(writeText.mock.calls[0][0]).toContain("I beat you! I took your Geoggernaut City Map challenge.");
   });
 
+  it("says the challenger tops the leaderboard when nobody else is on it", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    const yours = { rank: 1, score: 120, initials: null, you: true };
+    mockFetch([
+      { method: "POST", url: CREATE, body: makeChallengeCreationResponse({ id: "abc" }) },
+      { url: TABLE, body: makeChallengeTableResponse({ entries: [yours], entryCount: 1, yours }) },
+    ]);
+
+    renderWithClient(<ChallengeShare gameId="g1" round={finishedRound()} gameTitle="City Map" />);
+    await user.click(await screen.findByRole("button", { name: "Share" }));
+    await user.click(screen.getByRole("button", { name: "Pass it on" }));
+
+    expect(writeText.mock.calls[0][0]).toContain("I topped the leaderboard on this Geoggernaut City Map challenge");
+  });
+
   it("closes the sheet with its close button", async () => {
     const user = userEvent.setup();
     mockFetch([

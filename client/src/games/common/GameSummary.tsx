@@ -168,8 +168,7 @@ export default function GameSummary({
         score={score}
         maxScore={maxScore}
         share={share}
-        summary={summary}
-        onOpenRound={onOpenRound}
+        rounds={{ summary, onOpenRound }}
       />
       {doneOpen && (
         <DailyDoneDialog
