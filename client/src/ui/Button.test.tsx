@@ -8,9 +8,12 @@ describe("buttonClass", () => {
     expect(buttonClass()).toBe("gg-btn gg-btn--secondary");
   });
 
-  it.each(["primary", "secondary", "hint", "danger", "quiet"] as const)("adds the %s variant class", (variant) => {
-    expect(buttonClass({ variant })).toContain(`gg-btn--${variant}`);
-  });
+  it.each(["primary", "outline", "secondary", "hint", "danger", "quiet"] as const)(
+    "adds the %s variant class",
+    (variant) => {
+      expect(buttonClass({ variant })).toContain(`gg-btn--${variant}`);
+    },
+  );
 
   it("adds size, block, pill and extra classes", () => {
     expect(buttonClass({ variant: "quiet", size: "sm", pill: true, className: "x" })).toBe(

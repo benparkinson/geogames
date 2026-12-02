@@ -49,10 +49,17 @@
   pointer-events: none;
 }
 
-/* Primary is the one filled button on a screen: ink with paper text. The others are underlined text actions. */
+/* Primary is the one filled button on a screen: ink with paper text. Outline is its equal partner; the others are underlined text actions. */
 .gg-btn--primary {
   --gg-btn-color: var(--gg-color-accent);
   --gg-btn-fg-hover: var(--gg-color-on-accent);
+}
+/* Outline: the partner of the filled button in a pair of equal choices (Share result and Free play). */
+.gg-btn--outline {
+  --gg-btn-color: var(--gg-color-text);
+  --gg-btn-fg-hover: var(--gg-color-surface);
+  border-width: 1.5px;
+  font-weight: var(--gg-font-weight-semibold);
 }
 .gg-btn--secondary,
 .gg-btn--hint,
@@ -2041,7 +2048,6 @@ button.gg-summary__row:focus-visible {
   margin: var(--gg-space-3) 0 0;
   font-size: var(--gg-font-size-sm);
   color: var(--gg-color-text-muted);
-  text-align: center;
 }
 .gg-next-daily a {
   color: inherit;

@@ -54,7 +54,7 @@ export default function DailyResults({
         <DailyComparison date={date} difficulty={difficulty} score={score} height={90} />
         <div className="gg-results__actions">
           {share !== null && <ShareButton text={share} label="Share result" />}
-          <Link href="/" className={buttonClass({ variant: "secondary" })}>
+          <Link href="/" className={buttonClass({ variant: "outline" })}>
             Free play
           </Link>
         </div>
