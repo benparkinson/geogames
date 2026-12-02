@@ -31,7 +31,19 @@ describe("LandingPage", () => {
 
     const free = screen.getByText(/Geoggernaut is free/);
     expect(free).toHaveTextContent("Geoggernaut is free, needs no account and is played in your browser.");
-    expect(screen.getByText(/Every round starts at 20 points/)).not.toHaveTextContent(/free/);
+    expect(screen.getByText(/Every round starts at/)).not.toHaveTextContent(/free/);
+  });
+
+  it("explains the scoring", () => {
+    mockFetch([{ url: HEALTH, body: "ok" }]);
+    renderWithClient(<LandingPage type="TRIPOINT" />);
+
+    expect(screen.getByText(/Every round starts at/)).toHaveTextContent("Every round starts at 20.");
+    const rows = within(screen.getByRole("list", { name: "What costs points" })).getAllByRole("listitem");
+    expect(rows[0]).toHaveTextContent("Each hint you use (up to 3 per round)−2");
+    expect(rows[1]).toHaveTextContent("Each wrong guess (the 5th ends the round with 0)−1");
+    expect(screen.getByText(/Get it right and you keep/)).toHaveTextContent("always 10 to 20");
+    expect(screen.getByText(/Easy gives you 3 extra wrong guesses/)).toBeInTheDocument();
   });
 
   it("links to the other games' pages", () => {

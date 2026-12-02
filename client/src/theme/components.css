@@ -1987,6 +1987,27 @@ button.gg-summary__row:focus-visible {
   cursor: pointer;
 }
 .gg-footer__list,
+.gg-scoring {
+  margin: 0 0 var(--gg-space-3);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--gg-color-rule);
+}
+.gg-scoring__row {
+  display: flex;
+  align-items: center;
+  gap: var(--gg-space-2);
+  padding: var(--gg-space-2) 0;
+  border-bottom: 1px solid var(--gg-color-rule);
+}
+.gg-scoring__what {
+  flex: 1;
+}
+.gg-scoring__cost {
+  font-family: var(--gg-font-mono);
+  font-weight: 600;
+  color: var(--gg-color-cost);
+}
 .gg-landing__games {
   display: flex;
   flex-wrap: wrap;
