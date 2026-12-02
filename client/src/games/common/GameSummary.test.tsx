@@ -455,7 +455,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(counted)]);
     renderSummary(vi.fn(), 2);
 
-    await findScore("15");
+    await findScore("33");
     const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
     expect(rows[0].querySelector(".gg-summary__hints")).toHaveTextContent("2");
     expect(rows[0].querySelector(".gg-summary__wrong")).toHaveTextContent("3");
@@ -470,7 +470,7 @@ describe("GameSummary", () => {
   it("puts the score and actions in the side column and the round table in its own", async () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
-    await findScore("19");
+    await findScore("38");
     const side = document.querySelector(".gg-results__side")!;
     const rounds = document.querySelector(".gg-results__rounds")!;
     expect(side).toContainElement(screen.getByRole("region", { name: "Your score" }));
@@ -482,7 +482,7 @@ describe("GameSummary", () => {
   it("marks the round table mixed only for a game of several types", async () => {
     mockFetch([roundsRoute(mixed)]);
     const { unmount } = renderSummary();
-    await findScore("19");
+    await findScore("38");
     expect(document.querySelector(".gg-summary__list")).toHaveAttribute("data-mixed");
     unmount();
 
