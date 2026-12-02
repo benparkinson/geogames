@@ -108,6 +108,17 @@ describe("GameSummary for a daily challenge", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("puts the daily score in the side column and its round table in its own", async () => {
+    mockFetch([roundsRoute(done), scoresRoute]);
+    renderDaily();
+
+    const score = await screen.findByRole("region", { name: "Your score" });
+    expect(document.querySelector(".gg-results__side")).toContainElement(score);
+    expect(document.querySelector(".gg-results__rounds")).toContainElement(
+      screen.getByRole("heading", { name: "Round by round" }),
+    );
+  });
+
   it("labels each round of the table with its game", async () => {
     mockFetch([roundsRoute(done), scoresRoute]);
     renderDaily();
@@ -448,12 +459,24 @@ describe("GameSummary", () => {
     const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
     expect(rows[0].querySelector(".gg-summary__hints")).toHaveTextContent("2");
     expect(rows[0].querySelector(".gg-summary__wrong")).toHaveTextContent("3");
-    expect(rows[1].querySelector(".gg-summary__hints")).toHaveTextContent("–");
-    expect(rows[1].querySelector(".gg-summary__wrong")).toHaveTextContent("–");
+    expect(rows[1].querySelector(".gg-summary__hints")).toHaveTextContent("â€“");
+    expect(rows[1].querySelector(".gg-summary__wrong")).toHaveTextContent("â€“");
     const total = document.querySelector(".gg-summary__row--total")!;
     expect(total.querySelector(".gg-summary__hints")).toHaveTextContent("2");
     expect(total.querySelector(".gg-summary__wrong")).toHaveTextContent("3");
     expect(rows[0].querySelector(".gg-summary__wrong")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("puts the score and actions in the side column and the round table in its own", async () => {
+    mockFetch([roundsRoute(mixed)]);
+    renderSummary();
+    await findScore("19");
+    const side = document.querySelector(".gg-results__side")!;
+    const rounds = document.querySelector(".gg-results__rounds")!;
+    expect(side).toContainElement(screen.getByRole("region", { name: "Your score" }));
+    expect(side).toContainElement(screen.getByRole("button", { name: "Play another" }));
+    expect(rounds).toContainElement(screen.getByRole("heading", { name: "Round by round" }));
+    expect(side).not.toContainElement(rounds as HTMLElement);
   });
 
   it("marks the round table mixed only for a game of several types", async () => {

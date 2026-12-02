@@ -94,58 +94,62 @@ export default function GameSummary({
     // The only player so far: the initials come before there is a league worth showing.
     const initialsOnly = !!table?.canEnterInitials && table.entryCount <= 1;
     return (
-      <PageShell topBarEnd={<ResultsNav />}>
+      <PageShell topBarEnd={<ResultsNav />} layout="results">
         <div className="gg-results">
-          <ScoreHead
-            title={gameTitle ?? GAME_NAMES.RANDOM}
-            score={score}
-            maxScore={maxScore}
-            tag={leagueTag(table, heading === "perfect")}
-          />
-          {difficultyNote.length > 0 && (
-            <p className="gg-results__difficulty gg-text-muted">{difficultyNote.join(" · ")}</p>
-          )}
-          <dl className="gg-results__stats">
-            <div>
-              <dt>Perfect rounds</dt>
-              <dd className="gg-mono">
-                {summary.perfectRounds} of {summary.rows.length}
-              </dd>
-            </div>
-            <div>
-              <dt>Hints used</dt>
-              <dd className="gg-mono">{summary.hintsUsed}</dd>
-            </div>
-          </dl>
+          <div className="gg-results__side">
+            <ScoreHead
+              title={gameTitle ?? GAME_NAMES.RANDOM}
+              score={score}
+              maxScore={maxScore}
+              tag={leagueTag(table, heading === "perfect")}
+            />
+            {difficultyNote.length > 0 && (
+              <p className="gg-results__difficulty gg-text-muted">{difficultyNote.join(" · ")}</p>
+            )}
+            <dl className="gg-results__stats">
+              <div>
+                <dt>Perfect rounds</dt>
+                <dd className="gg-mono">
+                  {summary.perfectRounds} of {summary.rows.length}
+                </dd>
+              </div>
+              <div>
+                <dt>Hints used</dt>
+                <dd className="gg-mono">{summary.hintsUsed}</dd>
+              </div>
+            </dl>
 
-          <div className="gg-results__actions">
-            {createErrorNotice}
-            {freePlayFinished && <ChallengeShare gameId={gameId} round={all[0]} gameTitle={gameTitle} />}
-            <Button
-              variant="secondary"
-              onClick={() => createGame(gameType, totalRoundCount, all[0].difficulty)}
-              disabled={creating}
-            >
-              {creating ? <Spinner size="sm" /> : "Play another"}
-            </Button>
+            <div className="gg-results__actions">
+              {createErrorNotice}
+              {freePlayFinished && <ChallengeShare gameId={gameId} round={all[0]} gameTitle={gameTitle} />}
+              <Button
+                variant="secondary"
+                onClick={() => createGame(gameType, totalRoundCount, all[0].difficulty)}
+                disabled={creating}
+              >
+                {creating ? <Spinner size="sm" /> : "Play another"}
+              </Button>
+            </div>
+            {freePlayFinished && (
+              <p className="gg-results__caption gg-text-muted">
+                Sends your score with a link so friends can play these same rounds and join the league.
+              </p>
+            )}
+            {offerDaily && (
+              <p className="gg-results__daily">
+                <Link href="/daily">Play today&apos;s daily</Link>
+              </p>
+            )}
+
+            {table?.canEnterInitials && <InitialsForm gameId={gameId} />}
+            {table && !initialsOnly && (
+              <Leaderboard entries={table.entries} yours={table.yours} entryCount={table.entryCount} />
+            )}
           </div>
-          {freePlayFinished && (
-            <p className="gg-results__caption gg-text-muted">
-              Sends your score with a link so friends can play these same rounds and join the league.
-            </p>
-          )}
-          {offerDaily && (
-            <p className="gg-results__daily">
-              <Link href="/daily">Play today&apos;s daily</Link>
-            </p>
-          )}
 
-          {table?.canEnterInitials && <InitialsForm gameId={gameId} />}
-          {table && !initialsOnly && (
-            <Leaderboard entries={table.entries} yours={table.yours} entryCount={table.entryCount} />
-          )}
-
-          <RoundTable summary={summary} onOpenRound={onOpenRound} />
+          <div className="gg-results__rounds">
+            <RoundTable summary={summary} onOpenRound={onOpenRound} />
+          </div>
         </div>
       </PageShell>
     );

@@ -2,7 +2,7 @@ import type { SummaryRowView } from "./summaryView";
 
 /** A count for the wide table; a zero is a muted dash. */
 export function count(n: number): React.ReactNode {
-  return n > 0 ? n : <span className="gg-summary__zero">�</span>;
+  return n > 0 ? n : <span className="gg-summary__zero">–</span>;
 }
 
 /** One round of the summary: its number, answers, a note and its points. A button that opens the round. */
