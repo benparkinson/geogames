@@ -41,7 +41,7 @@ test("the daily: play, share, come back, and a second player gets the same round
   // 2. The daily page opens with no sheet over it, and shares a spoiler-free text that links to /daily.
   await expect(page.getByRole("heading", { level: 1, name: /^Daily challenge/ })).toBeVisible();
   await expect(page.getByRole("dialog")).toBeHidden();
-  await expect(page.getByText("out of 50")).toBeVisible();
+  await expect(page.getByText("out of 100")).toBeVisible();
   await page.getByRole("button", { name: "Share result" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());

@@ -2,7 +2,7 @@ import { foundAnswers, GuessState, wrongGuessCount } from "./guessReducer";
 import type { HintConfig } from "./hints";
 import { AnswerState, CORRECT_ANSWER, finalAnswerState, OUT_OF_GUESSES, Round, UNANSWERED } from "./Model";
 import { roundOutcome, RoundOutcome } from "./outcome";
-import { pointsBreakdown, PointsBreakdown, roundPoints } from "./scoring";
+import { freeGuesses, roundPoints } from "./scoring";
 
 /** How a finished round ended, for choosing its message. */
 export type RoundResultKind = "correct" | "revealed" | "outOfGuesses";
@@ -19,8 +19,6 @@ export interface RoundView {
   answerState: AnswerState;
   /** While playing: what the round is worth now (correct with the hints used so far). Once over: what it scored. */
   points: number;
-  /** The points split into the score bar's parts. */
-  breakdown: PointsBreakdown;
   /** How the round ended; null while it is being played. */
   outcome: RoundOutcome | null;
   /** Which message the banner shows; null while the round is being played. */
@@ -48,7 +46,7 @@ export function roundView(round: Round, state: GuessState, answerCount: number, 
   const wrongGuesses = wrongGuessCount(state);
   const answerState = state.over ? finalAnswerState(state.gaveUp, state.outOfGuesses) : UNANSWERED;
   const scored = state.over ? answerState : CORRECT_ANSWER;
-  const points = roundPoints(scored, hintsUsed, answersFound, answerCount, wrongGuesses);
+  const points = roundPoints(scored, hintsUsed, wrongGuesses, freeGuesses(round.difficulty));
   const outcome = state.over ? roundOutcome(answerState, points) : null;
   const result = state.over ? roundResultKind(answerState) : null;
   const hintTexts = Array.from({ length: hintsUsed }, (_, i) => hints.text?.(i, state.foundAtHint)).filter(
@@ -57,7 +55,6 @@ export function roundView(round: Round, state: GuessState, answerCount: number, 
   return {
     answerState,
     points,
-    breakdown: pointsBreakdown(scored, hintsUsed, answersFound, answerCount, wrongGuesses),
     outcome,
     result,
     hintsUsed,

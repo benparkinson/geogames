@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeRoundProps } from "../../test/fixtures";
 import MapGame from "./MapGame";
 import type { HintConfig } from "./hints";
@@ -34,13 +34,32 @@ function renderGame(overrides: Partial<React.ComponentProps<typeof MapGame<objec
   return { props, submitAnswer: props.submitAnswer as ReturnType<typeof vi.fn> };
 }
 
+beforeEach(() => {
+  // No score animation: the Next round button is enabled as soon as a round ends.
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("prefers-reduced-motion"), media: query }));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 const input = () => screen.getByRole("textbox", { name: "Country…" });
 const map = () => screen.getByTestId("map");
 
-/** The round's result banner, the live status that carries the outcome, reads `text` (label, note and points). */
+/**
+ * The round's result banner reads `text` (label and points). A solved round's points are the score box's counter, and
+ * its animation is skipped, as a round reopened shows it.
+ */
 function expectResult(text: string): void {
-  const banner = screen.getAllByRole("status").find((element) => element.hasAttribute("data-outcome"));
-  expect(banner?.textContent?.replace(/\s+/g, " ").trim()).toBe(text);
+  const banner = document.querySelector(".round-result__banner");
+  const normalised = (element: Element | null) => element?.textContent?.replace(/\s+/g, " ").trim();
+  const solved = /^Correct! \+(\d+)$/.exec(text);
+  if (solved) {
+    expect(normalised(banner)).toMatch(/^✓ (Correct!|Both|All three)$/);
+    expect(screen.getByTestId("round-score")).toHaveTextContent(solved[1]);
+  } else {
+    expect(normalised(banner)).toBe(`× ${text}`);
+  }
 }
 
 async function guess(user: ReturnType<typeof userEvent.setup>, text: string) {
@@ -189,7 +208,7 @@ describe("MapGame guessing", () => {
 });
 
 describe("MapGame giving up", () => {
-  it("reports how many answers were found, and scores their share, when giving up part way", async () => {
+  it("reports how many answers were found when giving up part way, for no points", async () => {
     const user = userEvent.setup();
     const { submitAnswer } = renderGame();
 
@@ -202,7 +221,7 @@ describe("MapGame giving up", () => {
       wrongGuesses: 0,
       answersFound: 1,
     });
-    expectResult("Answer revealed +4");
+    expectResult("Answer revealed +0");
   });
 
   it("reports the wrong guesses made before giving up", async () => {
@@ -238,9 +257,7 @@ describe("MapGame giving up", () => {
     expect(map()).toHaveAttribute("data-game-over", "true");
     expect(map()).toHaveAttribute("data-gave-up", "true");
     expect(screen.getByRole("group", { name: "Answers: 0 of 2 found" })).toBeInTheDocument();
-    expect(screen.getByText("France")).toBeInTheDocument();
-    expect(screen.getByText("Spain")).toBeInTheDocument();
-    expect(screen.getAllByText("(revealed)")).toHaveLength(2);
+    expect(screen.getByRole("group", { name: /Answers:/ })).toHaveTextContent("France, Spain");
   });
 
   it("keeps a found answer and the wrong guesses, and reveals only the rest", async () => {
@@ -252,9 +269,8 @@ describe("MapGame giving up", () => {
     await reveal(user);
 
     expect(screen.getByRole("group", { name: "Answers: 1 of 2 found" })).toBeInTheDocument();
-    expect(screen.getAllByText("(revealed)")).toHaveLength(1);
-    expect(screen.getByText("France")).toBeInTheDocument();
-    expect(screen.getByText("Italy")).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /Answers:/ })).toHaveTextContent("France");
+    expect(screen.getByText("Your guesses: Italy")).toBeInTheDocument();
   });
 });
 
@@ -265,7 +281,7 @@ describe("MapGame resuming a finished round", () => {
     expect(map()).toHaveAttribute("data-game-over", "true");
     expect(map()).toHaveAttribute("data-gave-up", "false");
     expect(screen.getByRole("group", { name: "Answers: 2 of 2 found" })).toBeInTheDocument();
-    expectResult("Correct! +10");
+    expectResult("Correct! +20");
     expect(submitAnswer).not.toHaveBeenCalled();
   });
 
@@ -275,12 +291,12 @@ describe("MapGame resuming a finished round", () => {
       hints: { description: "A clue", text: (index) => `Hint number ${index}` },
     });
 
-    expectResult("Correct! +8");
+    expectResult("Correct! +16");
     expect(screen.getByText("Hint number 0").closest("ul")).toBe(screen.getByRole("list", { name: "Hints" }));
     expect(screen.getByText("Hint number 0")).toBeInTheDocument();
     expect(screen.getByText("Hint number 1")).toBeInTheDocument();
     expect(screen.queryByText("Hint number 2")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Hint/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /hint/i })).not.toBeInTheDocument();
     expect(submitAnswer).not.toHaveBeenCalled();
   });
 
@@ -290,7 +306,7 @@ describe("MapGame resuming a finished round", () => {
     expect(map()).toHaveAttribute("data-game-over", "true");
     expect(map()).toHaveAttribute("data-gave-up", "true");
     expectResult("Answer revealed +0");
-    expect(screen.getAllByText("(revealed)")).toHaveLength(2);
+    expect(screen.getByText("The answer was")).toBeInTheDocument();
     expect(submitAnswer).not.toHaveBeenCalled();
   });
 });
@@ -324,7 +340,7 @@ describe("MapGame continent line", () => {
       hints: { description: "A clue", text: () => "First letter: K" },
     });
 
-    await user.click(screen.getByRole("button", { name: /Hint/ }));
+    await user.click(screen.getByRole("button", { name: /hint/i }));
 
     const items = within(screen.getByRole("list", { name: "Hints" }))
       .getAllByRole("listitem")
@@ -346,7 +362,7 @@ describe("MapGame hint button", () => {
       round: makeRoundProps({ hintCount: 2, answerState: "GAVE_UP" }),
     });
 
-    expect(screen.queryByRole("button", { name: /Hint/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /hint/i })).not.toBeInTheDocument();
   });
 });
 
@@ -364,11 +380,11 @@ describe("MapGame hints", () => {
     const { hints, text } = hintConfig();
     renderGame({ hints, round: makeRoundProps({ hintCount: 2 }) });
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(text).toHaveBeenLastCalledWith(0, [[]]);
     expect(screen.getByText("Continent: Europe")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(text).toHaveBeenLastCalledWith(1, [[], []]);
   });
 
@@ -377,10 +393,10 @@ describe("MapGame hints", () => {
     const { hints } = hintConfig();
     renderGame({ hints, round: makeRoundProps({ hintCount: 2 }) });
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
-    expect(screen.getByRole("button", { name: /Hint · 0 left/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
     expect(screen.getAllByText(/Continent/)).toHaveLength(1);
   });
 
@@ -388,9 +404,9 @@ describe("MapGame hints", () => {
     const user = userEvent.setup();
     renderGame({ hints: { description: "Changes the map" }, round: makeRoundProps({ hintCount: 1 }) });
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
-    expect(screen.getByRole("button", { name: /Hint · 0 left/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
 
   it("tells the map how many hints have been taken", async () => {
@@ -405,7 +421,7 @@ describe("MapGame hints", () => {
       },
     });
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
     expect(seen[0]).toBe(0);
     expect(seen[seen.length - 1]).toBe(1);
@@ -424,7 +440,7 @@ describe("MapGame hints", () => {
     });
 
     await guess(user, "France");
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
     expect(seen[seen.length - 1]).toEqual([["France"]]);
   });
@@ -436,7 +452,7 @@ describe("MapGame hints", () => {
       round: makeRoundProps({ hintCount: 3 }),
     });
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     await guess(user, "France");
     await guess(user, "Spain");
 
@@ -456,8 +472,8 @@ describe("MapGame hints", () => {
       round: makeRoundProps({ hintCount: 3 }),
     });
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     await reveal(user);
 
     expect(submitAnswer).toHaveBeenCalledWith({
@@ -468,27 +484,27 @@ describe("MapGame hints", () => {
     });
   });
 
-  it("shows what the round is worth, 10 then 9, 8 and 7 for three hints", async () => {
+  it("shows what the round is worth, 20 then 18, 16 and 14 for three hints", async () => {
     const user = userEvent.setup();
     renderGame({ hints: { description: "A clue" }, round: makeRoundProps({ hintCount: 3 }) });
-    expect(screen.getByText("Worth 10")).toBeInTheDocument();
+    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 20$/);
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
-    expect(screen.getByText("Worth 9")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
-    expect(screen.getByText("Worth 8")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
-    expect(screen.getByText("Worth 7")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 18$/);
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 16$/);
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 14$/);
   });
 
-  it("shows what the round is worth, 10 then 9, for one hint", async () => {
+  it("shows what the round is worth, 20 then 18, for one hint", async () => {
     const user = userEvent.setup();
     renderGame({ hints: { description: "A clue" }, round: makeRoundProps({ hintCount: 1 }) });
-    expect(screen.getByText("Worth 10")).toBeInTheDocument();
+    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 20$/);
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
-    expect(screen.getByText("Worth 9")).toBeInTheDocument();
+    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 18$/);
   });
 });
 
@@ -498,17 +514,17 @@ describe("MapGame panel", () => {
   it("shows the lives left before any guess", () => {
     renderGame();
 
-    expect(screen.getByRole("status", { name: "5 lives left" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^5 of \d+ lives left/ })).toBeInTheDocument();
   });
 
   it("shows the lives left and the value together in the status row, not in the button row", () => {
     renderGame({ round: makeRoundProps({ guesses: [saved("Italy"), saved("Peru")] }) });
 
     const row = screen.getByTestId("round-status");
-    expect(row).toContainElement(screen.getByRole("status", { name: "3 lives left" }));
-    expect(row).toHaveTextContent(/Worth \d+$/);
+    expect(row).toContainElement(screen.getByRole("img", { name: /^3 of \d+ lives left/ }));
+    expect(row).toHaveTextContent(/worth \d+$/);
     const reveal = screen.getByRole("button", { name: /^Give up$/ });
-    expect(reveal.parentElement).not.toHaveTextContent("Worth");
+    expect(reveal.parentElement).not.toHaveTextContent("worth");
   });
 
   it("puts the status row between the guess list and the input, beside the guess", () => {
@@ -526,7 +542,7 @@ describe("MapGame panel", () => {
     await guess(userEvent.setup(), "Italy");
 
     expect(screen.getByText("Italy")).toBeInTheDocument();
-    expect(screen.getByText("Last life!")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^1 of 2 lives left/ })).toBeInTheDocument();
   });
 
   it("shows no wrong guesses heading when there are none", () => {
@@ -555,7 +571,7 @@ describe("MapGame panel", () => {
   it("shows the round result instead of the form when the round is over", () => {
     renderGame({ round: makeRoundProps({ answerState: "CORRECT" }) });
 
-    expectResult("Correct! +10");
+    expectResult("Correct! +20");
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Guess" })).not.toBeInTheDocument();
   });
@@ -565,7 +581,7 @@ describe("MapGame panel", () => {
 
     expectResult("Out of guesses +0");
     expect(screen.queryByText("Answer revealed")).not.toBeInTheDocument();
-    expect(screen.queryByRole("status", { name: /lives left/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /lives left/ })).not.toBeInTheDocument();
   });
 });
 
@@ -578,7 +594,7 @@ describe("MapGame guess limit", () => {
 
     await guess(user, "Spain");
     await guess(user, "Italy");
-    expect(screen.getByRole("status", { name: "1 life left" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^1 of \d+ li(fe|ves) left/ })).toBeInTheDocument();
     expect(submitAnswer).not.toHaveBeenCalled();
     await guess(user, "Peru");
 
@@ -589,12 +605,12 @@ describe("MapGame guess limit", () => {
       wrongGuesses: 2,
       answersFound: 1,
     });
-    expectResult("Out of guesses +4");
+    expectResult("Out of guesses +0");
     expect(map()).toHaveAttribute("data-game-over", "true");
     expect(map()).toHaveAttribute("data-gave-up", "true");
     expect(screen.getByRole("group", { name: "Answers: 1 of 2 found" })).toBeInTheDocument();
-    expect(screen.getAllByText("(revealed)")).toHaveLength(1);
-    expect(screen.queryByRole("status", { name: /lives left/ })).not.toBeInTheDocument();
+    expect(screen.getByText("The answer was")).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /lives left/ })).not.toBeInTheDocument();
   });
 
   it("doesn't count a correct guess between wrong ones", async () => {
@@ -604,7 +620,7 @@ describe("MapGame guess limit", () => {
     await guess(user, "Italy");
     await guess(user, "Spain");
 
-    expect(screen.getByRole("status", { name: "1 life left" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^1 of \d+ li(fe|ves) left/ })).toBeInTheDocument();
     expect(submitAnswer).not.toHaveBeenCalled();
   });
 
@@ -715,44 +731,6 @@ describe("MapGame saving guesses", () => {
   });
 });
 
-describe("MapGame resuming a solved round", () => {
-  it("measures a late clue to the answer that was still unfound when the guess was made", () => {
-    // Played: France, then a wrong Italy, then Spain. Italy was guessed while only Spain was unfound.
-    const round = makeRoundProps({
-      answerState: "CORRECT",
-      guesses: [
-        { text: "France", correct: true },
-        { text: "Italy", correct: false },
-        { text: "Spain", correct: true },
-      ],
-    });
-    const props: React.ComponentProps<typeof MapGame<object>> = {
-      data: {},
-      answerCount: 2,
-      MapComponent: MapStub,
-      answers: ANSWERS,
-      round,
-      prompt: "Name them",
-
-      inputPlaceholder: "Country…",
-      answerNoun: "country",
-      hints: { description: "A clue" },
-      submitAnswer: vi.fn(),
-    };
-    const { rerender } = render(<MapGame {...props} />);
-    expect(screen.queryByText(/ km/)).not.toBeInTheDocument();
-
-    const clueFor = (_guess: string, targets: string[]) => ({
-      km: targets.join() === "Spain" ? 480 : 900,
-      bearing: 10,
-    });
-    rerender(<MapGame {...props} clueFor={clueFor} />);
-
-    expect(screen.getAllByText(/480 km/).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/900 km/)).not.toBeInTheDocument();
-  });
-});
-
 describe("MapGame resuming an unfinished round", () => {
   const saved = (text: string, correct = false) => ({ text, correct });
 
@@ -787,7 +765,7 @@ describe("MapGame resuming an unfinished round", () => {
     expect(screen.getByTestId("wrong-guess")).toBeInTheDocument();
     expect(screen.getByText("Italy")).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Answers: 1 of 2 found" })).toBeInTheDocument();
-    expect(screen.getByText(/4 lives left/)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^4 of 5 lives left/ })).toBeInTheDocument();
   });
 
   it("rejects a repeat of a saved guess as a duplicate and saves nothing", async () => {
@@ -833,9 +811,9 @@ describe("MapGame saving hints", () => {
     const user = userEvent.setup();
     const { props } = renderGame({ hints, round: makeRoundProps({ hintCount: 3 }) });
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     await guess(user, "Italy");
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
     expect((props.round.recordHint as ReturnType<typeof vi.fn>).mock.calls).toEqual([
       [{ hint: 0, guessesBefore: 0 }],
@@ -854,18 +832,18 @@ describe("MapGame saving hints", () => {
     renderGame({ hints, round, submitAnswer, answerCount: 1, answers: [ANSWERS[0]] });
     const user = userEvent.setup();
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     await guess(user, "France");
 
     expect(order).toEqual(["hint", "guess", "answer"]);
   });
 
-  it("scores a single-answer round won straight away out of 10", async () => {
+  it("scores a single-answer round won straight away out of 20", async () => {
     renderGame({ answerCount: 1, answers: [ANSWERS[0]] });
 
     await guess(userEvent.setup(), "France");
 
-    expectResult("Correct! +10");
+    expectResult("Correct! +20");
   });
 
   it("says correct for a single-answer round won after a wrong guess", async () => {
@@ -875,7 +853,7 @@ describe("MapGame saving hints", () => {
     await guess(user, "Italy");
     await guess(user, "France");
 
-    expectResult("Correct! +9");
+    expectResult("Correct! +19");
     expect(screen.queryByText(/First guess/)).not.toBeInTheDocument();
   });
 
@@ -884,7 +862,7 @@ describe("MapGame saving hints", () => {
 
     expect(screen.getByText("Clue 0")).toBeInTheDocument();
     expect(screen.getByText("Clue 1")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Hint .*· 1 left/ })).toBeInTheDocument();
-    expect(screen.getByText("Worth 8")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Use a hint/ })).toBeInTheDocument();
+    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 16$/);
   });
 });

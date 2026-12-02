@@ -19,10 +19,13 @@ const RIVER_PROMPT = "Which river is this?";
 let client: QueryClient;
 
 beforeEach(() => {
+  // No score animation: the Next round button is enabled as soon as a round ends.
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("prefers-reduced-motion"), media: query }));
   client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   client.clear();
 });
 
@@ -247,7 +250,7 @@ describe("GameRoundPage playing", () => {
     renderPage();
     await screen.findByText(TRIPOINT_PROMPT);
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
     await waitFor(() => {
       const posts = callsTo(fetchMock).filter((c) => c.method === "POST");

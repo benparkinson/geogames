@@ -13,14 +13,15 @@ export {
   EyeFill as RevealIcon,
   Fire as ExtraDifficultIcon,
   Globe as ContinentIcon,
-  Lightbulb as HintIcon,
   LightningChargeFill as StreakIcon,
   ShareFill as ShareIcon,
   X as CloseIcon,
-  XLg as WrongGuessIcon,
   XLg as OutOfLivesIcon,
   ArrowRight as NextIcon,
 } from "react-bootstrap-icons";
+
+// The hint and life tokens are our own drawings.
+export { HintIcon, LifeIcon } from "./tokenIcons";
 
 // The game icons are our own drawings, not Bootstrap glyphs.
 export {

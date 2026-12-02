@@ -19,9 +19,9 @@ describe("guessListRows", () => {
     ]);
 
     expect(guessListRows(state, ["France", "Spain", "Italy"])).toEqual([
-      { kind: "wrong", text: "peru" },
+      { kind: "wrong", text: "peru", free: false },
       { kind: "found", text: "France" },
-      { kind: "wrong", text: "Chile", clue: { km: 10, bearing: 90 } },
+      { kind: "wrong", text: "Chile", clue: { km: 10, bearing: 90 }, free: false },
     ]);
   });
 
@@ -37,7 +37,7 @@ describe("guessListRows", () => {
 
   it("lists a wrong guess in a round with one answer", () => {
     expect(guessListRows(stateOf([{ text: "peru", answer: null }]), ["France"])).toEqual([
-      { kind: "wrong", text: "peru" },
+      { kind: "wrong", text: "peru", free: false },
     ]);
   });
 });
@@ -57,7 +57,7 @@ describe("finishedRows", () => {
         { kind: "missed", text: "France" },
         { kind: "found", text: "Spain" },
       ],
-      wrong: [{ kind: "wrong", text: "peru" }],
+      wrong: [{ kind: "wrong", text: "peru", free: false }],
     });
   });
 
@@ -76,7 +76,7 @@ describe("finishedRows", () => {
         { kind: "found", text: "France" },
         { kind: "found", text: "Spain" },
       ],
-      wrong: [{ kind: "wrong", text: "Chile", clue: { km: 10, bearing: 90 } }],
+      wrong: [{ kind: "wrong", text: "Chile", clue: { km: 10, bearing: 90 }, free: false }],
     });
   });
 
@@ -87,6 +87,24 @@ describe("finishedRows", () => {
 
     expect(rows.answers).toEqual([{ kind: "missed", text: "France" }]);
     expect(rows.wrong.map((row) => row.text)).toEqual(["a", "b", "c"]);
+  });
+
+  it("marks the first free wrong guesses free, skipping found answers", () => {
+    const guesses = [
+      { text: "a", answer: null },
+      { text: "France", answer: "France" },
+      { text: "b", answer: null },
+      { text: "c", answer: null },
+    ];
+
+    const rows = guessListRows(stateOf(guesses), ["France"], 2);
+
+    expect(rows.map((row) => (row.kind === "wrong" ? row.free : row.kind))).toEqual([true, "found", true, false]);
+    expect(
+      finishedRows(stateOf(guesses, { over: true }), ["France"], 2).wrong.map(
+        (row) => row.kind === "wrong" && row.free,
+      ),
+    ).toEqual([true, true, false]);
   });
 
   it("has no wrong rows without wrong guesses", () => {

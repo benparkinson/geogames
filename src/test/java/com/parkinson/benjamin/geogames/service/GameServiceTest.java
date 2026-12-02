@@ -669,7 +669,7 @@ class GameServiceTest {
                 1,
                 0,
                 List.of(AnswerState.UNANSWERED, AnswerState.GAVE_UP),
-                20,
+                40,
                 0,
                 List.of(0, 0),
                 List.of(0, 0),
@@ -702,7 +702,7 @@ class GameServiceTest {
 
     assertThat(afterFirst.answerState()).isEqualTo(AnswerState.CORRECT);
     assertThat(afterFirst.gameResult().gameState()).isEqualTo(GameState.IN_PROGRESS);
-    assertThat(afterFirst.gameResult().score()).isEqualTo(10);
+    assertThat(afterFirst.gameResult().score()).isEqualTo(20);
     assertThat(game.getRounds().get(1).getAnswerState()).isEqualTo(AnswerState.UNANSWERED);
     verify(gameRepository, times(1)).save(game);
 
@@ -710,7 +710,7 @@ class GameServiceTest {
         service.submitAnswer(GAME_ID, 1, AnswerState.GAVE_UP, 0, null, null).orElseThrow();
 
     assertThat(afterSecond.gameResult().gameState()).isEqualTo(GameState.FINISHED);
-    assertThat(afterSecond.gameResult().score()).isEqualTo(10);
+    assertThat(afterSecond.gameResult().score()).isEqualTo(20);
     assertThat(afterSecond.gameResult().roundAnswerStates())
         .containsExactly(AnswerState.CORRECT, AnswerState.GAVE_UP);
     verify(gameRepository, times(2)).save(game);
@@ -819,8 +819,8 @@ class GameServiceTest {
 
     assertThat(game.getRounds().get(0).getHintsUsed()).isEqualTo(1);
     assertThat(result.hintsUsed()).isEqualTo(1);
-    assertThat(result.points()).isEqualTo(9);
-    assertThat(result.gameResult().score()).isEqualTo(9);
+    assertThat(result.points()).isEqualTo(18);
+    assertThat(result.gameResult().score()).isEqualTo(18);
   }
 
   @Test
@@ -872,7 +872,7 @@ class GameServiceTest {
     RoundAnswerResponse again =
         service.submitAnswer(GAME_ID, 0, AnswerState.CORRECT, 2, null, null).orElseThrow();
 
-    assertThat(again.points()).isEqualTo(8);
+    assertThat(again.points()).isEqualTo(16);
     verify(gameRepository, never()).save(any());
   }
 
@@ -965,7 +965,7 @@ class GameServiceTest {
 
     service.submitAnswer(GAME_ID, 1, AnswerState.GAVE_UP, 0, null, null);
 
-    verify(dailyScores).recordFinished(DAILY_DATE, Difficulty.NORMAL, 10, 20);
+    verify(dailyScores).recordFinished(DAILY_DATE, Difficulty.NORMAL, 20, 40);
   }
 
   @Test
@@ -1005,7 +1005,7 @@ class GameServiceTest {
     service.submitAnswer(GAME_ID, 0, AnswerState.OUT_OF_GUESSES, 0, limit, null);
     service.submitAnswer(GAME_ID, 1, AnswerState.GAVE_UP, 0, null, null);
 
-    verify(dailyScores).recordFinished(DAILY_DATE, Difficulty.NORMAL, 0, 20);
+    verify(dailyScores).recordFinished(DAILY_DATE, Difficulty.NORMAL, 0, 40);
   }
 
   // ---------------------------------------------------------- finished games
@@ -1020,7 +1020,7 @@ class GameServiceTest {
     service.submitAnswer(GAME_ID, 1, AnswerState.GAVE_UP, 0, null, null);
 
     verify(events, times(1))
-        .publishEvent(new GameFinished(GameOrigin.FREE_PLAY, null, 10, 20, null, null));
+        .publishEvent(new GameFinished(GameOrigin.FREE_PLAY, null, 20, 40, null, null));
   }
 
   @Test
@@ -1038,7 +1038,7 @@ class GameServiceTest {
     service.submitAnswer(GAME_ID, 0, AnswerState.GAVE_UP, 0, null, null);
 
     verify(events)
-        .publishEvent(new GameFinished(GameOrigin.CHALLENGE, Difficulty.HARD, 0, 10, 7, null));
+        .publishEvent(new GameFinished(GameOrigin.CHALLENGE, Difficulty.HARD, 0, 20, 7, null));
   }
 
   @Test
@@ -1163,9 +1163,7 @@ class GameServiceTest {
 
     assertThat(entity.getHintsUsed()).isEqualTo(2);
     assertThat(result.hintsUsed()).isEqualTo(2);
-    assertThat(result.points())
-        .isEqualTo(
-            Scoring.roundPoints(AnswerState.CORRECT, 2, 3, GameType.TRIPOINT.answerCount(), 0));
+    assertThat(result.points()).isEqualTo(Scoring.roundPoints(AnswerState.CORRECT, 2, 0));
     ArgumentCaptor<RoundAnswered> event = ArgumentCaptor.forClass(RoundAnswered.class);
     verify(events).publishEvent(event.capture());
     assertThat(event.getValue().hintsUsed()).isEqualTo(2);
@@ -1195,14 +1193,14 @@ class GameServiceTest {
   }
 
   @Test
-  void aPartlyAnsweredTripointScoresItsShare() {
+  void aPartlyAnsweredTripointStoresWhatWasFoundButScoresNothing() {
     GameEntity game = game(round(0, AnswerState.UNANSWERED));
     when(gameRepository.findByPublicId(GAME_ID)).thenReturn(Optional.of(game));
 
     RoundAnswerResponse result =
         service.submitAnswer(GAME_ID, 0, AnswerState.GAVE_UP, 0, null, 2).orElseThrow();
 
-    assertThat(result.points()).isEqualTo(5);
+    assertThat(result.points()).isZero();
     assertThat(game.getRounds().get(0).getAnswersFound()).isEqualTo(2);
     ArgumentCaptor<RoundAnswered> event = ArgumentCaptor.forClass(RoundAnswered.class);
     verify(events).publishEvent(event.capture());
@@ -1221,7 +1219,7 @@ class GameServiceTest {
     RoundAnswerResponse result =
         service.submitAnswer(GAME_ID, 0, AnswerState.GAVE_UP, 0, null, null).orElseThrow();
 
-    assertThat(result.points()).isEqualTo(5);
+    assertThat(result.points()).isZero();
     assertThat(unanswered.getAnswersFound()).isEqualTo(2);
   }
 
@@ -1232,10 +1230,9 @@ class GameServiceTest {
     GameEntity game = game(unanswered);
     when(gameRepository.findByPublicId(GAME_ID)).thenReturn(Optional.of(game));
 
-    RoundAnswerResponse result =
-        service.submitAnswer(GAME_ID, 0, AnswerState.GAVE_UP, 0, null, 2).orElseThrow();
+    service.submitAnswer(GAME_ID, 0, AnswerState.GAVE_UP, 0, null, 2).orElseThrow();
 
-    assertThat(result.points()).isEqualTo(5);
+    assertThat(unanswered.getAnswersFound()).isEqualTo(2);
   }
 
   @Test
@@ -1260,7 +1257,7 @@ class GameServiceTest {
     RoundAnswerResponse result =
         service.submitAnswer(GAME_ID, 0, AnswerState.CORRECT, 0, null, null).orElseThrow();
 
-    assertThat(result.points()).isEqualTo(10);
+    assertThat(result.points()).isEqualTo(20);
     assertThat(unanswered.getAnswersFound()).isEqualTo(3);
   }
 
@@ -1309,8 +1306,8 @@ class GameServiceTest {
             new PinnedRound(GameType.LAKES_BY_SHAPE, "lake:Q1"));
     assertThat(source.gameMode()).isEqualTo("RANDOM");
     assertThat(source.difficulty()).isEqualTo(Difficulty.NORMAL);
-    assertThat(source.score()).isEqualTo(10);
-    assertThat(source.maxScore()).isEqualTo(20);
+    assertThat(source.score()).isEqualTo(20);
+    assertThat(source.maxScore()).isEqualTo(40);
     assertThat(source.challengeId()).isNull();
   }
 
@@ -1331,7 +1328,7 @@ class GameServiceTest {
   @Test
   void finishingAGameFromAChallengeAddsItsEntryOnce() {
     GameEntity game = lastRoundOfAGame(7L);
-    when(challengeEntries.insert(7L, 10)).thenReturn(8L);
+    when(challengeEntries.insert(7L, 20)).thenReturn(8L);
     when(challengeEntries.rank(8L)).thenReturn(5);
     when(challengeEntries.count(7L)).thenReturn(6);
 
@@ -1339,7 +1336,7 @@ class GameServiceTest {
     // A repeat is a no-op.
     service.submitAnswer(GAME_ID, 1, AnswerState.GAVE_UP, 0, 0, null);
 
-    verify(challengeEntries).insert(7L, 10);
+    verify(challengeEntries).insert(7L, 20);
     assertThat(game.getChallengeEntryId()).isEqualTo(8L);
     ArgumentCaptor<GameFinished> finished = ArgumentCaptor.forClass(GameFinished.class);
     verify(events).publishEvent(finished.capture());

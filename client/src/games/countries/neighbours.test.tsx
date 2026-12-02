@@ -46,23 +46,23 @@ describe("Missing Country", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Its coastline is on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "1");
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Longest border: Germany")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Starts with “N”")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Hint · 0 left/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
 
   it("gives the length of its name instead when the country has no coastline", async () => {
     const user = userEvent.setup();
     renderGame(makeCountryShapeRoundData({ country: makeCountryShapeData({ coastKm: 0 }) }));
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
     expect(screen.getByText("Its name has 11 letters")).toBeInTheDocument();
   });
@@ -84,7 +84,7 @@ describe("Missing Country", () => {
   it("tells a wrong guess how far and which way the answer is", async () => {
     const user = userEvent.setup();
     renderGame();
-    await screen.findByRole("button", { name: /Hint/ });
+    await screen.findByRole("button", { name: /hint/i });
 
     await user.type(screen.getByPlaceholderText("Country name…"), "France{Enter}");
 
@@ -94,7 +94,7 @@ describe("Missing Country", () => {
   it("gives no clue in Hard mode", async () => {
     const user = userEvent.setup();
     renderGame(makeCountryShapeRoundData(), vi.fn(), "HARD");
-    await screen.findByRole("button", { name: /Hint/ });
+    await screen.findByRole("button", { name: /hint/i });
 
     await user.type(screen.getByPlaceholderText("Country name…"), "France{Enter}");
 
@@ -105,8 +105,8 @@ describe("Missing Country", () => {
   it("rejects an unknown name once the country list loads, without using a guess", async () => {
     const user = userEvent.setup();
     const submitAnswer = renderGame();
-    await screen.findByRole("button", { name: /Hint/ });
-    const left = () => screen.getByText(/(lives? left|Last life)/i).textContent;
+    await screen.findByRole("button", { name: /hint/i });
+    const left = () => screen.getByRole("img", { name: /lives left/ }).getAttribute("aria-label");
     const before = left();
 
     await user.type(screen.getByPlaceholderText("Country name…"), "Atlantis{Enter}");

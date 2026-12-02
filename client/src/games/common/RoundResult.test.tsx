@@ -1,16 +1,16 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { makeRoundProps } from "../../test/fixtures";
+import type { Round } from "./Model";
 import RoundResult from "./RoundResult";
 import type { RoundView } from "./roundView";
-import { pointsBreakdown } from "./scoring";
+import { roundPoints } from "./scoring";
 
 function makeView(overrides: Partial<RoundView> = {}): RoundView {
   return {
     answerState: "CORRECT",
-    points: 10,
-    breakdown: { answer: 4, noHints: 3, noMisses: 3 },
+    points: 20,
     outcome: "full",
     result: "correct",
     hintsUsed: 0,
@@ -23,131 +23,224 @@ function makeView(overrides: Partial<RoundView> = {}): RoundView {
   };
 }
 
-/** The banner is the live status: its outcome, the title and the points. */
-function expectBanner({
-  outcome,
-  result,
-  label,
-  points,
-}: {
-  outcome: string;
-  result?: string;
-  label: string;
-  points: string;
-}): void {
-  const banner = screen.getByRole("status");
-  expect(banner).toHaveAttribute("data-outcome", outcome);
-  if (result === undefined) {
-    expect(banner).not.toHaveAttribute("data-result");
-  } else {
-    expect(banner).toHaveAttribute("data-result", result);
-  }
-  expect(banner).toHaveTextContent(`${label} ${points}`);
+function renderResult(view: RoundView, round: Round, extra: { animate?: boolean; wrong?: string[] } = {}) {
+  return render(
+    <RoundResult
+      view={view}
+      round={round}
+      animate={extra.animate}
+      answers={["Chad"]}
+      wrongGuesses={extra.wrong ?? []}
+    />,
+  );
 }
 
-const cells = (container: HTMLElement) => Array.from(container.querySelectorAll<HTMLElement>("[data-part]"));
+const score = () => screen.getByTestId("round-score");
+const next = () => screen.getByRole("button", { name: /Next round/ });
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 describe("RoundResult", () => {
   it("shows a spinner on a disabled next button while saving, then focuses it", () => {
     const props = makeRoundProps({ answerSave: "saving" });
-    const { rerender } = render(<RoundResult view={makeView()} round={props} />);
+    const { rerender } = renderResult(makeView(), props);
 
     const button = screen.getByRole("button");
     expect(button).toBeDisabled();
     expect(within(button).getByRole("status")).toBeInTheDocument();
 
-    rerender(<RoundResult view={makeView()} round={{ ...props, answerSave: "saved" }} />);
+    rerender(
+      <RoundResult view={makeView()} round={{ ...props, answerSave: "saved" }} answers={["Chad"]} wrongGuesses={[]} />,
+    );
 
-    expect(screen.getByRole("button", { name: /Next round/ })).toHaveFocus();
+    expect(next()).toHaveFocus();
     expect(within(screen.getByRole("button")).queryByRole("status")).not.toBeInTheDocument();
   });
 
-  it("shows the title, the points and a bar with the three named parts", () => {
-    const view = makeView({
-      points: 9,
-      outcome: "good",
-      hintsUsed: 1,
-      breakdown: pointsBreakdown("CORRECT", 1, 1, 1, 0),
+  it.each([
+    { name: "no hints, no misses", hints: 0, wrong: 0, expected: 20 },
+    { name: "a hint and 2 misses", hints: 1, wrong: 2, expected: 16 },
+    { name: "every hint and 4 misses", hints: 3, wrong: 4, expected: 10 },
+  ])("shows a revisited solved round's final score at once: $name", ({ hints, wrong, expected }) => {
+    const points = roundPoints("CORRECT", hints, wrong);
+    expect(points).toBe(expected);
+    renderResult(makeView({ points, hintsUsed: hints, wrongGuesses: wrong }), makeRoundProps(), {
+      wrong: Array.from({ length: wrong }, (_, i) => `Wrong ${i}`),
     });
-    render(<RoundResult view={view} round={makeRoundProps()} />);
 
-    expectBanner({ outcome: "good", label: "Correct!", points: "+9" });
-    expect(screen.getByRole("img", { name: "9 of 10: answer 4 of 4, hints 2 of 3, lives 3 of 3" })).toBeInTheDocument();
-    expect(screen.getByText("Answer +4")).toBeInTheDocument();
-    expect(screen.getByText("Hints +2")).toBeInTheDocument();
-    expect(screen.getByText("Lives +3")).toBeInTheDocument();
+    expect(screen.getByText("✓", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    expect(score()).toHaveTextContent(String(expected));
+    expect(next()).toBeEnabled();
   });
 
-  it("says the answer was revealed, for no points", () => {
-    const view = makeView({
-      outcome: "missed",
-      result: "revealed",
-      points: 0,
-      answersFound: 0,
-      hintsUsed: 2,
-      breakdown: { answer: 0, noHints: 0, noMisses: 0 },
-    });
-    render(<RoundResult view={view} round={makeRoundProps()} />);
+  it("says Both and All three for rounds with two and three answers", () => {
+    const { rerender } = renderResult(makeView({ answerCount: 2 }), makeRoundProps());
+    expect(screen.getByText("Both")).toBeInTheDocument();
+    rerender(
+      <RoundResult
+        view={makeView({ answerCount: 3 })}
+        round={makeRoundProps()}
+        answers={["A", "B", "C"]}
+        wrongGuesses={[]}
+      />,
+    );
+    expect(screen.getByText("All three")).toBeInTheDocument();
+  });
 
-    expectBanner({ outcome: "missed", result: "revealed", label: "Answer revealed", points: "+0" });
-    expect(screen.queryByText(/Correct/)).not.toBeInTheDocument();
+  it("lists the wrong guesses as one muted line", () => {
+    renderResult(makeView({ wrongGuesses: 2, points: 18 }), makeRoundProps(), { wrong: ["Mali", "Niger"] });
+
+    expect(screen.getByText("Mali, Niger")).toBeInTheDocument();
+  });
+
+  it("starts the score at the guaranteed minimum and adds each token as it lands, then enables Next", () => {
+    vi.useFakeTimers();
+    // 1 hint used and 2 wrong guesses: 2 hints and 2 of 4 spare lives fly: 10 + 4 + 2... one heart stays.
+    const view = makeView({ points: 16, hintsUsed: 1, wrongGuesses: 2 });
+    renderResult(view, makeRoundProps(), { animate: true });
+
+    expect(score()).toHaveTextContent("10");
+    expect(next()).toBeDisabled();
+
+    act(() => {
+      vi.advanceTimersByTime(600);
+    });
+    expect(score()).toHaveTextContent("12");
+
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    expect(score()).toHaveTextContent("16");
+    expect(next()).toBeEnabled();
+  });
+
+  it("jumps to the final state on a tap", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    renderResult(makeView(), makeRoundProps(), { animate: true });
+    expect(score()).toHaveTextContent("10");
+
+    await userEvent.setup({ advanceTimers: vi.advanceTimersByTime }).click(screen.getByText("Round score"));
+
+    expect(score()).toHaveTextContent("20");
+    expect(next()).toBeEnabled();
+  });
+
+  it.each([
+    { name: "seconds", fly: "0.3s", step: "0.2s", duration: 300 },
+    { name: "milliseconds", fly: "250ms", step: "100ms", duration: 250 },
+  ])("animates each token for the duration token in $name", ({ fly, step, duration }) => {
+    vi.useFakeTimers();
+    const tokens: Record<string, string> = { "--gg-duration-fly": fly, "--gg-duration-fly-step": step };
+    vi.stubGlobal("getComputedStyle", () => ({ getPropertyValue: (name: string) => tokens[name] ?? "" }));
+    const animate = vi.fn();
+    Object.defineProperty(window.HTMLElement.prototype, "animate", { value: animate, configurable: true });
+    try {
+      renderResult(makeView(), makeRoundProps(), { animate: true });
+
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(animate).toHaveBeenCalledTimes(1);
+      expect(animate.mock.calls[0][1]).toMatchObject({ duration });
+
+      act(() => {
+        vi.advanceTimersByTime(10_000);
+      });
+      expect(score()).toHaveTextContent("20");
+      expect(next()).toBeEnabled();
+    } finally {
+      delete (window.HTMLElement.prototype as Partial<HTMLElement>).animate;
+    }
+  });
+
+  it("ignores a tap once the animation has finished", () => {
+    vi.useFakeTimers();
+    renderResult(makeView(), makeRoundProps(), { animate: true });
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+
+    fireEvent.click(screen.getByText("Round score"));
+
+    expect(score()).toHaveTextContent("20");
+    expect(next()).toBeEnabled();
+  });
+
+  it("offers to retry when the answer couldn't be saved", () => {
+    const round = makeRoundProps({ answerSave: "failed" });
+    renderResult(makeView(), round);
+
+    expect(screen.getByText("Couldn't save your answer.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(round.retryAnswer).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: /Next round/ })).not.toBeInTheDocument();
+  });
+
+  it("shows the final state at once with reduced motion", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: true, media: query }));
+    renderResult(makeView(), makeRoundProps(), { animate: true });
+
+    expect(score()).toHaveTextContent("20");
+    expect(next()).toBeEnabled();
+  });
+
+  it("never flies Easy's free hearts: 3 free wrong guesses and 1 scored one still total 19", () => {
+    vi.useFakeTimers();
+    const round = makeRoundProps({ difficulty: "EASY", guessLimit: 8 });
+    renderResult(makeView({ points: 19, wrongGuesses: 4 }), round, { animate: true });
+
+    expect(score()).toHaveTextContent("10");
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    expect(score()).toHaveTextContent("19");
+  });
+
+  it("starts a round with fewer hints from its own minimum", () => {
+    vi.useFakeTimers();
+    const round = makeRoundProps({ hintCount: 2 });
+    renderResult(makeView({ points: 20 }), round, { animate: true });
+
+    expect(score()).toHaveTextContent("12");
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    expect(score()).toHaveTextContent("20");
+  });
+
+  it("says the answer was revealed, for no points, with the answers and the guesses", () => {
+    const view = makeView({ outcome: "missed", result: "revealed", points: 0, answersFound: 0, hintsUsed: 2 });
+    renderResult(view, makeRoundProps(), { wrong: ["Mali"] });
+
+    const banner = screen.getByRole("status");
+    expect(banner).toHaveAttribute("data-outcome", "missed");
+    expect(banner).toHaveAttribute("data-result", "revealed");
+    expect(banner).toHaveTextContent("Answer revealed +0");
+    expect(screen.getByText("The answer was")).toBeInTheDocument();
+    expect(screen.getByText("Chad")).toBeInTheDocument();
+    expect(screen.getByText("Your guesses: Mali")).toBeInTheDocument();
+    expect(screen.queryByTestId("round-score")).not.toBeInTheDocument();
+    expect(next()).toBeEnabled();
   });
 
   it("says the guesses ran out, for no points", () => {
-    const view = makeView({
-      outcome: "missed",
-      result: "outOfGuesses",
-      points: 0,
-      answersFound: 0,
-      breakdown: { answer: 0, noHints: 0, noMisses: 0 },
-    });
-    render(<RoundResult view={view} round={makeRoundProps()} />);
+    const view = makeView({ outcome: "missed", result: "outOfGuesses", points: 0, answersFound: 0 });
+    renderResult(view, makeRoundProps());
 
-    expectBanner({ outcome: "missed", result: "outOfGuesses", label: "Out of guesses", points: "+0" });
+    expect(screen.getByRole("status")).toHaveTextContent("Out of guesses +0");
     expect(screen.queryByText(/Answer revealed/)).not.toBeInTheDocument();
-  });
-
-  it("says how many were found for a round given up with some found", () => {
-    const view = makeView({
-      outcome: "partial",
-      result: "revealed",
-      points: 5,
-      answersFound: 2,
-      answerCount: 3,
-      breakdown: pointsBreakdown("GAVE_UP", 0, 2, 3, 0),
-    });
-    render(<RoundResult view={view} round={makeRoundProps()} />);
-
-    expectBanner({ outcome: "partial", result: "revealed", label: "Answer revealed", points: "+5" });
-    expect(screen.getByText("Found 2 of 3")).toBeInTheDocument();
-  });
-
-  it("fills the bar cell by cell for a round that has just ended, with every cell still present", () => {
-    const { container } = render(<RoundResult view={makeView()} round={makeRoundProps()} animate />);
-
-    expect(container.querySelector("[data-animate]")).not.toBeNull();
-    expect(cells(container)).toHaveLength(10);
-    expect(cells(container).every((c) => c.dataset.earned === "true")).toBe(true);
-  });
-
-  it("shows a revisited round's bar already filled, with no animation", () => {
-    const { container } = render(<RoundResult view={makeView()} round={makeRoundProps()} />);
-
-    expect(container.querySelector("[data-animate]")).toBeNull();
-    expect(cells(container)).toHaveLength(10);
-  });
-
-  it("focuses the next round button at once, while the bar fills", () => {
-    render(<RoundResult view={makeView()} round={makeRoundProps({ hasNextRound: true })} animate />);
-
-    expect(screen.getByRole("button", { name: /Next round/ })).toHaveFocus();
   });
 
   it("offers the next round when there is one", async () => {
     const round = makeRoundProps({ hasNextRound: true });
-    render(<RoundResult view={makeView()} round={round} />);
+    renderResult(makeView(), round);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /Next round/ }));
+    await userEvent.setup().click(next());
 
     expect(round.nextRound).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("button", { name: "See results" })).not.toBeInTheDocument();
@@ -155,7 +248,7 @@ describe("RoundResult", () => {
 
   it("offers the results on the last round", async () => {
     const round = makeRoundProps({ hasNextRound: false });
-    render(<RoundResult view={makeView()} round={round} />);
+    renderResult(makeView(), round);
 
     await userEvent.setup().click(screen.getByRole("button", { name: "See results" }));
 

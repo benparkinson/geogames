@@ -23,32 +23,35 @@ afterEach(() => {
 });
 
 describe("the score popup fields", () => {
-  it("round-trips the bars and revealSeen", () => {
+  it("round-trips the points and revealSeen", () => {
     const withReveal: DailyEntry = {
       ...finished,
       revealSeen: true,
-      result: { ...finished.result!, parts: Array.from({ length: 5 }, () => ({ answer: 4, noHints: 3, noMisses: 1 })) },
+      result: { ...finished.result!, maxScore: 100, points: [20, 10, 16, 0, 20] },
     };
     writeDaily(withReveal);
     expect(readDaily()).toEqual(withReveal);
   });
 
-  it("rejects bars that don't match the rounds", () => {
+  it("rejects points that don't match the rounds", () => {
+    localStorage.setItem("gg-daily", JSON.stringify({ ...finished, result: { ...finished.result, points: [20] } }));
+    expect(readDaily()).toBeNull();
+  });
+
+  it("rejects points that are not numbers", () => {
     localStorage.setItem(
       "gg-daily",
-      JSON.stringify({ ...finished, result: { ...finished.result, parts: [{ answer: 4, noHints: 3, noMisses: 3 }] } }),
+      JSON.stringify({ ...finished, result: { ...finished.result, points: Array.from({ length: 5 }, () => null) } }),
     );
     expect(readDaily()).toBeNull();
   });
-});
 
-describe("bars that are not objects", () => {
-  it("rejects a parts list holding something other than bars", () => {
-    localStorage.setItem(
-      "gg-daily",
-      JSON.stringify({ ...finished, result: { ...finished.result, parts: Array.from({ length: 5 }, () => null) } }),
-    );
-    expect(readDaily()).toBeNull();
+  it("reads a result stored out of 50 with its old bars, dropping the bars", () => {
+    const parts = Array.from({ length: 5 }, () => ({ answer: 4, noHints: 3, noMisses: 1 }));
+    localStorage.setItem("gg-daily", JSON.stringify({ ...finished, result: { ...finished.result, parts } }));
+
+    expect(readDaily()?.result).toEqual(finished.result);
+    expect(readDaily()?.result?.points).toBeUndefined();
   });
 });
 

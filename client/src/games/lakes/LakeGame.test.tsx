@@ -53,13 +53,13 @@ describe("LakeGame", () => {
     const user = userEvent.setup();
     await renderLake();
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Continent: Asia")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Lies entirely in Russia")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Starts with “B”, not counting words like “Lake” or “River”")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Hint · 0 left/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
 
   it("offers two hints in Easy, where the continent is already shown", async () => {
@@ -67,11 +67,11 @@ describe("LakeGame", () => {
     await renderLake(makeLakeRoundData(), makeRoundProps({ hintCount: 2, difficulty: "EASY", continents: ["Asia"] }));
     expect(screen.getByText("Continent: Asia")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Lies entirely in Russia")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Starts with “B”, not counting words like “Lake” or “River”")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Hint · 0 left/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
     expect(screen.getAllByText(/^Continent/)).toHaveLength(1);
   });
 
@@ -79,8 +79,8 @@ describe("LakeGame", () => {
     const user = userEvent.setup();
     await renderLake({ lake: { ...makeLakeData(), countries: ["Tanzania", "Kenya", "Uganda"] } });
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
     expect(screen.getByText("Its longest shoreline is in Tanzania")).toBeInTheDocument();
   });
@@ -113,7 +113,7 @@ describe("LakeGame", () => {
     await userEvent.setup().type(input(), "Bakal{Enter}");
 
     expect(screen.getByText(`We don't recognise "Bakal" as a lake. Check the spelling.`)).toBeInTheDocument();
-    expect(screen.getByRole("status", { name: "5 lives left" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^5 of \d+ lives left/ })).toBeInTheDocument();
     expect(submitAnswer).not.toHaveBeenCalled();
   });
 

@@ -4,8 +4,7 @@ import { findGameModule, RANDOM_OPTION } from "../registry";
 import { CORRECT_ANSWER, OUT_OF_GUESSES } from "./Model";
 import { roundOutcome, RoundOutcome } from "./outcome";
 import { roundResultKind, RoundResultKind } from "./roundView";
-import { MAX_ROUND_POINTS, pointsBreakdown } from "./scoring";
-import type { PointsBreakdown } from "./scoring";
+import { MAX_ROUND_POINTS } from "./scoring";
 
 /** The game type to start for "Play another": the one every round used, or a mix if they differed. */
 export function playAgainType(rounds: GameRoundView[]): string {
@@ -70,7 +69,6 @@ export interface SummaryRowView {
   hintsUsed: number;
   outOfGuesses: boolean;
   points: number;
-  breakdown: PointsBreakdown;
   /** How many of the round's recorded guesses were not answers. */
   wrongGuesses: number;
   /** The muted line under the answers: hints, then how the round ended or its wrong guesses; null when perfect. */
@@ -80,9 +78,9 @@ export interface SummaryRowView {
 export interface GameSummaryView {
   score: number;
   maxScore: number;
-  /** "perfect": every round earned all 10 points. */
+  /** "perfect": every round earned all 20 points. */
   heading: "perfect" | "scored";
-  /** Rounds that earned all 10 points. */
+  /** Rounds that earned all 20 points. */
   perfectRounds: number;
   playAgainType: string;
   /** A mixed game names each round's type; a game of one type names it once, at the top. */
@@ -118,13 +116,6 @@ export function summariseGame(rounds: GameRoundView[]): GameSummaryView {
       hintsUsed: round.hintsUsed,
       outOfGuesses,
       points: round.points,
-      breakdown: pointsBreakdown(
-        round.answerState,
-        round.hintsUsed,
-        answers.length - missed.length,
-        answers.length,
-        wrongGuesses,
-      ),
       wrongGuesses,
       note: roundNote(round.hintsUsed, outOfGuesses, result, wrongGuesses),
     };

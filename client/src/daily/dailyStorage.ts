@@ -28,19 +28,15 @@ function currentOutcome(value: unknown): RoundOutcome | null {
   return LEGACY_OUTCOMES[value] ?? null;
 }
 
-/** How many cells of a round's score bar are earned in each part. */
-export interface RoundParts {
-  answer: number;
-  noHints: number;
-  noMisses: number;
-}
-
 export interface DailyResult {
   score: number;
   maxScore: number;
   rounds: RoundOutcome[];
-  /** The bar of each round, for the score popup. Missing in a result stored before the popup existed. */
-  parts?: RoundParts[];
+  /**
+   * The points of each round, for the score popup. Missing in a result stored before rounds were scored out of 20
+   * (its `maxScore` is 50), which never shows the popup.
+   */
+  points?: number[];
 }
 
 /** Today's daily, kept in this browser so coming back to /daily resumes it or shows the result. */
@@ -66,12 +62,6 @@ function isOutcome(value: unknown): boolean {
   return currentOutcome(value) !== null;
 }
 
-function isParts(value: unknown): boolean {
-  if (typeof value !== "object" || value === null) return false;
-  const p = value as Record<string, unknown>;
-  return typeof p.answer === "number" && typeof p.noHints === "number" && typeof p.noMisses === "number";
-}
-
 function isResult(value: unknown): boolean {
   if (typeof value !== "object" || value === null) return false;
   const r = value as Record<string, unknown>;
@@ -80,7 +70,8 @@ function isResult(value: unknown): boolean {
     typeof r.maxScore === "number" &&
     Array.isArray(r.rounds) &&
     r.rounds.every(isOutcome) &&
-    (r.parts === undefined || (Array.isArray(r.parts) && r.parts.length === r.rounds.length && r.parts.every(isParts)))
+    (r.points === undefined ||
+      (Array.isArray(r.points) && r.points.length === r.rounds.length && r.points.every((p) => typeof p === "number")))
   );
 }
 
@@ -113,8 +104,10 @@ function parse(raw: string | null): DailyEntry | null {
     if (difficulty === null) return null;
     const entry: DailyEntry = { v: 1, date: e.date, number: e.number, gameId: e.gameId, difficulty };
     if (e.result !== undefined) {
-      const result = e.result as DailyResult;
-      entry.result = { ...result, rounds: result.rounds.map((r) => currentOutcome(r) as RoundOutcome) };
+      // An older site stored `parts` (the score bar of each round, out of 10): dropped.
+      const { score, maxScore, rounds, points } = e.result as DailyResult;
+      entry.result = { score, maxScore, rounds: rounds.map((r) => currentOutcome(r) as RoundOutcome) };
+      if (points !== undefined) entry.result.points = points;
     }
     if (e.revealSeen === true) entry.revealSeen = true;
     return entry;

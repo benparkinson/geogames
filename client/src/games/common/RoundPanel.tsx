@@ -1,14 +1,15 @@
 import { useState } from "react";
 import GuessForm from "./GuessForm";
 import GuessList from "./GuessList";
-import { GuessResult, GuessState, foundAnswers, guessesLeft } from "./guessReducer";
+import { GuessResult, GuessState, foundAnswers, wrongGuesses } from "./guessReducer";
 import type { HintConfig } from "./hints";
 import type { Round } from "./Model";
 import RoundActions from "./RoundActions";
 import RoundBrief from "./RoundBrief";
 import RoundResult from "./RoundResult";
-import RoundStatus from "./RoundStatus";
+import RoundTokens from "./RoundTokens";
 import type { RoundView } from "./roundView";
+import { freeGuesses } from "./scoring";
 import type { Suggestion } from "./suggestions";
 import { ContinentIcon, HintIcon } from "../../ui/icons";
 
@@ -49,10 +50,11 @@ export default function RoundPanel({
       answerCount={view.answerCount}
       allAnswers={allAnswers}
       showClues={round.difficulty !== "HARD"}
+      freeGuesses={freeGuesses(round.difficulty)}
     />
   );
   const gameOver = state.over;
-  // A round that was already over when the panel appeared (one revisited through the dots) shows its bar filled.
+  // A round that was already over when the panel appeared (one revisited through the dots) shows its score at once.
   const [startedOver] = useState(state.over);
   return (
     <>
@@ -74,16 +76,23 @@ export default function RoundPanel({
       <div className="round-panel__body">
         {gameOver ? (
           <>
-            {guessList}
-            <RoundResult view={view} round={round} animate={!startedOver} />
+            <RoundResult
+              view={view}
+              round={round}
+              animate={!startedOver}
+              answers={allAnswers}
+              wrongGuesses={wrongGuesses(state).map((guess) => guess.text)}
+            />
           </>
         ) : (
           <>
             {guessList}
-            <RoundStatus
-              guessesLeft={guessesLeft(state, round.guessLimit)}
+            <RoundTokens
+              hintCount={round.hintCount}
+              hintsUsed={view.hintsUsed}
               guessLimit={round.guessLimit}
-              points={view.points}
+              wrongGuesses={view.wrongGuesses}
+              difficulty={round.difficulty}
             />
             <GuessForm
               submitGuess={submitGuess}

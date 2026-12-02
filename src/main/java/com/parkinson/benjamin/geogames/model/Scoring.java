@@ -6,39 +6,38 @@ package com.parkinson.benjamin.geogames.model;
  */
 public final class Scoring {
 
-  public static final int ANSWER_POINTS = 4;
-  public static final int NO_HINT_POINTS = 3;
-  public static final int NO_MISS_POINTS = 3;
-  public static final int MAX_ROUND_POINTS = ANSWER_POINTS + NO_HINT_POINTS + NO_MISS_POINTS;
+  public static final int ROUND_START = 20;
+  public static final int HINT_COST = 2;
+  public static final int WRONG_GUESS_COST = 1;
+  public static final int MAX_ROUND_POINTS = ROUND_START;
 
   private Scoring() {}
 
   /**
-   * The points a round earns, out of {@value #MAX_ROUND_POINTS}: 4 for the answer, 3 for no hints
-   * (1 off per hint) and 3 for no misses (1 off per wrong guess). A correct round always earns at
-   * least the answer's 4. A revealed round ({@code GAVE_UP} or {@code OUT_OF_GUESSES}) earns the
-   * share of the answer and no-hint points that was found, {@code answersFound} of {@code
-   * answerCount} answers, rounded half up, and nothing for no misses. An unanswered round earns 0.
+   * The points a round earns, out of {@value #MAX_ROUND_POINTS}. A correct round starts at
+   * {@value #ROUND_START} and loses {@value #HINT_COST} per hint used and {@value
+   * #WRONG_GUESS_COST} per scored wrong guess, never going below 0. Any other round (given up, out
+   * of guesses or unanswered) earns 0, however many of its answers were found.
+   *
+   * @param scoredWrongGuesses the wrong guesses that cost points: see {@link #scoredWrongGuesses}
    */
-  public static int roundPoints(
-      AnswerState answerState, int hintsUsed, int answersFound, int answerCount, int wrongGuesses) {
-    if (hintsUsed < 0 || wrongGuesses < 0) {
+  public static int roundPoints(AnswerState answerState, int hintsUsed, int scoredWrongGuesses) {
+    if (hintsUsed < 0 || scoredWrongGuesses < 0) {
       throw new IllegalArgumentException(
-          "%d hints and %d wrong guesses are not possible".formatted(hintsUsed, wrongGuesses));
+          "%d hints and %d wrong guesses are not possible"
+              .formatted(hintsUsed, scoredWrongGuesses));
     }
-    if (answerCount < 1 || answersFound < 0 || answersFound > answerCount) {
-      throw new IllegalArgumentException(
-          "%d answers found is not possible with %d answers".formatted(answersFound, answerCount));
-    }
-    if (answerState == AnswerState.UNANSWERED) {
+    if (answerState != AnswerState.CORRECT) {
       return 0;
     }
-    int noHints = Math.max(0, NO_HINT_POINTS - hintsUsed);
-    if (answerState == AnswerState.CORRECT) {
-      return ANSWER_POINTS + noHints + Math.max(0, NO_MISS_POINTS - wrongGuesses);
-    }
-    int full = ANSWER_POINTS + noHints;
-    // round_half_up(full * answersFound / answerCount), in integers
-    return (2 * full * answersFound + answerCount) / (2 * answerCount);
+    return Math.max(0, ROUND_START - HINT_COST * hintsUsed - WRONG_GUESS_COST * scoredWrongGuesses);
+  }
+
+  /**
+   * The wrong guesses that cost points: the first {@code freeGuesses} (Easy's extra guesses, see
+   * {@link GameType#freeWrongGuesses}) are free.
+   */
+  public static int scoredWrongGuesses(int wrongGuesses, int freeGuesses) {
+    return Math.max(0, wrongGuesses - freeGuesses);
   }
 }

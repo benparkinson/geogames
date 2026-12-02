@@ -85,7 +85,7 @@ class ChallengeApiIT {
         .andExpect(jsonPath("$.difficulty").value("NORMAL"))
         .andExpect(jsonPath("$.roundCount").value(2))
         .andExpect(jsonPath("$.score").value(0))
-        .andExpect(jsonPath("$.maxScore").value(20))
+        .andExpect(jsonPath("$.maxScore").value(40))
         .andExpect(jsonPath("$.rounds").doesNotExist());
 
     String first =
@@ -269,7 +269,7 @@ class ChallengeApiIT {
     // The creator gave up both rounds, so the friend's score is now the one to beat.
     mockMvc
         .perform(get("/api/challenges/" + challenge))
-        .andExpect(jsonPath("$.score").value(10))
-        .andExpect(jsonPath("$.maxScore").value(20));
+        .andExpect(jsonPath("$.score").value(20))
+        .andExpect(jsonPath("$.maxScore").value(40));
   }
 }

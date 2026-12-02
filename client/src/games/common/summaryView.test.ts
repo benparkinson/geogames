@@ -9,21 +9,21 @@ function summary(specs: RoundSpec[], difficulty?: "EASY" | "HARD") {
 }
 
 describe("summariseGame", () => {
-  it("calls a game of rounds worth 10 points perfect", () => {
+  it("calls a game of rounds worth 20 points perfect", () => {
     const s = summary([
       { answerState: "CORRECT", firstGuess: true },
       { answerState: "CORRECT", firstGuess: true },
     ]);
     expect(s.heading).toBe("perfect");
     expect(s.perfectRounds).toBe(2);
-    expect(s.score).toBe(20);
+    expect(s.score).toBe(40);
   });
 
   it("does not call a game perfect when a wrong guess cost a point", () => {
     const s = summary([{ answerState: "CORRECT" }, { answerState: "CORRECT", wrongGuesses: ["Spain"] }]);
     expect(s.heading).toBe("scored");
     expect(s.perfectRounds).toBe(1);
-    expect(s.rows[1].breakdown).toEqual({ answer: 4, noHints: 3, noMisses: 2 });
+    expect(s.rows[1].points).toBe(19);
   });
 
   it("scores a game with hints or a revealed round", () => {
