@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { answerBox, expect, guess, roundResult, startGame, test } from "../fixtures";
+import { answerBox, expect, guess, roundResult, roundScore, startGame, test } from "../fixtures";
 
 /**
  * Starts listening for the next answer the page posts. Call it before the action that ends the
@@ -32,7 +32,8 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     wrongGuesses: 0,
     answersFound: 3,
   });
-  await expect(roundResult(page)).toHaveText(/Correct!\s*\+18/);
+  await expect(roundResult(page)).toHaveText(/✓/);
+  await expect(roundScore(page)).toHaveText("18");
   await page.getByRole("button", { name: "Next round" }).click();
 
   // Round 2: find one of the three, then give up. The button asks for a second click.
@@ -48,7 +49,7 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     wrongGuesses: 0,
     answersFound: 1,
   });
-  await expect(roundResult(page)).toHaveText(/Answer revealed\s*\+0/);
+  await expect(roundResult(page)).toHaveText(/× Answer revealed\s*\+0/);
   for (const answer of second.answers) {
     await expect(page.getByRole("group", { name: /Answers:/ })).toContainText(answer.name);
   }
@@ -85,7 +86,7 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     wrongGuesses: third.guessLimit,
     answersFound: 0,
   });
-  await expect(roundResult(page)).toHaveText(/Out of guesses\s*\+0/);
+  await expect(roundResult(page)).toHaveText(/× Out of guesses\s*\+0/);
   await page.getByRole("button", { name: "See results" }).click();
 
   // The summary.

@@ -156,28 +156,24 @@ test("on a small phone a lost round shows both answers and the map gives them ro
 
   const map = page.locator("main");
   let mapHeight = 0;
-  for (const name of wrong) {
+  for (const [index, name] of wrong.entries()) {
     mapHeight = (await box(map)).height;
     await guess(page, name);
-    await expect(guessRow(page, name)).toBeVisible();
+    // The last wrong guess ends the round, and the result panel lists the guesses on one line instead.
+    if (index < wrong.length - 1) {
+      await expect(guessRow(page, name)).toBeVisible();
+    }
   }
   const next = page.getByRole("button", { name: /Next round/ });
   await expect(next).toBeVisible();
 
-  for (const name of answers) {
-    const row = page.getByRole("list", { name: "Answers", exact: true }).getByRole("listitem").filter({ hasText: name });
-    await expect(async () => {
-      const rowBox = await box(row);
-      expect(rowBox.y).toBeGreaterThanOrEqual(0);
-      expect(rowBox.y + rowBox.height).toBeLessThanOrEqual((await box(next)).y + 1);
-      const onTop = await row.evaluate(element => {
-        const rect = element.getBoundingClientRect();
-        const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
-        return hit !== null && element.contains(hit);
-      });
-      expect(onTop).toBe(true);
-    }).toPass({ timeout: 5_000 });
-  }
+  const answerLine = page.getByRole("group", { name: /Answers:/ });
+  await expect(answerLine).toBeVisible();
+  await expect(async () => {
+    const lineBox = await box(answerLine);
+    expect(lineBox.y).toBeGreaterThanOrEqual(0);
+    expect(lineBox.y + lineBox.height).toBeLessThanOrEqual((await box(next)).y + 1);
+  }).toPass({ timeout: 5_000 });
   // The continue button takes focus without scrolling the answers away.
   await expect(next).toBeFocused();
   const found = await box(next);

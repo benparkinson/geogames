@@ -1408,32 +1408,66 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   color: var(--gg-color-correct);
 }
 .round-result__banner[data-outcome="missed"] {
-  color: var(--gg-color-missed-text);
+  color: var(--gg-color-cost);
 }
-.round-result__bar {
-  margin-bottom: var(--gg-space-4);
+.round-result__lead,
+.round-result__answers,
+.round-result__guesses {
+  margin: 0 0 var(--gg-space-2);
 }
-.gg-score-bar {
-  height: 0.9rem;
-  border: 1px solid var(--gg-color-rule-light);
-  border-radius: 2px;
-  overflow: hidden;
+.round-result__lead,
+.round-result__guesses {
+  color: var(--gg-color-text-muted);
+  font-size: var(--gg-font-size-sm);
 }
-.gg-score-bar__fill {
+.round-result__answers {
+  font-weight: var(--gg-font-weight-semibold);
+}
+/* The tokens and the score box: the stage the flying tokens are positioned in. */
+.round-result__stage {
+  position: relative;
+  margin-bottom: var(--gg-space-3);
+}
+.round-result__score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0 var(--gg-space-3);
+  border: 1.5px solid var(--gg-color-correct);
+  color: var(--gg-color-correct);
+  font-weight: var(--gg-font-weight-semibold);
+}
+.round-result__count {
+  font-size: 1.5rem;
+  font-weight: var(--gg-font-weight-mono-strong);
+}
+.round-result__flyer {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.round-result__flyer .gg-token {
   display: block;
-  width: var(--gg-score-fill, 0%);
-  height: 100%;
-  background: var(--gg-color-score-fill);
+}
+.round-result__flyer-gain {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  margin-left: 2px;
+  color: var(--gg-color-correct);
+  font-size: var(--gg-font-size-sm);
+  white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes gg-score-fill {
+  @keyframes gg-score-tick {
     from {
-      width: 0;
+      transform: translateY(40%);
+      opacity: 0.4;
     }
   }
-  /* The fill only plays; its final width is always set. */
-  .gg-score-bar[data-animate] .gg-score-bar__fill {
-    animation: gg-score-fill var(--gg-duration-slow) ease-out backwards;
+  .round-result__count {
+    animation: gg-score-tick var(--gg-duration-fast) ease-out;
   }
 }
 .round-result__note {
@@ -1450,9 +1484,6 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 @media (max-width: 991.98px) {
   .game-screen[data-over] .round-result__banner {
     margin: var(--gg-space-2) 0;
-  }
-  .game-screen[data-over] .round-result__bar {
-    margin-bottom: var(--gg-space-2);
   }
 }
 .gg-game-error {

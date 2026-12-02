@@ -38,6 +38,7 @@ export default function RoundTokens({
   guessLimit,
   wrongGuesses,
   difficulty,
+  hideWorth = false,
 }: {
   hintCount: number;
   hintsUsed: number;
@@ -45,6 +46,8 @@ export default function RoundTokens({
   guessLimit: number;
   wrongGuesses: number;
   difficulty: Difficulty;
+  /** A finished round's row: just the tokens, with no "worth" and not the live status of the round. */
+  hideWorth?: boolean;
 }): React.JSX.Element {
   const free = Math.min(freeGuesses(difficulty), guessLimit);
   const lives = guessLimit - free;
@@ -54,7 +57,11 @@ export default function RoundTokens({
   const worth = roundPoints(CORRECT_ANSWER, hintsUsed, wrongGuesses, free);
 
   return (
-    <div data-testid="round-status" className="round-tokens" role="status">
+    <div
+      data-testid={hideWorth ? undefined : "round-status"}
+      className="round-tokens"
+      role={hideWorth ? undefined : "status"}
+    >
       <span className="round-tokens__groups">
         {hintCount > 0 && (
           <TokenGroup
@@ -76,9 +83,11 @@ export default function RoundTokens({
           />
         </span>
       </span>
-      <span className="round-tokens__worth">
-        worth <span className="round-tokens__points gg-mono">{worth}</span>
-      </span>
+      {!hideWorth && (
+        <span className="round-tokens__worth">
+          worth <span className="round-tokens__points gg-mono">{worth}</span>
+        </span>
+      )}
     </div>
   );
 }

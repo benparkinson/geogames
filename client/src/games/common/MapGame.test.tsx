@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeRoundProps } from "../../test/fixtures";
 import MapGame from "./MapGame";
 import type { HintConfig } from "./hints";
@@ -34,13 +34,32 @@ function renderGame(overrides: Partial<React.ComponentProps<typeof MapGame<objec
   return { props, submitAnswer: props.submitAnswer as ReturnType<typeof vi.fn> };
 }
 
+beforeEach(() => {
+  // No score animation: the Next round button is enabled as soon as a round ends.
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("prefers-reduced-motion"), media: query }));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 const input = () => screen.getByRole("textbox", { name: "Country…" });
 const map = () => screen.getByTestId("map");
 
-/** The round's result banner, the live status that carries the outcome, reads `text` (label, note and points). */
+/**
+ * The round's result banner reads `text` (label and points). A solved round's points are the score box's counter, and
+ * its animation is skipped, as a round reopened shows it.
+ */
 function expectResult(text: string): void {
-  const banner = screen.getAllByRole("status").find((element) => element.hasAttribute("data-outcome"));
-  expect(banner?.textContent?.replace(/\s+/g, " ").trim()).toBe(text);
+  const banner = document.querySelector(".round-result__banner");
+  const normalised = (element: Element | null) => element?.textContent?.replace(/\s+/g, " ").trim();
+  const solved = /^Correct! \+(\d+)$/.exec(text);
+  if (solved) {
+    expect(normalised(banner)).toMatch(/^✓ (Correct!|Both|All three)$/);
+    expect(screen.getByTestId("round-score")).toHaveTextContent(solved[1]);
+  } else {
+    expect(normalised(banner)).toBe(`× ${text}`);
+  }
 }
 
 async function guess(user: ReturnType<typeof userEvent.setup>, text: string) {
@@ -238,9 +257,7 @@ describe("MapGame giving up", () => {
     expect(map()).toHaveAttribute("data-game-over", "true");
     expect(map()).toHaveAttribute("data-gave-up", "true");
     expect(screen.getByRole("group", { name: "Answers: 0 of 2 found" })).toBeInTheDocument();
-    expect(screen.getByText("France")).toBeInTheDocument();
-    expect(screen.getByText("Spain")).toBeInTheDocument();
-    expect(screen.getAllByText("(revealed)")).toHaveLength(2);
+    expect(screen.getByRole("group", { name: /Answers:/ })).toHaveTextContent("France, Spain");
   });
 
   it("keeps a found answer and the wrong guesses, and reveals only the rest", async () => {
@@ -252,9 +269,8 @@ describe("MapGame giving up", () => {
     await reveal(user);
 
     expect(screen.getByRole("group", { name: "Answers: 1 of 2 found" })).toBeInTheDocument();
-    expect(screen.getAllByText("(revealed)")).toHaveLength(1);
-    expect(screen.getByText("France")).toBeInTheDocument();
-    expect(screen.getByText("Italy")).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /Answers:/ })).toHaveTextContent("France");
+    expect(screen.getByText("Your guesses: Italy")).toBeInTheDocument();
   });
 });
 
@@ -290,7 +306,7 @@ describe("MapGame resuming a finished round", () => {
     expect(map()).toHaveAttribute("data-game-over", "true");
     expect(map()).toHaveAttribute("data-gave-up", "true");
     expectResult("Answer revealed +0");
-    expect(screen.getAllByText("(revealed)")).toHaveLength(2);
+    expect(screen.getByText("The answer was")).toBeInTheDocument();
     expect(submitAnswer).not.toHaveBeenCalled();
   });
 });
@@ -593,7 +609,7 @@ describe("MapGame guess limit", () => {
     expect(map()).toHaveAttribute("data-game-over", "true");
     expect(map()).toHaveAttribute("data-gave-up", "true");
     expect(screen.getByRole("group", { name: "Answers: 1 of 2 found" })).toBeInTheDocument();
-    expect(screen.getAllByText("(revealed)")).toHaveLength(1);
+    expect(screen.getByText("The answer was")).toBeInTheDocument();
     expect(screen.queryByRole("img", { name: /lives left/ })).not.toBeInTheDocument();
   });
 
@@ -712,44 +728,6 @@ describe("MapGame saving guesses", () => {
     await guess(user, "Spain");
 
     expect(order).toEqual(["guess", "guess", "answer"]);
-  });
-});
-
-describe("MapGame resuming a solved round", () => {
-  it("measures a late clue to the answer that was still unfound when the guess was made", () => {
-    // Played: France, then a wrong Italy, then Spain. Italy was guessed while only Spain was unfound.
-    const round = makeRoundProps({
-      answerState: "CORRECT",
-      guesses: [
-        { text: "France", correct: true },
-        { text: "Italy", correct: false },
-        { text: "Spain", correct: true },
-      ],
-    });
-    const props: React.ComponentProps<typeof MapGame<object>> = {
-      data: {},
-      answerCount: 2,
-      MapComponent: MapStub,
-      answers: ANSWERS,
-      round,
-      prompt: "Name them",
-
-      inputPlaceholder: "Country…",
-      answerNoun: "country",
-      hints: { description: "A clue" },
-      submitAnswer: vi.fn(),
-    };
-    const { rerender } = render(<MapGame {...props} />);
-    expect(screen.queryByText(/ km/)).not.toBeInTheDocument();
-
-    const clueFor = (_guess: string, targets: string[]) => ({
-      km: targets.join() === "Spain" ? 480 : 900,
-      bearing: 10,
-    });
-    rerender(<MapGame {...props} clueFor={clueFor} />);
-
-    expect(screen.getAllByText(/480 km/).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/900 km/)).not.toBeInTheDocument();
   });
 });
 

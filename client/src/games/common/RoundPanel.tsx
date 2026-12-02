@@ -1,7 +1,7 @@
 import { useState } from "react";
 import GuessForm from "./GuessForm";
 import GuessList from "./GuessList";
-import { GuessResult, GuessState, foundAnswers } from "./guessReducer";
+import { GuessResult, GuessState, foundAnswers, wrongGuesses } from "./guessReducer";
 import type { HintConfig } from "./hints";
 import type { Round } from "./Model";
 import RoundActions from "./RoundActions";
@@ -54,7 +54,7 @@ export default function RoundPanel({
     />
   );
   const gameOver = state.over;
-  // A round that was already over when the panel appeared (one revisited through the dots) shows its bar filled.
+  // A round that was already over when the panel appeared (one revisited through the dots) shows its score at once.
   const [startedOver] = useState(state.over);
   return (
     <>
@@ -76,8 +76,13 @@ export default function RoundPanel({
       <div className="round-panel__body">
         {gameOver ? (
           <>
-            {guessList}
-            <RoundResult view={view} round={round} animate={!startedOver} />
+            <RoundResult
+              view={view}
+              round={round}
+              animate={!startedOver}
+              answers={allAnswers}
+              wrongGuesses={wrongGuesses(state).map((guess) => guess.text)}
+            />
           </>
         ) : (
           <>
