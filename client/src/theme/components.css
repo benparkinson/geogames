@@ -1492,7 +1492,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   padding: var(--gg-space-4);
 }
 
-/* ---- A challenge's league, and the form for a top score's initials ---- */
+/* ---- A challenge's leaderboard, and the form for a top score's initials ---- */
 .gg-leaderboard {
   margin-bottom: var(--gg-space-4);
 }

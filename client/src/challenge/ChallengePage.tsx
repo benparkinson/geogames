@@ -119,7 +119,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
         <p className="gg-daily__text">
           {data.score === data.maxScore
             ? `The top score is full marks, ${data.score} / ${data.maxScore}. Can you match it?`
-            : `The score to beat is ${data.score} / ${data.maxScore}. Can you beat it?`}
+            : `The score to beat is ${data.score} / ${data.maxScore}. Can you do it?`}
         </p>
         {!!data.entries?.length && (
           <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="To beat" />

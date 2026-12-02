@@ -7,7 +7,7 @@ const entries = [
   { rank: 2, score: 300, initials: null, you: false },
 ];
 
-const rows = () => within(screen.getByRole("list", { name: "League" })).getAllByRole("listitem");
+const rows = () => within(screen.getByRole("list", { name: "Leaderboard" })).getAllByRole("listitem");
 
 describe("Leaderboard", () => {
   it("lists rank, initials or Anonymous, and score in order", () => {

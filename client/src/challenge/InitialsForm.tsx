@@ -28,7 +28,7 @@ export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.
   return (
     <form className="gg-initials" onSubmit={handleSubmit}>
       <label className="gg-initials__label" htmlFor={inputId}>
-        Your initials for the league
+        Your initials for the leaderboard
       </label>
       <div className="gg-initials__row">
         <input

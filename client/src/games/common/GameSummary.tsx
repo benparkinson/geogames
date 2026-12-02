@@ -25,8 +25,8 @@ import Leaderboard from "../../challenge/Leaderboard";
 import { useChallengeTable, useCreateChallenge } from "../../api/challenges";
 import { FINISHED } from "./Model";
 
-/** The tag under the big score: where the player stands in the game's league. */
-function leagueTag(
+/** The tag under the big score: where the player stands in the game's leaderboard. */
+function leaderboardTag(
   table: ChallengeTableResponse | undefined,
   perfect: boolean,
 ): { highlight: string; rest?: string } | null {
@@ -91,7 +91,7 @@ export default function GameSummary({
   );
 
   if (!daily) {
-    // The only player so far: the initials come before there is a league worth showing.
+    // The only player so far: the initials come before there is a leaderboard worth showing.
     const initialsOnly = !!table?.canEnterInitials && table.entryCount <= 1;
     return (
       <PageShell topBarEnd={<ResultsNav />} layout="results">
@@ -101,7 +101,7 @@ export default function GameSummary({
               title={gameTitle ?? GAME_NAMES.RANDOM}
               score={score}
               maxScore={maxScore}
-              tag={leagueTag(table, heading === "perfect")}
+              tag={leaderboardTag(table, heading === "perfect")}
             />
             {difficultyNote.length > 0 && (
               <p className="gg-results__difficulty gg-text-muted">{difficultyNote.join(" · ")}</p>
@@ -132,7 +132,7 @@ export default function GameSummary({
             </div>
             {freePlayFinished && (
               <p className="gg-results__caption gg-text-muted">
-                Sends your score with a link so friends can play these same rounds and join the league.
+                Sends your score with a link so friends can play these same rounds and join the leaderboard.
               </p>
             )}
             {offerDaily && (
