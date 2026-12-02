@@ -3,7 +3,7 @@ import { answerBox, expect, GAME_TYPES, guess, roundResult, roundScore, startGam
 // Every game type (client/src/test/game-types.json) plus RANDOM, the mix of all of them.
 const GAMES = [...GAME_TYPES, { type: "RANDOM", title: "Mixed" }];
 
-// The home page's smallest game is 3 rounds, so each game is played for 3 rounds (30 points).
+// The home page's smallest game is 3 rounds, so each game is played for 3 rounds (60 points).
 const ROUNDS = 3;
 
 for (const { type, title } of GAMES) {
