@@ -87,15 +87,16 @@ describe("RoundActions hints", () => {
   it("uses a hint on click", async () => {
     const { props } = renderActions({ hintsUsed: 0, hintCount: 2 });
 
-    await userEvent.setup().click(screen.getByRole("button", { name: "Use a hint (−2)" }));
+    await userEvent.setup().click(screen.getByRole("button", { name: "Use a hint" }));
 
     expect(props.onHint).toHaveBeenCalledTimes(1);
   });
 
-  it("shows what a hint costs", () => {
+  it("shows the hint button without its cost while hints are left", () => {
     renderActions({ hintsUsed: 2, hintCount: 3 });
 
-    expect(screen.getByRole("button", { name: "Use a hint (−2)" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Use a hint" })).toBeEnabled();
+    expect(screen.queryByText(/−2/)).not.toBeInTheDocument();
   });
 
   it("disables the hint button when none are left", () => {
@@ -104,15 +105,12 @@ describe("RoundActions hints", () => {
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
 
-  it("puts the cost of the next hint in the button's title", () => {
+  it("puts what the next hint shows in the button's title", () => {
     const { rerender, props } = renderActions({ hintsUsed: 0, hintCount: 3 });
-    // Every hint costs two points.
-    expect(screen.getByTitle("Shows a clue (−2 points)")).toBeInTheDocument();
+    expect(screen.getByTitle("Shows a clue")).toBeInTheDocument();
 
-    rerender(<RoundActions {...props} hintsUsed={1} />);
-    expect(screen.getByTitle("Shows a clue (−2 points)")).toBeInTheDocument();
     rerender(<RoundActions {...props} hintsUsed={2} />);
-    expect(screen.getByTitle("Shows a clue (−2 points)")).toBeInTheDocument();
+    expect(screen.getByTitle("Shows a clue")).toBeInTheDocument();
     rerender(<RoundActions {...props} hintsUsed={3} />);
     expect(screen.getByTitle("No hints left")).toBeInTheDocument();
   });

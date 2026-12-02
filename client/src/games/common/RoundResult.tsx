@@ -3,7 +3,7 @@ import { Button, Notice, Spinner } from "../../ui";
 import { Round } from "./Model";
 import RoundTokens from "./RoundTokens";
 import type { RoundView } from "./roundView";
-import { freeGuesses, HINT_COST, minCorrect, WRONG_GUESS_COST } from "./scoring";
+import { freeGuesses, HINT_COST, WRONG_GUESS_COST } from "./scoring";
 import { NextIcon } from "../../ui/icons";
 
 /** The verdict of a solved round: "Both" and "All three" for rounds with 2 and 3 answers. */
@@ -25,10 +25,11 @@ function prefersReducedMotion(): boolean {
   return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** One token that flies into the score box: its slot, and the points it adds. */
+/** One thing that flies into the score box: its slot, the points it adds, and whether it is a token to spend. */
 interface Flight {
   slot: Element;
   gain: number;
+  token: boolean;
 }
 
 export default function RoundResult({
@@ -53,15 +54,16 @@ export default function RoundResult({
   const lives = Math.max(0, round.guessLimit - free);
   const hintsLeft = Math.max(0, round.hintCount - view.hintsUsed);
   const livesLeft = Math.max(0, lives - Math.max(0, view.wrongGuesses - free));
-  // Every hint left flies, and every life left but the one that made the last guess.
-  const flightCount = solved ? hintsLeft + Math.max(0, livesLeft - 1) : 0;
-  const start = minCorrect(round.hintCount, lives);
+  // The answer flies first, then every hint and life left: the answer is worth the rest of the points.
+  const answerGain = Math.max(0, points - HINT_COST * hintsLeft - WRONG_GUESS_COST * livesLeft);
+  const flightCount = solved ? (answerGain > 0 ? 1 : 0) + hintsLeft + livesLeft : 0;
   // Whether this panel plays the animation is decided once, when it appears.
   const [playing] = useState(() => animate && flightCount > 0 && !prefersReducedMotion());
-  const [shown, setShown] = useState(playing ? start : points);
+  const [shown, setShown] = useState(playing ? 0 : points);
   const [done, setDone] = useState(!playing);
   const stage = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  const check = useRef<HTMLSpanElement>(null);
   const skipRef = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
@@ -70,17 +72,19 @@ export default function RoundResult({
     const scoreBox = box.current;
     const slots = (kind: string) => Array.from(root.querySelectorAll(`.gg-token[data-kind="${kind}"]`));
     const flights: Flight[] = [
+      ...(check.current && answerGain > 0 ? [{ slot: check.current, gain: answerGain, token: false }] : []),
       ...slots("hint")
         .slice(0, hintsLeft)
-        .map((slot) => ({ slot, gain: HINT_COST })),
+        .map((slot) => ({ slot, gain: HINT_COST, token: true })),
       ...slots("life")
-        .slice(0, Math.max(0, livesLeft - 1))
-        .map((slot) => ({ slot, gain: WRONG_GUESS_COST })),
+        .slice(0, livesLeft)
+        .map((slot) => ({ slot, gain: WRONG_GUESS_COST, token: true })),
     ];
-    const markSpent = (slot: Element) => slot.setAttribute("data-state", "spent");
-    const restore = () => flights.forEach((flight) => flight.slot.setAttribute("data-state", "unused"));
+    const tokens = flights.filter((flight) => flight.token).map((flight) => flight.slot);
+    const markSpent = (flight: Flight) => flight.token && flight.slot.setAttribute("data-state", "spent");
+    const restore = () => tokens.forEach((slot) => slot.setAttribute("data-state", "unused"));
     if (!playing) {
-      flights.forEach((flight) => markSpent(flight.slot));
+      flights.forEach(markSpent);
       return restore;
     }
     const timers: number[] = [];
@@ -91,13 +95,13 @@ export default function RoundResult({
       finished = true;
       timers.forEach(window.clearTimeout);
       flyers.forEach((flyer) => flyer.remove());
-      flights.forEach((flight) => markSpent(flight.slot));
+      flights.forEach(markSpent);
       setShown(points);
       setDone(true);
     };
-    const flightMs = durationToken("--gg-duration-fly", 600);
-    const stepMs = durationToken("--gg-duration-fly-step", 400);
-    let total = start;
+    const flightMs = durationToken("--gg-duration-fly", 450);
+    const stepMs = durationToken("--gg-duration-fly-step", 300);
+    let total = 0;
     flights.forEach((flight, i) => {
       timers.push(
         window.setTimeout(() => {
@@ -105,7 +109,7 @@ export default function RoundResult({
           const stageRect = root.getBoundingClientRect();
           const boxRect = scoreBox.getBoundingClientRect();
           const rect = flight.slot.getBoundingClientRect();
-          markSpent(flight.slot);
+          markSpent(flight);
           const flyer = document.createElement("span");
           flyer.className = "round-result__flyer";
           flyer.style.left = `${rect.left - stageRect.left}px`;
@@ -113,7 +117,11 @@ export default function RoundResult({
           flyer.style.width = `${rect.width}px`;
           flyer.style.height = `${rect.height}px`;
           const icon = flight.slot.cloneNode(true) as Element;
-          icon.setAttribute("data-state", "unused");
+          if (flight.token) {
+            icon.setAttribute("data-state", "unused");
+          } else {
+            icon.setAttribute("class", "round-result__flyer-check");
+          }
           const label = document.createElement("span");
           label.className = "round-result__flyer-gain gg-mono";
           label.textContent = `+${flight.gain}`;
@@ -136,10 +144,12 @@ export default function RoundResult({
             window.setTimeout(() => {
               flyer.remove();
               total += flight.gain;
-              setShown(total);
               if (i === flights.length - 1) {
                 finished = true;
+                setShown(points);
                 setDone(true);
+              } else {
+                setShown(total);
               }
             }, flightMs),
           );
@@ -169,7 +179,9 @@ export default function RoundResult({
       {solved ? (
         <div className="round-result__banner" data-outcome={outcomeAttr} data-result="correct">
           <div className="round-result__label">
-            <span aria-hidden="true">✓ </span>
+            <span ref={check} aria-hidden="true">
+              ✓
+            </span>{" "}
             {solvedTitle(view.answerCount)}
           </div>
         </div>
@@ -205,7 +217,7 @@ export default function RoundResult({
               guessLimit={round.guessLimit}
               wrongGuesses={view.wrongGuesses}
               difficulty={round.difficulty}
-              hideWorth
+              finished
             />
             <div ref={box} className="round-result__score" role="status" aria-live="polite">
               <span>Round score</span>

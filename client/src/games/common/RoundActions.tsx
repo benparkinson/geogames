@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../ui";
 import { HintConfig } from "./hints";
-import { HINT_COST } from "./scoring";
 
 /** The hint and give-up text actions. Giving up asks for a second tap, which lapses after a few seconds. */
 export default function RoundActions({
@@ -18,7 +17,7 @@ export default function RoundActions({
   onGiveUp: () => void;
 }): React.JSX.Element {
   const [confirmReveal, setConfirmReveal] = useState(false);
-  const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     return () => {
@@ -34,27 +33,20 @@ export default function RoundActions({
       revealTimer.current = setTimeout(() => setConfirmReveal(false), 3000);
       return;
     }
-    if (revealTimer.current) {
-      clearTimeout(revealTimer.current);
-    }
+    // Set by the first tap, which is the only way to reach the second.
+    clearTimeout(revealTimer.current);
     setConfirmReveal(false);
     onGiveUp();
   }
 
   const hintsLeft = hintCount - hintsUsed;
-  const hintTitle = hintsLeft > 0 ? `${hints.description} (−${HINT_COST} points)` : "No hints left";
+  const hintTitle = hintsLeft > 0 ? hints.description : "No hints left";
 
   return (
     <div className="round-actions">
       <span title={hintTitle}>
         <Button variant="secondary" onClick={onHint} disabled={hintsLeft <= 0}>
-          {hintsLeft > 0 ? (
-            <>
-              Use a hint <span className="round-actions__cost">{`(−${HINT_COST})`}</span>
-            </>
-          ) : (
-            "No hints left"
-          )}
+          {hintsLeft > 0 ? "Use a hint" : "No hints left"}
         </Button>
       </span>
       <Button variant="quiet" onClick={handleRevealClick}>
