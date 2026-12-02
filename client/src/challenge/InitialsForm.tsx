@@ -43,7 +43,7 @@ export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.
           value={value}
           onChange={handleChange}
         />
-        <Button type="submit" variant="secondary" className="gg-initials__save" disabled={!value || save.isPending}>
+        <Button type="submit" variant="secondary" disabled={!value || save.isPending}>
           {save.isPending ? <Spinner size="sm" /> : "Save"}
         </Button>
       </div>
