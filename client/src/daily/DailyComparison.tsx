@@ -2,7 +2,7 @@ import { useDailyScore } from "../api/daily";
 import type { Difficulty } from "../api/types";
 import { MIN_PLAYERS, scoreBucket, topPercent } from "./dailyScore";
 
-/** Who the average is of, when it isn't the Normal leaderboard. */
+/** Whose scores the chart shows, when it isn't the Normal leaderboard (for the alt text). */
 const LEADERBOARD_NAMES: Record<Difficulty, string> = {
   EASY: " (Easy players)",
   NORMAL: "",
@@ -40,7 +40,7 @@ export function useDailyStanding(date: string, difficulty: Difficulty, score: nu
 }
 
 /**
- * The distribution of the day's scores, with the average and the player's own band marked. It renders nothing while
+ * The distribution of the day's scores, with the player's own band marked. It renders nothing while
  * loading, on an error and below `MIN_PLAYERS`. `height` is the bars' height in px.
  */
 export default function DailyComparison({
@@ -73,23 +73,16 @@ function Comparison({
   score: number;
   height: number;
 }): React.JSX.Element {
-  const { buckets, players, maxScore, averageScore } = data;
+  const { buckets, players, maxScore } = data;
   const mine = scoreBucket(score, maxScore);
   const tallest = Math.max(...buckets, 1);
   const percentOf = (count: number) => Math.round((100 * count) / players);
   const alt =
-    `Scores today: ` +
+    `Scores today${LEADERBOARD_NAMES[difficulty]}: ` +
     buckets.map((count, i) => `${bandRange(i, maxScore)}: ${percentOf(count)}%`).join(", ") +
     `. Your band: ${bandRange(mine, maxScore)}.`;
   return (
     <figure className="gg-daily-comparison">
-      <figcaption className="gg-daily-comparison__caption">
-        <span>Everyone&apos;s scores today</span>
-        <span className="gg-mono">
-          average {averageScore!.toFixed(1)}
-          {LEADERBOARD_NAMES[difficulty]}
-        </span>
-      </figcaption>
       <div role="img" aria-label={alt}>
         <div className="gg-daily-chart" aria-hidden="true" style={{ height }}>
           {buckets.map((count, i) => (
