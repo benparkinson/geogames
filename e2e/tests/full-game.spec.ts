@@ -102,4 +102,16 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
   await expect(rounds.nth(1)).toContainText(/2$/);
   await expect(rounds.nth(2)).toContainText("Out of lives");
   await expect(rounds.nth(2)).toContainText(/0$/);
+
+  // Wide: the round table is beside the score, level with the heading. Narrow: it is below the actions.
+  const heading = page.getByRole("heading", { name: "Round by round" });
+  const h1 = page.getByRole("heading", { level: 1 });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const score = (await page.getByRole("region", { name: "Your score" }).boundingBox())!;
+  const wide = (await heading.boundingBox())!;
+  expect(wide.x).toBeGreaterThan(score.x + score.width);
+  expect(Math.abs(wide.y - (await h1.boundingBox())!.y)).toBeLessThan(80);
+  await page.setViewportSize({ width: 390, height: 900 });
+  const actions = (await page.getByRole("button", { name: "Play another" }).boundingBox())!;
+  expect((await heading.boundingBox())!.y).toBeGreaterThan(actions.y);
 });
