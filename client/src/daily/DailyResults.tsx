@@ -39,12 +39,11 @@ export default function DailyResults({
   return (
     <PageShell topBarEnd={<KofiBadge />}>
       <div className="gg-results gg-daily-results">
-        <p className="gg-daily-strip">
+        <h1 className="gg-daily-strip">
           <span>Daily challenge</span>
           <span className="gg-mono">{ticketDate(new Date(year, month - 1, day))}</span>
-        </p>
+        </h1>
         <ScoreHead
-          title="Today's five"
           score={score}
           maxScore={maxScore}
           tag={standing && { highlight: `Top ${standing.topPercent}%`, rest: "today" }}
@@ -55,7 +54,7 @@ export default function DailyResults({
         <DailyComparison date={date} difficulty={difficulty} score={score} height={90} />
         <div className="gg-results__actions">
           {share !== null && <ShareButton text={share} label="Share result" />}
-          <Link href="/" className={buttonClass({ variant: "secondary" })}>
+          <Link href="/" className={buttonClass({ variant: "outline" })}>
             Free play
           </Link>
         </div>

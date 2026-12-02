@@ -1,4 +1,4 @@
-export type ButtonVariant = "primary" | "secondary" | "hint" | "danger" | "quiet";
+export type ButtonVariant = "primary" | "outline" | "secondary" | "hint" | "danger" | "quiet";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonStyleOptions {

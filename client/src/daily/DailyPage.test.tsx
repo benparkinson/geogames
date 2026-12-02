@@ -254,9 +254,9 @@ describe("DailyPage with a game for today", () => {
     ]);
     renderWithClient(<DailyPage />);
 
-    expect(await screen.findByRole("heading", { level: 1, name: "Today's five" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: /^Daily challenge/ })).toBeInTheDocument();
     expect(screen.queryByText("Round by round")).not.toBeInTheDocument();
-    expect(await screen.findByText("average 312.5 (Hard mode players)")).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: /^Scores today \(Hard mode players\):/ })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Share result" }));
     const text = (await screen.findByRole("textbox", { name: "Copy this text" })) as HTMLTextAreaElement;
     expect(text.value).toContain(`Geoggernaut Daily ${today} · Hard mode`);
