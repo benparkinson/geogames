@@ -29,7 +29,7 @@ describe("ChallengePage", () => {
 
     renderWithClient(<ChallengePage id="c1" />);
 
-    expect(await screen.findByText("The score to beat is 320 / 500. Can you beat it?")).toBeInTheDocument();
+    expect(await screen.findByText("The score to beat is 320 / 500. Can you do it?")).toBeInTheDocument();
     expect(screen.getByText("Mixed · 5 rounds · Hard mode")).toBeInTheDocument();
     expect(callsTo(fetchMock).filter((c) => c.method === "POST")).toHaveLength(0);
   });
@@ -47,7 +47,7 @@ describe("ChallengePage", () => {
 
     renderWithClient(<ChallengePage id="c1" />);
 
-    const table = await screen.findByRole("list", { name: "League" });
+    const table = await screen.findByRole("list", { name: "Leaderboard" });
     expect(table).toHaveTextContent("1 ABC To beat 320");
   });
 
@@ -57,7 +57,7 @@ describe("ChallengePage", () => {
     renderWithClient(<ChallengePage id="c1" />);
 
     await screen.findByRole("button", { name: "Play" });
-    expect(screen.queryByRole("list", { name: "League" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Leaderboard" })).not.toBeInTheDocument();
   });
 
   it("says the challenge has expired, with a way home, on a 404", async () => {
@@ -78,7 +78,7 @@ describe("ChallengePage", () => {
     expect(await screen.findByRole("heading", { name: "You've played this challenge" })).toBeInTheDocument();
     expect(screen.getByText("You scored 120 / 500. The top score is 320 / 500.")).toBeInTheDocument();
     expect(screen.getByText("Mixed · 5 rounds")).toBeInTheDocument();
-    expect(screen.getByRole("list", { name: "League" })).toHaveTextContent("1 ABC Top 320");
+    expect(screen.getByRole("list", { name: "Leaderboard" })).toHaveTextContent("1 ABC Top 320");
     expect(screen.getAllByRole("link", { name: "Home" }).every((l) => l.getAttribute("href") === "/")).toBe(true);
     expect(screen.queryByRole("button", { name: "Play" })).not.toBeInTheDocument();
   });
@@ -92,7 +92,7 @@ describe("ChallengePage", () => {
     expect(
       await screen.findByText("You scored 500 / 500. The top score is full marks, 500 / 500."),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("list", { name: "League" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Leaderboard" })).not.toBeInTheDocument();
   });
 
   it("still offers Play when only another challenge was played", async () => {

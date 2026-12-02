@@ -14,7 +14,7 @@ export default function Leaderboard({
   entries: ChallengeEntry[];
   yours?: ChallengeEntry | null;
   topLabel?: string;
-  /** The players in the league, which can be more than the rows shown. */
+  /** The players in the leaderboard, which can be more than the rows shown. */
   entryCount?: number;
 }): React.JSX.Element {
   const headingId = useId();
@@ -24,7 +24,7 @@ export default function Leaderboard({
     <section className="gg-leaderboard">
       <div className="gg-leaderboard__head">
         <h2 id={headingId} className="gg-leaderboard__heading">
-          League
+          Leaderboard
         </h2>
         <span className="gg-leaderboard__count gg-mono">
           {count} {count === 1 ? "player" : "players"}

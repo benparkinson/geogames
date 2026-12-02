@@ -7,7 +7,7 @@ import InitialsForm from "./InitialsForm";
 
 const PUT = "http://localhost:8080/api/games/g1/challenge-initials";
 
-const input = () => screen.getByRole("textbox", { name: "Your initials for the league" });
+const input = () => screen.getByRole("textbox", { name: "Your initials for the leaderboard" });
 const save = () => screen.getByRole("button", { name: "Save" });
 
 describe("InitialsForm", () => {

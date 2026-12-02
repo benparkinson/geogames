@@ -57,9 +57,12 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   // the same link.
   await friend.grantPermissions(["clipboard-read", "clipboard-write"]);
   await giveUpEveryRound(friendPage);
-  const table = friendPage.getByRole("list", { name: "League" });
+  const table = friendPage.getByRole("list", { name: "Leaderboard" });
   await expect(table.getByRole("listitem")).toHaveCount(2);
-  await friendPage.getByRole("textbox", { name: "Your initials for the league" }).fill("abc");
+  const initials = friendPage.getByRole("textbox", { name: "Your initials for the leaderboard" });
+  // The box is closed on all sides: the Save beside it draws no border of its own.
+  await expect(initials).toHaveCSS("border-right-style", "solid");
+  await initials.fill("abc");
   await friendPage.getByRole("button", { name: "Save" }).click();
   await expect(table.getByRole("listitem").nth(1)).toContainText("ABC");
   await friendPage.getByRole("button", { name: "Share", exact: true }).click();

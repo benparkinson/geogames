@@ -273,9 +273,9 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    const table = await screen.findByRole("list", { name: "League" });
+    const table = await screen.findByRole("list", { name: "Leaderboard" });
     expect(within(table).getAllByRole("listitem")).toHaveLength(3);
-    expect(screen.queryByRole("textbox", { name: "Your initials for the league" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Your initials for the leaderboard" })).not.toBeInTheDocument();
   });
 
   it("shows the table in a game from a challenge, and asks a top score for initials", async () => {
@@ -290,8 +290,8 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    expect(await screen.findByRole("list", { name: "League" })).toHaveTextContent("(you) 320");
-    expect(screen.getByRole("textbox", { name: "Your initials for the league" })).toHaveValue("");
+    expect(await screen.findByRole("list", { name: "Leaderboard" })).toHaveTextContent("(you) 320");
+    expect(screen.getByRole("textbox", { name: "Your initials for the leaderboard" })).toHaveValue("");
   });
 
   it("shows saved initials in the table without the box", async () => {
@@ -306,22 +306,22 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    expect(await screen.findByRole("list", { name: "League" })).toHaveTextContent("1 ZZ (you) 320");
-    expect(screen.queryByRole("textbox", { name: "Your initials for the league" })).not.toBeInTheDocument();
+    expect(await screen.findByRole("list", { name: "Leaderboard" })).toHaveTextContent("1 ZZ (you) 320");
+    expect(screen.queryByRole("textbox", { name: "Your initials for the leaderboard" })).not.toBeInTheDocument();
   });
 
   it("takes the box away when returning to the tab shows the player was pushed out of the top", async () => {
     localStorage.setItem("gg-challenges", JSON.stringify([{ gameId: "g1", score: 320, maxScore: 500 }]));
     mockFetch([roundsRoute(mixed), tableRoute({ canEnterInitials: true })]);
     renderSummary();
-    await screen.findByRole("textbox", { name: "Your initials for the league" });
+    await screen.findByRole("textbox", { name: "Your initials for the leaderboard" });
 
     mockFetch([roundsRoute(mixed), tableRoute({ canEnterInitials: false })]);
     focusManager.setFocused(false);
     focusManager.setFocused(true);
 
     await waitFor(() =>
-      expect(screen.queryByRole("textbox", { name: "Your initials for the league" })).not.toBeInTheDocument(),
+      expect(screen.queryByRole("textbox", { name: "Your initials for the leaderboard" })).not.toBeInTheDocument(),
     );
     focusManager.setFocused(undefined);
   });
@@ -364,7 +364,7 @@ describe("GameSummary", () => {
     });
   });
 
-  it("shows the initials form instead of a one-row league to the first player", async () => {
+  it("shows the initials form instead of a one-row leaderboard to the first player", async () => {
     localStorage.setItem("gg-challenges", JSON.stringify([{ gameId: "g1", score: 320, maxScore: 500 }]));
     mockFetch([
       roundsRoute(mixed),
@@ -377,8 +377,8 @@ describe("GameSummary", () => {
     ]);
     renderSummary();
 
-    expect(await screen.findByRole("textbox", { name: "Your initials for the league" })).toBeInTheDocument();
-    expect(screen.queryByRole("list", { name: "League" })).not.toBeInTheDocument();
+    expect(await screen.findByRole("textbox", { name: "Your initials for the leaderboard" })).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Leaderboard" })).not.toBeInTheDocument();
   });
 
   it("has one filled button", async () => {
@@ -419,7 +419,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed), tableRoute({ yours: null })]);
     renderSummary();
 
-    await screen.findByRole("list", { name: "League" });
+    await screen.findByRole("list", { name: "Leaderboard" });
     expect(localStorage.getItem("gg-challenges-played")).toBeNull();
   });
 
