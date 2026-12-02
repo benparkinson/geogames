@@ -1,7 +1,6 @@
 import type { Difficulty } from "../../api/types";
 import { HintIcon, LifeIcon } from "../../ui/icons";
-import { CORRECT_ANSWER } from "./Model";
-import { freeGuesses, HINT_COST, roundPoints, WRONG_GUESS_COST } from "./scoring";
+import { freeGuesses, HINT_COST, WRONG_GUESS_COST } from "./scoring";
 
 type TokenKind = "hint" | "life" | "free";
 
@@ -28,8 +27,7 @@ function points(cost: number): string {
 }
 
 /**
- * The round's hints and lives as tokens, and what a correct answer is worth now. Hints are bulbs worth 2 each, lives
- * hearts worth 1 each; on Easy, the free lives (blue hearts, worth nothing) come first and are used first. A spent
+ * The round's hints and lives as tokens. Hints are bulbs worth 2 each, lives hearts worth 1 each; on Easy, the free lives (blue hearts, worth nothing) come first and are used first. A spent
  * token stays in place as an outline, from the right of its group.
  */
 export default function RoundTokens({
@@ -38,7 +36,7 @@ export default function RoundTokens({
   guessLimit,
   wrongGuesses,
   difficulty,
-  hideWorth = false,
+  finished = false,
 }: {
   hintCount: number;
   hintsUsed: number;
@@ -46,21 +44,20 @@ export default function RoundTokens({
   guessLimit: number;
   wrongGuesses: number;
   difficulty: Difficulty;
-  /** A finished round's row: just the tokens, with no "worth" and not the live status of the round. */
-  hideWorth?: boolean;
+  /** A finished round's row: just the tokens, not the live status of the round. */
+  finished?: boolean;
 }): React.JSX.Element {
   const free = Math.min(freeGuesses(difficulty), guessLimit);
   const lives = guessLimit - free;
   const freeLeft = Math.max(0, free - wrongGuesses);
   const livesLeft = Math.max(0, lives - Math.max(0, wrongGuesses - free));
   const hintsLeft = Math.max(0, hintCount - hintsUsed);
-  const worth = roundPoints(CORRECT_ANSWER, hintsUsed, wrongGuesses, free);
 
   return (
     <div
-      data-testid={hideWorth ? undefined : "round-status"}
+      data-testid={finished ? undefined : "round-status"}
       className="round-tokens"
-      role={hideWorth ? undefined : "status"}
+      role={finished ? undefined : "status"}
     >
       <span className="round-tokens__groups">
         {hintCount > 0 && (
@@ -83,11 +80,6 @@ export default function RoundTokens({
           />
         </span>
       </span>
-      {!hideWorth && (
-        <span className="round-tokens__worth">
-          worth <span className="round-tokens__points gg-mono">{worth}</span>
-        </span>
-      )}
     </div>
   );
 }

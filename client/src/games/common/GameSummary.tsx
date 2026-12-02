@@ -94,7 +94,7 @@ export default function GameSummary({
     // The only player so far: the initials come before there is a leaderboard worth showing.
     const initialsOnly = !!table?.canEnterInitials && table.entryCount <= 1;
     return (
-      <PageShell topBarEnd={<ResultsNav />} layout="results">
+      <PageShell topBarEnd={<KofiBadge />} layout="results">
         <div className="gg-results">
           <div className="gg-results__side">
             <ScoreHead
@@ -106,18 +106,6 @@ export default function GameSummary({
             {difficultyNote.length > 0 && (
               <p className="gg-results__difficulty gg-text-muted">{difficultyNote.join(" · ")}</p>
             )}
-            <dl className="gg-results__stats">
-              <div>
-                <dt>Perfect rounds</dt>
-                <dd className="gg-mono">
-                  {summary.perfectRounds} of {summary.rows.length}
-                </dd>
-              </div>
-              <div>
-                <dt>Hints used</dt>
-                <dd className="gg-mono">{summary.hintsUsed}</dd>
-              </div>
-            </dl>
 
             <div className="gg-results__actions">
               {createErrorNotice}
@@ -164,17 +152,5 @@ export default function GameSummary({
       share={share}
       rounds={{ summary, onOpenRound }}
     />
-  );
-}
-
-/** The results header: Ko-fi, then a link to every game. */
-function ResultsNav(): React.JSX.Element {
-  return (
-    <>
-      <KofiBadge />
-      <Link href="/" className="gg-results__nav-link">
-        All games
-      </Link>
-    </>
   );
 }

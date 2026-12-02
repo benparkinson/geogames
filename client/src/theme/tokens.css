@@ -123,8 +123,8 @@
   --gg-duration-slow: 200ms;
   --gg-duration-celebrate: 400ms;
   --gg-duration-flash: 700ms;
-  --gg-duration-fly: 600ms;
-  --gg-duration-fly-step: 400ms;
+  --gg-duration-fly: 450ms;
+  --gg-duration-fly-step: 300ms;
 
   /* ---- Layout ---- */
   --gg-panel-width: 420px;

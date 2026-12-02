@@ -56,11 +56,6 @@ async function findScore(text: string) {
   return within(await screen.findByRole("region", { name: "Your score" })).findByText(text);
 }
 
-/** The "label value" pairs of the stats. */
-function stats(): string[] {
-  return [...screen.getByText("Hints used").closest("dl")!.children].map((d) => d.textContent ?? "");
-}
-
 const isGameCreation = (c: { method: string; url: string }) => c.method === "POST" && c.url.endsWith("/api/games");
 
 /** Makes creating a game hang, so the pending state can be seen. */
@@ -538,12 +533,13 @@ describe("GameSummary", () => {
     expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent("Mixed");
   });
 
-  it("shows only Perfect rounds and Hints used in the stats", async () => {
+  it("shows no Perfect rounds or Hints used stats", async () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
     await screen.findByRole("heading", { level: 1 });
 
-    expect(stats()).toEqual(["Perfect rounds1 of 3", "Hints used1"]);
+    expect(screen.queryByText("Perfect rounds")).not.toBeInTheDocument();
+    expect(screen.queryByText("Hints used")).not.toBeInTheDocument();
     expect(screen.queryByText(/first guess/)).not.toBeInTheDocument();
   });
 
@@ -561,12 +557,12 @@ describe("GameSummary", () => {
     expect(callsTo(fetchMock).find((c) => isGameCreation(c))!.body).toMatchObject({ difficulty: "EASY" });
   });
 
-  it("shows Solved 0 with Hard mode for a hard game with no answered rounds", async () => {
+  it("shows a score of 0 with Hard mode for a hard game with no answered rounds", async () => {
     mockFetch([roundsRoute(hard(makeGameRounds([{ answerState: "UNANSWERED" }])))]);
     renderSummary(vi.fn(), 1);
 
     expect(await screen.findByText("Hard mode")).toBeInTheDocument();
-    expect(screen.getByText("0 of 1")).toBeInTheDocument();
+    expect(await findScore("0")).toBeInTheDocument();
   });
 
   it("disables Play another and shows a spinner while the game is created", async () => {
@@ -671,8 +667,6 @@ describe("GameSummary", () => {
     renderSummary(vi.fn(), 2);
 
     expect(await screen.findByText("Perfect game")).toBeInTheDocument();
-    expect(screen.getByText("Perfect rounds")).toBeInTheDocument();
-    expect(screen.getByText("2 of 2")).toBeInTheDocument();
   });
 
   it("is not a perfect game when a wrong guess cost a point in one round", async () => {
@@ -683,10 +677,9 @@ describe("GameSummary", () => {
 
     expect(await screen.findByRole("heading", { level: 1 })).toBeInTheDocument();
     expect(screen.queryByText(/Perfect game/)).not.toBeInTheDocument();
-    expect(screen.getByText("1 of 2")).toBeInTheDocument();
   });
 
-  it("counts the perfect rounds of a mix of outcomes", async () => {
+  it("scores a mix of outcomes", async () => {
     mockFetch([
       roundsRoute(
         makeGameRounds([
@@ -700,18 +693,14 @@ describe("GameSummary", () => {
     ]);
     renderSummary(vi.fn(), 5);
 
-    expect(await screen.findByText("Perfect rounds")).toBeInTheDocument();
-    expect(screen.getByText("2 of 5")).toBeInTheDocument();
     expect(await findScore("58")).toBeInTheDocument();
   });
 
-  it("counts the perfect rounds and the hints of a mixed result", async () => {
+  it("scores a mixed result and shows its hints in the table", async () => {
     mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT", hintsUsed: 3 }, { answerState: "GAVE_UP" }]))]);
     renderSummary(vi.fn(), 2);
 
     expect(await findScore("14")).toBeInTheDocument();
-    expect(screen.getByText("0 of 2")).toBeInTheDocument();
-    expect(screen.getByText("Hints used").parentElement).toHaveTextContent("Hints used3");
     expect(screen.getByText("3 hints")).toBeInTheDocument();
   });
 
@@ -725,12 +714,12 @@ describe("GameSummary", () => {
     expect(onOpenRound).toHaveBeenCalledWith(1);
   });
 
-  it("links to every game from the header", async () => {
+  it("has no All games link in the header, which would only repeat Home", async () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
     await findScore("38");
 
-    expect(screen.getByRole("link", { name: "All games" })).toHaveAttribute("href", "/");
+    expect(screen.queryByRole("link", { name: "All games" })).not.toBeInTheDocument();
   });
 
   it("plays again with a random mix when the game had different types", async () => {
@@ -821,7 +810,7 @@ describe("GameSummary with partly correct rounds", () => {
 });
 
 describe("GameSummary stats and table", () => {
-  it("shows the perfect round and hint totals and each round's wrong guesses", async () => {
+  it("shows each round's hints and wrong guesses in the table", async () => {
     mockFetch([
       roundsRoute(
         makeGameRounds([
@@ -834,7 +823,6 @@ describe("GameSummary stats and table", () => {
     renderSummary();
     await screen.findByRole("heading", { level: 1 });
 
-    expect(stats()).toEqual(["Perfect rounds1 of 3", "Hints used1"]);
     const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
     expect(rows[1]).toHaveTextContent("Gave up");
     expect(rows[1]).not.toHaveTextContent("Rhine");
