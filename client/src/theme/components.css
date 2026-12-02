@@ -1115,19 +1115,24 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   text-decoration-color: var(--gg-color-danger);
   text-decoration-thickness: 1.5px;
 }
-.guess-list__row[data-kind="wrong"] .guess-list__note {
+/* A wrong guess has three parts: the name, the distance and direction, and what it cost, aligned right: −1 in the
+   cost colour, or "free" (muted) for one of Easy's free guesses. */
+.guess-list__row[data-kind="wrong"] .guess-list__clue {
   color: var(--gg-color-text-muted);
+  white-space: nowrap;
 }
-/* What a wrong guess cost: −1 in the cost colour, or "free" (muted) for one of Easy's free guesses. */
+.guess-list__cost {
+  margin-left: auto;
+  color: var(--gg-color-text-muted);
+  font-size: var(--gg-font-size-mono-sm);
+  white-space: nowrap;
+}
 .guess-list__cost[data-cost="scored"] {
   color: var(--gg-color-cost);
 }
 .guess-list__row[data-outcome="missed"] .guess-list__name,
 .guess-list__row[data-outcome="missed"] .guess-list__note {
   color: var(--gg-color-missed-text);
-}
-.guess-list__clue {
-  margin-right: var(--gg-space-1);
 }
 /* A finished round lists every answer in full: the panel scrolls if anything has to, never the list. */
 .round-panel__body > .guess-list[data-over],
@@ -1169,12 +1174,19 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   .guess-list__rows {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--gg-space-1);
+  }
+  .guess-list__rows {
+    gap: 6px;
   }
   .guess-list__row {
+    min-height: 34px;
+    align-items: center;
     border: 1px solid var(--gg-color-rule-light);
-    border-radius: var(--gg-radius-sm);
+    border-radius: 3px;
     padding: 2px var(--gg-space-2);
+  }
+  .guess-list__cost {
+    margin-left: 0;
   }
   .guess-list__row[data-kind="found"] {
     border-color: transparent;

@@ -114,17 +114,15 @@ function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): Rea
       return (
         <>
           <span className="guess-list__name">{row.text}</span>
-          <span className="guess-list__note gg-mono">
-            {showClues && row.clue && <ClueBadge clue={row.clue} />}
-            <span className="guess-list__cost" data-cost={row.free ? "free" : "scored"}>
-              {row.free ? (
-                "free"
-              ) : (
-                <>
-                  −1<span className="gg-visually-hidden"> point</span>
-                </>
-              )}
-            </span>
+          {showClues && row.clue && <ClueBadge clue={row.clue} />}
+          <span className="guess-list__cost gg-mono" data-cost={row.free ? "free" : "scored"}>
+            {row.free ? (
+              "free"
+            ) : (
+              <>
+                −1<span className="gg-visually-hidden"> point</span>
+              </>
+            )}
           </span>
         </>
       );
