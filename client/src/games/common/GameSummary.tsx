@@ -118,11 +118,6 @@ export default function GameSummary({
                 {creating ? <Spinner size="sm" /> : "Play another"}
               </Button>
             </div>
-            {freePlayFinished && (
-              <p className="gg-results__caption gg-text-muted">
-                Sends your score with a link so friends can play these same rounds and join the leaderboard.
-              </p>
-            )}
             {offerDaily && (
               <p className="gg-results__daily">
                 <Link href="/daily">Play today&apos;s daily</Link>

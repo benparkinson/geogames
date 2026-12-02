@@ -84,15 +84,37 @@ describe("ChallengePage", () => {
   });
 
   it("says when the top score of a played challenge is full marks", async () => {
-    recordChallengePlayed({ challengeId: "c1", score: 500, maxScore: 500 });
+    recordChallengePlayed({ challengeId: "c1", score: 120, maxScore: 500 });
     mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, entries: undefined }) }, wake]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
     expect(
-      await screen.findByText("You scored 500 / 500. The top score is full marks, 500 / 500."),
+      await screen.findByText("You scored 120 / 500. The top score is full marks, 500 / 500."),
     ).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Leaderboard" })).not.toBeInTheDocument();
+  });
+
+  it("says when the player is in the lead of a played challenge", async () => {
+    recordChallengePlayed({ challengeId: "c1", score: 320, maxScore: 500 });
+    mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(await screen.findByText("You scored 320 / 500. You're in the lead!")).toBeInTheDocument();
+  });
+
+  it("says when the player is tied for the lead of a played challenge", async () => {
+    recordChallengePlayed({ challengeId: "c1", score: 500, maxScore: 500 });
+    const entries = [
+      { rank: 1, score: 500, initials: "ABC" },
+      { rank: 1, score: 500, initials: null },
+    ];
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, entries, entryCount: 2 }) }, wake]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(await screen.findByText("You scored 500 / 500. You're tied for the lead!")).toBeInTheDocument();
   });
 
   it("still offers Play when only another challenge was played", async () => {
