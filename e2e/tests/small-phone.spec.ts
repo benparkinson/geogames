@@ -164,7 +164,11 @@ test("on a small phone a lost round shows both answers and the map gives them ro
   await expect(next).toBeVisible();
 
   for (const name of answers) {
-    const row = page.getByRole("list", { name: "Answers", exact: true }).getByRole("listitem").filter({ hasText: name });
+    // Anchored, so "Sudan" doesn't also match "South Sudan".
+    const row = page
+      .getByRole("list", { name: "Answers", exact: true })
+      .getByRole("listitem")
+      .filter({ hasText: new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) });
     await expect(async () => {
       const rowBox = await box(row);
       expect(rowBox.y).toBeGreaterThanOrEqual(0);

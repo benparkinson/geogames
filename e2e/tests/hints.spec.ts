@@ -1,6 +1,6 @@
 import { answerBox, expect, guess, reloadGamePage, roundResult, startGame, test } from "../fixtures";
 
-// The numbers come from model/Scoring: each hint costs 1 point, so a correct round with one hint is worth 9.
+// The numbers come from model/Scoring: each hint costs 2 points, so a correct round with one hint is worth 18.
 test("a refresh keeps a hint taken, and its cost", async ({ page, api }) => {
   const id = await startGame(page, "Tripoints", 3);
   await expect(answerBox(page)).toBeVisible();
@@ -22,5 +22,5 @@ test("a refresh keeps a hint taken, and its cost", async ({ page, api }) => {
   for (const answer of answers) {
     await guess(page, answer.name);
   }
-  await expect(roundResult(page)).toHaveText(/Correct!\s*\+16/);
+  await expect(roundResult(page)).toHaveText(/Correct!\s*\+18/);
 });

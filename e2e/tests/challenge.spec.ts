@@ -40,7 +40,7 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   const gameIds: string[] = [];
   for (let i = 0; i < 2; i++) {
     await friendPage.goto(link.pathname + link.search);
-    await expect(friendPage.getByText(/The score to beat is 0 \/ 30/)).toBeVisible();
+    await expect(friendPage.getByText(/The score to beat is 0 \/ 60/)).toBeVisible();
     await friendPage.getByRole("button", { name: "Play" }).click();
     await expect(friendPage).toHaveURL(/\/games\/[0-9a-f-]{36}$/);
     gameIds.push(friendPage.url().split("/").pop()!);
@@ -68,14 +68,14 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   await expect(friendPage.getByRole("button", { name: "Copied" })).toBeVisible();
   const reply = await friendPage.evaluate(() => navigator.clipboard.readText());
   expect(reply).toContain("I matched your score on your Geoggernaut Tripoints challenge!");
-  expect(reply).toContain("0 / 30, 2nd of 2\n");
+  expect(reply).toContain("0 / 60, 2nd of 2\n");
   expect(reply).toContain(link.href);
 
   // 6. Both browsers have played it now: opening the link again shows the result, not Play.
   for (const played of [friendPage, page]) {
     await played.goto(link.pathname + link.search);
     await expect(played.getByRole("heading", { name: "You've played this challenge" })).toBeVisible();
-    await expect(played.getByText(/You scored 0 \/ 30/)).toBeVisible();
+    await expect(played.getByText(/You scored 0 \/ 60/)).toBeVisible();
     await expect(played.getByRole("button", { name: "Play" })).toHaveCount(0);
   }
   await friend.close();
