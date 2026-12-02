@@ -1572,6 +1572,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .gg-initials__row {
   display: flex;
+  gap: var(--gg-space-2);
 }
 .gg-initials__row .gg-input {
   width: 6em;
@@ -1579,11 +1580,6 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   border-color: var(--gg-color-rule);
-  border-right: 0;
-}
-.gg-initials__save {
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
 }
 .gg-initials__caption {
   margin: var(--gg-space-2) 0 0;
