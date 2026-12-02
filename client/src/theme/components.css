@@ -1106,14 +1106,21 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
     animation: none;
   }
 }
-/* A wrong guess is greyed (muted, regular weight) beside the bold found ones, with the cross in the marker colour.
+/* A wrong guess is greyed (muted, regular weight) beside the bold found ones, and struck through in the marker colour.
    Muted rather than translucent text, which would fall below 4.5:1 contrast. */
 .guess-list__row[data-kind="wrong"] .guess-list__name {
   color: var(--gg-color-text-muted);
   font-weight: normal;
+  text-decoration: line-through;
+  text-decoration-color: var(--gg-color-danger);
+  text-decoration-thickness: 1.5px;
 }
-.guess-list__row[data-kind="wrong"] .guess-list__note svg {
-  color: var(--gg-color-danger);
+.guess-list__row[data-kind="wrong"] .guess-list__note {
+  color: var(--gg-color-text-muted);
+}
+/* What a wrong guess cost: −1 in the cost colour, or "free" (muted) for one of Easy's free guesses. */
+.guess-list__cost[data-cost="scored"] {
+  color: var(--gg-color-cost);
 }
 .guess-list__row[data-outcome="missed"] .guess-list__name,
 .guess-list__row[data-outcome="missed"] .guess-list__note {
@@ -1186,29 +1193,86 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   }
 }
 
-.round-status {
+/* The hint bulbs and life hearts above the guess box, with "worth N" on the right. */
+.round-tokens {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--gg-space-2);
   margin-bottom: var(--gg-space-2);
 }
-.round-status__points {
-  margin-left: auto;
-  font-size: var(--gg-font-size-mono-sm);
-}
-.guesses-left {
+.round-tokens__groups {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--gg-space-2);
+  column-gap: 14px;
+  row-gap: var(--gg-space-1);
+  min-width: 0;
 }
-.guesses-left__text {
-  font-size: var(--gg-font-size-mono-sm);
+.round-tokens__lives {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-/* On a very narrow phone the boxes alone show the lives; the status keeps its aria-label. */
-@media (max-width: 340px) {
-  .guesses-left:not([data-last]) .guesses-left__text[data-boxes] {
-    display: none;
+.round-tokens__group {
+  display: flex;
+  gap: 1px;
+}
+.round-tokens__group[data-kind="hint"] {
+  gap: 2px;
+}
+.round-tokens__worth {
+  flex: none;
+  color: var(--gg-color-text-muted);
+  font-size: var(--gg-font-size-sm);
+}
+.round-tokens__points {
+  color: var(--gg-color-text);
+  font-size: var(--gg-font-size-h6);
+}
+/* A token is an outline in its colour; an unused one is filled, and shows its mark (the bulb's glint, the free bar). */
+.gg-token {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--gg-color-token-spent);
+}
+.gg-token .gg-token-icon__mark {
+  display: none;
+}
+.gg-token[data-kind="hint"][data-state="unused"] {
+  color: var(--gg-color-token-hint);
+}
+.gg-token[data-kind="life"][data-state="unused"] {
+  color: var(--gg-color-token-life);
+}
+.gg-token[data-kind="free"] {
+  color: var(--gg-color-token-free);
+}
+.gg-token[data-state="unused"] .gg-token-icon__body {
+  fill: currentColor;
+}
+.gg-token[data-kind="hint"][data-state="unused"] .gg-token-icon__mark {
+  display: inline;
+  stroke: var(--gg-color-on-hint);
+  stroke-width: 1.4;
+}
+.gg-token[data-kind="free"][data-state="unused"] .gg-token-icon__mark {
+  display: inline;
+  stroke: var(--gg-color-panel-bg);
+  stroke-width: 1.8;
+}
+.gg-token[data-kind="free"][data-state="spent"] {
+  color: var(--gg-color-token-free-spent);
+}
+.gg-token[data-kind="free"][data-state="spent"] .gg-token-icon__body {
+  stroke-dasharray: 2.6 2;
+}
+/* A very narrow phone: smaller tokens, so Easy's eleven still fit beside "worth N". */
+@media (max-width: 359.98px) {
+  .gg-token {
+    width: 18px;
+    height: 18px;
   }
 }
 .gg-guess-form {
@@ -1279,33 +1343,24 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .guess-feedback {
   font-size: var(--gg-font-size-sm);
 }
+/* Text actions spread across the row: "Use a hint (−2)" on the left, "Give up" on the right. */
 .round-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: var(--gg-space-2);
 }
-/* The two buttons share the row, so it stays on one line on a narrow phone. */
 .round-actions > span {
   display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-}
-/* The Give up column is the wider one: its longer "Tap again to give up" label then fits on one line on desktop, so the
-   reserved space doesn't make "Give up" sit off-centre. On a narrow phone the label may still wrap. */
-.round-actions > span ~ button {
-  flex-grow: 1.6;
 }
 .round-actions button {
-  flex: 1 1 0;
-  min-width: 0;
+  min-height: 44px;
+  padding-inline: 0;
+}
+.round-actions__cost {
+  color: var(--gg-color-text-muted);
 }
 /* Both reveal labels sit in one cell, so the button keeps the longer one's width; the hidden one is aria-hidden. */
-.round-actions__hint-label[data-wrapped="true"] .round-actions__dot {
-  opacity: 0;
-}
-.round-actions__nowrap {
-  white-space: nowrap;
-}
 .round-actions__reveal-label {
   display: inline-grid;
 }

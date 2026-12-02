@@ -27,7 +27,7 @@ for (const { type, title } of GAMES) {
     }
 
     // Full marks, and every round perfect.
-    const max = ROUNDS * 10;
+    const max = ROUNDS * 20;
     await expect(page.getByRole("region", { name: "Your score" })).toContainText(
       new RegExp(`${max}\\s*out of ${max}`),
     );

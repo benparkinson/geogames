@@ -51,13 +51,13 @@ describe("Follow the River", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("The start and end are marked on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints-used", "1");
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Starts with “D”")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Hint · 0 left/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
 
   it("has clues", () => {
@@ -69,7 +69,7 @@ describe("Follow the River", () => {
     ["HARD", false],
   ] as const)("in %s mode a wrong guess shows a distance clue: %s", async (difficulty, shown) => {
     renderGame({ hasClues: true, difficulty });
-    await screen.findByRole("button", { name: /Hint/ });
+    await screen.findByRole("button", { name: /hint/i });
 
     await userEvent.setup().type(input(), "Thames{Enter}");
 

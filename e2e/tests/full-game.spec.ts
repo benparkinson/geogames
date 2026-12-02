@@ -11,17 +11,16 @@ function nextAnswerPosted(page: Page) {
   );
 }
 
-// The numbers come from model/Scoring: a correct round is worth 100, hints share a 50-point penalty
-// between the type's hints (1 of Tripoint's 3 costs 17, so 83), a revealed round and a round that ran
-// out of guesses (5 for Tripoint) earn their share of that, found answers out of 3 (1 of 3 is 33), so 0 with none found.
+// The numbers come from model/Scoring: a correct round starts at 20 and each hint costs 2 (so 18 with one),
+// and a revealed round or one that ran out of guesses (5 for Tripoint) scores 0, whatever was found.
 test("a Tripoint game with a hint, a reveal and running out of guesses", async ({ page, api }) => {
   const id = await startGame(page, "Tripoints", 3);
 
   // Round 1: one hint, then the right answers.
   await expect(answerBox(page)).toBeVisible();
   const first = await api.round(id, 0);
-  await page.getByRole("button", { name: /Hint .*· 3 left/ }).click();
-  await expect(page.getByRole("button", { name: /Hint .*· 2 left/ })).toBeVisible();
+  await page.getByRole("button", { name: /^Use a hint/ }).click();
+  await expect(page.getByRole("button", { name: /^Use a hint/ })).toBeVisible();
   await guess(page, first.answers[0].name);
   const firstPosted = nextAnswerPosted(page);
   for (const answer of first.answers.slice(1)) {
@@ -49,8 +48,7 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     wrongGuesses: 0,
     answersFound: 1,
   });
-  await expect(roundResult(page)).toHaveText(/Answer revealed\s*\+2/);
-  await expect(page.getByRole("img", { name: /Found 1 of 3/ })).toBeVisible();
+  await expect(roundResult(page)).toHaveText(/Answer revealed\s*\+0/);
   for (const answer of second.answers) {
     await expect(page.getByRole("group", { name: /Answers:/ })).toContainText(answer.name);
   }
@@ -77,7 +75,7 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     await guess(page, name);
     if (i < 4) {
       await expect(
-        page.getByRole("status", { name: i === 3 ? "1 life left" : `${4 - i} lives left` }),
+        page.getByRole("img", { name: `${4 - i} of 5 lives left, 1 point each` }),
       ).toBeVisible();
     }
   }
@@ -92,14 +90,14 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
 
   // The summary.
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Your score" })).toHaveText(/11\s*out of 30/);
+  await expect(page.getByRole("region", { name: "Your score" })).toHaveText(/18\s*out of 60/);
   await expect(page.getByText("Perfect rounds")).toBeVisible();
   await expect(page.getByText("0 of 3")).toBeVisible();
   const rounds = page.getByRole("button").filter({ hasText: /^\d\d/ });
   await expect(rounds).toHaveCount(3);
   await expect(rounds.nth(0)).toContainText("1 hint");
-  await expect(rounds.nth(0)).toContainText(/9$/);
-  await expect(rounds.nth(1)).toContainText(/2$/);
+  await expect(rounds.nth(0)).toContainText(/18$/);
+  await expect(rounds.nth(1)).toContainText(/0$/);
   await expect(rounds.nth(2)).toContainText("Out of lives");
   await expect(rounds.nth(2)).toContainText(/0$/);
 });

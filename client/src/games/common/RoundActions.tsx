@@ -1,44 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../../ui";
 import { HintConfig } from "./hints";
 import { HINT_COST } from "./scoring";
-import { RevealIcon, HintIcon } from "../../ui/icons";
 
-/**
- * "Hint −2 pts · 3 left". If it has to wrap it breaks after the dot, and the dot is then hidden (kept in the layout, so
- * hiding it can't let the label fit again and bring it back).
- */
-function HintLabel({ cost, left }: { cost: number; left: number }): React.JSX.Element {
-  const label = useRef<HTMLSpanElement>(null);
-  const [wrapped, setWrapped] = useState(false);
-
-  useLayoutEffect(() => {
-    const element = label.current;
-    if (!element || typeof ResizeObserver === "undefined") {
-      return;
-    }
-    const measure = () => {
-      const [first, second] = Array.from(element.children) as HTMLElement[];
-      setWrapped(second.offsetTop > first.offsetTop);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [cost, left]);
-
-  return (
-    <span ref={label} className="round-actions__hint-label" data-wrapped={wrapped}>
-      <span className="round-actions__nowrap">
-        {`Hint −${cost} pts `}
-        <span className="round-actions__dot">·</span>
-      </span>{" "}
-      <span className="round-actions__nowrap">{`${left} left`}</span>
-    </span>
-  );
-}
-
-/** The hint and reveal buttons. Revealing asks for a second tap, which lapses after a few seconds. */
+/** The hint and give-up text actions. Giving up asks for a second tap, which lapses after a few seconds. */
 export default function RoundActions({
   hints,
   hintCount,
@@ -82,13 +47,17 @@ export default function RoundActions({
   return (
     <div className="round-actions">
       <span title={hintTitle}>
-        <Button variant="hint" onClick={onHint} disabled={hintsLeft <= 0}>
-          <HintIcon aria-hidden="true" />{" "}
-          {hintsLeft > 0 ? <HintLabel cost={HINT_COST} left={hintsLeft} /> : "Hint · 0 left"}
+        <Button variant="secondary" onClick={onHint} disabled={hintsLeft <= 0}>
+          {hintsLeft > 0 ? (
+            <>
+              Use a hint <span className="round-actions__cost">{`(−${HINT_COST})`}</span>
+            </>
+          ) : (
+            "No hints left"
+          )}
         </Button>
       </span>
-      <Button variant="danger" onClick={handleRevealClick}>
-        <RevealIcon aria-hidden="true" />{" "}
+      <Button variant="quiet" onClick={handleRevealClick}>
         {/* Both labels share one grid cell and only one shows, so the button is always as wide as the longer one.
             Widening on the first tap could wrap it onto a new line, out of the panel's scrolled view on a phone. */}
         <span className="round-actions__reveal-label">

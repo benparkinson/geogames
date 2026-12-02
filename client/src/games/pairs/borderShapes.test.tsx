@@ -43,17 +43,17 @@ describe("Border Shapes", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 3 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("The rest of both countries' land borders are on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "1");
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 2 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Both coastlines are on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "2");
 
-    await user.click(screen.getByRole("button", { name: /Hint .*· 1 left/ }));
+    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Their names start with “B” and “N”")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Hint · 0 left/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
 
   it("finishes the round when both countries are named, one by an alias", async () => {
@@ -75,7 +75,7 @@ describe("Border Shapes", () => {
   it("says how far the nearest country you still need is after a wrong guess", async () => {
     const user = userEvent.setup();
     renderGame();
-    await screen.findByRole("button", { name: /Hint/ });
+    await screen.findByRole("button", { name: /hint/i });
 
     await user.type(screen.getByPlaceholderText("Country name…"), "France{Enter}");
 

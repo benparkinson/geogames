@@ -1,14 +1,15 @@
 import { useState } from "react";
 import GuessForm from "./GuessForm";
 import GuessList from "./GuessList";
-import { GuessResult, GuessState, foundAnswers, guessesLeft } from "./guessReducer";
+import { GuessResult, GuessState, foundAnswers } from "./guessReducer";
 import type { HintConfig } from "./hints";
 import type { Round } from "./Model";
 import RoundActions from "./RoundActions";
 import RoundBrief from "./RoundBrief";
 import RoundResult from "./RoundResult";
-import RoundStatus from "./RoundStatus";
+import RoundTokens from "./RoundTokens";
 import type { RoundView } from "./roundView";
+import { freeGuesses } from "./scoring";
 import type { Suggestion } from "./suggestions";
 import { ContinentIcon, HintIcon } from "../../ui/icons";
 
@@ -49,6 +50,7 @@ export default function RoundPanel({
       answerCount={view.answerCount}
       allAnswers={allAnswers}
       showClues={round.difficulty !== "HARD"}
+      freeGuesses={freeGuesses(round.difficulty)}
     />
   );
   const gameOver = state.over;
@@ -80,10 +82,12 @@ export default function RoundPanel({
         ) : (
           <>
             {guessList}
-            <RoundStatus
-              guessesLeft={guessesLeft(state, round.guessLimit)}
+            <RoundTokens
+              hintCount={round.hintCount}
+              hintsUsed={view.hintsUsed}
               guessLimit={round.guessLimit}
-              points={view.points}
+              wrongGuesses={view.wrongGuesses}
+              difficulty={round.difficulty}
             />
             <GuessForm
               submitGuess={submitGuess}

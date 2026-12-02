@@ -101,6 +101,24 @@ describe("GuessList", () => {
     expect(screen.getByTestId("wrong-guess")).not.toHaveTextContent(/km/);
   });
 
+  it("labels each wrong guess with its cost: Easy's free ones first, then −1", () => {
+    const wrong = ["Peru", "Chile", "Spain"].map((text) => ({ text, answer: null }));
+    render(<GuessList state={stateOf(wrong)} answerCount={1} allAnswers={[]} showClues freeGuesses={2} />);
+
+    const costs = screen
+      .getAllByTestId("wrong-guess")
+      .map((row) => row.querySelector(".guess-list__cost")?.getAttribute("data-cost"));
+    expect(costs).toEqual(["free", "free", "scored"]);
+    expect(screen.getAllByTestId("wrong-guess")[0]).toHaveTextContent(/free$/);
+    expect(screen.getAllByTestId("wrong-guess")[2]).toHaveTextContent(/−1 point$/);
+  });
+
+  it("costs every wrong guess 1 outside Easy, with clues hidden or not", () => {
+    renderList(stateOf([{ text: "France", answer: null, clue: { km: 1236, bearing: 90 } }]), 3, [], false);
+
+    expect(screen.getByTestId("wrong-guess")).toHaveTextContent(/^France−1 point$/);
+  });
+
   it("shows the distance in miles when chosen", () => {
     localStorage.setItem("gg-units", "mi");
     renderList(stateOf([{ text: "France", answer: null, clue: { km: 1236, bearing: 90 } }]));

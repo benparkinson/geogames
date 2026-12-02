@@ -58,6 +58,13 @@
   --gg-color-hint: var(--gg-highlighter);
   --gg-color-on-hint: var(--gg-ink);
   --gg-color-warning-text: var(--gg-marker-text);
+  /* The play screen's hint and life tokens, and the cost of a wrong guess. */
+  --gg-color-token-hint: #d9a400;
+  --gg-color-token-life: var(--gg-ink);
+  --gg-color-token-spent: #6e6d67;
+  --gg-color-token-free: #4f86a0;
+  --gg-color-token-free-spent: #5f7f8c;
+  --gg-color-cost: var(--gg-marker-text);
   --gg-color-danger: var(--gg-marker);
   --gg-color-on-danger: var(--gg-white);
   --gg-color-danger-text: var(--gg-marker-text);
@@ -176,4 +183,10 @@
   --gg-color-on-revealed: var(--gg-paper);
   --gg-color-danger-subtle: var(--gg-dark-panel);
   --gg-color-score-fill: var(--gg-found);
+  --gg-color-token-hint: var(--gg-highlighter);
+  --gg-color-token-life: var(--gg-ink);
+  --gg-color-token-spent: #6e6d67;
+  --gg-color-token-free: #7fa9bc;
+  --gg-color-token-free-spent: #5f7f8c;
+  --gg-color-cost: #f08a63;
 }

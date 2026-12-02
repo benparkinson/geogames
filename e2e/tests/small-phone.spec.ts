@@ -80,7 +80,8 @@ for (const { type, title, list } of GAMES) {
       await expect(guessRow(page, name)).toBeVisible();
     }
     // Hints come after the guesses: each one takes room from the list that already shows them.
-    const hint = page.getByRole("button", { name: /^Hint/ });
+    // Once the last is used the button reads "No hints left" and is disabled.
+    const hint = page.getByRole("button", { name: /^(Use a hint|No hints left)/ });
     while (await hint.isEnabled()) {
       await hint.click();
     }

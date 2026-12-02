@@ -3,10 +3,11 @@ import { useDistanceUnit } from "../../settings/units";
 import { compassPoint, formatDistance } from "./distance";
 import { GuessClue, GuessState, foundAnswers } from "./guessReducer";
 import { GuessRow, finishedRows, guessListRows } from "./guessRows";
-import { BearingIcon, FoundIcon, WrongGuessIcon } from "../../ui/icons";
+import { BearingIcon, FoundIcon } from "../../ui/icons";
 
 /**
- * The round's guesses as a ruled list: found answers and wrong guesses with their clue, in guess order. Once the round
+ * The round's guesses as a ruled list: found answers, and wrong guesses (struck through) with their clue and what they
+ * cost, in guess order. Once the round
  * is over, every answer comes first and the wrong guesses follow.
  */
 export default function GuessList({
@@ -14,14 +15,17 @@ export default function GuessList({
   answerCount,
   allAnswers,
   showClues,
+  freeGuesses = 0,
 }: {
   state: GuessState;
   answerCount: number;
   allAnswers: string[];
   /** False in Hard mode, which hides the distance clues. */
   showClues: boolean;
+  /** Easy's free wrong guesses: the first this many are marked "free" instead of "−1". */
+  freeGuesses?: number;
 }): React.JSX.Element {
-  const rows = guessListRows(state, allAnswers);
+  const rows = guessListRows(state, allAnswers, freeGuesses);
   // Answers already found on mount (a reload, a finished round) must not play the found animation.
   const [foundAtMount] = useState(() => foundAnswers(state));
   const rowsRef = useRef<HTMLOListElement>(null);
@@ -69,7 +73,7 @@ export default function GuessList({
       {group.map(renderRow)}
     </ol>
   );
-  const groups = state.over ? finishedRows(state, allAnswers) : null;
+  const groups = state.over ? finishedRows(state, allAnswers, freeGuesses) : null;
 
   return (
     <section
@@ -111,7 +115,16 @@ function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): Rea
         <>
           <span className="guess-list__name">{row.text}</span>
           <span className="guess-list__note gg-mono">
-            {showClues && row.clue && <ClueBadge clue={row.clue} />} <WrongGuessIcon aria-hidden="true" />
+            {showClues && row.clue && <ClueBadge clue={row.clue} />}
+            <span className="guess-list__cost" data-cost={row.free ? "free" : "scored"}>
+              {row.free ? (
+                "free"
+              ) : (
+                <>
+                  −1<span className="gg-visually-hidden"> point</span>
+                </>
+              )}
+            </span>
           </span>
         </>
       );

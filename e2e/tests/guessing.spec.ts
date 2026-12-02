@@ -10,13 +10,13 @@ test("an unknown name is rejected without using a guess, a wrong country uses on
   const id = await startGame(page, "Tripoints", 3);
   await countriesLoaded;
   await expect(answerBox(page)).toBeVisible();
-  await expect(page.getByRole("status", { name: "5 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^5 of \d+ lives left/ })).toBeVisible();
 
   await guess(page, "Narnia");
   await expect(
     page.getByText(`We don't recognise "Narnia" as a country. Check the spelling.`),
   ).toBeVisible();
-  await expect(page.getByRole("status", { name: "5 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^5 of \d+ lives left/ })).toBeVisible();
 
   const { answers } = await api.round(id, 0);
   const answerNames = new Set(
@@ -27,7 +27,7 @@ test("an unknown name is rejected without using a guess, a wrong country uses on
     .find((name) => /^[A-Za-z ]+$/.test(name) && !answerNames.has(name.toLowerCase()));
   await guess(page, wrong!);
   await expect(page.getByText(wrong!, { exact: true })).toBeVisible();
-  await expect(page.getByRole("status", { name: "4 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^4 of \d+ lives left/ })).toBeVisible();
 });
 
 test("an alias of an answer is accepted as that answer", async ({ page, api }) => {
@@ -51,7 +51,7 @@ test("an alias of an answer is accepted as that answer", async ({ page, api }) =
   await expect(page.getByRole("group", { name: "Answers: 1 of 3 found" })).toContainText(
     found!.canonical,
   );
-  await expect(page.getByRole("status", { name: "5 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^5 of \d+ lives left/ })).toBeVisible();
 });
 
 /** A country that is not the answer, and plain enough to type. */
@@ -125,14 +125,17 @@ test("Easy difficulty shows the continent and gives more guesses", async ({ page
   const id = await startGame(page, "Missing Country", 3);
   await expect(answerBox(page)).toBeVisible();
 
-  // The continent is there from the start, with no hint taken, and the lives are increased.
+  // The continent is there from the start, with no hint taken, and 3 free lives come before the 5 that score.
   await expect(page.getByRole("listitem").filter({ hasText: /Continents?: / })).toBeVisible();
-  await expect(page.getByRole("status", { name: "8 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "3 of 3 free lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "5 of 5 lives left, 1 point each" })).toBeVisible();
 
-  // A wrong guess costs one life, and still gets its distance clue (Easy is not Hard).
+  // A wrong guess uses a free life first, costs nothing, and still gets its distance clue (Easy is not Hard).
   await guess(page, await wrongCountry(api, id));
-  await expect(page.getByRole("status", { name: "7 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "2 of 3 free lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "5 of 5 lives left, 1 point each" })).toBeVisible();
   await expect(page.getByTestId("wrong-guess").filter({ hasText: /[\d,]+ km/ })).toBeVisible();
+  await expect(page.getByTestId("wrong-guess")).toHaveText(/free$/);
 });
 
 test("a refresh keeps the wrong guesses, and a repeat of one is still a duplicate", async ({
@@ -157,16 +160,16 @@ test("a refresh keeps the wrong guesses, and a repeat of one is still a duplicat
     (response) => response.url().endsWith("/guesses") && response.ok(),
   );
   await guess(page, wrong!);
-  await expect(page.getByRole("status", { name: "4 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^4 of \d+ lives left/ })).toBeVisible();
   await saved;
 
   await reloadGamePage(page, id);
 
   await expect(answerBox(page)).toBeVisible();
-  await expect(page.getByRole("status", { name: "4 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^4 of \d+ lives left/ })).toBeVisible();
   await expect(page.getByText(wrong!, { exact: true })).toBeVisible();
 
   await guess(page, wrong!);
   await expect(page.getByText(`You've already guessed ${wrong}.`)).toBeVisible();
-  await expect(page.getByRole("status", { name: "4 lives left" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^4 of \d+ lives left/ })).toBeVisible();
 });
