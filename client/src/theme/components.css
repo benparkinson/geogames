@@ -1614,8 +1614,14 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   gap: 0.6rem;
 }
 .gg-results__actions > .gg-btn,
+.gg-results__actions > .gg-share > .gg-btn,
 .gg-results__actions > .gg-summary__error {
   min-height: 3.25rem;
+}
+/* A share button fills its half of the row, like the plain buttons beside it. */
+.gg-results__actions > .gg-share {
+  display: flex;
+  flex-direction: column;
 }
 .gg-results__actions > .gg-summary__error {
   grid-column: 1 / -1;
@@ -1782,27 +1788,6 @@ button.gg-summary__row:focus-visible {
 @media (min-width: 900px) {
   .gg-card--wide {
     max-width: 940px;
-  }
-  .gg-summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--gg-space-5);
-  }
-  .gg-summary__head {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .gg-summary__actions {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: end;
-  }
-  .gg-summary__list {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: start;
-    margin-bottom: 0;
   }
 }
 
@@ -1977,18 +1962,22 @@ button.gg-summary__row:focus-visible {
   margin-bottom: var(--gg-space-3);
 }
 
-/* ---- Daily results page and the Daily done sheet ---- */
+/* ---- Daily results page ---- */
 .gg-daily-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--gg-space-2);
-  margin: 0 0 var(--gg-space-4);
+  /* A band across the top of the card: out over the card's padding to its border. */
+  margin: calc(-1 * var(--gg-space-3)) calc(-1 * var(--gg-space-3)) var(--gg-space-4);
   padding: var(--gg-space-2) var(--gg-space-3);
   background: var(--gg-color-accent-subtle);
   color: var(--gg-color-on-hint);
+  /* The page's h1, set in body type: the score below is the big display text. */
   font-size: var(--gg-font-size-sm);
+  font-stretch: normal;
   font-weight: var(--gg-font-weight-bold);
+  line-height: 1.5;
 }
 .gg-daily-results > .gg-daily-comparison,
 .gg-daily-results > div[aria-live] {
@@ -2057,40 +2046,4 @@ button.gg-summary__row:focus-visible {
 .gg-next-daily a {
   color: inherit;
   text-underline-offset: 4px;
-}
-.gg-daily-done {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gg-space-3);
-}
-.gg-daily-done .gg-score-head__score {
-  font-size: 6rem;
-}
-.gg-daily-tiles {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--gg-color-rule-light);
-  border-bottom: 1px solid var(--gg-color-rule-light);
-}
-.gg-daily-tiles > li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gg-space-1);
-  padding: var(--gg-space-2) 0;
-}
-.gg-daily-tiles > li + li {
-  border-left: 1px solid var(--gg-color-rule-light);
-}
-.gg-daily-done__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-}
-.gg-daily-done__actions .gg-btn {
-  width: 100%;
-  min-height: 3.25rem;
 }

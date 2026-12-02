@@ -39,12 +39,11 @@ export default function DailyResults({
   return (
     <PageShell topBarEnd={<KofiBadge />}>
       <div className="gg-results gg-daily-results">
-        <p className="gg-daily-strip">
+        <h1 className="gg-daily-strip">
           <span>Daily challenge</span>
           <span className="gg-mono">{ticketDate(new Date(year, month - 1, day))}</span>
-        </p>
+        </h1>
         <ScoreHead
-          title="Today's five"
           score={score}
           maxScore={maxScore}
           tag={standing && { highlight: `Top ${standing.topPercent}%`, rest: "today" }}

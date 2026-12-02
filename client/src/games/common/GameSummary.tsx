@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { Button, Spinner } from "../../ui";
 import KofiBadge from "../../components/KofiBadge";
@@ -9,9 +9,8 @@ import { creationErrorMessage } from "../../api/http";
 import { GAME_NAMES } from "../names";
 import { summariseGame } from "./summaryView";
 import { DIFFICULTY_LABEL } from "./difficultyLabel";
-import DailyDoneDialog from "../../daily/DailyDoneDialog";
 import DailyResults from "../../daily/DailyResults";
-import { entryFor, useDailyEntry, writeDaily, type DailyInfo } from "../../daily/dailyStorage";
+import { entryFor, useDailyEntry, type DailyInfo } from "../../daily/dailyStorage";
 import { useDailyShareText } from "../../daily/useDailyShareText";
 import { useToday } from "../../daily/useToday";
 import PageShell from "../../components/PageShell";
@@ -49,7 +48,7 @@ export default function GameSummary({
   gameId: string;
   totalRoundCount: number;
   onOpenRound: (round: number) => void;
-  /** Set for a daily challenge: the Daily page, with the Daily done sheet once. */
+  /** Set for a daily challenge: the Daily page. */
   daily?: DailyInfo;
 }): React.JSX.Element {
   const results = useQueries({
@@ -64,14 +63,6 @@ export default function GameSummary({
   const today = useToday();
   const stored = useDailyEntry();
   const todaysDaily = entryFor(stored, today);
-  // The Daily done sheet opens once: closing it stores `revealSeen`, and `dismissed` hides it until that lands.
-  const [dismissed, setDismissed] = useState(false);
-  const dailyEntry = daily ? entryFor(stored, daily.date) : null;
-  const doneOpen = !!dailyEntry?.result && dailyEntry.revealSeen !== true && !dismissed;
-  const closeDone = () => {
-    setDismissed(true);
-    if (dailyEntry) writeDaily({ ...dailyEntry, revealSeen: true });
-  };
   const freePlayFinished = !daily && all[0]?.gameResult.gameState === FINISHED;
   // The table exists once this game has made its challenge (ChallengeShare shares this request), and from the
   // start in a game that came from one.
@@ -161,27 +152,14 @@ export default function GameSummary({
   }
 
   return (
-    <>
-      <DailyResults
-        date={daily.date}
-        difficulty={all[0].difficulty}
-        score={score}
-        maxScore={maxScore}
-        share={share}
-        rounds={{ summary, onOpenRound }}
-      />
-      {doneOpen && (
-        <DailyDoneDialog
-          date={daily.date}
-          difficulty={all[0].difficulty}
-          score={score}
-          maxScore={maxScore}
-          rows={summary.rows}
-          share={share}
-          onClose={closeDone}
-        />
-      )}
-    </>
+    <DailyResults
+      date={daily.date}
+      difficulty={all[0].difficulty}
+      score={score}
+      maxScore={maxScore}
+      share={share}
+      rounds={{ summary, onOpenRound }}
+    />
   );
 }
 
