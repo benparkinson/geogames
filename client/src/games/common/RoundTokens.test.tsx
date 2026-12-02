@@ -90,6 +90,12 @@ describe("RoundTokens", () => {
     expect(screen.getByRole("img", { name: "1 of 5 lives left, 1 point each" })).toBeInTheDocument();
   });
 
+  it("uses the singular for a round of one life", () => {
+    renderTokens({ guessLimit: 1 });
+
+    expect(screen.getByRole("img", { name: "1 of 1 life left, 1 point each" })).toBeInTheDocument();
+  });
+
   it("is a status, so a change is announced", () => {
     renderTokens();
 

@@ -17,7 +17,7 @@ export default function RoundActions({
   onGiveUp: () => void;
 }): React.JSX.Element {
   const [confirmReveal, setConfirmReveal] = useState(false);
-  const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     return () => {
@@ -33,9 +33,8 @@ export default function RoundActions({
       revealTimer.current = setTimeout(() => setConfirmReveal(false), 3000);
       return;
     }
-    if (revealTimer.current) {
-      clearTimeout(revealTimer.current);
-    }
+    // Set by the first tap, which is the only way to reach the second.
+    clearTimeout(revealTimer.current);
     setConfirmReveal(false);
     onGiveUp();
   }

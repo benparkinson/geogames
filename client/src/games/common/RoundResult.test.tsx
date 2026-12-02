@@ -227,6 +227,29 @@ describe("RoundResult", () => {
     expect(score()).toHaveTextContent("19");
   });
 
+  it("flies no answer when the tokens left add up to the whole score", () => {
+    vi.useFakeTimers();
+    // A score below what the tokens add: the answer is worth nothing, so only the tokens fly.
+    const { container } = renderResult(makeView({ points: 3 }), makeRoundProps(), { animate: true });
+
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(container.querySelector(".round-result__flyer")).not.toHaveTextContent("✓");
+
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    expect(score()).toHaveTextContent(/^3$/);
+    expect(next()).toBeEnabled();
+  });
+
+  it("leaves the outcome off a banner whose view has none", () => {
+    renderResult(makeView({ outcome: null }), makeRoundProps());
+
+    expect(screen.getByText("Correct!").closest(".round-result__banner")).not.toHaveAttribute("data-outcome");
+  });
+
   it("gives the answer of a round with fewer hints the points they don't add", () => {
     vi.useFakeTimers();
     const round = makeRoundProps({ hintCount: 2 });
