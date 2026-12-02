@@ -939,6 +939,14 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-daily__status > p {
   margin-bottom: 0;
 }
+/* The two labels share one cell, each centred in it: the longer one may wrap, and Copied stays in the middle. */
+.gg-share__labels {
+  display: inline-grid;
+  align-items: center;
+}
+.gg-share__labels > span {
+  grid-area: 1 / 1;
+}
 .gg-share__manual {
   margin-top: var(--gg-space-2);
 }
@@ -1646,11 +1654,6 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-results__actions > .gg-summary__error {
   grid-column: 1 / -1;
   min-height: 0;
-}
-.gg-results__caption {
-  margin: var(--gg-space-3) 0 0;
-  font-size: var(--gg-font-size-sm);
-  line-height: 1.4;
 }
 .gg-results__daily {
   margin: var(--gg-space-4) 0 0;

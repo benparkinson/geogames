@@ -63,6 +63,14 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
   ];
 
   if (played) {
+    // The leaderboard includes this player, so a second entry on the top score is a tie.
+    const tied = (data.entries?.filter((e) => e.score === data.score).length ?? 0) > 1;
+    const standing =
+      played.score >= data.score
+        ? tied
+          ? "You're tied for the lead!"
+          : "You're in the lead!"
+        : `The top score is ${data.score === data.maxScore ? "full marks, " : ""}${data.score} / ${data.maxScore}.`;
     return (
       <PageShell bare>
         <Ticket
@@ -78,11 +86,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
         >
           <h2 className="gg-ticket__heading">You&apos;ve played this challenge</h2>
           <p className="gg-daily__text gg-mono">{settings.join(" · ")}</p>
-          <p className="gg-daily__text">
-            {`You scored ${played.score} / ${played.maxScore}. The top score is ${
-              data.score === data.maxScore ? "full marks, " : ""
-            }${data.score} / ${data.maxScore}.`}
-          </p>
+          <p className="gg-daily__text">{`You scored ${played.score} / ${played.maxScore}. ${standing}`}</p>
           {!!data.entries?.length && <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="Top" />}
         </Ticket>
       </PageShell>

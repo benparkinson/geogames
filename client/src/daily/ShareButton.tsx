@@ -65,11 +65,11 @@ export default function ShareButton({
     <div className="gg-share">
       <Button variant={variant} onClick={copy}>
         {/* Both labels share one grid cell, so the button keeps the wider width while the other is hidden. */}
-        <span style={{ display: "inline-grid" }}>
-          <span style={{ gridArea: "1 / 1", visibility: copied ? "hidden" : "visible" }}>
+        <span className="gg-share__labels">
+          <span style={{ visibility: copied ? "hidden" : "visible" }}>
             <ShareIcon aria-hidden="true" /> {label}
           </span>
-          <span style={{ gridArea: "1 / 1", visibility: copied ? "visible" : "hidden" }}>Copied</span>
+          <span style={{ visibility: copied ? "visible" : "hidden" }}>Copied</span>
         </span>
       </Button>
       {manual && (

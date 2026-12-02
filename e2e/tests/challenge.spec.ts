@@ -26,6 +26,16 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   // 2. The summary copies a spoiler-free text with a challenge link.
   await page.getByRole("button", { name: "Challenge a friend" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  // "Copied" sits in the middle of the button, however many lines the label it replaces took.
+  const button = (await page.getByRole("button", { name: "Copied" }).boundingBox())!;
+  // The text's own box: its element is stretched to the height of the label it replaces.
+  const wordMiddle = await page.getByText("Copied", { exact: true }).evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const { top, height } = range.getBoundingClientRect();
+    return top + height / 2;
+  });
+  expect(Math.abs(wordMiddle - (button.y + button.height / 2))).toBeLessThan(2);
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain("can you beat my score?");
   expect(copied).toContain("🟥");
@@ -78,7 +88,7 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   for (const played of [friendPage, page]) {
     await played.goto(link.pathname + link.search);
     await expect(played.getByRole("heading", { name: "You've played this challenge" })).toBeVisible();
-    await expect(played.getByText(/You scored 0 \/ 60/)).toBeVisible();
+    await expect(played.getByText("You scored 0 / 60. You're tied for the lead!")).toBeVisible();
     await expect(played.getByRole("button", { name: "Play" })).toHaveCount(0);
   }
   await friend.close();
