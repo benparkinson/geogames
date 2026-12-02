@@ -484,27 +484,24 @@ describe("MapGame hints", () => {
     });
   });
 
-  it("shows what the round is worth, 20 then 18, 16 and 14 for three hints", async () => {
+  it("spends a bulb for each hint, 3 left then 2, 1 and 0", async () => {
     const user = userEvent.setup();
     renderGame({ hints: { description: "A clue" }, round: makeRoundProps({ hintCount: 3 }) });
-    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 20$/);
+    const bulbs = (left: number) => screen.getByRole("img", { name: new RegExp(`^${left} of 3 hints left`) });
+    expect(bulbs(3)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 18$/);
+    expect(bulbs(2)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 16$/);
+    expect(bulbs(1)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 14$/);
+    expect(bulbs(0)).toBeInTheDocument();
   });
 
-  it("shows what the round is worth, 20 then 18, for one hint", async () => {
-    const user = userEvent.setup();
+  it("shows no running worth while playing", () => {
     renderGame({ hints: { description: "A clue" }, round: makeRoundProps({ hintCount: 1 }) });
-    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 20$/);
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-
-    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 18$/);
+    expect(screen.getByTestId("round-status")).not.toHaveTextContent(/worth/);
   });
 });
 
@@ -517,14 +514,13 @@ describe("MapGame panel", () => {
     expect(screen.getByRole("img", { name: /^5 of \d+ lives left/ })).toBeInTheDocument();
   });
 
-  it("shows the lives left and the value together in the status row, not in the button row", () => {
+  it("shows the lives left in the status row, not in the button row", () => {
     renderGame({ round: makeRoundProps({ guesses: [saved("Italy"), saved("Peru")] }) });
 
-    const row = screen.getByTestId("round-status");
-    expect(row).toContainElement(screen.getByRole("img", { name: /^3 of \d+ lives left/ }));
-    expect(row).toHaveTextContent(/worth \d+$/);
+    const lives = screen.getByRole("img", { name: /^3 of \d+ lives left/ });
+    expect(screen.getByTestId("round-status")).toContainElement(lives);
     const reveal = screen.getByRole("button", { name: /^Give up$/ });
-    expect(reveal.parentElement).not.toHaveTextContent("worth");
+    expect(reveal.parentElement).not.toContainElement(lives);
   });
 
   it("puts the status row between the guess list and the input, beside the guess", () => {
@@ -857,12 +853,12 @@ describe("MapGame saving hints", () => {
     expect(screen.queryByText(/First guess/)).not.toBeInTheDocument();
   });
 
-  it("shows the hints taken before a refresh, and what the round is now worth", () => {
+  it("shows the hints taken before a refresh, and their bulbs spent", () => {
     renderGame({ hints, round: makeRoundProps({ hintCount: 3, hintsTakenAt: [0, 0] }) });
 
     expect(screen.getByText("Clue 0")).toBeInTheDocument();
     expect(screen.getByText("Clue 1")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Use a hint/ })).toBeInTheDocument();
-    expect(screen.getByTestId("round-status")).toHaveTextContent(/worth 16$/);
+    expect(screen.getByRole("img", { name: /^1 of 3 hints left/ })).toBeInTheDocument();
   });
 });

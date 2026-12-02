@@ -92,8 +92,6 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
   // The summary.
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("region", { name: "Your score" })).toHaveText(/18\s*out of 60/);
-  await expect(page.getByText("Perfect rounds")).toBeVisible();
-  await expect(page.getByText("0 of 3")).toBeVisible();
   const rounds = page.getByRole("button").filter({ hasText: /^\d\d/ });
   await expect(rounds).toHaveCount(3);
   await expect(rounds.nth(0)).toContainText("1 hint");

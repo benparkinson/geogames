@@ -36,6 +36,13 @@ function renderResult(view: RoundView, round: Round, extra: { animate?: boolean;
 }
 
 const score = () => screen.getByTestId("round-score");
+
+/** The `data-state` of each token of one kind, in order. */
+function tokenStates(container: HTMLElement, kind: string): (string | null)[] {
+  return Array.from(container.querySelectorAll(`.gg-token[data-kind="${kind}"]`)).map((t) =>
+    t.getAttribute("data-state"),
+  );
+}
 const next = () => screen.getByRole("button", { name: /Next round/ });
 
 afterEach(() => {
@@ -97,31 +104,50 @@ describe("RoundResult", () => {
     expect(screen.getByText("Mali, Niger")).toBeInTheDocument();
   });
 
-  it("starts the score at the guaranteed minimum and adds each token as it lands, then enables Next", () => {
+  it("starts the score at 0, adds the answer and then each token as it lands, then enables Next", () => {
     vi.useFakeTimers();
-    // 1 hint used and 2 wrong guesses: 2 hints and 2 of 4 spare lives fly: 10 + 4 + 2... one heart stays.
+    // 1 hint used and 2 wrong guesses: the answer (9), then 2 hints (2 each) and the 3 lives left (1 each).
     const view = makeView({ points: 16, hintsUsed: 1, wrongGuesses: 2 });
-    renderResult(view, makeRoundProps(), { animate: true });
+    const { container } = renderResult(view, makeRoundProps(), { animate: true });
 
-    expect(score()).toHaveTextContent("10");
+    expect(score()).toHaveTextContent(/^0$/);
     expect(next()).toBeDisabled();
 
     act(() => {
-      vi.advanceTimersByTime(600);
+      vi.advanceTimersByTime(1);
     });
-    expect(score()).toHaveTextContent("12");
+    // The answer flies first, from the banner's check mark.
+    expect(container.querySelector(".round-result__flyer")).toHaveTextContent("✓+9");
+
+    act(() => {
+      vi.advanceTimersByTime(449);
+    });
+    expect(score()).toHaveTextContent("9");
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(score()).toHaveTextContent("11");
 
     act(() => {
       vi.advanceTimersByTime(10_000);
     });
     expect(score()).toHaveTextContent("16");
     expect(next()).toBeEnabled();
+    expect(tokenStates(container, "hint")).toEqual(["spent", "spent", "spent"]);
+    // Every life left flies, the last one included: no heart stays filled.
+    expect(tokenStates(container, "life")).toEqual(["spent", "spent", "spent", "spent", "spent"]);
+  });
+
+  it("shows a revisited round's tokens all spent", () => {
+    const { container } = renderResult(makeView({ points: 16, hintsUsed: 1, wrongGuesses: 2 }), makeRoundProps());
+
+    expect(tokenStates(container, "life")).toEqual(["spent", "spent", "spent", "spent", "spent"]);
   });
 
   it("jumps to the final state on a tap", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderResult(makeView(), makeRoundProps(), { animate: true });
-    expect(score()).toHaveTextContent("10");
+    expect(score()).toHaveTextContent(/^0$/);
 
     await userEvent.setup({ advanceTimers: vi.advanceTimersByTime }).click(screen.getByText("Round score"));
 
@@ -194,19 +220,23 @@ describe("RoundResult", () => {
     const round = makeRoundProps({ difficulty: "EASY", guessLimit: 8 });
     renderResult(makeView({ points: 19, wrongGuesses: 4 }), round, { animate: true });
 
-    expect(score()).toHaveTextContent("10");
+    expect(score()).toHaveTextContent(/^0$/);
     act(() => {
       vi.advanceTimersByTime(10_000);
     });
     expect(score()).toHaveTextContent("19");
   });
 
-  it("starts a round with fewer hints from its own minimum", () => {
+  it("gives the answer of a round with fewer hints the points they don't add", () => {
     vi.useFakeTimers();
     const round = makeRoundProps({ hintCount: 2 });
     renderResult(makeView({ points: 20 }), round, { animate: true });
 
-    expect(score()).toHaveTextContent("12");
+    act(() => {
+      vi.advanceTimersByTime(450);
+    });
+    // 20, less 2 hints at 2 and 5 lives at 1.
+    expect(score()).toHaveTextContent("11");
     act(() => {
       vi.advanceTimersByTime(10_000);
     });

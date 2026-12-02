@@ -1207,7 +1207,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   }
 }
 
-/* The hint bulbs and life hearts above the guess box, with "worth N" on the right. */
+/* The hint bulbs and life hearts above the guess box. */
 .round-tokens {
   display: flex;
   align-items: center;
@@ -1234,15 +1234,6 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .round-tokens__group[data-kind="hint"] {
   gap: 2px;
-}
-.round-tokens__worth {
-  flex: none;
-  color: var(--gg-color-text-muted);
-  font-size: var(--gg-font-size-sm);
-}
-.round-tokens__points {
-  color: var(--gg-color-text);
-  font-size: var(--gg-font-size-h6);
 }
 /* A token is an outline in its colour; an unused one is filled, and shows its mark (the bulb's glint, the free bar). */
 .gg-token {
@@ -1282,7 +1273,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-token[data-kind="free"][data-state="spent"] .gg-token-icon__body {
   stroke-dasharray: 2.6 2;
 }
-/* A very narrow phone: smaller tokens, so Easy's eleven still fit beside "worth N". */
+/* A very narrow phone: smaller tokens, so Easy's eleven still fit on one line. */
 @media (max-width: 359.98px) {
   .gg-token {
     width: 18px;
@@ -1357,11 +1348,11 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .guess-feedback {
   font-size: var(--gg-font-size-sm);
 }
-/* Text actions spread across the row: "Use a hint (−2)" on the left, "Give up" on the right. */
+/* Text actions spaced evenly across the row, so they sit towards the middle: "Use a hint", then "Give up". */
 .round-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: space-evenly;
   gap: var(--gg-space-2);
 }
 .round-actions > span {
@@ -1370,9 +1361,6 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-actions button {
   min-height: 44px;
   padding-inline: 0;
-}
-.round-actions__cost {
-  color: var(--gg-color-text-muted);
 }
 /* Both reveal labels sit in one cell, so the button keeps the longer one's width; the hidden one is aria-hidden. */
 .round-actions__reveal-label {
@@ -1387,7 +1375,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-result {
   margin-bottom: 0;
 }
-/* The label on the left, the points on the right: where the round's worth was while playing. */
+/* The label on the left, the points on the right. */
 .round-result__banner {
   display: flex;
   align-items: baseline;
@@ -1451,6 +1439,16 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .round-result__flyer .gg-token {
   display: block;
+}
+/* The correct answer's check mark, flying from the banner like a token. */
+.round-result__flyer-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--gg-color-correct);
+  font-size: 1.125rem;
+  font-weight: var(--gg-font-weight-semibold);
 }
 .round-result__flyer-gain {
   position: absolute;
@@ -1630,36 +1628,14 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   flex-direction: column;
 }
 .gg-results__difficulty {
-  margin: var(--gg-space-2) 0 0;
+  margin: var(--gg-space-3) 0 0;
   font-size: var(--gg-font-size-sm);
-}
-.gg-results__stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: var(--gg-space-4) 0 var(--gg-space-3);
-  border-top: 1px solid var(--gg-color-rule-light);
-  border-bottom: 1px solid var(--gg-color-rule-light);
-}
-.gg-results__stats div {
-  padding: 0.6rem 0;
-}
-.gg-results__stats div + div {
-  padding-left: var(--gg-space-3);
-  border-left: 1px solid var(--gg-color-rule-light);
-}
-.gg-results__stats dt {
-  font-size: var(--gg-font-size-sm);
-  font-weight: 400;
-  color: var(--gg-color-text-muted);
-}
-.gg-results__stats dd {
-  margin: 0.15rem 0 0;
-  font-size: 1.125rem;
 }
 .gg-results__actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
+  gap: var(--gg-space-3);
+  margin-top: var(--gg-space-4);
 }
 .gg-results__actions > .gg-btn,
 .gg-results__actions > .gg-share > .gg-btn,
@@ -1676,25 +1652,17 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   min-height: 0;
 }
 .gg-results__caption {
-  margin: 0.6rem 0 0;
+  margin: var(--gg-space-3) 0 0;
   font-size: var(--gg-font-size-sm);
   line-height: 1.4;
 }
 .gg-results__daily {
-  margin: var(--gg-space-2) 0 0;
+  margin: var(--gg-space-4) 0 0;
 }
-.gg-results__daily a,
-.gg-results__nav-link {
+.gg-results__daily a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.gg-results__nav-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-size: var(--gg-font-size-sm);
-  font-weight: 500;
 }
 .gg-results__side {
   display: flex;
@@ -1711,7 +1679,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   min-width: 0;
 }
 .gg-results__rounds > .gg-summary__list {
-  margin-top: var(--gg-space-2);
+  margin-top: var(--gg-space-4);
 }
 
 /* ---- Results page: the score and the actions on the left, the round table on the right ---- */
