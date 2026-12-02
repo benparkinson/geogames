@@ -62,7 +62,7 @@ export default function ShareButton({
   }
 
   return (
-    <div>
+    <div className="gg-share">
       <Button variant={variant} onClick={copy}>
         {/* Both labels share one grid cell, so the button keeps the wider width while the other is hidden. */}
         <span style={{ display: "inline-grid" }}>

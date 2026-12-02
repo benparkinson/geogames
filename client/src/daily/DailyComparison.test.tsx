@@ -15,7 +15,6 @@ async function expectNothing(fetchMock: ReturnType<typeof mockFetch>) {
   await waitFor(() => expect(callsTo(fetchMock)).toHaveLength(1));
   // Let the query settle.
   await new Promise((r) => setTimeout(r, 20));
-  expect(screen.queryByText(/average/)).not.toBeInTheDocument();
   expect(screen.queryByRole("img")).not.toBeInTheDocument();
 }
 
@@ -38,16 +37,15 @@ describe("DailyComparison", () => {
     await expectNothing(fetchMock);
   });
 
-  it("shows the average and the chart for exactly 3 players", async () => {
+  it("shows the chart, with no caption or average, for exactly 3 players", async () => {
     mockFetch([
       { url: URL, body: makeDailyScore({ players: 3, averageScore: 250, buckets: [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0] }) },
     ]);
     renderComparison(450);
 
-    expect(await screen.findByText("average 250.0")).toBeInTheDocument();
-    expect(screen.getByText("Everyone's scores today")).toBeInTheDocument();
-    // The player's band is marked under the axis.
-    expect(screen.getByText("you")).toBeInTheDocument();
+    expect(await screen.findByText("you")).toBeInTheDocument();
+    expect(screen.queryByText("Everyone's scores today")).not.toBeInTheDocument();
+    expect(screen.queryByText(/average/)).not.toBeInTheDocument();
     expect(screen.getByRole("img")).toHaveAttribute("aria-label", expect.stringContaining("Your band: 450–499."));
   });
 
@@ -59,18 +57,18 @@ describe("DailyComparison", () => {
       { url: leaderboard("HARD"), body: makeDailyScore({ difficulty: "HARD", players: 5, averageScore: 200 }) },
     ]);
     const easy = renderComparison(450, "EASY");
-    expect(await screen.findByText("average 400.0 (Easy players)")).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: /^Scores today \(Easy players\):/ })).toBeInTheDocument();
     easy.unmount();
 
     renderComparison(450, "HARD");
-    expect(await screen.findByText("average 200.0 (Hard mode players)")).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: /^Scores today \(Hard mode players\):/ })).toBeInTheDocument();
   });
 
   it("highlights the player's bar only", async () => {
     mockFetch([{ url: URL, body: makeDailyScore() }]);
     const { container } = renderComparison(300);
 
-    await screen.findByText(/^average/);
+    await screen.findByRole("img");
     const bars = container.querySelectorAll("[data-mine]");
     expect(bars).toHaveLength(11);
     const mine = [...bars].flatMap((b, i) => (b.getAttribute("data-mine") === "true" ? [i] : []));

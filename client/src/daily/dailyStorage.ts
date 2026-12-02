@@ -50,7 +50,7 @@ export interface DailyEntry {
   difficulty: Difficulty;
   /** Set once the game is finished. */
   result?: DailyResult;
-  /** Set once the end-of-daily score popup has been shown. A result with no `points` never shows it. */
+  /** Set by older sites once their end-of-daily popup was shown; kept so stored entries still round-trip. */
   revealSeen?: true;
 }
 
