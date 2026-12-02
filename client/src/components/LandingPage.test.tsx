@@ -31,7 +31,7 @@ describe("LandingPage", () => {
 
     const free = screen.getByText(/Geoggernaut is free/);
     expect(free).toHaveTextContent("Geoggernaut is free, needs no account and is played in your browser.");
-    expect(screen.getByText(/Each round is worth up to 10 points/)).not.toHaveTextContent(/free/);
+    expect(screen.getByText(/Every round starts at 20 points/)).not.toHaveTextContent(/free/);
   });
 
   it("links to the other games' pages", () => {

@@ -193,13 +193,10 @@ describe("DailyPage with a game for today", () => {
 
     await waitFor(() =>
       expect(readDaily()?.result).toEqual({
-        score: 10,
-        maxScore: 20,
+        score: 20,
+        maxScore: 40,
         rounds: ["full", "missed"],
-        parts: [
-          { answer: 4, noHints: 3, noMisses: 3 },
-          { answer: 0, noHints: 0, noMisses: 0 },
-        ],
+        points: [20, 0],
       }),
     );
     expect(screen.getByText(`game g1 (daily ${today})`)).toBeInTheDocument();

@@ -36,8 +36,8 @@ export default function LandingPage({ type }: { type: LandingType }): React.JSX.
 
         <h2 className="gg-page__section">Scoring</h2>
         <p>
-          Each round is worth up to 10 points: for the right answer, for taking no hints and for making no wrong
-          guesses.
+          Every round starts at 20 points: each hint you use costs 2 and each wrong guess 1, and a right answer keeps
+          what is left.
         </p>
         <p>Geoggernaut is free, needs no account and is played in your browser.</p>
 

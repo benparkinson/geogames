@@ -41,7 +41,7 @@ test("the daily: play, share, come back, and a second player gets the same round
   // 2. The Daily done sheet opens once, and shares a spoiler-free text that links to /daily.
   const sheet = page.getByRole("dialog", { name: "Daily done" });
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByText("out of 50")).toBeVisible();
+  await expect(sheet.getByText("out of 100")).toBeVisible();
   await sheet.getByRole("button", { name: "Share result" }).click();
   await expect(sheet.getByRole("button", { name: "Copied" })).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());

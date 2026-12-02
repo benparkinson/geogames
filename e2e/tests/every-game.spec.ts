@@ -19,7 +19,7 @@ for (const { type, title } of GAMES) {
       for (const answer of answers) {
         await guess(page, answer.name);
       }
-      await expect(roundResult(page)).toHaveText(/Correct!\s*\+10/);
+      await expect(roundResult(page)).toHaveText(/Correct!\s*\+20/);
 
       await page
         .getByRole("button", { name: round < ROUNDS - 1 ? "Next round" : "See results" })

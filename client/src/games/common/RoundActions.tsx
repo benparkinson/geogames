@@ -1,12 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "../../ui";
 import { HintConfig } from "./hints";
-import { CORRECT_ANSWER } from "./Model";
-import { roundPoints } from "./scoring";
+import { HINT_COST } from "./scoring";
 import { RevealIcon, HintIcon } from "../../ui/icons";
 
 /**
- * "Hint −1 pt · 3 left". If it has to wrap it breaks after the dot, and the dot is then hidden (kept in the layout, so
+ * "Hint −2 pts · 3 left". If it has to wrap it breaks after the dot, and the dot is then hidden (kept in the layout, so
  * hiding it can't let the label fit again and bring it back).
  */
 function HintLabel({ cost, left }: { cost: number; left: number }): React.JSX.Element {
@@ -31,7 +30,7 @@ function HintLabel({ cost, left }: { cost: number; left: number }): React.JSX.El
   return (
     <span ref={label} className="round-actions__hint-label" data-wrapped={wrapped}>
       <span className="round-actions__nowrap">
-        {`Hint −${cost} pt `}
+        {`Hint −${cost} pts `}
         <span className="round-actions__dot">·</span>
       </span>{" "}
       <span className="round-actions__nowrap">{`${left} left`}</span>
@@ -78,19 +77,14 @@ export default function RoundActions({
   }
 
   const hintsLeft = hintCount - hintsUsed;
-  // The drop the next hint causes, as a difference so it rounds the same way as the score.
-  const nextHintCost = roundPoints(CORRECT_ANSWER, hintsUsed) - roundPoints(CORRECT_ANSWER, hintsUsed + 1);
-  const hintTitle =
-    hintsLeft > 0
-      ? `${hints.description} (−${nextHintCost} ${nextHintCost === 1 ? "point" : "points"})`
-      : "No hints left";
+  const hintTitle = hintsLeft > 0 ? `${hints.description} (−${HINT_COST} points)` : "No hints left";
 
   return (
     <div className="round-actions">
       <span title={hintTitle}>
         <Button variant="hint" onClick={onHint} disabled={hintsLeft <= 0}>
           <HintIcon aria-hidden="true" />{" "}
-          {hintsLeft > 0 ? <HintLabel cost={nextHintCost} left={hintsLeft} /> : "Hint · 0 left"}
+          {hintsLeft > 0 ? <HintLabel cost={HINT_COST} left={hintsLeft} /> : "Hint · 0 left"}
         </Button>
       </span>
       <Button variant="danger" onClick={handleRevealClick}>

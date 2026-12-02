@@ -12,70 +12,45 @@ class ScoringTest {
   /** The same table is in games/common/scoring.test.ts. Keep them identical. */
   @ParameterizedTest
   @CsvSource({
-    "0, 0, 10",
-    "0, 1, 9",
-    "0, 3, 7",
-    "0, 6, 7",
-    "1, 0, 9",
-    "3, 0, 7",
-    "2, 2, 6",
-    "3, 4, 4"
+    "CORRECT, 0, 0, 0, 20",
+    "CORRECT, 1, 2, 0, 16",
+    "CORRECT, 2, 1, 0, 15",
+    "CORRECT, 3, 0, 0, 14",
+    "CORRECT, 3, 4, 0, 10",
+    "OUT_OF_GUESSES, 0, 5, 0, 0",
+    "GAVE_UP, 0, 0, 0, 0",
+    "UNANSWERED, 0, 0, 0, 0",
+    "CORRECT, 0, 4, 3, 19",
+    "CORRECT, 9, 9, 0, 0"
   })
-  void correctRounds(int hintsUsed, int wrongGuesses, int points) {
-    assertThat(Scoring.roundPoints(AnswerState.CORRECT, hintsUsed, 1, 1, wrongGuesses))
-        .isEqualTo(points);
-  }
-
-  /** The same table is in games/common/scoring.test.ts. Keep them identical. */
-  @ParameterizedTest
-  @CsvSource({
-    "0, 1, 3, 2, 5",
-    "0, 1, 3, 1, 2",
-    "0, 1, 2, 1, 4",
-    "0, 1, 3, 0, 0",
-    "3, 1, 3, 1, 1",
-    "1, 1, 2, 1, 3"
-  })
-  void revealedRounds(int hintsUsed, int wrongGuesses, int answerCount, int found, int points) {
-    assertThat(
-            Scoring.roundPoints(AnswerState.GAVE_UP, hintsUsed, found, answerCount, wrongGuesses))
-        .isEqualTo(points);
+  void roundPoints(
+      AnswerState state, int hintsUsed, int wrongGuesses, int freeGuesses, int points) {
     assertThat(
             Scoring.roundPoints(
-                AnswerState.OUT_OF_GUESSES, hintsUsed, found, answerCount, wrongGuesses))
+                state, hintsUsed, Scoring.scoredWrongGuesses(wrongGuesses, freeGuesses)))
         .isEqualTo(points);
   }
 
   @Test
-  void anUnansweredRoundScoresNothingWhateverWasFound() {
-    assertThat(Scoring.roundPoints(AnswerState.UNANSWERED, 0, 2, 3, 0)).isZero();
+  void easysFreeGuessesAreUsedFirst() {
+    assertThat(Scoring.scoredWrongGuesses(2, 3)).isZero();
+    assertThat(Scoring.scoredWrongGuesses(3, 3)).isZero();
+    assertThat(Scoring.scoredWrongGuesses(5, 3)).isEqualTo(2);
+    assertThat(Scoring.scoredWrongGuesses(2, 0)).isEqualTo(2);
   }
 
   @Test
-  void aCorrectRoundIgnoresTheFoundCount() {
-    assertThat(Scoring.roundPoints(AnswerState.CORRECT, 1, 0, 3, 0)).isEqualTo(9);
-  }
-
-  @Test
-  void aRevealedRoundEarnsNothingForNoMisses() {
-    assertThat(Scoring.roundPoints(AnswerState.GAVE_UP, 0, 1, 1, 0)).isEqualTo(7);
+  void theFreeGuessesComeFromTheDifficulty() {
+    assertThat(GameType.freeWrongGuesses(Difficulty.EASY)).isEqualTo(3);
+    assertThat(GameType.freeWrongGuesses(Difficulty.NORMAL)).isZero();
+    assertThat(GameType.freeWrongGuesses(Difficulty.HARD)).isZero();
   }
 
   @Test
   void negativeCountsAreRejected() {
-    assertThatThrownBy(() -> Scoring.roundPoints(AnswerState.CORRECT, -1, 1, 1, 0))
+    assertThatThrownBy(() -> Scoring.roundPoints(AnswerState.CORRECT, -1, 0))
         .isInstanceOf(IllegalArgumentException.class);
-    assertThatThrownBy(() -> Scoring.roundPoints(AnswerState.CORRECT, 0, 1, 1, -1))
-        .isInstanceOf(IllegalArgumentException.class);
-  }
-
-  @Test
-  void anImpossibleFoundCountIsRejected() {
-    assertThatThrownBy(() -> Scoring.roundPoints(AnswerState.GAVE_UP, 0, -1, 3, 0))
-        .isInstanceOf(IllegalArgumentException.class);
-    assertThatThrownBy(() -> Scoring.roundPoints(AnswerState.GAVE_UP, 0, 4, 3, 0))
-        .isInstanceOf(IllegalArgumentException.class);
-    assertThatThrownBy(() -> Scoring.roundPoints(AnswerState.GAVE_UP, 0, 0, 0, 0))
+    assertThatThrownBy(() -> Scoring.roundPoints(AnswerState.CORRECT, 0, -1))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

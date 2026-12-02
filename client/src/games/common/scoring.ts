@@ -1,72 +1,37 @@
-import { AnswerState, CORRECT_ANSWER, UNANSWERED } from "./Model";
+import type { Difficulty } from "../../api/types";
+import { AnswerState, CORRECT_ANSWER } from "./Model";
 
 /** The same formula as the backend's model/Scoring.java. Both tests hold the same table. */
-export const ANSWER_POINTS = 4;
-export const NO_HINT_POINTS = 3;
-export const NO_MISS_POINTS = 3;
-export const MAX_ROUND_POINTS = ANSWER_POINTS + NO_HINT_POINTS + NO_MISS_POINTS;
+export const ROUND_START = 20;
+export const HINT_COST = 2;
+export const WRONG_GUESS_COST = 1;
+export const MAX_ROUND_POINTS = ROUND_START;
+
+/** Easy's extra wrong guesses, which cost nothing and are used first. The backend's `GameType.EASY_EXTRA_GUESSES`. */
+export const EASY_FREE_GUESSES = 3;
+
+/** The wrong guesses a game of this difficulty allows for free. */
+export function freeGuesses(difficulty: Difficulty): number {
+  return difficulty === "EASY" ? EASY_FREE_GUESSES : 0;
+}
 
 /**
- * The points a round earns, out of 10: 4 for the answer, 3 for no hints (1 off per hint) and 3 for
- * no misses (1 off per wrong guess). A correct round always earns at least the answer's 4. A
- * revealed round (gave up, or out of guesses) earns the share of the answer and no-hint points
- * that was found, `answersFound` of `answerCount` answers, rounded half up, and nothing for no
- * misses. An unanswered round earns 0.
+ * The points a round earns, out of 20. A correct round starts at 20 and loses 2 per hint used and 1 per wrong guess
+ * beyond the `freeGuesses` (Easy's), never going below 0. Any other round (given up, out of guesses or unanswered)
+ * earns 0, however many of its answers were found.
  */
-export function roundPoints(
-  answerState: AnswerState,
-  hintsUsed: number,
-  answersFound = 0,
-  answerCount = 1,
-  wrongGuesses = 0,
-): number {
-  if (answerState === "UNANSWERED") {
+export function roundPoints(answerState: AnswerState, hintsUsed: number, wrongGuesses = 0, freeGuesses = 0): number {
+  if (answerState !== CORRECT_ANSWER) {
     return 0;
   }
-  const noHints = Math.max(0, NO_HINT_POINTS - hintsUsed);
-  if (answerState === CORRECT_ANSWER) {
-    return ANSWER_POINTS + noHints + Math.max(0, NO_MISS_POINTS - wrongGuesses);
-  }
-  const full = ANSWER_POINTS + noHints;
-  // round_half_up(full * answersFound / answerCount), in integers
-  return Math.floor((2 * full * answersFound + answerCount) / (2 * answerCount));
-}
-
-/** A round's points split into the three parts of the score bar. The parts always sum to `roundPoints`. */
-export interface PointsBreakdown {
-  answer: number;
-  noHints: number;
-  noMisses: number;
-  /** Set for a revealed round that found some answers: "Found 2 of 3". */
-  found?: { found: number; count: number };
+  const scoredWrong = Math.max(0, wrongGuesses - freeGuesses);
+  return Math.max(0, ROUND_START - HINT_COST * hintsUsed - WRONG_GUESS_COST * scoredWrong);
 }
 
 /**
- * The parts of `roundPoints`. A correct round earns each part itself. A revealed round has no Lives part, and
- * its points fill the Answer cells first, then Hints.
+ * The fewest points a correct round can earn: every hint used and every wrong guess but the last made. `guessLimit` is
+ * the Normal limit (the last wrong guess ends the round), so it is 10 with 3 hints and 5 guesses, 12 with 2 hints.
  */
-export function pointsBreakdown(
-  answerState: AnswerState,
-  hintsUsed: number,
-  answersFound = 0,
-  answerCount = 1,
-  wrongGuesses = 0,
-): PointsBreakdown {
-  const points = roundPoints(answerState, hintsUsed, answersFound, answerCount, wrongGuesses);
-  if (answerState === UNANSWERED) {
-    return { answer: 0, noHints: 0, noMisses: 0 };
-  }
-  if (answerState === CORRECT_ANSWER) {
-    return {
-      answer: ANSWER_POINTS,
-      noHints: Math.max(0, NO_HINT_POINTS - hintsUsed),
-      noMisses: Math.max(0, NO_MISS_POINTS - wrongGuesses),
-    };
-  }
-  const answer = Math.min(points, ANSWER_POINTS);
-  const breakdown: PointsBreakdown = { answer, noHints: points - answer, noMisses: 0 };
-  if (answerCount > 1 && answersFound > 0) {
-    breakdown.found = { found: answersFound, count: answerCount };
-  }
-  return breakdown;
+export function minCorrect(hintCount: number, guessLimit: number): number {
+  return roundPoints(CORRECT_ANSWER, hintCount, guessLimit - 1);
 }

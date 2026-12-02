@@ -12,7 +12,7 @@ import type {
   RoundHintsResponse,
 } from "../api/types";
 import type { AnswerState, Round } from "../games/common/Model";
-import { roundPoints } from "../games/common/scoring";
+import { MAX_ROUND_POINTS, roundPoints } from "../games/common/scoring";
 import type { CountryCitiesRound, CountryRiversRound, CountryShape, CountryShapeRound } from "../games/countries/model";
 import type { CountryPairRound, CountryTrioRound } from "../games/pairs/model";
 import type { Lake, LakeRound } from "../games/lakes/model";
@@ -371,22 +371,14 @@ export interface RoundSpec {
 /** The server's responses for a whole game, each carrying the same complete result. */
 export function makeGameRounds(specs: RoundSpec[]): GameRoundResponse[] {
   const hintsUsed = specs.map((spec) => spec.hintsUsed ?? 0);
-  const points = specs.map((spec, i) =>
-    roundPoints(
-      spec.answerState,
-      hintsUsed[i],
-      spec.answersFound ?? 0,
-      spec.river ? 1 : 3,
-      spec.wrongGuesses?.length ?? 0,
-    ),
-  );
+  const points = specs.map((spec, i) => roundPoints(spec.answerState, hintsUsed[i], spec.wrongGuesses?.length ?? 0));
   const unanswered = specs.filter((spec) => spec.answerState === "UNANSWERED").length;
   const gameResult = {
     gameState: unanswered === 0 ? "FINISHED" : unanswered === specs.length ? "CREATED" : "IN_PROGRESS",
     roundsUnanswered: unanswered,
     score: points.reduce((sum, p) => sum + p, 0),
     roundAnswerStates: specs.map((spec) => spec.answerState),
-    maxScore: 10 * specs.length,
+    maxScore: MAX_ROUND_POINTS * specs.length,
     roundsCorrect: specs.filter((spec) => spec.answerState === "CORRECT").length,
     roundPoints: points,
     roundHintsUsed: hintsUsed,

@@ -4,13 +4,11 @@ import { describe, expect, it } from "vitest";
 import { makeRoundProps } from "../../test/fixtures";
 import RoundResult from "./RoundResult";
 import type { RoundView } from "./roundView";
-import { pointsBreakdown } from "./scoring";
 
 function makeView(overrides: Partial<RoundView> = {}): RoundView {
   return {
     answerState: "CORRECT",
-    points: 10,
-    breakdown: { answer: 4, noHints: 3, noMisses: 3 },
+    points: 20,
     outcome: "full",
     result: "correct",
     hintsUsed: 0,
@@ -45,7 +43,7 @@ function expectBanner({
   expect(banner).toHaveTextContent(`${label} ${points}`);
 }
 
-const cells = (container: HTMLElement) => Array.from(container.querySelectorAll<HTMLElement>("[data-part]"));
+const bar = () => screen.getByRole("img", { name: /of 20 points/ });
 
 describe("RoundResult", () => {
   it("shows a spinner on a disabled next button while saving, then focuses it", () => {
@@ -62,20 +60,12 @@ describe("RoundResult", () => {
     expect(within(screen.getByRole("button")).queryByRole("status")).not.toBeInTheDocument();
   });
 
-  it("shows the title, the points and a bar with the three named parts", () => {
-    const view = makeView({
-      points: 9,
-      outcome: "good",
-      hintsUsed: 1,
-      breakdown: pointsBreakdown("CORRECT", 1, 1, 1, 0),
-    });
+  it("shows the title, the points and a bar out of 20", () => {
+    const view = makeView({ points: 18, outcome: "good", hintsUsed: 1 });
     render(<RoundResult view={view} round={makeRoundProps()} />);
 
-    expectBanner({ outcome: "good", label: "Correct!", points: "+9" });
-    expect(screen.getByRole("img", { name: "9 of 10: answer 4 of 4, hints 2 of 3, lives 3 of 3" })).toBeInTheDocument();
-    expect(screen.getByText("Answer +4")).toBeInTheDocument();
-    expect(screen.getByText("Hints +2")).toBeInTheDocument();
-    expect(screen.getByText("Lives +3")).toBeInTheDocument();
+    expectBanner({ outcome: "good", label: "Correct!", points: "+18" });
+    expect(screen.getByRole("img", { name: "18 of 20 points" })).toBeInTheDocument();
   });
 
   it("says the answer was revealed, for no points", () => {
@@ -85,7 +75,6 @@ describe("RoundResult", () => {
       points: 0,
       answersFound: 0,
       hintsUsed: 2,
-      breakdown: { answer: 0, noHints: 0, noMisses: 0 },
     });
     render(<RoundResult view={view} round={makeRoundProps()} />);
 
@@ -99,7 +88,6 @@ describe("RoundResult", () => {
       result: "outOfGuesses",
       points: 0,
       answersFound: 0,
-      breakdown: { answer: 0, noHints: 0, noMisses: 0 },
     });
     render(<RoundResult view={view} round={makeRoundProps()} />);
 
@@ -107,34 +95,26 @@ describe("RoundResult", () => {
     expect(screen.queryByText(/Answer revealed/)).not.toBeInTheDocument();
   });
 
-  it("says how many were found for a round given up with some found", () => {
-    const view = makeView({
-      outcome: "partial",
-      result: "revealed",
-      points: 5,
-      answersFound: 2,
-      answerCount: 3,
-      breakdown: pointsBreakdown("GAVE_UP", 0, 2, 3, 0),
-    });
+  it("scores a round given up part way as nothing", () => {
+    const view = makeView({ outcome: "missed", result: "revealed", points: 0, answersFound: 2, answerCount: 3 });
     render(<RoundResult view={view} round={makeRoundProps()} />);
 
-    expectBanner({ outcome: "partial", result: "revealed", label: "Answer revealed", points: "+5" });
-    expect(screen.getByText("Found 2 of 3")).toBeInTheDocument();
+    expectBanner({ outcome: "missed", result: "revealed", label: "Answer revealed", points: "+0" });
+    expect(screen.getByRole("img", { name: "0 of 20 points" })).toBeInTheDocument();
   });
 
-  it("fills the bar cell by cell for a round that has just ended, with every cell still present", () => {
-    const { container } = render(<RoundResult view={makeView()} round={makeRoundProps()} animate />);
+  it("fills the bar for a round that has just ended", () => {
+    render(<RoundResult view={makeView()} round={makeRoundProps()} animate />);
 
-    expect(container.querySelector("[data-animate]")).not.toBeNull();
-    expect(cells(container)).toHaveLength(10);
-    expect(cells(container).every((c) => c.dataset.earned === "true")).toBe(true);
+    expect(bar()).toHaveAttribute("data-animate", "true");
+    expect(bar()).toHaveAttribute("data-full", "true");
   });
 
   it("shows a revisited round's bar already filled, with no animation", () => {
-    const { container } = render(<RoundResult view={makeView()} round={makeRoundProps()} />);
+    render(<RoundResult view={makeView()} round={makeRoundProps()} />);
 
-    expect(container.querySelector("[data-animate]")).toBeNull();
-    expect(cells(container)).toHaveLength(10);
+    expect(bar()).not.toHaveAttribute("data-animate");
+    expect(bar()).toHaveAttribute("data-full", "true");
   });
 
   it("focuses the next round button at once, while the bar fills", () => {

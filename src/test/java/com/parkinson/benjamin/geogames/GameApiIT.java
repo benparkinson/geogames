@@ -196,20 +196,20 @@ class GameApiIT {
     String afterFirst = answer(id, 0, "CORRECT");
     assertThat((String) JsonPath.read(afterFirst, "$.gameResult.gameState"))
         .isEqualTo("IN_PROGRESS");
-    assertThat((int) JsonPath.read(afterFirst, "$.gameResult.score")).isEqualTo(10);
-    assertThat((int) JsonPath.read(afterFirst, "$.points")).isEqualTo(10);
+    assertThat((int) JsonPath.read(afterFirst, "$.gameResult.score")).isEqualTo(20);
+    assertThat((int) JsonPath.read(afterFirst, "$.points")).isEqualTo(20);
 
     answer(id, 1, "GAVE_UP");
     String finished = answer(id, 2, "CORRECT", 1);
     assertThat((String) JsonPath.read(finished, "$.gameResult.gameState")).isEqualTo("FINISHED");
-    // a tripoint round answered with 1 of 3 hints is worth 9
+    // a tripoint round answered with 1 of 3 hints is worth 18
     assertThat((int) JsonPath.read(finished, "$.hintsUsed")).isEqualTo(1);
-    assertThat((int) JsonPath.read(finished, "$.points")).isEqualTo(9);
-    assertThat((int) JsonPath.read(finished, "$.gameResult.score")).isEqualTo(19);
-    assertThat((int) JsonPath.read(finished, "$.gameResult.maxScore")).isEqualTo(30);
+    assertThat((int) JsonPath.read(finished, "$.points")).isEqualTo(18);
+    assertThat((int) JsonPath.read(finished, "$.gameResult.score")).isEqualTo(38);
+    assertThat((int) JsonPath.read(finished, "$.gameResult.maxScore")).isEqualTo(60);
     assertThat((int) JsonPath.read(finished, "$.gameResult.roundsCorrect")).isEqualTo(2);
     assertThat((List<Integer>) JsonPath.read(finished, "$.gameResult.roundPoints"))
-        .containsExactly(10, 0, 9);
+        .containsExactly(20, 0, 18);
     assertThat((List<Integer>) JsonPath.read(finished, "$.gameResult.roundHintsUsed"))
         .containsExactly(0, 0, 1);
     List<String> states = JsonPath.read(finished, "$.gameResult.roundAnswerStates");
@@ -230,7 +230,7 @@ class GameApiIT {
         .containsExactly(true, false);
     assertThat((int) JsonPath.read(result, "$.gameResult.firstGuessRounds")).isEqualTo(1);
     // the two wrong guesses cost two points
-    assertThat((int) JsonPath.read(result, "$.gameResult.score")).isEqualTo(18);
+    assertThat((int) JsonPath.read(result, "$.gameResult.score")).isEqualTo(38);
   }
 
   @Test
@@ -508,7 +508,7 @@ class GameApiIT {
 
     String body = answer(id, 0, "CORRECT", 0, null);
 
-    assertThat((int) JsonPath.read(body, "$.points")).isEqualTo(10);
+    assertThat((int) JsonPath.read(body, "$.points")).isEqualTo(20);
   }
 
   @Test
@@ -541,7 +541,7 @@ class GameApiIT {
             .getResponse()
             .getContentAsString();
 
-    assertThat((int) JsonPath.read(body, "$.points")).isEqualTo(10);
+    assertThat((int) JsonPath.read(body, "$.points")).isEqualTo(20);
   }
 
   @Test
@@ -608,7 +608,7 @@ class GameApiIT {
 
     assertThat((int) JsonPath.read(again, "$.gameResult.score"))
         .isEqualTo(JsonPath.<Integer>read(first, "$.gameResult.score"));
-    assertThat((int) JsonPath.read(again, "$.points")).isEqualTo(9);
+    assertThat((int) JsonPath.read(again, "$.points")).isEqualTo(18);
 
     mockMvc
         .perform(
@@ -830,7 +830,7 @@ class GameApiIT {
     assertThat((int) JsonPath.read(result, "$.points"))
         .isEqualTo(
             com.parkinson.benjamin.geogames.model.Scoring.roundPoints(
-                com.parkinson.benjamin.geogames.model.AnswerState.CORRECT, 1, 1, 1, 0));
+                com.parkinson.benjamin.geogames.model.AnswerState.CORRECT, 1, 0));
     assertThat(postHint(id, 0, 1, 0)).isEqualTo(409);
   }
 
@@ -848,7 +848,7 @@ class GameApiIT {
   }
 
   @Test
-  void aTripointGivenUpAfterTwoCorrectGuessesEarnsTwoThirds() throws Exception {
+  void aTripointGivenUpAfterTwoCorrectGuessesRecordsThemButScoresNothing() throws Exception {
     String id = createGame("TRIPOINT", 1);
 
     assertThat(postAnswerWithFound(id, "GAVE_UP", 3)).isEqualTo(400);
@@ -857,8 +857,8 @@ class GameApiIT {
 
     String round = getRound(id, 0);
     assertThat((String) JsonPath.read(round, "$.answerState")).isEqualTo("GAVE_UP");
-    assertThat((int) JsonPath.read(round, "$.points")).isEqualTo(5);
-    assertThat((int) JsonPath.read(round, "$.gameResult.score")).isEqualTo(5);
+    assertThat((int) JsonPath.read(round, "$.points")).isZero();
+    assertThat((int) JsonPath.read(round, "$.gameResult.score")).isZero();
     assertThat((int) JsonPath.read(round, "$.gameResult.roundsCorrect")).isZero();
     // A retry is harmless; a different count is a conflict.
     assertThat(postAnswerWithFound(id, "GAVE_UP", 2)).isEqualTo(200);

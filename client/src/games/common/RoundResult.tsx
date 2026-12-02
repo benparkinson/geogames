@@ -23,10 +23,10 @@ export default function RoundResult({
 }: {
   view: RoundView;
   round: Round;
-  /** Fill the score bar cell by cell: for a round that has just ended, not one revisited. */
+  /** Grow the score bar's fill: for a round that has just ended, not one revisited. */
   animate?: boolean;
 }): React.JSX.Element {
-  const { result, outcome, points, breakdown } = view;
+  const { result, outcome, points } = view;
 
   // The points sit on the right, where the round's worth was while playing.
   return (
@@ -41,7 +41,7 @@ export default function RoundResult({
         <div className="round-result__label">{title(result)}</div>{" "}
         <span className="round-result__points gg-mono">{`+${points}`}</span>
       </div>
-      <ScoreBar className="round-result__bar" breakdown={breakdown} animate={animate} showLabels />
+      <ScoreBar className="round-result__bar" points={points} animate={animate} />
       {round.answerSave === "failed" ? (
         <>
           <Notice className="round-result__notice">Couldn&apos;t save your answer.</Notice>

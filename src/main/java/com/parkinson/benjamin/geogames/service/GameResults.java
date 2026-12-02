@@ -7,6 +7,7 @@ import com.parkinson.benjamin.geogames.dao.RoundGuess;
 import com.parkinson.benjamin.geogames.model.AnswerState;
 import com.parkinson.benjamin.geogames.model.Difficulty;
 import com.parkinson.benjamin.geogames.model.GameState;
+import com.parkinson.benjamin.geogames.model.GameType;
 import com.parkinson.benjamin.geogames.model.Scoring;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -18,13 +19,11 @@ final class GameResults {
   private GameResults() {}
 
   static int pointsFor(GameRoundEntity round, Difficulty difficulty) {
-    Integer found = round.getAnswersFound();
     return Scoring.roundPoints(
         round.getAnswerState(),
         round.getHintsUsed(),
-        found == null ? 0 : found,
-        round.getGameType().answerCount(),
-        wrongGuessesFor(round));
+        Scoring.scoredWrongGuesses(
+            wrongGuessesFor(round), GameType.freeWrongGuesses(Difficulty.orNormal(difficulty))));
   }
 
   /**

@@ -75,10 +75,10 @@ class RoundStatsRecorderTest {
                 type.hintCount(),
                 type.guessLimit(),
                 com.parkinson.benjamin.geogames.model.Scoring.roundPoints(
-                    AnswerState.CORRECT, 1, 1, type.answerCount(), 2),
+                    AnswerState.CORRECT, 1, 2),
                 true,
                 Difficulty.HARD));
-    assertThat(row.points()).isEqualTo(7);
+    assertThat(row.points()).isEqualTo(16);
   }
 
   @Test
@@ -89,7 +89,8 @@ class RoundStatsRecorderTest {
     assertThat(row.difficulty()).isEqualTo(Difficulty.EASY);
     assertThat(row.hintCount()).isEqualTo(2);
     assertThat(row.guessLimit()).isEqualTo(8);
-    assertThat(row.points()).isEqualTo(7);
+    // 1 hint costs 2; the 2 wrong guesses are among Easy's 3 free ones
+    assertThat(row.points()).isEqualTo(18);
   }
 
   @Test

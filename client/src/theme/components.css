@@ -1339,86 +1339,27 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-result__bar {
   margin-bottom: var(--gg-space-4);
 }
-.gg-score-bar__cells {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr);
-  gap: var(--gg-space-3);
-}
-.gg-score-bar__part {
-  display: flex;
-  gap: 2px;
-}
-.gg-score-bar__cell {
-  flex: 1 1 0;
+.gg-score-bar {
   height: 0.9rem;
   border: 1px solid var(--gg-color-rule-light);
   border-radius: 2px;
+  overflow: hidden;
 }
-.gg-score-bar__cell[data-earned="true"] {
-  border-color: var(--gg-color-rule);
-}
-.gg-score-bar__cell[data-part="answer"][data-earned="true"] {
-  background: var(--gg-color-part-answer);
-}
-.gg-score-bar__cell[data-part="noHints"][data-earned="true"] {
-  background: var(--gg-color-part-no-hints);
-}
-.gg-score-bar__cell[data-part="noMisses"][data-earned="true"] {
-  background: var(--gg-color-part-no-misses);
-}
-/* The same columns as the cells, so each label starts under its own part. */
-.gg-score-bar__labels {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr);
-  gap: var(--gg-space-3);
-  margin: var(--gg-space-1) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--gg-font-size-sm);
-}
-.gg-score-bar__labels > li:only-child {
-  grid-column: 1 / -1;
-}
-.gg-score-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gg-space-1) var(--gg-space-3);
-  margin: var(--gg-space-2) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--gg-font-size-sm);
-}
-.gg-score-key__swatch {
-  display: inline-block;
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-right: var(--gg-space-1);
-  border: 1px solid var(--gg-color-rule);
-  border-radius: 2px;
-}
-.gg-score-key__swatch[data-part="answer"] {
-  background: var(--gg-color-part-answer);
-}
-.gg-score-key__swatch[data-part="noHints"] {
-  background: var(--gg-color-part-no-hints);
-}
-.gg-score-key__swatch[data-part="noMisses"] {
-  background: var(--gg-color-part-no-misses);
+.gg-score-bar__fill {
+  display: block;
+  width: var(--gg-score-fill, 0%);
+  height: 100%;
+  background: var(--gg-color-score-fill);
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes gg-cell-fill {
+  @keyframes gg-score-fill {
     from {
-      background-color: transparent;
-      transform: scaleY(0.4);
-    }
-    to {
-      transform: scaleY(1);
+      width: 0;
     }
   }
-  /* Each earned cell starts after the ones before it; the fill only plays, the cells are always there. */
-  .gg-score-bar__cells[data-animate] .gg-score-bar__cell[data-earned="true"] {
-    animation: gg-cell-fill var(--gg-duration-slow) ease-out backwards;
-    animation-delay: calc(var(--start, 0ms) + var(--i, 0) * var(--gg-duration-cell));
+  /* The fill only plays; its final width is always set. */
+  .gg-score-bar[data-animate] .gg-score-bar__fill {
+    animation: gg-score-fill var(--gg-duration-slow) ease-out backwards;
   }
 }
 .round-result__note {

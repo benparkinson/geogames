@@ -26,53 +26,58 @@ describe("roundView", () => {
   it("shows what a round in play is worth now, with no outcome yet", () => {
     const view = roundView(makeRoundProps(), playing({ hintsUsed: 1 }), 1, HINTS);
 
-    expect(view).toMatchObject({ answerState: "UNANSWERED", points: 9, outcome: null, result: null });
+    expect(view).toMatchObject({ answerState: "UNANSWERED", points: 18, outcome: null, result: null });
   });
 
-  it("gives a win with no hints and no wrong guess all 10 points", () => {
+  it("gives a win with no hints and no wrong guess all 20 points", () => {
     const state = playing({ over: true, guesses: [right("France")] });
 
     expect(roundView(makeRoundProps(), state, 1, HINTS)).toMatchObject({
       answerState: "CORRECT",
-      points: 10,
+      points: 20,
       outcome: "full",
       result: "correct",
-      breakdown: { answer: 4, noHints: 3, noMisses: 3 },
     });
   });
 
-  it("takes a point off the No misses part for a wrong guess", () => {
+  it("takes a point off for a wrong guess", () => {
     const state = playing({ over: true, guesses: [wrong("Spain"), right("France")] });
 
     expect(roundView(makeRoundProps(), state, 1, HINTS)).toMatchObject({
-      points: 9,
+      points: 19,
       outcome: "good",
       result: "correct",
       wrongGuesses: 1,
-      breakdown: { answer: 4, noHints: 3, noMisses: 2 },
     });
   });
 
-  it("scores a win with a hint a point less", () => {
+  it("lets Easy's first three wrong guesses go free", () => {
+    const guesses = [wrong("Spain"), wrong("Italy"), wrong("Peru"), wrong("Chad"), right("France")];
+    const state = playing({ over: true, guesses });
+
+    expect(roundView(makeRoundProps({ difficulty: "EASY" }), state, 1, HINTS).points).toBe(19);
+    expect(roundView(makeRoundProps({ difficulty: "NORMAL" }), state, 1, HINTS).points).toBe(16);
+  });
+
+  it("scores a win with a hint two points less", () => {
     const state = playing({ over: true, hintsUsed: 1, guesses: [right("France")] });
 
     expect(roundView(makeRoundProps(), state, 1, HINTS)).toMatchObject({
-      points: 9,
+      points: 18,
       result: "correct",
       outcome: "good",
     });
   });
 
-  it("scores the share found of a round given up, as partial, not missed", () => {
+  it("scores a round given up part way as missed, keeping the count found", () => {
     const state = playing({ over: true, gaveUp: true, guesses: [right("A"), right("B")] });
 
     expect(roundView(makeRoundProps(), state, 3, HINTS)).toMatchObject({
       answerState: "GAVE_UP",
-      points: 5,
+      points: 0,
       answersFound: 2,
-      outcome: "partial",
+      outcome: "missed",
       result: "revealed",
-      breakdown: { answer: 4, noHints: 1, noMisses: 0, found: { found: 2, count: 3 } },
     });
   });
 
@@ -87,7 +92,7 @@ describe("roundView", () => {
 
     expect(roundView(makeRoundProps(), state, 2, HINTS)).toMatchObject({
       answerState: "OUT_OF_GUESSES",
-      points: 4,
+      points: 0,
       result: "outOfGuesses",
     });
   });
@@ -124,9 +129,9 @@ describe("liveProgress", () => {
     const state = playing({ over: true, hintsUsed: 1, guesses: [right("France")] });
     const progress = liveProgress(round, roundView(round, state, 1, HINTS));
 
-    // A tripoint round (3 hints) answered with one hint is worth 9.
-    expect(progress.score).toBe(19);
-    expect(progress.points[round.currentRound]).toBe(9);
+    // A round answered with one hint is worth 18.
+    expect(progress.score).toBe(28);
+    expect(progress.points[round.currentRound]).toBe(18);
     expect(progress.outcomes[round.currentRound]).toBe("good");
   });
 

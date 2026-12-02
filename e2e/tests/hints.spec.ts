@@ -17,10 +17,10 @@ test("a refresh keeps a hint taken, and its cost", async ({ page, api }) => {
 
   await expect(answerBox(page)).toBeVisible();
   await expect(page.getByRole("button", { name: /Hint .*· 2 left/ })).toBeVisible();
-  await expect(page.getByText("Worth 9", { exact: true })).toBeVisible();
+  await expect(page.getByText("Worth 18", { exact: true })).toBeVisible();
 
   for (const answer of answers) {
     await guess(page, answer.name);
   }
-  await expect(roundResult(page)).toHaveText(/Correct!\s*\+9/);
+  await expect(roundResult(page)).toHaveText(/Correct!\s*\+16/);
 });

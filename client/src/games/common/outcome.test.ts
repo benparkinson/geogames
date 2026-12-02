@@ -7,10 +7,11 @@ describe("roundOutcome", () => {
   });
 
   it.each([
-    [10, "full"],
-    [9, "good"],
-    [7, "good"],
-    [6, "partial"],
+    [20, "full"],
+    [19, "good"],
+    [14, "good"],
+    [13, "partial"],
+    [10, "partial"],
     [1, "partial"],
     [0, "missed"],
   ] as const)("is %i points -> %s", (points, outcome) => {

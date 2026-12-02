@@ -1,6 +1,7 @@
 package com.parkinson.benjamin.geogames.service.stats;
 
 import com.parkinson.benjamin.geogames.model.Difficulty;
+import com.parkinson.benjamin.geogames.model.GameType;
 import com.parkinson.benjamin.geogames.model.Scoring;
 import com.parkinson.benjamin.geogames.model.stats.RoundResult;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics;
@@ -57,9 +58,9 @@ public class RoundStatsRecorder {
               Scoring.roundPoints(
                   event.answerState(),
                   event.hintsUsed(),
-                  event.answersFound() == null ? 0 : event.answersFound(),
-                  event.gameType().answerCount(),
-                  event.wrongGuesses() == null ? 0 : event.wrongGuesses()),
+                  Scoring.scoredWrongGuesses(
+                      event.wrongGuesses() == null ? 0 : event.wrongGuesses(),
+                      GameType.freeWrongGuesses(played))),
               event.hardMode(),
               event.difficulty()));
     } catch (Exception e) {

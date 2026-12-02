@@ -152,7 +152,7 @@ describe("GameSummary for a daily challenge", () => {
 
     const tiles = within(await screen.findByRole("dialog")).getAllByRole("listitem");
     expect(tiles).toHaveLength(2);
-    expect(tiles[0]).toHaveTextContent(/^.+, 10 points/);
+    expect(tiles[0]).toHaveTextContent(/^.+, 20 points/);
     expect(tiles[1]).toHaveTextContent("River Shapes, 0 points");
   });
 
@@ -374,7 +374,7 @@ describe("GameSummary", () => {
     it("has no tag without a table", async () => {
       mockFetch([roundsRoute(mixed)]);
       renderSummary();
-      await findScore("19");
+      await findScore("38");
 
       expect(screen.queryByText(/on this game/)).not.toBeInTheDocument();
       expect(screen.queryByText("First to finish")).not.toBeInTheDocument();
@@ -401,7 +401,7 @@ describe("GameSummary", () => {
   it("has one filled button", async () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
-    await findScore("19");
+    await findScore("38");
 
     // The challenge button (mocked here) is the one filled button; the rest are outlined or text links.
     expect(document.querySelectorAll(".gg-btn--primary")).toHaveLength(0);
@@ -463,18 +463,18 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
 
-    expect(await findScore("19")).toBeInTheDocument();
+    expect(await findScore("38")).toBeInTheDocument();
 
     const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
     expect(rows).toHaveLength(3);
     expect(within(rows[0]).getByText("Tripoints")).toBeInTheDocument();
     expect(rows[0]).toHaveTextContent("Belgium · Netherlands · Germany");
-    expect(rows[0]).toHaveTextContent(/10$/);
+    expect(rows[0]).toHaveTextContent(/20$/);
     expect(rows[0]).not.toHaveTextContent("hint");
     expect(within(rows[1]).getByText("River Shapes")).toBeInTheDocument();
     expect(rows[1]).toHaveTextContent("Danube");
     expect(rows[1]).toHaveTextContent(/0$/);
-    expect(rows[2]).toHaveTextContent(/9$/);
+    expect(rows[2]).toHaveTextContent(/18$/);
     expect(rows[2]).toHaveTextContent("1 hint");
   });
 
@@ -520,7 +520,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary();
-    await findScore("19");
+    await findScore("38");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -542,7 +542,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary();
-    await findScore("19");
+    await findScore("38");
     holdGameCreation();
     const button = screen.getByRole("button", { name: "Play another" });
     await userEvent.setup().click(button);
@@ -558,7 +558,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary();
-    await findScore("19");
+    await findScore("38");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -575,7 +575,7 @@ describe("GameSummary", () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
 
-    await findScore("19");
+    await findScore("38");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
@@ -622,7 +622,7 @@ describe("GameSummary", () => {
     ]);
     renderSummary(vi.fn(), 2);
 
-    expect(await findScore("10")).toBeInTheDocument();
+    expect(await findScore("20")).toBeInTheDocument();
     expect(screen.getByText("Out of lives")).toBeInTheDocument();
   });
 
@@ -669,14 +669,14 @@ describe("GameSummary", () => {
 
     expect(await screen.findByText("Perfect rounds")).toBeInTheDocument();
     expect(screen.getByText("2 of 5")).toBeInTheDocument();
-    expect(await findScore("34")).toBeInTheDocument();
+    expect(await findScore("58")).toBeInTheDocument();
   });
 
   it("counts the perfect rounds and the hints of a mixed result", async () => {
     mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT", hintsUsed: 3 }, { answerState: "GAVE_UP" }]))]);
     renderSummary(vi.fn(), 2);
 
-    expect(await findScore("7")).toBeInTheDocument();
+    expect(await findScore("14")).toBeInTheDocument();
     expect(screen.getByText("0 of 2")).toBeInTheDocument();
     expect(screen.getByText("Hints used").parentElement).toHaveTextContent("Hints used3");
     expect(screen.getByText("3 hints")).toBeInTheDocument();
@@ -685,7 +685,7 @@ describe("GameSummary", () => {
   it("opens the round that was clicked", async () => {
     mockFetch([roundsRoute(mixed)]);
     const { onOpenRound } = renderSummary();
-    await findScore("19");
+    await findScore("38");
 
     await userEvent.setup().click(screen.getByRole("button", { name: /River Shapes/ }));
 
@@ -695,7 +695,7 @@ describe("GameSummary", () => {
   it("links to every game from the header", async () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
-    await findScore("19");
+    await findScore("38");
 
     expect(screen.getByRole("link", { name: "All games" })).toHaveAttribute("href", "/");
   });
@@ -706,7 +706,7 @@ describe("GameSummary", () => {
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     renderSummary();
-    await findScore("19");
+    await findScore("38");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -745,7 +745,7 @@ describe("GameSummary", () => {
   it("tells the player when a new game could not be started", async () => {
     mockFetch([roundsRoute(mixed), { method: "POST", url: /\/api\/games$/, status: 500, body: {} }]);
     renderSummary();
-    await findScore("19");
+    await findScore("38");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Play another" }));
 
@@ -770,20 +770,20 @@ describe("GameSummary with partly correct rounds", () => {
     { river: true, answerState: "GAVE_UP" },
   ]);
 
-  it("counts a revealed round with points as with hints, apart from the missed ones", async () => {
+  it("scores a round revealed part way as nothing", async () => {
     mockFetch([roundsRoute(partly)]);
     renderSummary();
 
-    expect(await findScore("15")).toBeInTheDocument();
+    expect(await findScore("20")).toBeInTheDocument();
   });
 
-  it("shows the partly correct round as a yellow gain, not as missed", async () => {
+  it("shows the partly found round as missed", async () => {
     mockFetch([roundsRoute(partly)]);
     renderSummary();
 
-    await findScore("15");
+    await findScore("20");
     const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
-    expect(rows[1]).toHaveAttribute("data-outcome", "partial");
+    expect(rows[1]).toHaveAttribute("data-outcome", "missed");
   });
 });
 

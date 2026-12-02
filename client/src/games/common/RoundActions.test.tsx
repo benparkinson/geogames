@@ -95,7 +95,7 @@ describe("RoundActions hints", () => {
   it("gives the cost a unit, so it can't be read as a count of hints", () => {
     renderActions({ hintsUsed: 0, hintCount: 3 });
 
-    expect(screen.getByRole("button", { name: "Hint −1 pt · 3 left" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hint −2 pts · 3 left" })).toBeInTheDocument();
   });
 
   it("disables the hint button when none are left", () => {
@@ -106,20 +106,14 @@ describe("RoundActions hints", () => {
 
   it("puts the cost of the next hint in the button's title", () => {
     const { rerender, props } = renderActions({ hintsUsed: 0, hintCount: 3 });
-    // Every hint costs one point.
-    expect(screen.getByTitle("Shows a clue (−1 point)")).toBeInTheDocument();
+    // Every hint costs two points.
+    expect(screen.getByTitle("Shows a clue (−2 points)")).toBeInTheDocument();
 
     rerender(<RoundActions {...props} hintsUsed={1} />);
-    expect(screen.getByTitle("Shows a clue (−1 point)")).toBeInTheDocument();
+    expect(screen.getByTitle("Shows a clue (−2 points)")).toBeInTheDocument();
     rerender(<RoundActions {...props} hintsUsed={2} />);
-    expect(screen.getByTitle("Shows a clue (−1 point)")).toBeInTheDocument();
+    expect(screen.getByTitle("Shows a clue (−2 points)")).toBeInTheDocument();
     rerender(<RoundActions {...props} hintsUsed={3} />);
     expect(screen.getByTitle("No hints left")).toBeInTheDocument();
-  });
-
-  it("says the next hint costs 0 points once the hint points are used up", () => {
-    // Only the first three hints cost a point; a game with more hints than that gives the rest free.
-    renderActions({ hintsUsed: 3, hintCount: 5 });
-    expect(screen.getByTitle("Shows a clue (−0 points)")).toBeInTheDocument();
   });
 });

@@ -4,12 +4,15 @@ import { MAX_ROUND_POINTS } from "./scoring";
 /**
  * How an answered round ended, by the points it earned, the same in the round tracker, the round banner, the
  * results page and the daily share text:
- * - `full`: all 10 points.
- * - `good`: 7 to 9.
- * - `partial`: 1 to 6.
+ * - `full`: all 20 points.
+ * - `good`: 14 to 19.
+ * - `partial`: 1 to 13.
  * - `missed`: no points.
  */
 export type RoundOutcome = "full" | "good" | "partial" | "missed";
+
+/** The fewest points of a `good` round. */
+const GOOD_POINTS = 14;
 
 /** The outcomes from best to worst. */
 export const OUTCOME_ORDER: RoundOutcome[] = ["full", "good", "partial", "missed"];
@@ -18,7 +21,7 @@ export const OUTCOME_ORDER: RoundOutcome[] = ["full", "good", "partial", "missed
 export function roundOutcome(answerState: AnswerState, points: number): RoundOutcome | null {
   if (answerState === UNANSWERED) return null;
   if (points >= MAX_ROUND_POINTS) return "full";
-  if (points >= 7) return "good";
+  if (points >= GOOD_POINTS) return "good";
   return points > 0 ? "partial" : "missed";
 }
 

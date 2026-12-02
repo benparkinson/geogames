@@ -60,7 +60,7 @@ public enum GameType {
 
   /**
    * How many hints the client offers for a round of this type at Normal difficulty. Each hint
-   * used costs one point ({@code Scoring.NO_HINT_POINTS}). A rule check must use {@link
+   * used costs two points ({@code Scoring.HINT_COST}). A rule check must use {@link
    * #hintCount(Difficulty)} with the game's difficulty instead; this is for the Normal values (the
    * daily round picker and stats lookups).
    */
@@ -87,6 +87,14 @@ public enum GameType {
   /** The wrong guesses a game of this difficulty allows: Easy adds {@link #EASY_EXTRA_GUESSES}. */
   public int guessLimit(Difficulty difficulty) {
     return difficulty == Difficulty.EASY ? guessLimit + EASY_EXTRA_GUESSES : guessLimit;
+  }
+
+  /**
+   * The wrong guesses a game of this difficulty allows for free, before any costs a point: Easy's
+   * {@link #EASY_EXTRA_GUESSES}.
+   */
+  public static int freeWrongGuesses(Difficulty difficulty) {
+    return difficulty == Difficulty.EASY ? EASY_EXTRA_GUESSES : 0;
   }
 
   /** Which list of names the player's guesses in a round of this type come from. */

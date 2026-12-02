@@ -30,7 +30,7 @@ describe("resultFromGame", () => {
     expect(
       resultFromGame({
         ...base,
-        roundPoints: [10, 8, 5, 0],
+        roundPoints: [20, 16, 10, 0],
         roundAnswerStates: ["CORRECT", "CORRECT", "CORRECT", "OUT_OF_GUESSES"],
         roundHintsUsed: [0, 0, 1, 0],
         roundFirstGuess: [true, false, false, false],
@@ -39,12 +39,7 @@ describe("resultFromGame", () => {
       score: 25,
       maxScore: 40,
       rounds: ["full", "good", "partial", "missed"],
-      parts: [
-        { answer: 4, noHints: 3, noMisses: 3 },
-        { answer: 4, noHints: 3, noMisses: 1 },
-        { answer: 4, noHints: 2, noMisses: 0 },
-        { answer: 0, noHints: 0, noMisses: 0 },
-      ],
+      points: [20, 16, 10, 0],
     });
   });
 
@@ -52,7 +47,7 @@ describe("resultFromGame", () => {
     expect(
       resultFromGame({
         ...base,
-        roundPoints: [0, 10],
+        roundPoints: [0, 20],
         roundAnswerStates: ["GAVE_UP", "CORRECT"],
         roundHintsUsed: [2],
         roundFirstGuess: [false, true],
@@ -60,7 +55,7 @@ describe("resultFromGame", () => {
     ).toEqual(["missed", "full"]);
   });
 
-  it("counts a revealed round that earned points as partial, and one that earned none as missed", () => {
+  it("goes by the points alone, so an old revealed round with points is partial", () => {
     expect(
       resultFromGame({
         ...base,

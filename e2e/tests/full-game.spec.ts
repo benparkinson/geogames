@@ -33,7 +33,7 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     wrongGuesses: 0,
     answersFound: 3,
   });
-  await expect(roundResult(page)).toHaveText(/Correct!\s*\+9/);
+  await expect(roundResult(page)).toHaveText(/Correct!\s*\+18/);
   await page.getByRole("button", { name: "Next round" }).click();
 
   // Round 2: find one of the three, then give up. The button asks for a second click.

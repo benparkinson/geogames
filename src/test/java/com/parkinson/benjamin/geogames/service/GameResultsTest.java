@@ -40,7 +40,7 @@ class GameResultsTest {
 
     assertThat(result.roundAnswerStates())
         .containsExactly(AnswerState.CORRECT, AnswerState.GAVE_UP, AnswerState.UNANSWERED);
-    assertThat(result.score()).isEqualTo(10);
+    assertThat(result.score()).isEqualTo(20);
     assertThat(result.roundsUnanswered()).isEqualTo(1);
     assertThat(result.gameState()).isEqualTo(GameState.IN_PROGRESS);
   }
@@ -80,11 +80,11 @@ class GameResultsTest {
 
     GameResult result = GameResults.of(game);
 
-    // perfect 10 + two correct with 1 hint 9 each + revealed with nothing found 0
-    assertThat(result.roundPoints()).containsExactly(10, 9, 9, 0, 0);
+    // perfect 20 + two correct with 1 hint 18 each + revealed 0 + unanswered 0
+    assertThat(result.roundPoints()).containsExactly(20, 18, 18, 0, 0);
     assertThat(result.roundHintsUsed()).containsExactly(0, 1, 1, 2, 0);
-    assertThat(result.score()).isEqualTo(28);
-    assertThat(result.maxScore()).isEqualTo(50);
+    assertThat(result.score()).isEqualTo(56);
+    assertThat(result.maxScore()).isEqualTo(100);
     assertThat(result.roundsCorrect()).isEqualTo(3);
   }
 
@@ -95,11 +95,11 @@ class GameResultsTest {
     GameResult result = GameResults.of(game);
 
     assertThat(result.score()).isZero();
-    assertThat(result.maxScore()).isEqualTo(20);
+    assertThat(result.maxScore()).isEqualTo(40);
   }
 
   @Test
-  void aRevealedRoundScoresItsShareOfTheAnswersFound() {
+  void aRevealedRoundScoresNothingWhateverWasFound() {
     GameRoundEntity partial = new GameRoundEntity(0, GameType.TRIPOINT, "{}");
     partial.recordAnswer(AnswerState.GAVE_UP, 0, null, 2);
     GameRoundEntity none = new GameRoundEntity(1, GameType.TRIPOINT, "{}");
@@ -107,8 +107,8 @@ class GameResultsTest {
 
     GameResult result = GameResults.of(game(partial, none));
 
-    assertThat(result.roundPoints()).containsExactly(5, 0);
-    assertThat(result.score()).isEqualTo(5);
+    assertThat(result.roundPoints()).containsExactly(0, 0);
+    assertThat(result.score()).isZero();
     assertThat(result.roundsCorrect()).isZero();
   }
 
@@ -130,7 +130,16 @@ class GameResultsTest {
 
     assertThat(
             GameResults.pointsFor(entity, com.parkinson.benjamin.geogames.model.Difficulty.NORMAL))
-        .isEqualTo(8);
+        .isEqualTo(18);
+  }
+
+  @Test
+  void easysFreeWrongGuessesCostNothing() {
+    GameRoundEntity entity = answered(AnswerState.CORRECT, 0, 4);
+
+    assertThat(GameResults.pointsFor(entity, Difficulty.EASY)).isEqualTo(19);
+    assertThat(GameResults.pointsFor(entity, Difficulty.NORMAL)).isEqualTo(16);
+    assertThat(GameResults.pointsFor(entity, null)).isEqualTo(16);
   }
 
   private static GameRoundEntity answered(
@@ -184,10 +193,10 @@ class GameResultsTest {
   }
 
   @Test
-  void partialCreditTakesTheHintsIntoAccount() {
+  void aRoundOutOfGuessesScoresNothingWhateverWasFound() {
     GameRoundEntity partial = new GameRoundEntity(0, GameType.TRIPOINT, "{}");
-    partial.recordAnswer(AnswerState.OUT_OF_GUESSES, 1, 5, 1);
+    partial.recordAnswer(AnswerState.OUT_OF_GUESSES, 1, 5, 2);
 
-    assertThat(GameResults.pointsFor(partial, Difficulty.NORMAL)).isEqualTo(2);
+    assertThat(GameResults.pointsFor(partial, Difficulty.NORMAL)).isZero();
   }
 }
