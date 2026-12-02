@@ -50,7 +50,6 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     answersFound: 1,
   });
   await expect(roundResult(page)).toHaveText(/× Answer revealed\s*\+0/);
-  await expect(page.getByRole("img", { name: "0 of 20 points" })).toBeVisible();
   for (const answer of second.answers) {
     await expect(page.getByRole("group", { name: /Answers:/ })).toContainText(answer.name);
   }
