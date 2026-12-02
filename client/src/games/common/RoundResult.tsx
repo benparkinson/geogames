@@ -67,6 +67,7 @@ export default function RoundResult({
   useLayoutEffect(() => {
     if (!solved || !stage.current || !box.current) return;
     const root = stage.current;
+    const scoreBox = box.current;
     const slots = (kind: string) => Array.from(root.querySelectorAll(`.gg-token[data-kind="${kind}"]`));
     const flights: Flight[] = [
       ...slots("hint")
@@ -102,7 +103,7 @@ export default function RoundResult({
         window.setTimeout(() => {
           // Measured now, so the flight lands in the box at any width.
           const stageRect = root.getBoundingClientRect();
-          const boxRect = box.current?.getBoundingClientRect() ?? stageRect;
+          const boxRect = scoreBox.getBoundingClientRect();
           const rect = flight.slot.getBoundingClientRect();
           markSpent(flight.slot);
           const flyer = document.createElement("span");
@@ -154,6 +155,8 @@ export default function RoundResult({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // A finished round always has both; the types allow null for a round still being played.
+  const outcomeAttr = outcome ?? undefined;
   const guessesLine = wrongGuesses.length > 0 && (
     <p className="round-result__guesses">
       {solved ? "" : "Your guesses: "}
@@ -164,7 +167,7 @@ export default function RoundResult({
   return (
     <div className="round-result" onClick={() => skipRef.current()}>
       {solved ? (
-        <div className="round-result__banner" data-outcome={outcome ?? undefined} data-result="correct">
+        <div className="round-result__banner" data-outcome={outcomeAttr} data-result="correct">
           <div className="round-result__label">
             <span aria-hidden="true">✓ </span>
             {solvedTitle(view.answerCount)}
@@ -173,8 +176,8 @@ export default function RoundResult({
       ) : (
         <div
           className="round-result__banner"
-          data-outcome={outcome ?? undefined}
-          data-result={result ?? undefined}
+          data-outcome={outcomeAttr}
+          data-result={result as string}
           role="status"
           aria-live="polite"
         >

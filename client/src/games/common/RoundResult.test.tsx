@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { makeRoundProps } from "../../test/fixtures";
@@ -127,6 +127,58 @@ describe("RoundResult", () => {
 
     expect(score()).toHaveTextContent("20");
     expect(next()).toBeEnabled();
+  });
+
+  it.each([
+    { name: "seconds", fly: "0.3s", step: "0.2s", duration: 300 },
+    { name: "milliseconds", fly: "250ms", step: "100ms", duration: 250 },
+  ])("animates each token for the duration token in $name", ({ fly, step, duration }) => {
+    vi.useFakeTimers();
+    const tokens: Record<string, string> = { "--gg-duration-fly": fly, "--gg-duration-fly-step": step };
+    vi.stubGlobal("getComputedStyle", () => ({ getPropertyValue: (name: string) => tokens[name] ?? "" }));
+    const animate = vi.fn();
+    Object.defineProperty(window.HTMLElement.prototype, "animate", { value: animate, configurable: true });
+    try {
+      renderResult(makeView(), makeRoundProps(), { animate: true });
+
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(animate).toHaveBeenCalledTimes(1);
+      expect(animate.mock.calls[0][1]).toMatchObject({ duration });
+
+      act(() => {
+        vi.advanceTimersByTime(10_000);
+      });
+      expect(score()).toHaveTextContent("20");
+      expect(next()).toBeEnabled();
+    } finally {
+      delete (window.HTMLElement.prototype as Partial<HTMLElement>).animate;
+    }
+  });
+
+  it("ignores a tap once the animation has finished", () => {
+    vi.useFakeTimers();
+    renderResult(makeView(), makeRoundProps(), { animate: true });
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+
+    fireEvent.click(screen.getByText("Round score"));
+
+    expect(score()).toHaveTextContent("20");
+    expect(next()).toBeEnabled();
+  });
+
+  it("offers to retry when the answer couldn't be saved", () => {
+    const round = makeRoundProps({ answerSave: "failed" });
+    renderResult(makeView(), round);
+
+    expect(screen.getByText("Couldn't save your answer.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(round.retryAnswer).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: /Next round/ })).not.toBeInTheDocument();
   });
 
   it("shows the final state at once with reduced motion", () => {
