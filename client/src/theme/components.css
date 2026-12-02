@@ -1776,6 +1776,52 @@ button.gg-summary__row:focus-visible {
   text-align: end;
   white-space: nowrap;
 }
+.gg-summary__list {
+  container-type: inline-size;
+}
+.gg-summary__wide-only {
+  display: none;
+}
+.gg-summary__hints,
+.gg-summary__wrong {
+  text-align: end;
+}
+.gg-summary__zero {
+  color: var(--gg-color-neutral);
+}
+@container (min-width: 36rem) {
+  .gg-summary__compact-only {
+    display: none;
+  }
+  .gg-summary__wide-only {
+    display: block;
+  }
+  .gg-summary__row {
+    grid-template-columns: 3rem minmax(0, 1fr) 4.5rem 8rem 4rem;
+    padding-block: 0.8rem;
+  }
+  .gg-summary__list[data-mixed] .gg-summary__row {
+    grid-template-columns: 3rem minmax(0, 11rem) minmax(0, 1fr) 4.5rem 8rem 4rem;
+  }
+  .gg-summary__row--head {
+    padding-block: var(--gg-space-1);
+    border-bottom-width: 1.5px;
+  }
+  button.gg-summary__row .gg-summary__answers {
+    display: contents;
+  }
+  .gg-summary__row .gg-summary__note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
 .gg-summary__row[data-outcome="missed"] .gg-summary__names,
 .gg-summary__row[data-outcome="missed"] .gg-summary__points {
   color: var(--gg-color-missed-text);

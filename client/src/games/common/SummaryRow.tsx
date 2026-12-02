@@ -1,5 +1,10 @@
 import type { SummaryRowView } from "./summaryView";
 
+/** A count for the wide table; a zero is a muted dash. */
+export function count(n: number): React.ReactNode {
+  return n > 0 ? n : <span className="gg-summary__zero">�</span>;
+}
+
 /** One round of the summary: its number, answers, a note and its points. A button that opens the round. */
 export default function SummaryRow({
   row,
@@ -34,6 +39,12 @@ export default function SummaryRow({
           ))}
         </span>
         {row.note && <span className="gg-summary__note gg-text-muted">{row.note}</span>}
+      </span>
+      <span className="gg-summary__hints gg-summary__wide-only gg-mono" aria-hidden="true">
+        {count(row.hintsUsed)}
+      </span>
+      <span className="gg-summary__wrong gg-summary__wide-only gg-mono" aria-hidden="true">
+        {count(row.wrongGuesses)}
       </span>
       <span className="gg-summary__points gg-mono">{row.points}</span>
     </button>

@@ -436,6 +436,39 @@ describe("GameSummary", () => {
     expect(screen.queryByRole("button", { name: "Copy result" })).not.toBeInTheDocument();
   });
 
+  it("shows the hint and wrong guess counts of each round, and their totals", async () => {
+    const counted = makeGameRounds([
+      { answerState: "CORRECT", hintsUsed: 2, wrongGuesses: ["a", "b", "c"] },
+      { answerState: "CORRECT", firstGuess: true },
+    ]);
+    mockFetch([roundsRoute(counted)]);
+    renderSummary(vi.fn(), 2);
+
+    await findScore("15");
+    const rows = screen.getAllByRole("button").filter((b) => /^\d\d/.test(b.textContent ?? ""));
+    expect(rows[0].querySelector(".gg-summary__hints")).toHaveTextContent("2");
+    expect(rows[0].querySelector(".gg-summary__wrong")).toHaveTextContent("3");
+    expect(rows[1].querySelector(".gg-summary__hints")).toHaveTextContent("–");
+    expect(rows[1].querySelector(".gg-summary__wrong")).toHaveTextContent("–");
+    const total = document.querySelector(".gg-summary__row--total")!;
+    expect(total.querySelector(".gg-summary__hints")).toHaveTextContent("2");
+    expect(total.querySelector(".gg-summary__wrong")).toHaveTextContent("3");
+    expect(rows[0].querySelector(".gg-summary__wrong")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("marks the round table mixed only for a game of several types", async () => {
+    mockFetch([roundsRoute(mixed)]);
+    const { unmount } = renderSummary();
+    await findScore("19");
+    expect(document.querySelector(".gg-summary__list")).toHaveAttribute("data-mixed");
+    unmount();
+
+    mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT" }]))]);
+    renderSummary(vi.fn(), 1);
+    await screen.findByRole("region", { name: "Your score" });
+    expect(document.querySelector(".gg-summary__list")).not.toHaveAttribute("data-mixed");
+  });
+
   it("shows the score and one row per round", async () => {
     mockFetch([roundsRoute(mixed)]);
     renderSummary();
