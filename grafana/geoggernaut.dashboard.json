@@ -401,8 +401,8 @@
       "interval": "1h",
       "targets": [
         {
-          "expr": "sum(increase(geogames_challenges_created_total[$__interval]))",
-          "legendFormat": "Shared",
+          "expr": "sum by (timing) (increase(geogames_challenges_created_total[$__interval]))",
+          "legendFormat": "Shared ({{timing}})",
           "refId": "A",
           "datasource": {
             "type": "prometheus",

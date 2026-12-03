@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { challengePassOnText, challengeReplyText, challengeShareText } from "./shareText";
+import { challengePassOnText, challengeReplyText, challengeInviteText, challengeShareText } from "./shareText";
 
 const LINK = "https://geoggernaut.com/challenge?id=abc";
 const result = { score: 72, maxScore: 100, rounds: ["full" as const, "missed" as const] };
@@ -33,6 +33,20 @@ describe("challengeShareText", () => {
     const text = challengeShareText({ score: 0, maxScore: 10, rounds: ["missed"] }, null, "id1");
     expect(text).toContain("/challenge?id=id1");
     expect(text).not.toContain("/games/");
+  });
+});
+
+describe("challengeInviteText", () => {
+  it("names the game, the rounds and the difficulty, with the link and no score", () => {
+    expect(challengeInviteText("City Map", 5, "HARD", "abc-123")).toBe(
+      `I've set you a Geoggernaut City Map challenge: 5 rounds on Hard mode. Can you beat me?\n${LINK.replace(/id=.*/, "id=abc-123")}`,
+    );
+  });
+
+  it("leaves out a Mixed game's title and a Normal difficulty", () => {
+    expect(challengeInviteText(null, 1, "NORMAL", "abc")).toContain(
+      "I've set you a Geoggernaut challenge: 1 round. Can you beat me?\n",
+    );
   });
 });
 

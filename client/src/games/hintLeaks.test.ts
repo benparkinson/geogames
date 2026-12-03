@@ -2,8 +2,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { normaliseString } from "../helper/stringHelper";
-import { coastHint, firstLetterHint as countryFirstLetter, longestRiverHint } from "./countries/countryHints";
-import type { CountryShape } from "./countries/model";
+import {
+  coastHint,
+  firstLetterHint as countryFirstLetter,
+  largeCityHint,
+  longestRiverHint,
+} from "./countries/countryHints";
+import type { City, CountryShape } from "./countries/model";
 import { lakeHints } from "./lakes/lakeHints";
 import type { Lake } from "./lakes/model";
 import type { River } from "./rivers/model";
@@ -65,6 +70,21 @@ describe("hints never show a word of the answer", () => {
         (hint) => `${entry.name}: ${hint}`,
       );
     });
+    expect(found).toEqual([]);
+  });
+
+  it("for city map", () => {
+    const entries = JSON.parse(readFileSync(join(PROCESSED, "cities.json"), "utf8")) as {
+      country: string;
+      cities: City[];
+    }[];
+    const found = entries
+      .filter(({ cities }) => cities.length >= 8)
+      .flatMap(({ country: name, cities }) => {
+        const country = { name, additionalNames: [], coastKm: 1 } as unknown as CountryShape;
+        const round = { country, cities };
+        return leaks([name], [largeCityHint(round), countryFirstLetter(round)]).map((hint) => `${name}: ${hint}`);
+      });
     expect(found).toEqual([]);
   });
 });

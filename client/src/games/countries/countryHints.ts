@@ -23,10 +23,6 @@ export const nameLengthHint: HintBuilder = ({ country }) => nameLength(country.n
 export const coastHint: HintBuilder = ({ country }) =>
   country.coastKm > 0 ? "Its coastline is on the map" : "It has no coastline";
 
-/** For the hint that highlights the capital. A few countries have more than one. */
-export const capitalHint: HintBuilder<HasCountry & { cities: City[] }> = ({ cities }) =>
-  cities.filter((city) => city.capital).length > 1 ? "Its capitals are highlighted" : "Its capital is highlighted";
-
 /** The country's longest river, or null when it has none or its name would give the country away (the Niger). */
 export function namedLongestRiver(round: HasCountry & { longestRiver: string | null }): string | null {
   const { longestRiver, country } = round;
@@ -41,4 +37,20 @@ export function namedLongestRiver(round: HasCountry & { longestRiver: string | n
 export const longestRiverHint: HintBuilder<HasCountry & { longestRiver: string | null }> = (round) => {
   const river = namedLongestRiver(round);
   return river ? `Its longest river is the ${river}` : nameLengthHint(round);
+};
+
+/**
+ * Names one of the country's large cities, whose language narrows the answer down. It skips the largest, whose dot
+ * the player can already pick out, and every capital, since knowing a capital usually means knowing the country.
+ * It also skips a city whose name would give the country away (Santiago de Cuba), and falls back to the length of the
+ * country's name when no city is left.
+ */
+export const largeCityHint: HintBuilder<HasCountry & { cities: City[] }> = (round) => {
+  const { country, cities } = round;
+  const names = [country.name, ...country.additionalNames];
+  const city = [...cities]
+    .sort((a, b) => b.population - a.population)
+    .slice(1)
+    .find(({ name, capital }) => !capital && !revealsName(name, names));
+  return city ? `One of its largest cities is ${city.name}` : nameLengthHint(round);
 };

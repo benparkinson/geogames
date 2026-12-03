@@ -22,6 +22,7 @@ import com.parkinson.benjamin.geogames.service.ChallengeSource;
 import com.parkinson.benjamin.geogames.service.GameService;
 import com.parkinson.benjamin.geogames.service.daily.PinnedRound;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics;
+import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.ChallengeTiming;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.InitialsResult;
 import java.time.Clock;
 import java.time.Instant;
@@ -61,11 +62,15 @@ class ChallengeServiceTest {
   }
 
   private UUID finishedGame(Long challengeId) {
+    return game(150, challengeId);
+  }
+
+  private UUID game(Integer score, Long challengeId) {
     UUID gameId = UUID.randomUUID();
     when(games.challengeSource(gameId))
         .thenReturn(
             Optional.of(
-                new ChallengeSource(ROUNDS, "RANDOM", Difficulty.HARD, 150, 200, challengeId)));
+                new ChallengeSource(ROUNDS, "RANDOM", Difficulty.HARD, score, 200, challengeId)));
     return gameId;
   }
 
@@ -81,9 +86,22 @@ class ChallengeServiceTest {
     verify(store).insert(inserted.capture());
     assertThat(inserted.getValue())
         .isEqualTo(new Challenge(id, "RANDOM", Difficulty.HARD, ROUNDS, 200, TODAY, TODAY));
-    verify(games).linkChallenge(gameId, 5, 6);
-    verify(metrics).challengeCreated("RANDOM", Difficulty.HARD);
+    verify(games).linkChallenge(gameId, 5, 6L);
+    verify(metrics).challengeCreated("RANDOM", Difficulty.HARD, ChallengeTiming.AFTER_PLAY);
     verify(metrics).challengeEntryAdded(1);
+  }
+
+  @Test
+  void createFromAnUnfinishedGameStoresNoEntry() {
+    UUID gameId = game(null, null);
+    when(store.insert(any())).thenReturn(5L);
+
+    service.create(gameId);
+
+    verify(games).linkChallenge(gameId, 5, null);
+    verify(metrics).challengeCreated("RANDOM", Difficulty.HARD, ChallengeTiming.BEFORE_PLAY);
+    verifyNoInteractions(entries);
+    verifyNoMoreInteractions(metrics);
   }
 
   @Test
@@ -108,8 +126,8 @@ class ChallengeServiceTest {
 
     service.create(gameId);
 
-    verify(games).linkChallenge(gameId, 5, 6);
-    verify(metrics).challengeCreated("RANDOM", Difficulty.HARD);
+    verify(games).linkChallenge(gameId, 5, 6L);
+    verify(metrics).challengeCreated("RANDOM", Difficulty.HARD, ChallengeTiming.AFTER_PLAY);
   }
 
   @Test
@@ -118,14 +136,10 @@ class ChallengeServiceTest {
     when(games.challengeSource(unknown)).thenReturn(Optional.empty());
     UUID daily = UUID.randomUUID();
     when(games.challengeSource(daily)).thenThrow(new BadRequestException("daily"));
-    UUID unfinished = UUID.randomUUID();
-    when(games.challengeSource(unfinished)).thenThrow(new ChallengeConflictException("open"));
 
     assertThatThrownBy(() -> service.create(unknown))
         .isInstanceOf(ChallengeNotFoundException.class);
     assertThatThrownBy(() -> service.create(daily)).isInstanceOf(BadRequestException.class);
-    assertThatThrownBy(() -> service.create(unfinished))
-        .isInstanceOf(ChallengeConflictException.class);
   }
 
   @Test

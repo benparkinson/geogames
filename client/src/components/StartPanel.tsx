@@ -5,12 +5,13 @@ import { creationErrorMessage } from "../api/http";
 import { LANDING, landingPath, type LandingType } from "../games/landing";
 import { useDifficulty } from "../settings/difficulty";
 import { MenuOption, ROUND_OPTIONS } from "../games/registry";
-import { Button, Notice, Spinner, ToggleGroup } from "../ui";
+import { Button, Checkbox, Notice, Spinner, ToggleGroup } from "../ui";
 import { useDelayedFlag } from "../ui/useDelayedFlag";
 import DifficultyToggle from "./DifficultyToggle";
 
 /**
- * The chosen game with its round count, Difficulty control and start button. It creates the game. `howToPlayLink`
+ * The chosen game with its round count, Difficulty control, "Challenge a friend" box and start button. It creates the
+ * game; with the box ticked the game opens on the invite card. `howToPlayLink`
  * links to the game's landing page (Mixed has none); the landing page itself turns it off.
  */
 export default function StartPanel({
@@ -23,6 +24,8 @@ export default function StartPanel({
   const { createGame, isLoading, error } = useCreateGame();
   const [difficulty] = useDifficulty();
   const [rounds, setRounds] = useState(5);
+  // Never remembered: a challenge is asked for each time.
+  const [invite, setInvite] = useState(false);
   const slow = useDelayedFlag(isLoading, 3000);
 
   return (
@@ -53,12 +56,15 @@ export default function StartPanel({
         <div className="home-start__difficulty">
           <DifficultyToggle />
         </div>
+        <div className="home-start__invite">
+          <Checkbox label="Challenge a friend" checked={invite} onChange={setInvite} />
+        </div>
         <Button
           variant="primary"
           className="home-start-button"
           // Hard only means something for a game with clues, so any other game starts as Normal.
           onClick={() =>
-            createGame(option.type, rounds, difficulty === "HARD" && !option.hasClues ? "NORMAL" : difficulty)
+            createGame(option.type, rounds, difficulty === "HARD" && !option.hasClues ? "NORMAL" : difficulty, invite)
           }
           disabled={isLoading}
         >

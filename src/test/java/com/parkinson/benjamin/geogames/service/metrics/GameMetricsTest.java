@@ -6,6 +6,7 @@ import com.parkinson.benjamin.geogames.model.AnswerState;
 import com.parkinson.benjamin.geogames.model.Difficulty;
 import com.parkinson.benjamin.geogames.model.GameOrigin;
 import com.parkinson.benjamin.geogames.model.GameType;
+import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.ChallengeTiming;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.DeletedKind;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.DropReason;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.InitialsResult;
@@ -79,9 +80,9 @@ class GameMetricsTest {
   }
 
   @ParameterizedTest
-  @CsvSource({"31,BEAT", "30,TIED", "29,LOST"})
-  void aFinishedChallengeGameIsCountedByItsOutcome(int score, String outcome) {
-    metrics.onGameFinished(new GameFinished(GameOrigin.CHALLENGE, null, score, 50, 30, null));
+  @CsvSource({"31,30,BEAT", "30,30,TIED", "29,30,LOST", "0,0,NO_TARGET", "5,0,NO_TARGET"})
+  void aFinishedChallengeGameIsCountedByItsOutcome(int score, int toBeat, String outcome) {
+    metrics.onGameFinished(new GameFinished(GameOrigin.CHALLENGE, null, score, 50, toBeat, null));
 
     assertThat(value("geogames.challenges.finished", "difficulty", "UNKNOWN", "outcome", outcome))
         .isEqualTo(1);
@@ -120,12 +121,12 @@ class GameMetricsTest {
 
   @Test
   void countsChallengesByModeDifficultyAndResult() {
-    metrics.challengeCreated("RANDOM", Difficulty.HARD);
+    metrics.challengeCreated("RANDOM", Difficulty.HARD, ChallengeTiming.BEFORE_PLAY);
     metrics.challengeStarted("TRIPOINT", Difficulty.EASY);
     metrics.challengeOpened(true);
     metrics.challengeOpened(false);
 
-    assertThat(value("geogames.challenges.created", "mode", "RANDOM", "difficulty", "HARD"))
+    assertThat(value("geogames.challenges.created", "mode", "RANDOM", "timing", "BEFORE_PLAY"))
         .isEqualTo(1);
     assertThat(value("geogames.challenges.started", "mode", "TRIPOINT", "difficulty", "EASY"))
         .isEqualTo(1);
@@ -164,7 +165,7 @@ class GameMetricsTest {
 
     for (GameType type : GameType.values()) {
       metrics.gameStarted(type.name(), null, GameOrigin.CHALLENGE);
-      metrics.challengeCreated(type.name(), Difficulty.NORMAL);
+      metrics.challengeCreated(type.name(), Difficulty.NORMAL, ChallengeTiming.AFTER_PLAY);
     }
     metrics.onRoundAnswered(event(AnswerState.OUT_OF_GUESSES, 1, 1, null));
     metrics.onGameFinished(new GameFinished(GameOrigin.FREE_PLAY, null, 7, 10, null, null));

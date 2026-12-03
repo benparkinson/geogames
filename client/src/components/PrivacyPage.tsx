@@ -64,10 +64,10 @@ function PrivacyPage(): React.JSX.Element {
           last finished the daily challenge and how many days in a row you have finished it. It is set only when you
           finish one and is never sent anywhere. The sixth is set when you start a daily challenge and only records that
           you have played one, so the home page can show you today&apos;s games; it is never sent anywhere. The seventh
-          is set when you start a game from a challenge and holds the score to beat in each of your latest 20 such
-          games. The eighth is set when you finish a challenge, or make one, and holds your score in each of the latest
-          50, so that opening its link again shows your result. Neither of these two is ever sent anywhere. Clearing
-          site data removes all eight.
+          is set when you start a game from a challenge and records your latest 20 such games, each with its score to
+          beat if there was one yet. The eighth is set when you finish a challenge, or make one, and holds your score in
+          each of the latest 50, so that opening its link again shows your result. Neither of these two is ever sent
+          anywhere. Clearing site data removes all eight.
         </p>
         <p>
           Everyone who plays the daily challenge on a date gets the same rounds. The server stores which rounds those
@@ -84,12 +84,13 @@ function PrivacyPage(): React.JSX.Element {
         </p>
 
         <p>
-          When you finish a game that is not a daily challenge, you can challenge a friend. The server then stores the
-          rounds of your game, its mode and difficulty, your score, and the dates it was made and last played (no time),
-          so your friend can play the same rounds. The score of every finished game played from the link is stored with
-          it. If a score is in the top five, its player can add up to three initials, which are stored with the
-          challenge and shown to anyone with the link. Apart from those initials it holds no player data, no score links
-          back to a game or a player, and it is all deleted seven days after the challenge was last played or shared.
+          With a game that is not a daily challenge, you can challenge a friend. The server then stores the rounds of
+          your game, its mode and difficulty, and the dates the challenge was made and last played (no time), so your
+          friend can play the same rounds. Your score, once you have finished, and the score of every finished game
+          played from the link are stored with it. If a score is in the top five, its player can add up to three
+          initials, which are stored with the challenge and shown to anyone with the link. Apart from those initials it
+          holds no player data, no score links back to a game or a player, and it is all deleted seven days after the
+          challenge was last played or shared.
         </p>
 
         <h2 className="gg-page__section">Who else receives data</h2>

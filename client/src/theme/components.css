@@ -187,6 +187,26 @@
   pointer-events: none;
 }
 
+/* ---- Checkbox ---- */
+.gg-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gg-space-2);
+  font-weight: var(--gg-font-weight-semibold);
+  cursor: pointer;
+}
+.gg-checkbox__input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--gg-color-accent);
+  cursor: inherit;
+}
+.gg-checkbox__input:focus-visible {
+  outline: 0;
+  box-shadow: var(--gg-focus-ring);
+}
+
 /* ---- Spinner ---- */
 .gg-spinner {
   display: inline-block;
@@ -676,7 +696,8 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   align-items: center;
   gap: var(--gg-space-2);
 }
-.home-start__difficulty {
+.home-start__difficulty,
+.home-start__invite {
   width: 100%;
 }
 /* The panel's one filled button spans it, as a bar. */

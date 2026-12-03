@@ -59,16 +59,11 @@ class ChallengeControllerTest {
   @Test
   void createMapsTheServiceErrors() throws Exception {
     UUID unknown = UUID.randomUUID();
-    UUID unfinished = UUID.randomUUID();
     UUID daily = UUID.randomUUID();
     when(challenges.create(unknown)).thenThrow(new ChallengeNotFoundException("No such game"));
-    when(challenges.create(unfinished)).thenThrow(new ChallengeConflictException("open"));
     when(challenges.create(daily)).thenThrow(new BadRequestException("daily"));
 
     mockMvc.perform(post("/api/games/" + unknown + "/challenges")).andExpect(status().isNotFound());
-    mockMvc
-        .perform(post("/api/games/" + unfinished + "/challenges"))
-        .andExpect(status().isConflict());
     mockMvc.perform(post("/api/games/" + daily + "/challenges")).andExpect(status().isBadRequest());
     mockMvc.perform(post("/api/games/nope/challenges")).andExpect(status().isBadRequest());
   }

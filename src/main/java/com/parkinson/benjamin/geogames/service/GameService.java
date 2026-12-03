@@ -17,7 +17,6 @@ import com.parkinson.benjamin.geogames.model.Difficulty;
 import com.parkinson.benjamin.geogames.model.GameData;
 import com.parkinson.benjamin.geogames.model.GameState;
 import com.parkinson.benjamin.geogames.model.GameType;
-import com.parkinson.benjamin.geogames.service.challenge.ChallengeConflictException;
 import com.parkinson.benjamin.geogames.service.challenge.ChallengeEntryStore;
 import com.parkinson.benjamin.geogames.service.challenge.ChallengeService;
 import com.parkinson.benjamin.geogames.service.daily.DailyScoreStore;
@@ -152,9 +151,9 @@ public class GameService {
 
   /**
    * What a challenge copies from a game, or empty if there is no such game.
+   * An unfinished game has no score yet.
    *
    * @throws BadRequestException for a daily game
-   * @throws ChallengeConflictException if a round is unanswered
    */
   @Transactional(readOnly = true)
   public Optional<ChallengeSource> challengeSource(UUID gameId) {
@@ -166,9 +165,6 @@ public class GameService {
                 throw new BadRequestException("A daily game has its own share");
               }
               GameResult result = GameResults.of(game);
-              if (result.gameState() != GameState.FINISHED) {
-                throw new ChallengeConflictException("Finish the game to challenge a friend");
-              }
               List<PinnedRound> rounds =
                   game.getRounds().stream()
                       .sorted(Comparator.comparingInt(GameRoundEntity::getRoundNumber))
@@ -178,7 +174,7 @@ public class GameService {
                   rounds,
                   game.getGameMode(),
                   game.difficulty(),
-                  result.score(),
+                  result.gameState() == GameState.FINISHED ? result.score() : null,
                   result.maxScore(),
                   game.getChallengeId());
             });
@@ -198,9 +194,12 @@ public class GameService {
                     game.getChallengeScore() == null));
   }
 
-  /** Records the challenge a game has made, and the game's entry in it. */
+  /**
+   * Records the challenge a game has made, and the game's entry in it: null for an unfinished game,
+   * whose entry is added when it finishes.
+   */
   @Transactional
-  public void linkChallenge(UUID gameId, long challengeId, long entryId) {
+  public void linkChallenge(UUID gameId, long challengeId, Long entryId) {
     gameRepository
         .findByPublicId(gameId)
         .ifPresent(game -> game.linkChallenge(challengeId, entryId));
@@ -314,7 +313,8 @@ public class GameService {
       dailyScores.recordFinished(
           game.getDailyDate(), game.difficulty(), result.score(), result.maxScore());
     }
-    // The creator's game already has its entry. An expired challenge has nulled the id.
+    // A challenge made from a finished game already has that game's entry; one made before the
+    // end doesn't. An expired challenge has nulled the id.
     Long challengeId = game.getChallengeId();
     GameFinished.ChallengeEntry added = null;
     if (challengeId != null && game.getChallengeEntryId() == null) {

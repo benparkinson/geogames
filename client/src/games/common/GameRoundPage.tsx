@@ -1,11 +1,14 @@
 import Head from "next/head";
 import { useEffect, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/router";
+import { useQueries, useQueryClient } from "@tanstack/react-query";
+import ChallengeInvite from "../../challenge/ChallengeInvite";
 import { useChallengeScore } from "../../challenge/challengeStorage";
 import { roundQuery, useRecordGuess, useRecordHint, useRound, useSubmitAnswer } from "../../api/games";
 import { GameRoundView } from "../../api/types";
 import type { DailyInfo } from "../../daily/dailyStorage";
 import GameSummary from "./GameSummary";
+import { summariseGame } from "./summaryView";
 import { FINISHED, Round, RoundAnswer, UNANSWERED } from "./Model";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { pageActions } from "../../components/UpdateNotice";
@@ -75,6 +78,13 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
   const recordHintMutation = useRecordHint(gameId, currentRound);
   const queryClient = useQueryClient();
   const fromChallenge = useChallengeScore(gameId) !== null;
+  const router = useRouter();
+  // A game started with "Challenge a friend" opens on the invite, until the player starts or answers round 1.
+  const inviting = !daily && !!router.query.invite && currentRound === 0 && data?.answerState === UNANSWERED;
+  // The invite names the game's type, or none for a mixed game, which only all the rounds together tell.
+  const inviteRounds = useQueries({
+    queries: Array.from({ length: inviting ? data.totalRoundCount : 0 }, (_v, i) => roundQuery(gameId, i)),
+  });
 
   // A round answered before this page loaded: its next round is the likely next click. Does nothing when cached.
   const answered = data !== undefined && data.answerState !== UNANSWERED;
@@ -162,6 +172,23 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
     );
   }
 
+  function renderInvite(data: GameRoundView) {
+    if (inviteRounds.some((r) => r.isPending)) {
+      return <LoadingSpinner fullPage className="gg-text-correct" />;
+    }
+    const rounds = inviteRounds.flatMap((r) => (r.data ? [r.data] : []));
+    return (
+      <ChallengeInvite
+        gameId={gameId}
+        // A round that failed to load only costs the invite the game's name.
+        gameTitle={rounds.length === data.totalRoundCount ? summariseGame(rounds).gameTitle : null}
+        roundCount={data.totalRoundCount}
+        difficulty={data.difficulty}
+        onStart={() => void router.replace("/games/" + gameId)}
+      />
+    );
+  }
+
   function renderTitle() {
     if (!data) {
       return <title>{`Loading... | ${SITE_NAME}`}</title>;
@@ -186,6 +213,8 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
         <LoadingSpinner fullPage className="gg-text-correct" />
       ) : showSummary ? (
         <GameSummary gameId={gameId} totalRoundCount={data.totalRoundCount} onOpenRound={goToRound} daily={daily} />
+      ) : inviting ? (
+        renderInvite(data)
       ) : (
         renderGame(data)
       )}

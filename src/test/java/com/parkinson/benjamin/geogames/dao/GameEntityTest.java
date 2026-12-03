@@ -33,7 +33,7 @@ class GameEntityTest {
   void linkingAChallengeKeepsItsIdAndTheEntryAndLeavesTheOrigin() {
     GameEntity game = game(null, null);
 
-    game.linkChallenge(3, 4);
+    game.linkChallenge(3, 4L);
 
     assertThat(game.getChallengeId()).isEqualTo(3L);
     assertThat(game.getChallengeEntryId()).isEqualTo(4L);

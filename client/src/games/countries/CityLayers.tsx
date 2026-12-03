@@ -29,7 +29,7 @@ export function CityDots({ cities, labelled = false }: { cities: City[]; labelle
   );
 }
 
-/** Draws the capital again over its dot, in a clearly different style. */
+/** Once the round is over, draws the capital again over its dot, in a clearly different style. */
 export function CapitalDots({ cities, labelled = false }: { cities: City[]; labelled?: boolean }): React.JSX.Element {
   const largest = largestPopulation(cities);
   return (
