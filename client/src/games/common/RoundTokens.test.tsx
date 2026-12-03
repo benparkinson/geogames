@@ -9,6 +9,7 @@ function renderTokens({
   guessLimit = 5,
   wrongGuesses = 0,
   difficulty = "NORMAL" as Difficulty,
+  finished = false,
 } = {}) {
   return render(
     <RoundTokens
@@ -17,6 +18,7 @@ function renderTokens({
       guessLimit={guessLimit}
       wrongGuesses={wrongGuesses}
       difficulty={difficulty}
+      finished={finished}
     />,
   );
 }
@@ -94,6 +96,25 @@ describe("RoundTokens", () => {
     renderTokens({ guessLimit: 1 });
 
     expect(screen.getByRole("img", { name: "1 of 1 life left, 1 point each" })).toBeInTheDocument();
+  });
+
+  it.each([
+    { name: "2 or more guesses left", options: { wrongGuesses: 3 }, marked: 0 },
+    { name: "1 guess left", options: { wrongGuesses: 4 }, marked: 1 },
+    { name: "none left", options: { wrongGuesses: 5 }, marked: 0 },
+    { name: "Easy, 1 free and 1 paid left", options: { guessLimit: 4, difficulty: "EASY" as const, wrongGuesses: 2 }, marked: 0 }, // prettier-ignore
+    { name: "Easy, only 1 paid left", options: { guessLimit: 8, difficulty: "EASY" as const, wrongGuesses: 7 }, marked: 1 }, // prettier-ignore
+    { name: "a finished round", options: { wrongGuesses: 4, finished: true }, marked: 0 },
+    { name: "a limit of 1", options: { guessLimit: 1 }, marked: 0 },
+  ])("marks the last life as a warning: $name", ({ options, marked }) => {
+    const { container } = renderTokens(options);
+
+    const last = container.querySelectorAll("[data-last]");
+    expect(last).toHaveLength(marked);
+    last.forEach((token) => {
+      expect(token).toHaveAttribute("data-kind", "life");
+      expect(token).toHaveAttribute("data-state", "unused");
+    });
   });
 
   it("is a status, so a change is announced", () => {
