@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useChallengeScore } from "../../challenge/challengeStorage";
 import { roundQuery, useRecordGuess, useRecordHint, useRound, useSubmitAnswer } from "../../api/games";
 import { GameRoundView } from "../../api/types";
 import type { DailyInfo } from "../../daily/dailyStorage";
@@ -25,6 +26,7 @@ function buildRound(
   kind: Round["kind"],
   hasClues: boolean,
   dailyDate: string | undefined,
+  fromChallenge: boolean,
   actions: RoundActions,
 ): Round {
   return {
@@ -51,6 +53,7 @@ function buildRound(
     roundHintsUsed: data.gameResult.roundHintsUsed,
     roundFirstGuess: data.gameResult.roundFirstGuess,
     dailyDate,
+    fromChallenge,
   };
 }
 
@@ -71,6 +74,7 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
   const recordGuessMutation = useRecordGuess(gameId, currentRound);
   const recordHintMutation = useRecordHint(gameId, currentRound);
   const queryClient = useQueryClient();
+  const fromChallenge = useChallengeScore(gameId) !== null;
 
   // A round answered before this page loaded: its next round is the likely next click. Does nothing when cached.
   const answered = data !== undefined && data.answerState !== UNANSWERED;
@@ -136,7 +140,7 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
       );
     }
     const kind = { title: gameModule.title, Icon: gameModule.Icon };
-    const round = buildRound(data, currentRound, kind, !!gameModule.hasClues, daily?.date, {
+    const round = buildRound(data, currentRound, kind, !!gameModule.hasClues, daily?.date, fromChallenge, {
       answerSave,
       retryAnswer,
       nextRound,

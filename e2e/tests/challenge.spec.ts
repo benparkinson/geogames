@@ -21,6 +21,7 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
 
   // 1. Play a three-round game, giving up on every round.
   const sourceId = await startGame(page, "Tripoints", 3);
+  await expect(page.getByText("Free play", { exact: true })).toBeVisible();
   await giveUpEveryRound(page);
 
   // 2. The summary copies a spoiler-free text with a challenge link.
@@ -53,6 +54,7 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
     await expect(friendPage.getByText(/The score to beat is 0 \/ 60/)).toBeVisible();
     await friendPage.getByRole("button", { name: "Play" }).click();
     await expect(friendPage).toHaveURL(/\/games\/[0-9a-f-]{36}$/);
+    await expect(friendPage.getByText("Challenge", { exact: true })).toBeVisible();
     gameIds.push(friendPage.url().split("/").pop()!);
   }
   expect(gameIds[0]).not.toBe(gameIds[1]);

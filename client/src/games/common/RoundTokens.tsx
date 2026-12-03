@@ -5,7 +5,20 @@ import { freeGuesses, HINT_COST, WRONG_GUESS_COST } from "./scoring";
 type TokenKind = "hint" | "life" | "free";
 
 /** One group of tokens, `left` of them unused: the spent ones are the outlines on the right. */
-function TokenGroup({ kind, count, left, label }: { kind: TokenKind; count: number; left: number; label: string }) {
+function TokenGroup({
+  kind,
+  count,
+  left,
+  label,
+  lastLeft = false,
+}: {
+  kind: TokenKind;
+  count: number;
+  left: number;
+  label: string;
+  /** The one unused token is the round's last: it is marked as a warning. */
+  lastLeft?: boolean;
+}) {
   const Icon = kind === "hint" ? HintIcon : LifeIcon;
   return (
     <span role="img" aria-label={label} className="round-tokens__group" data-kind={kind}>
@@ -16,6 +29,7 @@ function TokenGroup({ kind, count, left, label }: { kind: TokenKind; count: numb
           className="gg-token"
           data-kind={kind}
           data-state={i < left ? "unused" : "spent"}
+          data-last={lastLeft && i === left - 1 ? "true" : undefined}
         />
       ))}
     </span>
@@ -52,6 +66,8 @@ export default function RoundTokens({
   const freeLeft = Math.max(0, free - wrongGuesses);
   const livesLeft = Math.max(0, lives - Math.max(0, wrongGuesses - free));
   const hintsLeft = Math.max(0, hintCount - hintsUsed);
+  // A round that only ever allowed one wrong guess starts on its last life, so it gets no warning.
+  const lastLife = !finished && guessLimit > 1 && freeLeft + livesLeft === 1;
 
   return (
     <div
@@ -76,6 +92,7 @@ export default function RoundTokens({
             kind="life"
             count={lives}
             left={livesLeft}
+            lastLeft={lastLife}
             label={`${livesLeft} of ${lives} ${lives === 1 ? "life" : "lives"} left, ${points(WRONG_GUESS_COST)} each`}
           />
         </span>

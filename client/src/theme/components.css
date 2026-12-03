@@ -1259,6 +1259,9 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-token[data-kind="life"][data-state="unused"] {
   color: var(--gg-color-token-life);
 }
+.gg-token[data-kind="life"][data-state="unused"][data-last] {
+  color: var(--gg-color-token-life-last);
+}
 .gg-token[data-kind="free"] {
   color: var(--gg-color-token-free);
 }
@@ -1370,6 +1373,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   min-height: 44px;
   padding-inline: 0;
 }
+.round-actions__cost {
+  color: var(--gg-color-cost);
+  font-weight: normal;
+}
 /* Both reveal labels sit in one cell, so the button keeps the longer one's width; the hidden one is aria-hidden. */
 .round-actions__reveal-label {
   display: inline-grid;
@@ -1421,6 +1428,27 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-result__answers {
   font-weight: var(--gg-font-weight-semibold);
 }
+/* The wrong guesses share lines, each behind a red cross: muted text alone doesn't say they were wrong. */
+.round-result__guesses,
+.round-result__guesses ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--gg-space-3);
+}
+.round-result__guesses ul {
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+.round-result__guesses li {
+  display: flex;
+  align-items: center;
+  gap: var(--gg-space-1);
+}
+.round-result__guesses svg {
+  flex: none;
+  color: var(--gg-color-danger);
+}
 /* The tokens and the score box: the stage the flying tokens are positioned in. */
 .round-result__stage {
   position: relative;
@@ -1458,14 +1486,22 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   font-size: 1.125rem;
   font-weight: var(--gg-font-weight-semibold);
 }
-.round-result__flyer-gain {
+/* The points that rise from the score box: over the count, which sits at the box's right in the stage's bottom row. */
+.round-result__gain {
   position: absolute;
-  left: 100%;
-  top: 0;
-  margin-left: 2px;
+  z-index: 1;
+  right: var(--gg-space-3);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  pointer-events: none;
   color: var(--gg-color-correct);
   font-size: var(--gg-font-size-sm);
   white-space: nowrap;
+}
+.round-result__gain[data-kind="answer"] {
+  font-size: 1.5rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes gg-score-tick {

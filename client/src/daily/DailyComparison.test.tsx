@@ -93,7 +93,7 @@ function Standing({ score }: { score: number }) {
 }
 
 describe("useDailyStanding", () => {
-  it("gives the share of players in your band or higher", async () => {
+  it("gives the player's estimated rank as a share of players", async () => {
     mockFetch([
       { url: URL, body: makeDailyScore({ players: 3, averageScore: 250, buckets: [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0] }) },
     ]);

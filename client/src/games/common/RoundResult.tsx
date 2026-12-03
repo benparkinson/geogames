@@ -4,7 +4,7 @@ import { Round } from "./Model";
 import RoundTokens from "./RoundTokens";
 import type { RoundView } from "./roundView";
 import { freeGuesses, HINT_COST, WRONG_GUESS_COST } from "./scoring";
-import { NextIcon } from "../../ui/icons";
+import { NextIcon, WrongIcon } from "../../ui/icons";
 
 /** The verdict of a solved round: "Both" and "All three" for rounds with 2 and 3 answers. */
 function solvedTitle(answerCount: number): string {
@@ -88,21 +88,49 @@ export default function RoundResult({
       return restore;
     }
     const timers: number[] = [];
-    const flyers: HTMLElement[] = [];
+    // Everything the animation adds to the stage (flyers and gain labels), so that skipping and unmounting remove it.
+    const added: HTMLElement[] = [];
     let finished = false;
     skipRef.current = () => {
       if (finished) return;
       finished = true;
       timers.forEach(window.clearTimeout);
-      flyers.forEach((flyer) => flyer.remove());
+      added.forEach((element) => element.remove());
       flights.forEach(markSpent);
       setShown(points);
       setDone(true);
     };
     const flightMs = durationToken("--gg-duration-fly", 450);
     const stepMs = durationToken("--gg-duration-fly-step", 300);
+    const pauseMs = durationToken("--gg-duration-fly-pause", 500);
+    const gainMs = durationToken("--gg-duration-gain", 1100);
+    // The answer is a phase of its own: the tokens wait for it to land, and then a pause.
+    const answerFirst = flights.length > tokens.length;
+    const tokensStart = answerFirst ? flightMs + pauseMs : 0;
+    /** The "+N" that rises from the score box as a flight lands in it. */
+    const showGain = (flight: Flight) => {
+      const label = document.createElement("span");
+      label.className = "round-result__gain gg-mono";
+      if (!flight.token) label.setAttribute("data-kind", "answer");
+      label.textContent = `+${flight.gain}`;
+      root.append(label);
+      added.push(label);
+      if (typeof label.animate === "function") {
+        label.animate(
+          [
+            { transform: "translateY(0)", opacity: 0 },
+            { opacity: 1, offset: 0.15 },
+            { opacity: 1, offset: 0.7 },
+            { transform: "translateY(-32px)", opacity: 0 },
+          ],
+          { duration: gainMs, fill: "forwards" },
+        );
+      }
+      timers.push(window.setTimeout(() => label.remove(), gainMs));
+    };
     let total = 0;
     flights.forEach((flight, i) => {
+      const takeOff = flight.token ? tokensStart + (answerFirst ? i - 1 : i) * stepMs : 0;
       timers.push(
         window.setTimeout(() => {
           // Measured now, so the flight lands in the box at any width.
@@ -122,12 +150,9 @@ export default function RoundResult({
           } else {
             icon.setAttribute("class", "round-result__flyer-check");
           }
-          const label = document.createElement("span");
-          label.className = "round-result__flyer-gain gg-mono";
-          label.textContent = `+${flight.gain}`;
-          flyer.append(icon, label);
+          flyer.append(icon);
           root.append(flyer);
-          flyers.push(flyer);
+          added.push(flyer);
           const dx = boxRect.right - 48 - rect.left - rect.width / 2;
           const dy = boxRect.top + boxRect.height / 2 - rect.top - rect.height / 2;
           if (typeof flyer.animate === "function") {
@@ -143,6 +168,7 @@ export default function RoundResult({
           timers.push(
             window.setTimeout(() => {
               flyer.remove();
+              showGain(flight);
               total += flight.gain;
               if (i === flights.length - 1) {
                 finished = true;
@@ -153,12 +179,12 @@ export default function RoundResult({
               }
             }, flightMs),
           );
-        }, i * stepMs),
+        }, takeOff),
       );
     });
     return () => {
       timers.forEach(window.clearTimeout);
-      flyers.forEach((flyer) => flyer.remove());
+      added.forEach((element) => element.remove());
       restore();
     };
     // A finished round's view doesn't change, so this runs once.
@@ -168,10 +194,16 @@ export default function RoundResult({
   // A finished round always has both; the types allow null for a round still being played.
   const outcomeAttr = outcome ?? undefined;
   const guessesLine = wrongGuesses.length > 0 && (
-    <p className="round-result__guesses">
-      {solved ? "" : "Your guesses: "}
-      {wrongGuesses.join(", ")}
-    </p>
+    <div className="round-result__guesses">
+      {!solved && <span>Your guesses:</span>}
+      <ul aria-label="Wrong guesses">
+        {wrongGuesses.map((guess, index) => (
+          <li key={index}>
+            <WrongIcon aria-hidden="true" /> {guess}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 
   return (

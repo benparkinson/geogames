@@ -87,22 +87,22 @@ describe("RoundActions hints", () => {
   it("uses a hint on click", async () => {
     const { props } = renderActions({ hintsUsed: 0, hintCount: 2 });
 
-    await userEvent.setup().click(screen.getByRole("button", { name: "Use a hint" }));
+    await userEvent.setup().click(screen.getByRole("button", { name: "Use a hint (−2)" }));
 
     expect(props.onHint).toHaveBeenCalledTimes(1);
   });
 
-  it("shows the hint button without its cost while hints are left", () => {
+  it("shows the hint button with its cost while hints are left", () => {
     renderActions({ hintsUsed: 2, hintCount: 3 });
 
-    expect(screen.getByRole("button", { name: "Use a hint" })).toBeEnabled();
-    expect(screen.queryByText(/−2/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Use a hint (−2)" })).toBeEnabled();
   });
 
   it("disables the hint button when none are left", () => {
     renderActions({ hintsUsed: 2, hintCount: 2 });
 
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
+    expect(screen.queryByText(/−2/)).not.toBeInTheDocument();
   });
 
   it("puts what the next hint shows in the button's title", () => {

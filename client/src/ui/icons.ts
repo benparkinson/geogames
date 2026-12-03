@@ -17,6 +17,7 @@ export {
   ShareFill as ShareIcon,
   X as CloseIcon,
   XLg as OutOfLivesIcon,
+  XLg as WrongIcon,
   ArrowRight as NextIcon,
 } from "react-bootstrap-icons";
 

@@ -61,6 +61,7 @@
   /* The play screen's hint and life tokens, and the cost of a wrong guess. */
   --gg-color-token-hint: #d9a400;
   --gg-color-token-life: var(--gg-ink);
+  --gg-color-token-life-last: var(--gg-color-danger);
   --gg-color-token-spent: #6e6d67;
   --gg-color-token-free: #4f86a0;
   --gg-color-token-free-spent: #5f7f8c;
@@ -125,6 +126,8 @@
   --gg-duration-flash: 700ms;
   --gg-duration-fly: 450ms;
   --gg-duration-fly-step: 300ms;
+  --gg-duration-fly-pause: 500ms;
+  --gg-duration-gain: 1100ms;
 
   /* ---- Layout ---- */
   --gg-panel-width: 420px;
@@ -185,6 +188,7 @@
   --gg-color-danger-subtle: var(--gg-dark-panel);
   --gg-color-token-hint: var(--gg-highlighter);
   --gg-color-token-life: var(--gg-ink);
+  --gg-color-token-life-last: var(--gg-color-danger);
   --gg-color-token-spent: #6e6d67;
   --gg-color-token-free: #7fa9bc;
   --gg-color-token-free-spent: #5f7f8c;

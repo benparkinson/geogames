@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../ui";
 import { HintConfig } from "./hints";
+import { HINT_COST } from "./scoring";
 
 /** The hint and give-up text actions. Giving up asks for a second tap, which lapses after a few seconds. */
 export default function RoundActions({
@@ -46,7 +47,14 @@ export default function RoundActions({
     <div className="round-actions">
       <span title={hintTitle}>
         <Button variant="secondary" onClick={onHint} disabled={hintsLeft <= 0}>
-          {hintsLeft > 0 ? "Use a hint" : "No hints left"}
+          {hintsLeft > 0 ? (
+            // One element: the button spaces its children apart, which would split the label and its underline.
+            <span>
+              Use a hint <span className="round-actions__cost">(−{HINT_COST})</span>
+            </span>
+          ) : (
+            "No hints left"
+          )}
         </Button>
       </span>
       <Button variant="quiet" onClick={handleRevealClick}>

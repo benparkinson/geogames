@@ -20,7 +20,7 @@ public enum GameType {
   MERGED_COUNTRIES(2, 3, 5, PlaceKind.COUNTRIES),
   COUNTRIES_BY_CITIES(1, 3, 5, PlaceKind.COUNTRIES),
   COUNTRIES_BY_RIVERS(1, 3, 5, PlaceKind.COUNTRIES),
-  MERGED_COUNTRIES_TRIO(3, 3, 5, PlaceKind.COUNTRIES, Trait.EXTRA_DIFFICULT, Trait.NEW);
+  MERGED_COUNTRIES_TRIO(3, 3, 5, PlaceKind.COUNTRIES, Trait.EXTRA_DIFFICULT);
 
   /** What sets a type apart from the usual one. */
   enum Trait {

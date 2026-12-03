@@ -45,6 +45,11 @@ function tokenStates(container: HTMLElement, kind: string): (string | null)[] {
 }
 const next = () => screen.getByRole("button", { name: /Next round/ });
 
+/** The text of each "+N" label over the score box. */
+function gains(container: HTMLElement): (string | null)[] {
+  return Array.from(container.querySelectorAll(".round-result__gain")).map((label) => label.textContent);
+}
+
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
@@ -98,10 +103,12 @@ describe("RoundResult", () => {
     expect(screen.getByText("All three")).toBeInTheDocument();
   });
 
-  it("lists the wrong guesses as one muted line", () => {
+  it("lists each wrong guess on its own, leaving the cross unread", () => {
     renderResult(makeView({ wrongGuesses: 2, points: 18 }), makeRoundProps(), { wrong: ["Mali", "Niger"] });
 
-    expect(screen.getByText("Mali, Niger")).toBeInTheDocument();
+    const items = within(screen.getByRole("list", { name: "Wrong guesses" })).getAllByRole("listitem");
+    expect(items.map((item) => item.textContent?.trim())).toEqual(["Mali", "Niger"]);
+    expect(items[0].querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("starts the score at 0, adds the answer and then each token as it lands, then enables Next", () => {
@@ -109,33 +116,85 @@ describe("RoundResult", () => {
     // 1 hint used and 2 wrong guesses: the answer (9), then 2 hints (2 each) and the 3 lives left (1 each).
     const view = makeView({ points: 16, hintsUsed: 1, wrongGuesses: 2 });
     const { container } = renderResult(view, makeRoundProps(), { animate: true });
+    const advance = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+    const tokenFlyer = () => container.querySelector(".round-result__flyer .gg-token");
 
     expect(score()).toHaveTextContent(/^0$/);
     expect(next()).toBeDisabled();
 
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    // The answer flies first, from the banner's check mark.
-    expect(container.querySelector(".round-result__flyer")).toHaveTextContent("✓+9");
+    advance(1);
+    // The answer flies first, from the banner's check mark, carrying no points of its own.
+    expect(container.querySelector(".round-result__flyer")).toHaveTextContent(/^✓$/);
+    expect(gains(container)).toEqual([]);
 
-    act(() => {
-      vi.advanceTimersByTime(449);
-    });
-    expect(score()).toHaveTextContent("9");
-    act(() => {
-      vi.advanceTimersByTime(300);
-    });
+    advance(449);
+    expect(score()).toHaveTextContent(/^9$/);
+    expect(gains(container)).toEqual(["+9"]);
+    expect(container.querySelector(".round-result__gain")).toHaveAttribute("data-kind", "answer");
+
+    // The pause before the first token takes off.
+    advance(499);
+    expect(tokenFlyer()).toBeNull();
+    advance(1);
+    expect(tokenFlyer()).not.toBeNull();
+
+    advance(450);
     expect(score()).toHaveTextContent("11");
+    // The answer's label is still fading when the first token lands.
+    expect(gains(container)).toContain("+2");
+    expect(container.querySelector(".round-result__gain:not([data-kind])")).toHaveTextContent("+2");
 
-    act(() => {
-      vi.advanceTimersByTime(10_000);
-    });
+    advance(10_000);
     expect(score()).toHaveTextContent("16");
     expect(next()).toBeEnabled();
+    expect(gains(container)).toEqual([]);
     expect(tokenStates(container, "hint")).toEqual(["spent", "spent", "spent"]);
     // Every life left flies, the last one included: no heart stays filled.
     expect(tokenStates(container, "life")).toEqual(["spent", "spent", "spent", "spent", "spent"]);
+  });
+
+  it("enables Next as the last flight lands, then fades and removes its label", () => {
+    vi.useFakeTimers();
+    const { container } = renderResult(makeView(), makeRoundProps(), { animate: true });
+    // The answer lands at 450, then 3 hints and 5 lives take off 300 apart from 950: the last lands at 3500.
+    act(() => void vi.advanceTimersByTime(3499));
+    expect(next()).toBeDisabled();
+    act(() => void vi.advanceTimersByTime(1));
+    expect(next()).toBeEnabled();
+
+    act(() => void vi.advanceTimersByTime(900));
+    expect(gains(container)).toEqual(["+1"]);
+    act(() => void vi.advanceTimersByTime(200));
+    expect(gains(container)).toEqual([]);
+  });
+
+  it("animates the gain label for its duration token", () => {
+    vi.useFakeTimers();
+    const animate = vi.fn();
+    Object.defineProperty(window.HTMLElement.prototype, "animate", { value: animate, configurable: true });
+    try {
+      renderResult(makeView(), makeRoundProps(), { animate: true });
+
+      act(() => void vi.advanceTimersByTime(450));
+
+      expect(animate).toHaveBeenLastCalledWith(expect.any(Array), expect.objectContaining({ duration: 1100 }));
+    } finally {
+      delete (window.HTMLElement.prototype as Partial<HTMLElement>).animate;
+    }
+  });
+
+  it("removes the gain labels when skipped", () => {
+    vi.useFakeTimers();
+    const { container } = renderResult(makeView(), makeRoundProps(), { animate: true });
+    act(() => void vi.advanceTimersByTime(450));
+    expect(gains(container)).toEqual(["+9"]);
+
+    fireEvent.click(screen.getByText("Round score"));
+
+    expect(gains(container)).toEqual([]);
+    act(() => void vi.advanceTimersByTime(10_000));
+    expect(gains(container)).toEqual([]);
+    expect(score()).toHaveTextContent("20");
   });
 
   it("shows a revisited round's tokens all spent", () => {
@@ -235,6 +294,8 @@ describe("RoundResult", () => {
     act(() => {
       vi.advanceTimersByTime(1);
     });
+    // With no answer flight, the first token takes off at once.
+    expect(container.querySelector(".round-result__flyer .gg-token")).not.toBeNull();
     expect(container.querySelector(".round-result__flyer")).not.toHaveTextContent("✓");
 
     act(() => {
@@ -276,7 +337,8 @@ describe("RoundResult", () => {
     expect(banner).toHaveTextContent("Answer revealed +0");
     expect(screen.getByText("The answer was")).toBeInTheDocument();
     expect(screen.getByText("Chad")).toBeInTheDocument();
-    expect(screen.getByText("Your guesses: Mali")).toBeInTheDocument();
+    expect(screen.getByText("Your guesses:")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Wrong guesses" })).toHaveTextContent("Mali");
     expect(screen.queryByTestId("round-score")).not.toBeInTheDocument();
     expect(next()).toBeEnabled();
   });
