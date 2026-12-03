@@ -20,7 +20,7 @@ function HomePage(): React.JSX.Element {
         <section className="home-daily">
           <DailyCard />
         </section>
-        <section className="home-main">
+        <section id="free-play" className="home-main">
           <GameCardGrid
             selected={selected}
             onSelect={setSelected}
