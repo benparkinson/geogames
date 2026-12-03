@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AnswerState } from "./Model";
-import { freeGuesses, minCorrect, roundPoints } from "./scoring";
+import { correctPoints, freeGuesses, roundPoints } from "./scoring";
 
 // The same table is in the backend's ScoringTest. Keep them identical.
 const table: [state: AnswerState, hintsUsed: number, wrongGuesses: number, freeGuesses: number, points: number][] = [
@@ -28,9 +28,9 @@ describe("roundPoints", () => {
   });
 });
 
-describe("minCorrect", () => {
+describe("correctPoints", () => {
   it("is what a correct round keeps with every hint and all but the last wrong guess", () => {
-    expect(minCorrect(3, 5)).toBe(10);
-    expect(minCorrect(2, 5)).toBe(12);
+    expect(correctPoints(3, 5)).toBe(9);
+    expect(correctPoints(2, 5)).toBe(11);
   });
 });

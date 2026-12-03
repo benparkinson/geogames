@@ -29,9 +29,9 @@ export function roundPoints(answerState: AnswerState, hintsUsed: number, wrongGu
 }
 
 /**
- * The fewest points a correct round can earn: every hint used and every wrong guess but the last made. `guessLimit` is
- * the Normal limit (the last wrong guess ends the round), so it is 10 with 3 hints and 5 guesses, 12 with 2 hints.
+ * What a correct answer is worth on its own: the round's points less a bonus for every hint and life. `lives` is the
+ * Normal guess limit, so it is 9 with 3 hints and 5 lives, 11 with 2 hints.
  */
-export function minCorrect(hintCount: number, guessLimit: number): number {
-  return roundPoints(CORRECT_ANSWER, hintCount, guessLimit - 1);
+export function correctPoints(hintCount: number, lives: number): number {
+  return roundPoints(CORRECT_ANSWER, hintCount, lives);
 }

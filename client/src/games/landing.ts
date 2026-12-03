@@ -16,10 +16,12 @@ export interface Landing {
   intro: string[];
   /** Never states hint counts or guess limits, which change. */
   howToPlay: string[];
+  /** The game's hints at Normal, for the scoring section, when it isn't 3. The backend's `GameType.hintCount`. */
+  hintCount?: number;
 }
 
 const CLUES = "A wrong guess tells you how far off you are and in which direction, except on Hard.";
-const HINTS = "Stuck? Take a hint. A hint, or a wrong guess, lowers what the round is worth.";
+const HINTS = "Stuck? Take a hint. Hints and lives you don't use earn bonus points.";
 
 export const LANDING: Record<LandingType, Landing> = {
   TRIPOINT: {
@@ -93,6 +95,7 @@ export const LANDING: Record<LandingType, Landing> = {
       "Work out where on Earth you are, then think about which waterway could link them all.",
     ],
     howToPlay: ["Work out which countries are shown.", "Type the river that flows through all of them.", HINTS],
+    hintCount: 2,
   },
   COUNTRIES_BY_LAND_BORDERS: {
     slug: "land-borders",

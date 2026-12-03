@@ -2074,10 +2074,10 @@ button.gg-summary__row:focus-visible {
 .gg-scoring__what {
   flex: 1;
 }
-.gg-scoring__cost {
+.gg-scoring__bonus {
   font-family: var(--gg-font-mono);
   font-weight: 600;
-  color: var(--gg-color-cost);
+  color: var(--gg-color-correct);
 }
 .gg-landing__games {
   display: flex;
