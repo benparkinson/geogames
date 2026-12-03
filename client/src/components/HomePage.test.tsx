@@ -213,6 +213,14 @@ describe("HomePage choosing a game", () => {
     expect(screen.getByText(/challenge a friend/)).toBeInTheDocument();
   });
 
+  it("anchors the Free play section for the link after the daily", () => {
+    renderHome();
+
+    expect(document.getElementById("free-play")).toContainElement(
+      screen.getByRole("heading", { level: 2, name: "Free play" }),
+    );
+  });
+
   it("can open an extra difficult game", async () => {
     renderHome();
 

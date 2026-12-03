@@ -57,6 +57,16 @@ test("the daily: play, share, come back, and a second player gets the same round
   await expect(page.getByText(/Next daily in [0-9]+:[0-9][0-9]:[0-9][0-9]/)).toBeVisible();
   expect(dailyPosts).toHaveLength(1);
 
+  // "Free play" lands on that section: below the daily on a phone, at the top of the page where they are side by side.
+  await page.getByRole("link", { name: "Free play" }).click();
+  const freePlay = page.getByRole("heading", { level: 2, name: "Free play" });
+  await expect(freePlay).toBeInViewport();
+  if (page.viewportSize()!.width < 900) {
+    await expect.poll(async () => (await freePlay.boundingBox())!.y).toBeLessThan(80);
+  } else {
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
+
   // 4. Finishing started a streak of one day, which the home page header shows.
   const streak = await page.evaluate(() => localStorage.getItem("gg-daily-streak"));
   expect(JSON.parse(streak!).count).toBe(1);

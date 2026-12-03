@@ -97,7 +97,7 @@ describe("GameSummary for a daily challenge", () => {
     expect(screen.queryByText("Today's five")).not.toBeInTheDocument();
     expect(screen.getByText("Wed 18 Nov 2026")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Share result" })).toHaveClass("gg-btn--primary");
-    expect(screen.getByRole("link", { name: "Free play" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Free play" })).toHaveAttribute("href", "/#free-play");
     expect(screen.queryByRole("button", { name: "Play another" })).not.toBeInTheDocument();
     expect(screen.queryByText("challenge share")).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

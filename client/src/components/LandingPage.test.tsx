@@ -31,19 +31,29 @@ describe("LandingPage", () => {
 
     const free = screen.getByText(/Geoggernaut is free/);
     expect(free).toHaveTextContent("Geoggernaut is free, needs no account and is played in your browser.");
-    expect(screen.getByText(/Every round starts at/)).not.toHaveTextContent(/free/);
+    expect(screen.getByText(/A correct answer scores/)).not.toHaveTextContent(/free/);
   });
 
   it("explains the scoring", () => {
     mockFetch([{ url: HEALTH, body: "ok" }]);
     renderWithClient(<LandingPage type="TRIPOINT" />);
 
-    expect(screen.getByText(/Every round starts at/)).toHaveTextContent("Every round starts at 20.");
-    const rows = within(screen.getByRole("list", { name: "What costs points" })).getAllByRole("listitem");
-    expect(rows[0]).toHaveTextContent("Each hint you use (up to 3 per round)−2");
-    expect(rows[1]).toHaveTextContent("Each wrong guess (the 5th ends the round with 0)−1");
-    expect(screen.getByText(/Get it right and you keep/)).toHaveTextContent("always 10 to 20");
-    expect(screen.getByText(/Easy gives you 3 extra wrong guesses/)).toBeInTheDocument();
+    expect(screen.getByText(/A correct answer scores/)).toHaveTextContent(
+      "A correct answer scores 9, and you get bonus points for the hints and lives you don't use.",
+    );
+    const rows = within(screen.getByRole("list", { name: "What earns bonus points" })).getAllByRole("listitem");
+    expect(rows[0]).toHaveTextContent("Each hint you don't use (there are 3 per round)+2");
+    expect(rows[1]).toHaveTextContent("Each life you have left (a wrong guess uses one, and you have 5)+1");
+    expect(screen.getByText("But if you don't get the correct answer, you score 0.")).toBeInTheDocument();
+    expect(screen.getByText(/Easy gives you 3 extra lives/)).toBeInTheDocument();
+  });
+
+  it("counts a game's own hints in the scoring", () => {
+    mockFetch([{ url: HEALTH, body: "ok" }]);
+    renderWithClient(<LandingPage type="RIVERS_BY_COUNTRIES" />);
+
+    expect(screen.getByText(/A correct answer scores/)).toHaveTextContent("A correct answer scores 11,");
+    expect(screen.getByText(/there are 2 per round/)).toBeInTheDocument();
   });
 
   it("links to the other games' pages", () => {

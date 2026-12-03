@@ -524,6 +524,16 @@
     align-items: start;
   }
 }
+/* Where a link to #free-play lands: below the daily on a narrow screen. */
+.home-main {
+  scroll-margin-top: var(--gg-space-3);
+}
+@media (min-width: 900px) {
+  /* Beside the daily it is already on screen, so the page stays at the top. */
+  .home-main {
+    scroll-margin-top: 100vh;
+  }
+}
 .home-after {
   /* The bottom bar: at the foot of a short page, and stuck to the bottom of the screen on a long one (room for an ad later). */
   position: sticky;
@@ -2064,10 +2074,10 @@ button.gg-summary__row:focus-visible {
 .gg-scoring__what {
   flex: 1;
 }
-.gg-scoring__cost {
+.gg-scoring__bonus {
   font-family: var(--gg-font-mono);
   font-weight: 600;
-  color: var(--gg-color-cost);
+  color: var(--gg-color-correct);
 }
 .gg-landing__games {
   display: flex;
