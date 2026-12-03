@@ -29,14 +29,13 @@ function shownData(data: ReturnType<typeof useDailyScore>["data"]): DailyScoreDa
 }
 
 /**
- * Where the player stands among everyone who finished the day's challenge ("Top 34%", at bucket level), or null
+ * Where the player stands among everyone who finished the day's challenge ("Top 34%", estimated from the bands), or null
  * while loading, on an error and below `MIN_PLAYERS`.
  */
 export function useDailyStanding(date: string, difficulty: Difficulty, score: number): { topPercent: number } | null {
   const data = shownData(useDailyScore(date, difficulty).data);
   if (data === undefined) return null;
-  const mine = scoreBucket(score, data.maxScore);
-  return { topPercent: topPercent(data.buckets, mine, data.players) };
+  return { topPercent: topPercent(data.buckets, score, data.maxScore, data.players) };
 }
 
 /**
