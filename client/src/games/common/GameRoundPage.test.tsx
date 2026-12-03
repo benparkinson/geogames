@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { resetChallengeStorageForTests, saveChallengeScore } from "../../challenge/challengeStorage";
 import { pageActions } from "../../components/UpdateNotice";
 import { callsTo, mockFetch } from "../../test/fetchMock";
 import { countryNames, riverNames, makeGameRounds, makeRound } from "../../test/fixtures";
@@ -27,6 +28,8 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   client.clear();
+  localStorage.clear();
+  resetChallengeStorageForTests();
 });
 
 type Kind = "TRIPOINT" | "RIVERS_BY_SHAPE";
@@ -119,6 +122,23 @@ describe("GameRoundPage loading and errors", () => {
 });
 
 describe("GameRoundPage game types", () => {
+  it("calls a game started from a friend's challenge Challenge", async () => {
+    saveChallengeScore({ gameId: "g1", score: 10, maxScore: 100 });
+    fakeServer(["TRIPOINT"]);
+    renderPage();
+
+    expect(await screen.findByText("Challenge")).toBeInTheDocument();
+    expect(screen.queryByText("Free play")).not.toBeInTheDocument();
+  });
+
+  it("calls any other game Free play", async () => {
+    saveChallengeScore({ gameId: "another", score: 10, maxScore: 100 });
+    fakeServer(["TRIPOINT"]);
+    renderPage();
+
+    expect(await screen.findByText("Free play")).toBeInTheDocument();
+  });
+
   it("titles and tells a daily game by its date", async () => {
     fakeServer(["TRIPOINT"]);
     render(

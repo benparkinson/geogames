@@ -30,6 +30,20 @@ describe("GameTopBar", () => {
     expect(screen.getByText("Daily")).toBeInTheDocument();
   });
 
+  it("calls a game started from a challenge Challenge", () => {
+    renderBar({ fromChallenge: true });
+
+    expect(screen.getByText("Challenge")).toBeInTheDocument();
+    expect(screen.queryByText("Free play")).not.toBeInTheDocument();
+  });
+
+  it("keeps a daily Daily even with a challenge flag", () => {
+    renderBar({ dailyDate: "2026-11-18", fromChallenge: true });
+
+    expect(screen.getByText("Daily")).toBeInTheDocument();
+    expect(screen.queryByText("Challenge")).not.toBeInTheDocument();
+  });
+
   it("says nothing about a daily in an ordinary game", () => {
     renderBar();
 

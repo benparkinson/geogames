@@ -50,6 +50,7 @@ export function makeRoundProps(overrides: Partial<Round> = {}): Round {
     roundPoints: [0, 0, 0],
     roundHintsUsed: [0, 0, 0],
     roundFirstGuess: [false, false, false],
+    fromChallenge: false,
     ...overrides,
   };
 }
