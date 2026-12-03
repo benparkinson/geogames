@@ -10,7 +10,8 @@ import { AnswerState } from "./Model";
 import GameRoundPage from "./GameRoundPage";
 
 vi.mock("next/head", () => ({ default: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
-vi.mock("next/router", () => ({ useRouter: () => ({ push: vi.fn(), query: {} }) }));
+const router = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn(), query: {} as Record<string, string> }));
+vi.mock("next/router", () => ({ useRouter: () => router }));
 vi.mock("../tripoint/TripointMapWrapper", () => ({ default: () => <div data-testid="map" /> }));
 vi.mock("../rivers/RiverShapesMapWrapper", () => ({ default: () => <div data-testid="map" /> }));
 
@@ -26,6 +27,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  router.query = {};
+  router.replace.mockClear();
   vi.unstubAllGlobals();
   client.clear();
   localStorage.clear();
@@ -385,5 +388,39 @@ describe("GameRoundPage results", () => {
     await user.click(screen.getByRole("button", { name: "See results" }));
 
     expect(await screen.findByRole("heading", { level: 1, name: "Mixed" })).toBeInTheDocument();
+  });
+});
+
+describe("GameRoundPage invite", () => {
+  it("shows the invite instead of round 1, and Start drops the query", async () => {
+    router.query = { invite: "1" };
+    fakeServer(["TRIPOINT", "TRIPOINT"]);
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(await screen.findByRole("heading", { name: "Challenge a friend" })).toBeInTheDocument();
+    expect(screen.getByText(/Geoggernaut Tripoints challenge: 2 rounds/)).toBeInTheDocument();
+    expect(screen.queryByText(TRIPOINT_PROMPT)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Start round 1" }));
+
+    expect(router.replace).toHaveBeenCalledWith("/games/g1");
+  });
+
+  it("names no game type for a mixed game", async () => {
+    router.query = { invite: "1" };
+    fakeServer(["TRIPOINT", "RIVERS_BY_SHAPE"]);
+    renderPage();
+
+    expect(await screen.findByText(/set you a Geoggernaut challenge: 2 rounds/)).toBeInTheDocument();
+  });
+
+  it("is ignored once round 1 is answered", async () => {
+    router.query = { invite: "1" };
+    fakeServer(["TRIPOINT", "TRIPOINT"], ["CORRECT", "UNANSWERED"]);
+    renderPage();
+
+    // The page resumes at round 2.
+    expect(await screen.findByText(TRIPOINT_PROMPT)).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Challenge a friend" })).toBeNull();
   });
 });

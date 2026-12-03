@@ -94,8 +94,9 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
   }
 
   function start(): void {
-    const { score, maxScore } = challenge;
-    // Remember the score to beat, for the summary of the new game.
+    const { maxScore } = challenge;
+    const score = challenge.entryCount === 0 ? null : challenge.score;
+    // Remember that the new game is a challenge, and the score to beat, if there is one yet.
     play.mutate(challengeId, { onSuccess: (game) => saveChallengeScore({ gameId: game.id, score, maxScore }) });
   }
 
@@ -121,9 +122,11 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
         <h2 className="gg-ticket__heading">A friend challenged you</h2>
         <p className="gg-daily__text gg-mono">{settings.join(" · ")}</p>
         <p className="gg-daily__text">
-          {data.score === data.maxScore
-            ? `The top score is full marks, ${data.score} / ${data.maxScore}. Can you match it?`
-            : `The score to beat is ${data.score} / ${data.maxScore}. Can you do it?`}
+          {data.entryCount === 0
+            ? "Nobody has finished it yet. Be the first to set a score."
+            : data.score === data.maxScore
+              ? `The top score is full marks, ${data.score} / ${data.maxScore}. Can you match it?`
+              : `The score to beat is ${data.score} / ${data.maxScore}. Can you do it?`}
         </p>
         {!!data.entries?.length && (
           <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="To beat" />

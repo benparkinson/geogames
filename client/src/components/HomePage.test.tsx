@@ -210,7 +210,7 @@ describe("HomePage choosing a game", () => {
 
     expect(screen.getByRole("heading", { level: 2, name: "Free play" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Extra difficult" })).toBeInTheDocument();
-    expect(screen.getByText(/challenge a friend/)).toBeInTheDocument();
+    expect(screen.getByText(/Challenge a friend to the same rounds/)).toBeInTheDocument();
   });
 
   it("anchors the Free play section for the link after the daily", () => {
@@ -249,6 +249,22 @@ describe("HomePage starting a game", () => {
     await userEvent.setup().click(card(/Tripoints/));
 
     expect(screen.getByRole("radio", { name: "5" })).toBeChecked();
+  });
+
+  it("opens the new game on the invite only when Challenge a friend is ticked", async () => {
+    mockFetch([
+      { url: HEALTH, body: "ok" },
+      { method: "POST", url: "http://localhost:8080/api/games", body: { id: "g1" } },
+    ]);
+    const user = userEvent.setup();
+    renderHome();
+
+    await user.click(card(/Tripoints/));
+    expect(screen.getByRole("checkbox", { name: "Challenge a friend" })).not.toBeChecked();
+    await user.click(screen.getByRole("checkbox", { name: "Challenge a friend" }));
+    await user.click(startButton());
+
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith("/games/g1?invite=1"));
   });
 
   it("creates the chosen game with the chosen rounds and opens it", async () => {

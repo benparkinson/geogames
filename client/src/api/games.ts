@@ -173,25 +173,32 @@ function patchRounds(queryClient: QueryClient, gameId: string, round: number, re
 }
 
 export function useCreateGame(): {
-  createGame: (gameType: string, numberOfRounds: number, difficulty: Difficulty) => void;
+  /** With `invite` the new game opens on the card that invites a friend, before round 1. */
+  createGame: (gameType: string, numberOfRounds: number, difficulty: Difficulty, invite?: boolean) => void;
   isLoading: boolean;
   error: unknown;
 } {
   const router = useRouter();
   const { mutate, isPending, error } = useMutation({
-    mutationFn: (request: { gameType: string; numberOfRounds: number; difficulty: Difficulty }) =>
+    mutationFn: ({
+      request,
+    }: {
+      request: { gameType: string; numberOfRounds: number; difficulty: Difficulty };
+      invite: boolean;
+    }) =>
       postJson<{ id: string }>("/api/games", "create game", {
         ...request,
         // The backend deploys first, so Mixed names the games this page can show.
         ...(request.gameType === RANDOM_OPTION.type && { gameTypes: GAME_MODULES.map((module) => module.type) }),
       }),
-    onSuccess: (data) => {
-      router.push("/games/" + data.id);
+    onSuccess: (data, { invite }) => {
+      router.push("/games/" + data.id + (invite ? "?invite=1" : ""));
     },
   });
 
   return {
-    createGame: (gameType, numberOfRounds, difficulty) => mutate({ gameType, numberOfRounds, difficulty }),
+    createGame: (gameType, numberOfRounds, difficulty, invite = false) =>
+      mutate({ request: { gameType, numberOfRounds, difficulty }, invite }),
     isLoading: isPending,
     error,
   };

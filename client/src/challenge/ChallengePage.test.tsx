@@ -51,6 +51,23 @@ describe("ChallengePage", () => {
     expect(table).toHaveTextContent("1 ABC To beat 320");
   });
 
+  it("invites the first score when nobody has finished, and saves no score to beat", async () => {
+    mockFetch([
+      { url: INFO, body: makeChallengeResponse({ score: 0, entries: [], entryCount: 0 }) },
+      { method: "POST", url: PLAY, body: { id: "g9" } },
+      wake,
+    ]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(await screen.findByText("Nobody has finished it yet. Be the first to set a score.")).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Leaderboard" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/games/g9"));
+    // Still remembered as a challenge game, just with nothing to beat.
+    expect(JSON.parse(localStorage.getItem("gg-challenges")!)).toEqual([{ gameId: "g9", score: null, maxScore: 500 }]);
+  });
+
   it("shows no table when the server sends no entries", async () => {
     mockFetch([{ url: INFO, body: makeChallengeResponse({ entries: undefined }) }, wake]);
 

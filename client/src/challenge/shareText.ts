@@ -1,6 +1,8 @@
 import { SITE_NAME, SITE_URL } from "../siteName";
 import { OUTCOME_STYLES } from "../games/common/outcome";
 import type { DailyResult } from "../daily/dailyStorage";
+import type { Difficulty } from "../api/types";
+import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
 
 /*
  * The spoiler-free texts a player copies about a challenge: never an answer, and the link is always the challenge's,
@@ -8,6 +10,23 @@ import type { DailyResult } from "../daily/dailyStorage";
  * which names none. Full marks can't be beaten, only matched, so a text inviting someone to beat full marks asks them
  * to match it instead.
  */
+
+/** The invitation sent before playing, so with no score: what the challenge is and the link. */
+export function challengeInviteText(
+  gameTitle: string | null,
+  roundCount: number,
+  difficulty: Difficulty,
+  challengeId: string,
+): string {
+  return [challengeInviteLine(gameTitle, roundCount, difficulty), challengeLink(challengeId)].join("\n");
+}
+
+/** The first line of `challengeInviteText`. Normal goes unsaid. */
+export function challengeInviteLine(gameTitle: string | null, roundCount: number, difficulty: Difficulty): string {
+  const rounds = `${roundCount} ${roundCount === 1 ? "round" : "rounds"}`;
+  const on = DIFFICULTY_LABEL[difficulty].map((label) => ` on ${label}`).join("");
+  return `I've set you a ${challengeName(gameTitle)}: ${rounds}${on}. Can you beat me?`;
+}
 
 /** The invitation from whoever made the challenge: their score, one emoji per round and the link. */
 export function challengeShareText(result: DailyResult, gameTitle: string | null, challengeId: string): string {

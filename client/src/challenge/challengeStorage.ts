@@ -10,7 +10,8 @@ const MAX_PLAYED = 50;
 /** The score to beat in a game that was started from a friend's challenge. */
 export interface ChallengeScore {
   gameId: string;
-  score: number;
+  /** Null when nobody had finished the challenge yet. */
+  score: number | null;
   maxScore: number;
 }
 
@@ -62,7 +63,11 @@ function createListStore<T>(key: string, isEntry: (e: Record<string, unknown>) =
 
 const hasScores = (e: Record<string, unknown>) => typeof e.score === "number" && typeof e.maxScore === "number";
 
-const toBeat = createListStore<ChallengeScore>("gg-challenges", (e) => typeof e.gameId === "string" && hasScores(e));
+const toBeat = createListStore<ChallengeScore>(
+  "gg-challenges",
+  (e) =>
+    typeof e.gameId === "string" && (e.score === null || typeof e.score === "number") && typeof e.maxScore === "number",
+);
 
 const played = createListStore<PlayedChallenge>(
   "gg-challenges-played",
