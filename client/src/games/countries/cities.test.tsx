@@ -35,16 +35,16 @@ describe("City Map", () => {
     expect(screen.getByText("Which country has these cities?")).toBeInTheDocument();
   });
 
-  it("offers three hints: the capital and the coastline on the map, then the first letter", async () => {
+  it("offers three hints: the coastline on the map, a large city, then the first letter", async () => {
     const user = userEvent.setup();
     renderGame();
 
     await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    expect(screen.getByText("Its capital is highlighted")).toBeInTheDocument();
+    expect(screen.getByText("Its coastline is on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "1");
 
     await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    expect(screen.getByText("Its coastline is on the map")).toBeInTheDocument();
+    expect(screen.getByText("One of its largest cities is Rotterdam")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     expect(screen.getByText("Starts with “N”")).toBeInTheDocument();
@@ -55,7 +55,6 @@ describe("City Map", () => {
     const user = userEvent.setup();
     renderGame(makeCountryCitiesRoundData({ country: makeCountryShapeData({ coastKm: 0 }) }));
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
     await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
 
     expect(screen.getByText("It has no coastline")).toBeInTheDocument();

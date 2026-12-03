@@ -95,13 +95,11 @@ describe("CountryCitiesMap", () => {
     expect(document.querySelector('[data-testid="GeoJSON"]')?.getAttribute("data-interactive")).toBe("false");
   });
 
-  it("draws the capital again in a different style at the first hint", () => {
-    renderMap({ hintsUsed: 1 });
+  it("does not pick out the capital while playing, whatever hints are used", () => {
+    renderMap({ hintsUsed: 3 });
 
-    const circles = drawnCircles();
-    expect(circles).toHaveLength(4);
-    expect(circles[3].center).toEqual([52.37, 4.9]);
-    expect(circles[3].fill).toBe(capitalDotOptions().fillColor);
+    expect(drawnCircles()).toHaveLength(3);
+    expect(drawnCircles().every((circle) => circle.fill === cityDotOptions().fillColor)).toBe(true);
   });
 
   it("gives a capital with a tiny population a dot big enough to see", () => {
@@ -111,13 +109,19 @@ describe("CountryCitiesMap", () => {
         { name: "Small capital", lon: 2, lat: 2, population: 10, capital: true },
       ],
     });
-    renderMap({ hintsUsed: 1 }, data);
+    renderMap({ gameOver: true }, data);
 
     expect(drawnCircles()[2].radius).toBeGreaterThanOrEqual(6);
   });
 
-  it("adds the coastline as a solid line at the second hint", () => {
-    renderMap({ hintsUsed: 2 });
+  it("draws no coastline before a hint", () => {
+    renderMap({ hintsUsed: 0 });
+
+    expect(points()).toEqual([]);
+  });
+
+  it("adds the coastline as a solid line at the first hint", () => {
+    renderMap({ hintsUsed: 1 });
 
     expect(points()).toEqual([COAST]);
     expect(drawnLayers()[0].dashed).toBe(false);
@@ -130,7 +134,7 @@ describe("CountryCitiesMap", () => {
         coast: { type: "MultiLineString", properties: {}, geometry: { type: "MultiLineString", coordinates: [] } },
       }),
     });
-    renderMap({ hintsUsed: 2 }, landlocked);
+    renderMap({ hintsUsed: 1 }, landlocked);
 
     expect(drawnLayers()).toEqual([]);
   });
@@ -142,6 +146,8 @@ describe("CountryCitiesMap", () => {
     expect(drawnLayers()[0].color).toBe(answerPathOptions(false).color);
     expect(drawnTileUrls()).toEqual([RELIEF_TILE_URL]);
     expect(drawnCircles().map((circle) => circle.tooltip)).toEqual(["Amsterdam", "Rotterdam", "Utrecht", "Amsterdam"]);
+    expect(drawnCircles()[3].center).toEqual([52.37, 4.9]);
+    expect(drawnCircles()[3].fill).toBe(capitalDotOptions().fillColor);
   });
 
   it("colours the outline differently when the player gave up", () => {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { makeCountryShapeData, makeCountryShapeRoundData } from "../../test/fixtures";
 import {
-  capitalHint,
   coastHint,
   firstLetterHint,
+  largeCityHint,
   longestBorderHint,
   longestRiverHint,
   nameLengthHint,
@@ -80,15 +80,40 @@ describe("longestRiverHint", () => {
   });
 });
 
-describe("capitalHint", () => {
-  const city = (name: string, capital: boolean) => ({ name, lon: 0, lat: 0, population: 1, capital });
+describe("largeCityHint", () => {
+  const city = (name: string, population: number, capital = false) => ({ name, lon: 0, lat: 0, population, capital });
   const country = makeCountryShapeData();
 
-  it("says the capital is highlighted", () => {
-    expect(capitalHint({ country, cities: [city("A", true), city("B", false)] })).toBe("Its capital is highlighted");
+  it("names the second-largest city when it isn't a capital", () => {
+    const cities = [city("First", 30, true), city("Second", 20), city("Third", 10)];
+
+    expect(largeCityHint({ country, cities })).toBe("One of its largest cities is Second");
   });
 
-  it("says capitals when a country has more than one", () => {
-    expect(capitalHint({ country, cities: [city("A", true), city("B", true)] })).toBe("Its capitals are highlighted");
+  it("skips a capital that isn't the largest", () => {
+    const cities = [city("Istanbul", 30), city("Ankara", 20, true), city("Izmir", 10)];
+
+    expect(largeCityHint({ country, cities })).toBe("One of its largest cities is Izmir");
+  });
+
+  it("goes by population, not by the order the cities arrive in", () => {
+    const cities = [city("Third", 10), city("First", 30), city("Second", 20)];
+
+    expect(largeCityHint({ country, cities })).toBe("One of its largest cities is Second");
+    expect(cities.map(({ name }) => name)).toEqual(["Third", "First", "Second"]);
+  });
+
+  it("skips a city whose name shows the country's", () => {
+    const cuba = { ...country, name: "Cuba", additionalNames: [] };
+    const cities = [city("Havana", 30, true), city("Holguín", 5), city("Santiago de Cuba", 20), city("Camagüey", 10)];
+    cities.push(city("Largest", 40));
+
+    expect(largeCityHint({ country: cuba, cities })).toBe("One of its largest cities is Camagüey");
+  });
+
+  it("falls back to the length of the name when only the largest city and capitals are left", () => {
+    const cities = [city("First", 30), city("Second", 20, true)];
+
+    expect(largeCityHint({ country, cities })).toBe("Its name has 11 letters");
   });
 });

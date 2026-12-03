@@ -3,7 +3,7 @@ import { makeCountryGame } from "./CountryGame";
 import type { CountryCitiesRound } from "./model";
 import CountryCitiesMapWrapper from "./CountryCitiesMapWrapper";
 import { hintsFrom } from "../common/hints";
-import { capitalHint, coastHint, firstLetterHint } from "./countryHints";
+import { coastHint, firstLetterHint, largeCityHint } from "./countryHints";
 import { CitiesIcon } from "../../ui/icons";
 
 export default defineGame({
@@ -14,13 +14,13 @@ export default defineGame({
   Component: makeCountryGame<CountryCitiesRound>({
     MapComponent: CountryCitiesMapWrapper,
     prompt: "Which country has these cities?",
-    // The first two hints change the map; they only say so.
+    // The first hint changes the map when there is a coast; it only says so.
     hints: (round) =>
       hintsFrom(
-        "Highlights its capital, then shows its coastline, then its first letter",
+        "Shows its coastline, then names one of its large cities, then its first letter",
         round,
-        capitalHint,
         coastHint,
+        largeCityHint,
         firstLetterHint,
       ),
   }),

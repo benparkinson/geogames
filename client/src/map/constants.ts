@@ -78,7 +78,7 @@ export function cityDotOptions(): PathOptions {
   return { color: CITY_COLOR, weight: 1, fillColor: CITY_COLOR, fillOpacity: 0.55 };
 }
 
-/** Style for the capital's dot once a hint highlights it: a different colour, opaque and outlined in white. */
+/** Style for the capital's dot once the round is over: a different colour, opaque and outlined in white. */
 export function capitalDotOptions(): PathOptions {
   return { color: MAP_PALETTE.white, weight: 2, fillColor: CAPITAL_COLOR, fillOpacity: 1 };
 }
