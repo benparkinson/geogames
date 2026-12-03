@@ -98,10 +98,12 @@ describe("RoundResult", () => {
     expect(screen.getByText("All three")).toBeInTheDocument();
   });
 
-  it("lists the wrong guesses as one muted line", () => {
+  it("lists each wrong guess on its own, leaving the cross unread", () => {
     renderResult(makeView({ wrongGuesses: 2, points: 18 }), makeRoundProps(), { wrong: ["Mali", "Niger"] });
 
-    expect(screen.getByText("Mali, Niger")).toBeInTheDocument();
+    const items = within(screen.getByRole("list", { name: "Wrong guesses" })).getAllByRole("listitem");
+    expect(items.map((item) => item.textContent?.trim())).toEqual(["Mali", "Niger"]);
+    expect(items[0].querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("starts the score at 0, adds the answer and then each token as it lands, then enables Next", () => {
@@ -276,7 +278,8 @@ describe("RoundResult", () => {
     expect(banner).toHaveTextContent("Answer revealed +0");
     expect(screen.getByText("The answer was")).toBeInTheDocument();
     expect(screen.getByText("Chad")).toBeInTheDocument();
-    expect(screen.getByText("Your guesses: Mali")).toBeInTheDocument();
+    expect(screen.getByText("Your guesses:")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Wrong guesses" })).toHaveTextContent("Mali");
     expect(screen.queryByTestId("round-score")).not.toBeInTheDocument();
     expect(next()).toBeEnabled();
   });

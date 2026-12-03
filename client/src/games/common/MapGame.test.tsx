@@ -270,7 +270,7 @@ describe("MapGame giving up", () => {
 
     expect(screen.getByRole("group", { name: "Answers: 1 of 2 found" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: /Answers:/ })).toHaveTextContent("France");
-    expect(screen.getByText("Your guesses: Italy")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Wrong guesses" })).toHaveTextContent("Italy");
   });
 });
 

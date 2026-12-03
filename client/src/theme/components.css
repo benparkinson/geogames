@@ -1421,6 +1421,27 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-result__answers {
   font-weight: var(--gg-font-weight-semibold);
 }
+/* The wrong guesses share lines, each behind a red cross: muted text alone doesn't say they were wrong. */
+.round-result__guesses,
+.round-result__guesses ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--gg-space-3);
+}
+.round-result__guesses ul {
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+.round-result__guesses li {
+  display: flex;
+  align-items: center;
+  gap: var(--gg-space-1);
+}
+.round-result__guesses svg {
+  flex: none;
+  color: var(--gg-color-danger);
+}
 /* The tokens and the score box: the stage the flying tokens are positioned in. */
 .round-result__stage {
   position: relative;

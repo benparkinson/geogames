@@ -4,7 +4,7 @@ import { Round } from "./Model";
 import RoundTokens from "./RoundTokens";
 import type { RoundView } from "./roundView";
 import { freeGuesses, HINT_COST, WRONG_GUESS_COST } from "./scoring";
-import { NextIcon } from "../../ui/icons";
+import { NextIcon, WrongIcon } from "../../ui/icons";
 
 /** The verdict of a solved round: "Both" and "All three" for rounds with 2 and 3 answers. */
 function solvedTitle(answerCount: number): string {
@@ -168,10 +168,16 @@ export default function RoundResult({
   // A finished round always has both; the types allow null for a round still being played.
   const outcomeAttr = outcome ?? undefined;
   const guessesLine = wrongGuesses.length > 0 && (
-    <p className="round-result__guesses">
-      {solved ? "" : "Your guesses: "}
-      {wrongGuesses.join(", ")}
-    </p>
+    <div className="round-result__guesses">
+      {!solved && <span>Your guesses:</span>}
+      <ul aria-label="Wrong guesses">
+        {wrongGuesses.map((guess, index) => (
+          <li key={index}>
+            <WrongIcon aria-hidden="true" /> {guess}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 
   return (
