@@ -10,6 +10,7 @@ import com.parkinson.benjamin.geogames.service.ChallengeLink;
 import com.parkinson.benjamin.geogames.service.ChallengeSource;
 import com.parkinson.benjamin.geogames.service.GameService;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics;
+import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.ChallengeTiming;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.InitialsResult;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -22,8 +23,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Challenges a friend to play the rounds of a finished game. A game has at most one challenge: the
- * one it made, or the one it was started from, and sharing it again reuses that link.
+ * Challenges a friend to play the rounds of a game, finished or not. A game has at most one
+ * challenge: the one it made, or the one it was started from, and sharing it again reuses that link.
  */
 @Service
 public class ChallengeService {
@@ -54,11 +55,11 @@ public class ChallengeService {
   }
 
   /**
-   * The game's challenge, making one with this game's score as its first entry if it has none (or
-   * it has expired). One transaction, so a challenge is never stored without its entry.
+   * The game's challenge, making one if it has none (or it has expired). A finished game's score is
+   * its first entry; an unfinished game's challenge has no entry until the game finishes. One
+   * transaction, so a finished game's challenge is never stored without its entry.
    *
    * @throws ChallengeNotFoundException for an unknown game
-   * @throws ChallengeConflictException for an unfinished game
    * @throws BadRequestException for a daily game, which has its own share
    */
   @Transactional
@@ -85,9 +86,16 @@ public class ChallengeService {
                 source.maxScore(),
                 today,
                 today));
-    gameService.linkChallenge(gameId, challengeId, entries.insert(challengeId, source.score()));
-    metrics.challengeCreated(source.gameMode(), source.difficulty());
-    metrics.challengeEntryAdded(1);
+    Integer score = source.score();
+    Long entryId = score == null ? null : entries.insert(challengeId, score);
+    gameService.linkChallenge(gameId, challengeId, entryId);
+    metrics.challengeCreated(
+        source.gameMode(),
+        source.difficulty(),
+        score == null ? ChallengeTiming.BEFORE_PLAY : ChallengeTiming.AFTER_PLAY);
+    if (score != null) {
+      metrics.challengeEntryAdded(1);
+    }
     return new ChallengeCreationResponse(publicId);
   }
 

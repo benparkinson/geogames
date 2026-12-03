@@ -43,7 +43,6 @@ import com.parkinson.benjamin.geogames.model.Tripoint;
 import com.parkinson.benjamin.geogames.model.geojson.GeoData;
 import com.parkinson.benjamin.geogames.model.geojson.GeoGeometry;
 import com.parkinson.benjamin.geogames.model.geojson.GeoProperties;
-import com.parkinson.benjamin.geogames.service.challenge.ChallengeConflictException;
 import com.parkinson.benjamin.geogames.service.challenge.ChallengeEntryStore;
 import com.parkinson.benjamin.geogames.service.daily.DailyScoreStore;
 import com.parkinson.benjamin.geogames.service.daily.PinnedRound;
@@ -1311,6 +1310,29 @@ class GameServiceTest {
     assertThat(source.challengeId()).isNull();
   }
 
+  @Test
+  void anUnfinishedGameIsAChallengeSourceWithNoScore() {
+    storedGame(null, AnswerState.UNANSWERED);
+
+    ChallengeSource source = service.challengeSource(GAME_ID).orElseThrow();
+
+    assertThat(source.score()).isNull();
+    assertThat(source.maxScore()).isEqualTo(40);
+    assertThat(source.rounds()).hasSize(2);
+  }
+
+  @Test
+  void finishingAGameThatMadeAChallengeBeforeItsEndAddsItsEntry() {
+    GameEntity game = lastRoundOfAGame(null);
+    game.linkChallenge(7, null);
+    when(challengeEntries.insert(7L, 20)).thenReturn(8L);
+
+    service.submitAnswer(GAME_ID, 1, AnswerState.GAVE_UP, 0, 0, null);
+
+    verify(challengeEntries).insert(7L, 20);
+    assertThat(game.getChallengeEntryId()).isEqualTo(8L);
+  }
+
   private GameEntity lastRoundOfAGame(Long challengeId) {
     GameEntity game =
         new GameEntity(
@@ -1348,7 +1370,7 @@ class GameServiceTest {
   void finishingAGameWithNoChallengeOrWithItsEntryAddsNone() {
     lastRoundOfAGame(null);
     service.submitAnswer(GAME_ID, 1, AnswerState.GAVE_UP, 0, 0, null);
-    lastRoundOfAGame(7L).linkChallenge(7, 8);
+    lastRoundOfAGame(7L).linkChallenge(7, 8L);
     service.submitAnswer(GAME_ID, 1, AnswerState.GAVE_UP, 0, 0, null);
 
     verifyNoInteractions(challengeEntries);
@@ -1358,18 +1380,10 @@ class GameServiceTest {
   void linkingAChallengeSetsItOnTheGame() {
     GameEntity game = lastRoundOfAGame(null);
 
-    service.linkChallenge(GAME_ID, 3, 4);
+    service.linkChallenge(GAME_ID, 3, 4L);
 
     assertThat(game.getChallengeId()).isEqualTo(3L);
     assertThat(game.getChallengeEntryId()).isEqualTo(4L);
-  }
-
-  @Test
-  void anUnfinishedGameCannotBeChallenged() {
-    storedGame(null, AnswerState.UNANSWERED);
-
-    assertThatThrownBy(() -> service.challengeSource(GAME_ID))
-        .isInstanceOf(ChallengeConflictException.class);
   }
 
   @Test

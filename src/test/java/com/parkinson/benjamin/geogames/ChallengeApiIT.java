@@ -115,15 +115,34 @@ class ChallengeApiIT {
   }
 
   @Test
-  void anUnfinishedGameIsAConflictAndAnUnknownOneIsNotFound() throws Exception {
-    String unfinished = TestFixtures.createGame(mockMvc, "TRIPOINT", 2);
-
-    mockMvc
-        .perform(post("/api/games/%s/challenges".formatted(unfinished)))
-        .andExpect(status().isConflict());
+  void anUnknownGameIsNotFound() throws Exception {
     mockMvc
         .perform(post("/api/games/%s/challenges".formatted(UUID.randomUUID())))
         .andExpect(status().isNotFound());
+  }
+
+  @Test
+  void aChallengeMadeBeforePlayingGetsTheCreatorsScoreWhenTheyFinish() throws Exception {
+    String creator = TestFixtures.createGame(mockMvc, "TRIPOINT", 1);
+    String challenge = createChallenge(creator);
+
+    mockMvc
+        .perform(get("/api/challenges/" + challenge))
+        .andExpect(jsonPath("$.entryCount").value(0))
+        .andExpect(jsonPath("$.score").value(0));
+    // A friend can start at once, and sharing again gives the same link.
+    body(post("/api/challenges/%s/games".formatted(challenge)));
+    assertThat(createChallenge(creator)).isEqualTo(challenge);
+
+    answer(creator, 0, "GAVE_UP");
+
+    mockMvc
+        .perform(get("/api/challenges/" + challenge))
+        .andExpect(jsonPath("$.entryCount").value(1));
+    mockMvc
+        .perform(get("/api/games/%s/challenge-table".formatted(creator)))
+        .andExpect(jsonPath("$.creator").value(true))
+        .andExpect(jsonPath("$.entries[0].you").value(true));
   }
 
   @Test

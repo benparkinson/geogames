@@ -113,10 +113,10 @@ class MetricsIT {
     assertThat(sum("geogames.challenges.started", "mode", "TRIPOINT") - startedBefore).isEqualTo(1);
     assertThat(sum("geogames.games.started", "origin", "CHALLENGE") - gamesBefore).isEqualTo(1);
     assertThat(sum("geogames.games.finished", "origin", "CHALLENGE") - finishedBefore).isEqualTo(1);
-    // Both players gave up with nothing, so they tie.
+    // The creator scored nothing, so the friend had no score to beat.
     assertThat(sum("geogames.challenges.finished", "difficulty", "HARD") - outcomesBefore)
         .isEqualTo(1);
-    assertThat(sum("geogames.challenges.finished", "outcome", "TIED")).isPositive();
+    assertThat(sum("geogames.challenges.finished", "outcome", "NO_TARGET")).isPositive();
   }
 
   private void giveUp(String id) {

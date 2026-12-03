@@ -141,7 +141,7 @@ public class GameEntity {
   }
 
   /** Records the challenge this game made or was started from, and its entry there. */
-  public void linkChallenge(long challengeId, long entryId) {
+  public void linkChallenge(long challengeId, Long entryId) {
     this.challengeId = challengeId;
     this.challengeEntryId = entryId;
   }

@@ -56,6 +56,12 @@ public class GameMetrics {
     ALREADY_SET
   }
 
+  /** Whether a challenge was made from a finished game or before its end. */
+  public enum ChallengeTiming {
+    BEFORE_PLAY,
+    AFTER_PLAY
+  }
+
   private enum ChallengeLookup {
     FOUND,
     EXPIRED
@@ -64,7 +70,9 @@ public class GameMetrics {
   private enum Outcome {
     BEAT,
     TIED,
-    LOST
+    LOST,
+    /** Nobody had set a score when the friend started. */
+    NO_TARGET
   }
 
   private static final String UNKNOWN = "UNKNOWN";
@@ -171,8 +179,15 @@ public class GameMetrics {
     counter(CHALLENGES_INITIALS, "result", result.name()).increment();
   }
 
-  public void challengeCreated(String gameMode, Difficulty difficulty) {
-    counter(CHALLENGES_CREATED, "mode", gameMode, "difficulty", difficultyName(difficulty))
+  public void challengeCreated(String gameMode, Difficulty difficulty, ChallengeTiming timing) {
+    counter(
+            CHALLENGES_CREATED,
+            "mode",
+            gameMode,
+            "difficulty",
+            difficultyName(difficulty),
+            "timing",
+            timing.name())
         .increment();
   }
 
@@ -235,9 +250,12 @@ public class GameMetrics {
     for (String name : List.of(ROUNDS_HINTS, ROUNDS_WRONG_GUESSES, ROUNDS_GUESS_REPORTED)) {
       register(name, new Tag("game_type", gameTypes), new Tag("difficulty", difficulties));
     }
-    for (String name : List.of(CHALLENGES_CREATED, CHALLENGES_STARTED)) {
-      register(name, new Tag("mode", modes), new Tag("difficulty", difficulties));
-    }
+    register(
+        CHALLENGES_CREATED,
+        new Tag("mode", modes),
+        new Tag("difficulty", difficulties),
+        new Tag("timing", names(ChallengeTiming.values())));
+    register(CHALLENGES_STARTED, new Tag("mode", modes), new Tag("difficulty", difficulties));
     register(CHALLENGES_OPENED, new Tag("result", names(ChallengeLookup.values())));
     register(
         CHALLENGES_FINISHED,
@@ -276,7 +294,11 @@ public class GameMetrics {
     return Counter.builder(name).tags(keyValues).register(registry);
   }
 
+  /** A score to beat of 0 is taken as none: the game was started before anyone had finished. */
   private static Outcome outcome(int score, int toBeat) {
+    if (toBeat == 0) {
+      return Outcome.NO_TARGET;
+    }
     if (score > toBeat) {
       return Outcome.BEAT;
     }
