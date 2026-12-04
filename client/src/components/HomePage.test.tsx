@@ -423,6 +423,22 @@ describe("HomePage difficulty", () => {
       expect(screen.getByRole("group", { name: "Difficulty" })).toBeInTheDocument();
     }
   });
+
+  it("describes Normal by the clues the chosen game gives", async () => {
+    mockFetch([{ url: HEALTH, body: "ok" }]);
+    const user = userEvent.setup();
+    renderHome();
+    const clues = "A distance and direction clue after each wrong guess.";
+    const noClues = "Each wrong guess costs a point.";
+
+    await user.click(card(/Tripoints/));
+    expect(screen.getByText(noClues)).toBeInTheDocument();
+    expect(screen.queryByText(clues)).not.toBeInTheDocument();
+
+    await user.click(card(/Missing Country/));
+    expect(screen.getByText(clues)).toBeInTheDocument();
+    expect(screen.queryByText(noClues)).not.toBeInTheDocument();
+  });
 });
 
 describe("HomePage difficulty when starting", () => {

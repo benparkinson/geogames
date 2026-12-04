@@ -9,12 +9,19 @@ const DESCRIPTIONS: Record<Difficulty, string> = {
   HARD: "No distance or direction clues after a wrong guess.",
 };
 
+/** For a game that gives no distance clues, where `StartPanel` starts Hard as Normal. */
+const NO_CLUES_DESCRIPTIONS: Record<Difficulty, string> = {
+  EASY: DESCRIPTIONS.EASY,
+  NORMAL: "Each wrong guess costs a point.",
+  HARD: "This game gives no clues, so Hard plays as Normal.",
+};
+
 /** The Difficulty control, on the start screens only: a game keeps the difficulty it started with. */
-export default function DifficultyToggle(): React.JSX.Element {
+export default function DifficultyToggle({ hasClues = true }: { hasClues?: boolean }): React.JSX.Element {
   const [difficulty, setDifficulty] = useDifficulty();
   const id = useId();
   const labelId = `${id}-label`;
-  const description = DESCRIPTIONS[difficulty];
+  const description = (hasClues ? DESCRIPTIONS : NO_CLUES_DESCRIPTIONS)[difficulty];
 
   return (
     <div className="gg-difficulty" title={description}>
