@@ -8,6 +8,8 @@ export interface TripointModel {
 /** The tripoint plus the order in which hints reveal its countries (by name). */
 export interface TripointRoundData extends TripointModel {
   hintOrder: string[];
+  /** Outline each country on the map as soon as it is named (Easy). */
+  outlineFound: boolean;
 }
 
 /**

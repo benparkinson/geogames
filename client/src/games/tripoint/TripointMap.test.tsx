@@ -11,7 +11,7 @@ vi.mock("react-leaflet", async () => await import("../../test/leafletMock"));
 
 // In the fixture Belgium's outline starts at 0,0, the Netherlands' at 1,1 and Germany's at 2,2.
 function roundData(): TripointRoundData {
-  return { ...makeTripointData(), hintOrder: ["Germany", "Belgium", "Netherlands"] };
+  return { ...makeTripointData(), hintOrder: ["Germany", "Belgium", "Netherlands"], outlineFound: false };
 }
 
 function renderMap(overrides: Partial<MapProps<TripointRoundData>> = {}) {
@@ -51,6 +51,32 @@ describe("TripointMap", () => {
     renderMap({ hintsUsed: 1, foundAtHint: [["Germany"]] });
 
     expect(points()).toEqual(["0,0"]);
+  });
+
+  it("outlines the found countries while playing on Easy, with no names", () => {
+    renderMap({ data: { ...roundData(), outlineFound: true }, found: ["Netherlands"] });
+
+    expect(points()).toEqual(["1,1"]);
+    expect(screen.queryAllByTestId("Tooltip")).toHaveLength(0);
+  });
+
+  it("draws nothing for a found country on other difficulties", () => {
+    renderMap({ found: ["Netherlands"] });
+
+    expect(drawnLayers()).toEqual([]);
+  });
+
+  it("draws a country that is both found and hinted once", () => {
+    renderMap({ data: { ...roundData(), outlineFound: true }, hintsUsed: 1, found: ["Germany"] });
+
+    expect(points()).toEqual(["2,2"]);
+  });
+
+  it("shows only the three named borders when an Easy round is over", () => {
+    renderMap({ data: { ...roundData(), outlineFound: true }, gameOver: true, found: ["Germany"] });
+
+    expect(drawnLayers()).toHaveLength(3);
+    expect(screen.getAllByTestId("Tooltip")).toHaveLength(3);
   });
 
   it("outlines all three countries, named, once the round is over", () => {

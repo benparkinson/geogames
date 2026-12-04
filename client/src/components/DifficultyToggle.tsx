@@ -17,11 +17,21 @@ const NO_CLUES_DESCRIPTIONS: Record<Difficulty, string> = {
 };
 
 /** The Difficulty control, on the start screens only: a game keeps the difficulty it started with. */
-export default function DifficultyToggle({ hasClues = true }: { hasClues?: boolean }): React.JSX.Element {
+export default function DifficultyToggle({
+  hasClues = true,
+  easyDescription,
+}: {
+  hasClues?: boolean;
+  /** The game's own Easy text. */
+  easyDescription?: string;
+}): React.JSX.Element {
   const [difficulty, setDifficulty] = useDifficulty();
   const id = useId();
   const labelId = `${id}-label`;
-  const description = (hasClues ? DESCRIPTIONS : NO_CLUES_DESCRIPTIONS)[difficulty];
+  const description =
+    difficulty === "EASY" && easyDescription
+      ? easyDescription
+      : (hasClues ? DESCRIPTIONS : NO_CLUES_DESCRIPTIONS)[difficulty];
 
   return (
     <div className="gg-difficulty" title={description}>

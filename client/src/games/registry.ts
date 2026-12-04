@@ -43,6 +43,8 @@ export interface MenuOption {
   extraDifficult?: boolean;
   /** Wrong guesses get a distance clue, so the Hard mode switch is relevant. */
   hasClues?: boolean;
+  /** Replaces the usual Easy text of the Difficulty control. */
+  easyDescription?: string;
 }
 
 /** The request-only game type that mixes every registered game. It has no module of its own. */

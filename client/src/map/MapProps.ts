@@ -6,4 +6,6 @@ export interface MapProps<Type> {
   hintsUsed: number;
   /** For each hint taken, the answers the player had found when they took it. */
   foundAtHint?: string[][];
+  /** The canonical answers found so far. */
+  found?: string[];
 }

@@ -9,7 +9,7 @@ import java.util.Set;
  * {@link GameTypeResponse}, so renaming a constant changes both.
  */
 public enum GameType {
-  TRIPOINT(3, 3, 5, PlaceKind.COUNTRIES),
+  TRIPOINT(3, 3, 5, PlaceKind.COUNTRIES, Trait.NO_EASY_CONTINENT),
   RIVERS_BY_SHAPE(1, 3, 5, PlaceKind.RIVERS, Trait.EXTRA_DIFFICULT, Trait.FIRST_HINT_IS_CONTINENT),
   RIVERS_BY_COUNTRIES(1, 2, 5, PlaceKind.RIVERS),
   COUNTRIES_BY_NEIGHBOURS(1, 3, 5, PlaceKind.COUNTRIES),
@@ -28,6 +28,8 @@ public enum GameType {
     EXTRA_DIFFICULT,
     /** The first hint is the continent, which an Easy game shows from the start. */
     FIRST_HINT_IS_CONTINENT,
+    /** Easy shows no continent; the client gives another aid instead. */
+    NO_EASY_CONTINENT,
     /** Its frontend may not be live yet, so it is kept out of the daily challenge. */
     NEW
   }
@@ -82,6 +84,11 @@ public enum GameType {
     return difficulty == Difficulty.EASY && traits.contains(Trait.FIRST_HINT_IS_CONTINENT)
         ? hintCount - 1
         : hintCount;
+  }
+
+  /** Whether an Easy game of this type shows the round's continent from the start. */
+  public boolean showsContinentOnEasy() {
+    return !traits.contains(Trait.NO_EASY_CONTINENT);
   }
 
   /** The wrong guesses a game of this difficulty allows: Easy adds {@link #EASY_EXTRA_GUESSES}. */

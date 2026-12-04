@@ -30,6 +30,8 @@ export interface GameModule<T> {
   extraDifficult?: boolean;
   /** Wrong guesses get a distance and direction clue, so Hard mode matters (see `clueFor`). */
   hasClues?: boolean;
+  /** What Easy does in this game, where it differs from the usual text. */
+  easyDescription?: string;
   Component: ComponentType<GameComponentProps<T>>;
   /** The answers of a round with their other names, for the summary page (which ones were found). */
   answers: (data: T) => AnswerCandidate[];
