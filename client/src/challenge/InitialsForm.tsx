@@ -35,11 +35,15 @@ export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.
           id={inputId}
           className="gg-input gg-mono"
           type="text"
-          name="initials"
+          // Not "initials": that reads as a name field, which phones and password managers offer to fill.
+          name="guess"
           maxLength={MAX_LENGTH}
           autoCapitalize="characters"
           autoComplete="off"
+          autoCorrect="off"
           spellCheck={false}
+          data-1p-ignore
+          data-lpignore="true"
           value={value}
           onChange={handleChange}
         />

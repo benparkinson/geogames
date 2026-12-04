@@ -26,7 +26,6 @@
   --gg-marker: #d9481c;
   --gg-marker-text: #b23a14;
   --gg-stone: #4a4a46;
-  --gg-cornflower-400: #72a4f2;
 
   /* ---- Semantic: surfaces and text ---- */
   --gg-color-page-bg: var(--gg-paper);
@@ -81,7 +80,6 @@
   --gg-color-missed-text: var(--gg-marker-text);
   --gg-color-danger-subtle: var(--gg-white);
   --gg-color-danger-border: var(--gg-marker);
-  --gg-color-coffee: var(--gg-cornflower-400);
 
   /* ---- Semantic: map (the same in both themes) ---- */
   --gg-color-map-blank: var(--gg-sea);

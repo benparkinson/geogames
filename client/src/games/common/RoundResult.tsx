@@ -25,11 +25,11 @@ function prefersReducedMotion(): boolean {
   return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** One thing that flies into the score box: its slot, the points it adds, and whether it is a token to spend. */
+/** One thing that flies into the score box: its slot, the points it adds, and its group if it is a token. */
 interface Flight {
   slot: Element;
   gain: number;
-  token: boolean;
+  token?: "hint" | "life";
 }
 
 export default function RoundResult({
@@ -61,32 +61,32 @@ export default function RoundResult({
   const [playing] = useState(() => animate && flightCount > 0 && !prefersReducedMotion());
   const [shown, setShown] = useState(playing ? 0 : points);
   const [done, setDone] = useState(!playing);
+  // The tokens that have taken off, and the points that have landed from each group.
+  const allBanked = { hint: solved ? hintsLeft : 0, life: solved ? livesLeft : 0 };
+  const allTagged = { hint: allBanked.hint * HINT_COST, life: allBanked.life * WRONG_GUESS_COST };
+  const none = { hint: 0, life: 0 };
+  const [banked, setBanked] = useState(playing ? none : allBanked);
+  const [tagged, setTagged] = useState(playing ? none : allTagged);
   const stage = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const check = useRef<HTMLSpanElement>(null);
   const skipRef = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
-    if (!solved || !stage.current || !box.current) return;
+    if (!playing || !stage.current || !box.current) return;
     const root = stage.current;
     const scoreBox = box.current;
     const slots = (kind: string) => Array.from(root.querySelectorAll(`.gg-token[data-kind="${kind}"]`));
     const flights: Flight[] = [
-      ...(check.current && answerGain > 0 ? [{ slot: check.current, gain: answerGain, token: false }] : []),
+      ...(check.current && answerGain > 0 ? [{ slot: check.current, gain: answerGain }] : []),
       ...slots("hint")
         .slice(0, hintsLeft)
-        .map((slot) => ({ slot, gain: HINT_COST, token: true })),
+        .map((slot) => ({ slot, gain: HINT_COST, token: "hint" as const })),
       ...slots("life")
         .slice(0, livesLeft)
-        .map((slot) => ({ slot, gain: WRONG_GUESS_COST, token: true })),
+        .map((slot) => ({ slot, gain: WRONG_GUESS_COST, token: "life" as const })),
     ];
-    const tokens = flights.filter((flight) => flight.token).map((flight) => flight.slot);
-    const markSpent = (flight: Flight) => flight.token && flight.slot.setAttribute("data-state", "spent");
-    const restore = () => tokens.forEach((slot) => slot.setAttribute("data-state", "unused"));
-    if (!playing) {
-      flights.forEach(markSpent);
-      return restore;
-    }
+    const tokenCount = flights.filter((flight) => flight.token).length;
     const timers: number[] = [];
     // Everything the animation adds to the stage (flyers and gain labels), so that skipping and unmounting remove it.
     const added: HTMLElement[] = [];
@@ -96,7 +96,8 @@ export default function RoundResult({
       finished = true;
       timers.forEach(window.clearTimeout);
       added.forEach((element) => element.remove());
-      flights.forEach(markSpent);
+      setBanked(allBanked);
+      setTagged(allTagged);
       setShown(points);
       setDone(true);
     };
@@ -105,7 +106,7 @@ export default function RoundResult({
     const pauseMs = durationToken("--gg-duration-fly-pause", 500);
     const gainMs = durationToken("--gg-duration-gain", 1100);
     // The answer is a phase of its own: the tokens wait for it to land, and then a pause.
-    const answerFirst = flights.length > tokens.length;
+    const answerFirst = flights.length > tokenCount;
     const tokensStart = answerFirst ? flightMs + pauseMs : 0;
     /** The "+N" that rises from the score box as a flight lands in it. */
     const showGain = (flight: Flight) => {
@@ -137,7 +138,8 @@ export default function RoundResult({
           const stageRect = root.getBoundingClientRect();
           const boxRect = scoreBox.getBoundingClientRect();
           const rect = flight.slot.getBoundingClientRect();
-          markSpent(flight);
+          const group = flight.token;
+          if (group) setBanked((counts) => ({ ...counts, [group]: counts[group] + 1 }));
           const flyer = document.createElement("span");
           flyer.className = "round-result__flyer";
           flyer.style.left = `${rect.left - stageRect.left}px`;
@@ -170,6 +172,7 @@ export default function RoundResult({
               flyer.remove();
               showGain(flight);
               total += flight.gain;
+              if (group) setTagged((sums) => ({ ...sums, [group]: sums[group] + flight.gain }));
               if (i === flights.length - 1) {
                 finished = true;
                 setShown(points);
@@ -185,7 +188,8 @@ export default function RoundResult({
     return () => {
       timers.forEach(window.clearTimeout);
       added.forEach((element) => element.remove());
-      restore();
+      setBanked(none);
+      setTagged(none);
     };
     // A finished round's view doesn't change, so this runs once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -193,85 +197,65 @@ export default function RoundResult({
 
   // A finished round always has both; the types allow null for a round still being played.
   const outcomeAttr = outcome ?? undefined;
-  const guessesLine = wrongGuesses.length > 0 && (
-    <div className="round-result__guesses">
-      {!solved && <span>Your guesses:</span>}
-      <ul aria-label="Wrong guesses">
-        {wrongGuesses.map((guess, index) => (
-          <li key={index}>
-            <WrongIcon aria-hidden="true" /> {guess}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
 
   return (
     <div className="round-result" onClick={() => skipRef.current()}>
-      {solved ? (
-        <div className="round-result__banner" data-outcome={outcomeAttr} data-result="correct">
-          <div className="round-result__label">
+      <div className="round-result__banner" data-outcome={outcomeAttr} data-result={result ?? undefined}>
+        {solved ? (
+          <>
             <span ref={check} aria-hidden="true">
               ✓
             </span>{" "}
             {solvedTitle(view.answerCount)}
-          </div>
-        </div>
-      ) : (
-        <div
-          className="round-result__banner"
-          data-outcome={outcomeAttr}
-          data-result={result as string}
-          role="status"
-          aria-live="polite"
-        >
-          <div className="round-result__label">
+          </>
+        ) : (
+          <>
             <span aria-hidden="true">× </span>
             {result === "outOfGuesses" ? "Out of guesses" : "Answer revealed"}
-          </div>{" "}
-          <span className="round-result__points gg-mono">+0</span>
+          </>
+        )}
+      </div>
+      {!solved && <p className="round-result__lead">The answer was</p>}
+      <p
+        className="round-result__answers"
+        role="group"
+        aria-label={`Answers: ${view.answersFound} of ${view.answerCount} found`}
+      >
+        {answers.join(", ")}
+      </p>
+      {wrongGuesses.length > 0 && (
+        <div className="round-result__guesses">
+          {!solved && <span>Your guesses:</span>}
+          <ul aria-label="Wrong guesses">
+            {wrongGuesses.map((guess, index) => (
+              <li key={index}>
+                <WrongIcon aria-hidden="true" /> {guess}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
-      {solved ? (
-        <>
-          <p
-            className="round-result__answers"
-            role="group"
-            aria-label={`Answers: ${view.answersFound} of ${view.answerCount} found`}
-          >
-            {answers.join(", ")}
-          </p>
-          {guessesLine}
-          <div ref={stage} className="round-result__stage">
-            <RoundTokens
-              hintCount={round.hintCount}
-              hintsUsed={view.hintsUsed}
-              guessLimit={round.guessLimit}
-              wrongGuesses={view.wrongGuesses}
-              difficulty={round.difficulty}
-              finished
-            />
-            <div ref={box} className="round-result__score" role="status" aria-live="polite">
-              <span>Round score</span>
-              <span key={shown} className="round-result__count gg-mono" data-testid="round-score">
-                {shown}
-              </span>
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="round-result__lead">The answer was</p>
-          <p
-            className="round-result__answers"
-            role="group"
-            aria-label={`Answers: ${view.answersFound} of ${view.answerCount} found`}
-          >
-            {answers.join(", ")}
-          </p>
-          {guessesLine}
-        </>
-      )}
+      <div ref={stage} className="round-result__stage">
+        <RoundTokens
+          hintCount={round.hintCount}
+          hintsUsed={view.hintsUsed}
+          guessLimit={round.guessLimit}
+          wrongGuesses={view.wrongGuesses}
+          difficulty={round.difficulty}
+          finished
+          earned={solved}
+          hintsBanked={banked.hint}
+          livesBanked={banked.life}
+          hintsTag={tagged.hint > 0 ? tagged.hint : undefined}
+          livesTag={tagged.life > 0 ? tagged.life : undefined}
+        />
+        <div ref={box} className="round-result__score" data-outcome={outcomeAttr} role="status" aria-live="polite">
+          <span>Round score</span>
+          <span key={shown} className="round-result__count gg-mono" data-testid="round-score">
+            {shown}
+          </span>
+        </div>
+      </div>
       {round.answerSave === "failed" ? (
         <>
           <Notice className="round-result__notice">Couldn&apos;t save your answer.</Notice>

@@ -47,19 +47,19 @@ const input = () => screen.getByRole("textbox", { name: "Country…" });
 const map = () => screen.getByTestId("map");
 
 /**
- * The round's result banner reads `text` (label and points). A solved round's points are the score box's counter, and
- * its animation is skipped, as a round reopened shows it.
+ * The round's result banner reads the verdict of `text` and the score box its points ("+N"). A solved round's
+ * animation is skipped, as a round reopened shows it.
  */
 function expectResult(text: string): void {
   const banner = document.querySelector(".round-result__banner");
   const normalised = (element: Element | null) => element?.textContent?.replace(/\s+/g, " ").trim();
-  const solved = /^Correct! \+(\d+)$/.exec(text);
-  if (solved) {
+  const [, verdict, points] = /^(.*) \+(\d+)$/.exec(text) ?? [];
+  if (verdict === "Correct!") {
     expect(normalised(banner)).toMatch(/^✓ (Correct!|Both|All three)$/);
-    expect(screen.getByTestId("round-score")).toHaveTextContent(solved[1]);
   } else {
-    expect(normalised(banner)).toBe(`× ${text}`);
+    expect(normalised(banner)).toBe(`× ${verdict}`);
   }
+  expect(screen.getByTestId("round-score")).toHaveTextContent(new RegExp(`^${points}$`));
 }
 
 async function guess(user: ReturnType<typeof userEvent.setup>, text: string) {
@@ -577,7 +577,8 @@ describe("MapGame panel", () => {
 
     expectResult("Out of guesses +0");
     expect(screen.queryByText("Answer revealed")).not.toBeInTheDocument();
-    expect(screen.queryByRole("img", { name: /lives left/ })).not.toBeInTheDocument();
+    // The live status row goes; the result keeps its own row of tokens.
+    expect(screen.queryByTestId("round-status")).not.toBeInTheDocument();
   });
 });
 
@@ -606,7 +607,8 @@ describe("MapGame guess limit", () => {
     expect(map()).toHaveAttribute("data-gave-up", "true");
     expect(screen.getByRole("group", { name: "Answers: 1 of 2 found" })).toBeInTheDocument();
     expect(screen.getByText("The answer was")).toBeInTheDocument();
-    expect(screen.queryByRole("img", { name: /lives left/ })).not.toBeInTheDocument();
+    // The live status row goes; the result keeps its own row of tokens.
+    expect(screen.queryByTestId("round-status")).not.toBeInTheDocument();
   });
 
   it("doesn't count a correct guess between wrong ones", async () => {

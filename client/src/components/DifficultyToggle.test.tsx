@@ -35,6 +35,18 @@ describe("DifficultyToggle", () => {
     expect(screen.getByText("No distance or direction clues after a wrong guess.")).toBeInTheDocument();
   });
 
+  it("promises no distance clues for a game without them", async () => {
+    const user = userEvent.setup();
+    render(<DifficultyToggle hasClues={false} />);
+    expect(screen.getByText("Each wrong guess costs a point.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "Easy" }));
+    expect(screen.getByText("The continent is shown and 3 wrong guesses cost nothing.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "Hard" }));
+    expect(screen.getByText("This game gives no clues, so Hard plays as Normal.")).toBeInTheDocument();
+  });
+
   it("saves the choice and shows a saved one", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<DifficultyToggle />);

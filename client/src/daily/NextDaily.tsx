@@ -17,8 +17,8 @@ export default function NextDaily({ date }: { date: string }): React.JSX.Element
     );
   }
   return (
-    <p className="gg-next-daily gg-mono" data-countdown>
-      Next daily in {formatCountdown(secondsToNextDaily(now))}
+    <p className="gg-next-daily" data-countdown>
+      Next daily in <span className="gg-mono">{formatCountdown(secondsToNextDaily(now))}</span>
     </p>
   );
 }

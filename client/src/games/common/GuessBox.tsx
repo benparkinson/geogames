@@ -168,10 +168,15 @@ export function GuessBox({
         data-shake={shake}
         className={"answer-attempt gg-input" + (className ? " " + className : "")}
         type="text"
+        // The fixed name and these attributes stop phones and password managers offering to fill the box.
+        name="guess"
         autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        data-1p-ignore
+        data-lpignore="true"
         placeholder={name}
         aria-label={name}
-        name={name}
         value={value}
         onChange={handleChange}
         onKeyDown={handleKeyDown}

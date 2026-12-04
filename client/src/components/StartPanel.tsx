@@ -54,7 +54,7 @@ export default function StartPanel({
           />
         </div>
         <div className="home-start__difficulty">
-          <DifficultyToggle />
+          <DifficultyToggle hasClues={option.hasClues ?? false} />
         </div>
         <div className="home-start__invite">
           <Checkbox label="Challenge a friend" checked={invite} onChange={setInvite} />

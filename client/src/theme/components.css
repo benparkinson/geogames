@@ -49,17 +49,10 @@
   pointer-events: none;
 }
 
-/* Primary is the one filled button on a screen: ink with paper text. Outline is its equal partner; the others are underlined text actions. */
+/* Primary is the one filled button on a screen: ink with paper text. The others are underlined text actions. */
 .gg-btn--primary {
   --gg-btn-color: var(--gg-color-accent);
   --gg-btn-fg-hover: var(--gg-color-on-accent);
-}
-/* Outline: the partner of the filled button in a pair of equal choices (Share result and Free play). */
-.gg-btn--outline {
-  --gg-btn-color: var(--gg-color-text);
-  --gg-btn-fg-hover: var(--gg-color-surface);
-  border-width: 1.5px;
-  font-weight: var(--gg-font-weight-semibold);
 }
 .gg-btn--secondary,
 .gg-btn--hint,
@@ -262,10 +255,6 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.kofi-icon {
-  color: var(--gg-color-coffee);
 }
 
 /* ---- Text tones ---- */
@@ -570,15 +559,15 @@
 }
 .home-after__inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   gap: var(--gg-space-3);
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
 }
 .home-after .gg-footer {
+  width: 100%;
   margin-top: 0;
 }
 
@@ -1274,7 +1263,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-tokens__group[data-kind="hint"] {
   gap: 2px;
 }
-/* A token is an outline in its colour; an unused one is filled, and shows its mark (the bulb's glint, the free bar). */
+/* A token is an outline in its colour; an unused one (or one banked as points) is filled, and shows its mark (the bulb's glint, the free bar). */
 .gg-token {
   flex: none;
   width: 22px;
@@ -1284,10 +1273,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-token .gg-token-icon__mark {
   display: none;
 }
-.gg-token[data-kind="hint"][data-state="unused"] {
+.gg-token[data-kind="hint"]:is([data-state="unused"], [data-state="banked"]) {
   color: var(--gg-color-token-hint);
 }
-.gg-token[data-kind="life"][data-state="unused"] {
+.gg-token[data-kind="life"]:is([data-state="unused"], [data-state="banked"]) {
   color: var(--gg-color-token-life);
 }
 .gg-token[data-kind="life"][data-state="unused"][data-last] {
@@ -1296,10 +1285,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-token[data-kind="free"] {
   color: var(--gg-color-token-free);
 }
-.gg-token[data-state="unused"] .gg-token-icon__body {
+.gg-token:is([data-state="unused"], [data-state="banked"]) .gg-token-icon__body {
   fill: currentColor;
 }
-.gg-token[data-kind="hint"][data-state="unused"] .gg-token-icon__mark {
+.gg-token[data-kind="hint"]:is([data-state="unused"], [data-state="banked"]) .gg-token-icon__mark {
   display: inline;
   stroke: var(--gg-color-on-hint);
   stroke-width: 1.4;
@@ -1314,6 +1303,13 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .gg-token[data-kind="free"][data-state="spent"] .gg-token-icon__body {
   stroke-dasharray: 2.6 2;
+}
+/* The points a group's banked tokens earned. */
+.round-tokens__tag {
+  align-self: center;
+  margin-left: var(--gg-space-1);
+  color: var(--gg-color-correct);
+  font-size: var(--gg-font-size-sm);
 }
 /* A very narrow phone: smaller tokens, so Easy's eleven still fit on one line. */
 @media (max-width: 359.98px) {
@@ -1382,6 +1378,12 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-guess-form__box .gg-input:focus {
   position: relative;
   z-index: 1;
+  box-shadow: none;
+}
+/* The ring goes round the joined box and button. A focused button draws its own. */
+.gg-guess-form:has(.gg-input:focus) {
+  border-radius: var(--gg-radius);
+  box-shadow: var(--gg-focus-ring);
 }
 .gg-guess-form > .gg-btn {
   border-top-left-radius: 0;
@@ -1421,23 +1423,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-result {
   margin-bottom: 0;
 }
-/* The label on the left, the points on the right. */
 .round-result__banner {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--gg-space-2);
   margin: var(--gg-space-3) 0 var(--gg-space-4);
   font-size: 1.125rem;
   font-weight: var(--gg-font-weight-semibold);
-}
-.round-result__label {
-  min-width: 0;
-}
-.round-result__points {
-  flex-shrink: 0;
-  font-weight: var(--gg-font-weight-mono-strong);
-  font-size: var(--gg-font-size-h5);
 }
 .round-result__banner[data-outcome="full"],
 .round-result__banner[data-outcome="good"] {
@@ -1494,6 +1483,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   border: 1.5px solid var(--gg-color-correct);
   color: var(--gg-color-correct);
   font-weight: var(--gg-font-weight-semibold);
+}
+.round-result__score[data-outcome="missed"] {
+  border-color: var(--gg-color-cost);
+  color: var(--gg-color-cost);
 }
 .round-result__count {
   font-size: 1.5rem;
@@ -1597,12 +1590,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   grid-template-columns: 2rem minmax(0, 1fr) auto auto;
   align-items: baseline;
   gap: var(--gg-space-2);
-  padding: 0.7rem 0;
+  padding: 0.7rem var(--gg-space-2);
   border-bottom: 1px solid var(--gg-color-rule-light);
 }
 .gg-leaderboard__row[data-you] {
-  padding-inline: var(--gg-space-2);
-  margin-inline: calc(-1 * var(--gg-space-2));
   font-weight: 600;
   color: var(--gg-color-on-hint);
   background: var(--gg-color-accent-subtle);
@@ -1722,13 +1713,8 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   grid-column: 1 / -1;
   min-height: 0;
 }
-.gg-results__daily {
-  margin: var(--gg-space-4) 0 0;
-}
-.gg-results__daily a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.gg-results__actions > .gg-results__daily {
+  grid-column: 1 / -1;
 }
 .gg-results__side {
   display: flex;
@@ -2137,6 +2123,11 @@ button.gg-summary__row:focus-visible {
   font-stretch: normal;
   font-weight: var(--gg-font-weight-bold);
   line-height: 1.5;
+}
+.gg-daily-strip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gg-space-2);
 }
 .gg-daily-results .gg-results__side > .gg-daily-comparison,
 .gg-daily-results .gg-results__side > div[aria-live] {

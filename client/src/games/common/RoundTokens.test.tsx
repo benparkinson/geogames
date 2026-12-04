@@ -10,6 +10,11 @@ function renderTokens({
   wrongGuesses = 0,
   difficulty = "NORMAL" as Difficulty,
   finished = false,
+  earned = false,
+  hintsBanked = 0,
+  livesBanked = 0,
+  hintsTag = undefined as number | undefined,
+  livesTag = undefined as number | undefined,
 } = {}) {
   return render(
     <RoundTokens
@@ -19,6 +24,11 @@ function renderTokens({
       wrongGuesses={wrongGuesses}
       difficulty={difficulty}
       finished={finished}
+      earned={earned}
+      hintsBanked={hintsBanked}
+      livesBanked={livesBanked}
+      hintsTag={hintsTag}
+      livesTag={livesTag}
     />,
   );
 }
@@ -115,6 +125,26 @@ describe("RoundTokens", () => {
       expect(token).toHaveAttribute("data-kind", "life");
       expect(token).toHaveAttribute("data-state", "unused");
     });
+  });
+
+  it("draws banked tokens first, with their group's points after them", () => {
+    const options = { hintsUsed: 1, wrongGuesses: 2, finished: true, earned: true };
+    const { container } = renderTokens({ ...options, hintsBanked: 2, livesBanked: 1, hintsTag: 4, livesTag: 1 });
+
+    expect(states(container, "hint")).toEqual(["banked", "banked", "spent"]);
+    expect(states(container, "life")).toEqual(["banked", "unused", "unused", "spent", "spent"]);
+    expect(screen.getByTestId("hint-tag")).toHaveTextContent("+4");
+    expect(screen.getByTestId("life-tag")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("img", { name: "2 hints left, 4 points" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "3 lives left, 3 points" })).toBeInTheDocument();
+  });
+
+  it("names a finished group with nothing left, or nothing earned, without points", () => {
+    renderTokens({ hintsUsed: 3, wrongGuesses: 2, finished: true });
+
+    expect(screen.getByRole("img", { name: "0 of 3 hints left" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "3 of 5 lives left" })).toBeInTheDocument();
+    expect(screen.queryByTestId("hint-tag")).not.toBeInTheDocument();
   });
 
   it("is a status, so a change is announced", () => {

@@ -13,6 +13,14 @@ describe("GuessBox", () => {
     expect(input).toHaveAttribute("placeholder", "Country name…");
   });
 
+  it("asks the browser not to autofill it, under a name that means nothing to autofill", () => {
+    render(<GuessBox value="" name="Country" onChange={vi.fn()} />);
+
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("autocomplete", "off");
+    expect(input).toHaveAttribute("name", "guess");
+  });
+
   it("reports typing through onChange as the new value", async () => {
     const onChange = vi.fn();
     render(<GuessBox value="" name="Guess" onChange={onChange} disabled={false} />);

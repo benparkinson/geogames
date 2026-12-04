@@ -142,12 +142,12 @@ export function answerBox(page: Page) {
   return page.getByRole("combobox");
 }
 
-/** The finished round's banner: its verdict on the left and, for a missed round, "+0" on the right. */
+/** The finished round's banner: its verdict. */
 export function roundResult(page: Page) {
   return page.locator(".round-result__banner");
 }
 
-/** A solved round's score box counter, which counts up as the hints and lives fly in. */
+/** The finished round's score box counter. On a solved round it counts up as the hints and lives fly in. */
 export function roundScore(page: Page) {
   return page.getByTestId("round-score");
 }

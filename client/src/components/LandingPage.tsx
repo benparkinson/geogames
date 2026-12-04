@@ -46,14 +46,12 @@ export default function LandingPage({ type }: { type: LandingType }): React.JSX.
         <ul className="gg-scoring" aria-label="What earns bonus points">
           <li className="gg-scoring__row">
             <HintIcon aria-hidden="true" className="gg-token" data-kind="hint" data-state="unused" />
-            <span className="gg-scoring__what">Each hint you don&apos;t use (there are {hintCount} per round)</span>
+            <span className="gg-scoring__what">Each hint you don&apos;t use</span>
             <span className="gg-scoring__bonus">+{HINT_COST}</span>
           </li>
           <li className="gg-scoring__row">
             <LifeIcon aria-hidden="true" className="gg-token" data-kind="life" data-state="unused" />
-            <span className="gg-scoring__what">
-              Each life you have left (a wrong guess uses one, and you have {NORMAL_LIVES})
-            </span>
+            <span className="gg-scoring__what">Each life you have left</span>
             <span className="gg-scoring__bonus">+{WRONG_GUESS_COST}</span>
           </li>
         </ul>

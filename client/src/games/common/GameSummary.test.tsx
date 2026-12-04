@@ -98,6 +98,8 @@ describe("GameSummary for a daily challenge", () => {
     expect(screen.getByText("Wed 18 Nov 2026")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Share result" })).toHaveClass("gg-btn--primary");
     expect(screen.getByRole("link", { name: "Free play" })).toHaveAttribute("href", "/#free-play");
+    // The button variant can't be seen through a role.
+    expect(screen.getByRole("link", { name: "Free play" })).toHaveClass("gg-btn--secondary");
     expect(screen.queryByRole("button", { name: "Play another" })).not.toBeInTheDocument();
     expect(screen.queryByText("challenge share")).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -386,10 +388,10 @@ describe("GameSummary", () => {
     renderSummary();
     await findScore("38");
 
-    // The challenge button (mocked here) is the one filled button; the rest are outlined or text links.
+    // The challenge button (mocked here) is the one filled button; the rest are text actions.
     expect(document.querySelectorAll(".gg-btn--primary")).toHaveLength(0);
     expect(screen.getByRole("button", { name: "Play another" })).toHaveClass("gg-btn--secondary");
-    expect(screen.getByRole("link", { name: "Play today's daily" })).not.toHaveClass("gg-btn");
+    expect(screen.getByRole("link", { name: "Play today's daily" })).toHaveClass("gg-btn--secondary");
   });
 
   const playedEntries = () => JSON.parse(localStorage.getItem("gg-challenges-played") ?? "[]");
