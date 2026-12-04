@@ -3,7 +3,46 @@ import { Button } from "../../ui";
 import { HintConfig } from "./hints";
 import { HINT_COST } from "./scoring";
 
-/** The hint and give-up text actions. Giving up asks for a second tap, which lapses after a few seconds. */
+/** Runs `action` on the second tap. The first one only arms it, and that lapses after a few seconds. */
+function useSecondTap(action: () => void): [boolean, () => void] {
+  const [armed, setArmed] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) {
+        clearTimeout(timer.current);
+      }
+    };
+  }, []);
+
+  function tap() {
+    if (!armed) {
+      setArmed(true);
+      timer.current = setTimeout(() => setArmed(false), 3000);
+      return;
+    }
+    // Set by the first tap, which is the only way to reach the second.
+    clearTimeout(timer.current);
+    setArmed(false);
+    action();
+  }
+
+  return [armed, tap];
+}
+
+/* Both labels share one grid cell and only one shows, so a button is always as wide as the longer one.
+   Widening on the first tap could wrap it onto a new line, out of the panel's scrolled view on a phone. */
+function TapAgainLabel({ armed, idle, confirm }: { armed: boolean; idle: React.ReactNode; confirm: string }) {
+  return (
+    <span className="round-actions__tap-label">
+      <span aria-hidden={armed ? true : undefined}>{idle}</span>
+      <span aria-hidden={armed ? undefined : true}>{confirm}</span>
+    </span>
+  );
+}
+
+/** The hint and give-up text actions. Each asks for a second tap, which lapses after a few seconds. */
 export default function RoundActions({
   hints,
   hintCount,
@@ -17,28 +56,8 @@ export default function RoundActions({
   onHint: () => void;
   onGiveUp: () => void;
 }): React.JSX.Element {
-  const [confirmReveal, setConfirmReveal] = useState(false);
-  const revealTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => {
-    return () => {
-      if (revealTimer.current) {
-        clearTimeout(revealTimer.current);
-      }
-    };
-  }, []);
-
-  function handleRevealClick() {
-    if (!confirmReveal) {
-      setConfirmReveal(true);
-      revealTimer.current = setTimeout(() => setConfirmReveal(false), 3000);
-      return;
-    }
-    // Set by the first tap, which is the only way to reach the second.
-    clearTimeout(revealTimer.current);
-    setConfirmReveal(false);
-    onGiveUp();
-  }
+  const [confirmHint, tapHint] = useSecondTap(onHint);
+  const [confirmReveal, tapReveal] = useSecondTap(onGiveUp);
 
   const hintsLeft = hintCount - hintsUsed;
   const hintTitle = hintsLeft > 0 ? hints.description : "No hints left";
@@ -46,24 +65,24 @@ export default function RoundActions({
   return (
     <div className="round-actions">
       <span title={hintTitle}>
-        <Button variant="secondary" onClick={onHint} disabled={hintsLeft <= 0}>
+        <Button variant="secondary" onClick={tapHint} disabled={hintsLeft <= 0}>
           {hintsLeft > 0 ? (
-            // One element: the button spaces its children apart, which would split the label and its underline.
-            <span>
-              Use a hint <span className="round-actions__cost">(−{HINT_COST})</span>
-            </span>
+            <TapAgainLabel
+              armed={confirmHint}
+              idle={
+                <>
+                  Use a hint <span className="round-actions__cost">(−{HINT_COST})</span>
+                </>
+              }
+              confirm="Tap again to spend a hint"
+            />
           ) : (
             "No hints left"
           )}
         </Button>
       </span>
-      <Button variant="quiet" onClick={handleRevealClick}>
-        {/* Both labels share one grid cell and only one shows, so the button is always as wide as the longer one.
-            Widening on the first tap could wrap it onto a new line, out of the panel's scrolled view on a phone. */}
-        <span className="round-actions__reveal-label">
-          <span aria-hidden={confirmReveal ? true : undefined}>Give up</span>
-          <span aria-hidden={confirmReveal ? undefined : true}>Tap again to give up</span>
-        </span>
+      <Button variant="quiet" onClick={tapReveal}>
+        <TapAgainLabel armed={confirmReveal} idle="Give up" confirm="Tap again to give up" />
       </Button>
     </div>
   );

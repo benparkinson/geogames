@@ -5,6 +5,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { countryNames, makeCountryShapeRoundData, makeRoundProps } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
 import coastline from "./coastline";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./CoastlineMapWrapper", () => ({
   default: ({ gameOver, hintsUsed }: { gameOver: boolean; hintsUsed: number }) => (
@@ -42,14 +43,14 @@ describe("Coastlines", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Its land borders are on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "1");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Longest border: Germany")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “N”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });

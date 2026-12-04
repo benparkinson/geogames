@@ -1392,10 +1392,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .guess-feedback {
   font-size: var(--gg-font-size-sm);
 }
-/* Text actions spaced evenly across the row, so they sit towards the middle: "Use a hint", then "Give up". */
+/* Text actions spaced evenly across the row, so they sit towards the middle: "Use a hint", then "Give up". Always
+   one row: on a narrow phone the labels wrap inside their buttons, as a second row would be below the screen. */
 .round-actions {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-evenly;
   gap: var(--gg-space-2);
 }
@@ -1410,14 +1410,14 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   color: var(--gg-color-cost);
   font-weight: normal;
 }
-/* Both reveal labels sit in one cell, so the button keeps the longer one's width; the hidden one is aria-hidden. */
-.round-actions__reveal-label {
+/* Both labels of a tap-twice action sit in one cell, so the button keeps the longer one's width; the hidden one is aria-hidden. */
+.round-actions__tap-label {
   display: inline-grid;
 }
-.round-actions__reveal-label > span {
+.round-actions__tap-label > span {
   grid-area: 1 / 1;
 }
-.round-actions__reveal-label > span[aria-hidden="true"] {
+.round-actions__tap-label > span[aria-hidden="true"] {
   visibility: hidden;
 }
 .round-result {

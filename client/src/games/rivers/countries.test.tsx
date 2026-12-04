@@ -5,6 +5,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { makeRiverRoundData, makeRoundProps, riverNames } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
 import countries from "./countries";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./RiverCountriesMapWrapper", () => ({
   default: ({ gameOver, hintsUsed }: { gameOver: boolean; hintsUsed: number }) => (
@@ -51,11 +52,11 @@ describe("Follow the River", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("The start and end are marked on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints-used", "1");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “D”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });

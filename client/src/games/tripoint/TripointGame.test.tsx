@@ -7,6 +7,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { renderWithClient } from "../../test/render";
 import TripointGame from "./TripointGame";
 import { hintedCountries, type TripointRoundData } from "./model";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./TripointMapWrapper", () => ({
   default: ({
@@ -155,13 +156,13 @@ describe("Tripoint hints", () => {
     renderTripoint();
     expect(screen.queryAllByTestId("hint-border")).toHaveLength(0);
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getAllByTestId("hint-border").map((e) => e.textContent)).toEqual(["Belgium"]);
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getAllByTestId("hint-border").map((e) => e.textContent)).toEqual(["Belgium", "Netherlands"]);
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getAllByTestId("hint-border").map((e) => e.textContent)).toEqual([
       "Belgium",
       "Netherlands",
@@ -175,7 +176,7 @@ describe("Tripoint hints", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     renderTripoint();
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(userEvent.setup());
 
     expect(screen.getByText("A missing country is outlined on the map")).toBeInTheDocument();
   });
@@ -188,10 +189,10 @@ describe("Tripoint hints", () => {
     await guess(user, "Belgium");
     await guess(user, "Netherlands");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("A missing country is outlined on the map")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Outlined on the map: Belgium, which you've already found")).toBeInTheDocument();
   });
 
@@ -201,8 +202,8 @@ describe("Tripoint hints", () => {
     const user = userEvent.setup();
     renderTripoint();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
+    await takeHint(user);
 
     const shown = screen.getAllByTestId("hint-border").map((e) => e.textContent);
     expect(new Set(shown).size).toBe(2);
@@ -214,7 +215,7 @@ describe("Tripoint hints", () => {
     const { tripoint } = renderTripoint();
     const before = structuredClone(tripoint);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(userEvent.setup());
 
     expect(tripoint).toEqual(before);
   });
@@ -224,7 +225,7 @@ describe("Tripoint hints", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     const user = userEvent.setup();
     const { rerender, client } = renderTripoint();
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     rerender(
       <QueryClientProvider client={client}>
