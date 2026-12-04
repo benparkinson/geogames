@@ -49,7 +49,8 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     wrongGuesses: 0,
     answersFound: 1,
   });
-  await expect(roundResult(page)).toHaveText(/× Answer revealed\s*\+0/);
+  await expect(roundResult(page)).toHaveText("× Answer revealed");
+  await expect(roundScore(page)).toHaveText("0");
   for (const answer of second.answers) {
     await expect(page.getByRole("group", { name: /Answers:/ })).toContainText(answer.name);
   }
@@ -86,7 +87,8 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
     wrongGuesses: third.guessLimit,
     answersFound: 0,
   });
-  await expect(roundResult(page)).toHaveText(/× Out of guesses\s*\+0/);
+  await expect(roundResult(page)).toHaveText("× Out of guesses");
+  await expect(roundScore(page)).toHaveText("0");
   await page.getByRole("button", { name: "See results" }).click();
 
   // The summary.

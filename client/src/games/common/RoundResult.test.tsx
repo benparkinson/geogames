@@ -37,12 +37,13 @@ function renderResult(view: RoundView, round: Round, extra: { animate?: boolean;
 
 const score = () => screen.getByTestId("round-score");
 
-/** The `data-state` of each token of one kind, in order. */
+/** The `data-state` of each token of one kind in the row, in order (a token in flight is a copy). */
 function tokenStates(container: HTMLElement, kind: string): (string | null)[] {
-  return Array.from(container.querySelectorAll(`.gg-token[data-kind="${kind}"]`)).map((t) =>
+  return Array.from(container.querySelectorAll(`[role="img"] > .gg-token[data-kind="${kind}"]`)).map((t) =>
     t.getAttribute("data-state"),
   );
 }
+const tag = (kind: string) => screen.queryByTestId(`${kind}-tag`);
 const next = () => screen.getByRole("button", { name: /Next round/ });
 
 /** The text of each "+N" label over the score box. */
@@ -148,9 +149,32 @@ describe("RoundResult", () => {
     expect(score()).toHaveTextContent("16");
     expect(next()).toBeEnabled();
     expect(gains(container)).toEqual([]);
-    expect(tokenStates(container, "hint")).toEqual(["spent", "spent", "spent"]);
-    // Every life left flies, the last one included: no heart stays filled.
-    expect(tokenStates(container, "life")).toEqual(["spent", "spent", "spent", "spent", "spent"]);
+    expect(tokenStates(container, "hint")).toEqual(["banked", "banked", "spent"]);
+    // Every life left flies, the last one included.
+    expect(tokenStates(container, "life")).toEqual(["banked", "banked", "banked", "spent", "spent"]);
+    expect(tag("hint")).toHaveTextContent("+4");
+    expect(tag("life")).toHaveTextContent("+3");
+  });
+
+  it("banks each token as it takes off, and counts its group's tag up as it lands", () => {
+    vi.useFakeTimers();
+    const { container } = renderResult(makeView(), makeRoundProps(), { animate: true });
+    const advance = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+
+    // The answer lands at 450, and the first hint takes off at 950.
+    advance(949);
+    expect(tokenStates(container, "hint")).toEqual(["unused", "unused", "unused"]);
+    advance(1);
+    expect(tokenStates(container, "hint")).toEqual(["banked", "unused", "unused"]);
+    expect(tag("hint")).toBeNull();
+
+    advance(300);
+    expect(tokenStates(container, "hint")).toEqual(["banked", "banked", "unused"]);
+    advance(150);
+    expect(tag("hint")).toHaveTextContent("+2");
+    advance(300);
+    expect(tag("hint")).toHaveTextContent("+4");
+    expect(tag("life")).toBeNull();
   });
 
   it("enables Next as the last flight lands, then fades and removes its label", () => {
@@ -191,16 +215,24 @@ describe("RoundResult", () => {
 
     fireEvent.click(screen.getByText("Round score"));
 
+    expect(tag("hint")).toHaveTextContent("+6");
+    expect(tag("life")).toHaveTextContent("+5");
+    expect(tokenStates(container, "hint")).toEqual(["banked", "banked", "banked"]);
     expect(gains(container)).toEqual([]);
     act(() => void vi.advanceTimersByTime(10_000));
     expect(gains(container)).toEqual([]);
     expect(score()).toHaveTextContent("20");
   });
 
-  it("shows a revisited round's tokens all spent", () => {
+  it("shows a revisited round's unused tokens banked, with each group's points", () => {
     const { container } = renderResult(makeView({ points: 16, hintsUsed: 1, wrongGuesses: 2 }), makeRoundProps());
 
-    expect(tokenStates(container, "life")).toEqual(["spent", "spent", "spent", "spent", "spent"]);
+    expect(tokenStates(container, "hint")).toEqual(["banked", "banked", "spent"]);
+    expect(tokenStates(container, "life")).toEqual(["banked", "banked", "banked", "spent", "spent"]);
+    expect(tag("hint")).toHaveTextContent("+4");
+    expect(tag("life")).toHaveTextContent("+3");
+    expect(screen.getByRole("img", { name: "2 hints left, 4 points" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "3 lives left, 3 points" })).toBeInTheDocument();
   });
 
   it("jumps to the final state on a tap", async () => {
@@ -272,18 +304,30 @@ describe("RoundResult", () => {
 
     expect(score()).toHaveTextContent("20");
     expect(next()).toBeEnabled();
+    expect(tag("hint")).toHaveTextContent("+6");
+    expect(tag("life")).toHaveTextContent("+5");
   });
 
   it("never flies Easy's free hearts: 3 free wrong guesses and 1 scored one still total 19", () => {
     vi.useFakeTimers();
     const round = makeRoundProps({ difficulty: "EASY", guessLimit: 8 });
-    renderResult(makeView({ points: 19, wrongGuesses: 4 }), round, { animate: true });
+    const { container } = renderResult(makeView({ points: 19, wrongGuesses: 4 }), round, { animate: true });
 
     expect(score()).toHaveTextContent(/^0$/);
     act(() => {
       vi.advanceTimersByTime(10_000);
     });
     expect(score()).toHaveTextContent("19");
+    expect(tokenStates(container, "free")).toEqual(["spent", "spent", "spent"]);
+    expect(tag("free")).toBeNull();
+  });
+
+  it("never banks Easy's unused free hearts", () => {
+    const round = makeRoundProps({ difficulty: "EASY", guessLimit: 8 });
+    const { container } = renderResult(makeView({ points: 20, wrongGuesses: 1 }), round);
+
+    expect(tokenStates(container, "free")).toEqual(["unused", "unused", "spent"]);
+    expect(tag("free")).toBeNull();
   });
 
   it("flies no answer when the tokens left add up to the whole score", () => {
@@ -329,17 +373,23 @@ describe("RoundResult", () => {
 
   it("says the answer was revealed, for no points, with the answers and the guesses", () => {
     const view = makeView({ outcome: "missed", result: "revealed", points: 0, answersFound: 0, hintsUsed: 2 });
-    renderResult(view, makeRoundProps(), { wrong: ["Mali"] });
+    const { container } = renderResult(view, makeRoundProps(), { wrong: ["Mali"] });
 
-    const banner = screen.getByRole("status");
+    const banner = screen.getByText("Answer revealed");
     expect(banner).toHaveAttribute("data-outcome", "missed");
     expect(banner).toHaveAttribute("data-result", "revealed");
-    expect(banner).toHaveTextContent("Answer revealed +0");
+    expect(screen.getByRole("status")).toHaveAttribute("data-outcome", "missed");
+    expect(screen.getByRole("status")).toHaveTextContent(/^Round score0$/);
+    expect(screen.queryByText("+0", { exact: false })).not.toBeInTheDocument();
+    // The tokens stay as they were left: nothing earned, so nothing banked or tagged.
+    expect(tokenStates(container, "hint")).toEqual(["unused", "spent", "spent"]);
+    expect(tag("hint")).toBeNull();
+    expect(tag("life")).toBeNull();
+    expect(screen.getByRole("img", { name: "1 of 3 hints left" })).toBeInTheDocument();
     expect(screen.getByText("The answer was")).toBeInTheDocument();
     expect(screen.getByText("Chad")).toBeInTheDocument();
     expect(screen.getByText("Your guesses:")).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Wrong guesses" })).toHaveTextContent("Mali");
-    expect(screen.queryByTestId("round-score")).not.toBeInTheDocument();
     expect(next()).toBeEnabled();
   });
 
@@ -347,7 +397,8 @@ describe("RoundResult", () => {
     const view = makeView({ outcome: "missed", result: "outOfGuesses", points: 0, answersFound: 0 });
     renderResult(view, makeRoundProps());
 
-    expect(screen.getByRole("status")).toHaveTextContent("Out of guesses +0");
+    expect(screen.getByText("Out of guesses")).toBeInTheDocument();
+    expect(score()).toHaveTextContent(/^0$/);
     expect(screen.queryByText(/Answer revealed/)).not.toBeInTheDocument();
   });
 

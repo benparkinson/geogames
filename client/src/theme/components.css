@@ -1274,7 +1274,7 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-tokens__group[data-kind="hint"] {
   gap: 2px;
 }
-/* A token is an outline in its colour; an unused one is filled, and shows its mark (the bulb's glint, the free bar). */
+/* A token is an outline in its colour; an unused one (or one banked as points) is filled, and shows its mark (the bulb's glint, the free bar). */
 .gg-token {
   flex: none;
   width: 22px;
@@ -1284,10 +1284,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-token .gg-token-icon__mark {
   display: none;
 }
-.gg-token[data-kind="hint"][data-state="unused"] {
+.gg-token[data-kind="hint"]:is([data-state="unused"], [data-state="banked"]) {
   color: var(--gg-color-token-hint);
 }
-.gg-token[data-kind="life"][data-state="unused"] {
+.gg-token[data-kind="life"]:is([data-state="unused"], [data-state="banked"]) {
   color: var(--gg-color-token-life);
 }
 .gg-token[data-kind="life"][data-state="unused"][data-last] {
@@ -1296,10 +1296,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-token[data-kind="free"] {
   color: var(--gg-color-token-free);
 }
-.gg-token[data-state="unused"] .gg-token-icon__body {
+.gg-token:is([data-state="unused"], [data-state="banked"]) .gg-token-icon__body {
   fill: currentColor;
 }
-.gg-token[data-kind="hint"][data-state="unused"] .gg-token-icon__mark {
+.gg-token[data-kind="hint"]:is([data-state="unused"], [data-state="banked"]) .gg-token-icon__mark {
   display: inline;
   stroke: var(--gg-color-on-hint);
   stroke-width: 1.4;
@@ -1314,6 +1314,13 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .gg-token[data-kind="free"][data-state="spent"] .gg-token-icon__body {
   stroke-dasharray: 2.6 2;
+}
+/* The points a group's banked tokens earned. */
+.round-tokens__tag {
+  align-self: center;
+  margin-left: var(--gg-space-1);
+  color: var(--gg-color-correct);
+  font-size: var(--gg-font-size-sm);
 }
 /* A very narrow phone: smaller tokens, so Easy's eleven still fit on one line. */
 @media (max-width: 359.98px) {
@@ -1421,23 +1428,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .round-result {
   margin-bottom: 0;
 }
-/* The label on the left, the points on the right. */
 .round-result__banner {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--gg-space-2);
   margin: var(--gg-space-3) 0 var(--gg-space-4);
   font-size: 1.125rem;
   font-weight: var(--gg-font-weight-semibold);
-}
-.round-result__label {
-  min-width: 0;
-}
-.round-result__points {
-  flex-shrink: 0;
-  font-weight: var(--gg-font-weight-mono-strong);
-  font-size: var(--gg-font-size-h5);
 }
 .round-result__banner[data-outcome="full"],
 .round-result__banner[data-outcome="good"] {
@@ -1494,6 +1488,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   border: 1.5px solid var(--gg-color-correct);
   color: var(--gg-color-correct);
   font-weight: var(--gg-font-weight-semibold);
+}
+.round-result__score[data-outcome="missed"] {
+  border-color: var(--gg-color-cost);
+  color: var(--gg-color-cost);
 }
 .round-result__count {
   font-size: 1.5rem;
