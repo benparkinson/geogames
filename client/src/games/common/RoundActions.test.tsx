@@ -43,7 +43,7 @@ describe("RoundActions reveal", () => {
     const user = userEvent.setup();
     renderActions();
     const reveal = screen.getByRole("button", { name: /^Give up$/ });
-    const labels = () => Array.from(reveal.querySelectorAll(".round-actions__reveal-label > span"));
+    const labels = () => Array.from(reveal.querySelectorAll(".round-actions__tap-label > span"));
 
     expect(labels().map((label) => label.textContent)).toEqual(["Give up", "Tap again to give up"]);
     expect(labels().map((label) => label.getAttribute("aria-hidden"))).toEqual([null, "true"]);
@@ -84,12 +84,29 @@ describe("RoundActions reveal", () => {
 });
 
 describe("RoundActions hints", () => {
-  it("uses a hint on click", async () => {
+  it("needs two clicks to use a hint", async () => {
+    const user = userEvent.setup();
     const { props } = renderActions({ hintsUsed: 0, hintCount: 2 });
 
-    await userEvent.setup().click(screen.getByRole("button", { name: "Use a hint (−2)" }));
+    await user.click(screen.getByRole("button", { name: "Use a hint (−2)" }));
+    expect(props.onHint).not.toHaveBeenCalled();
 
+    await user.click(screen.getByRole("button", { name: "Tap again to spend a hint" }));
     expect(props.onHint).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Use a hint (−2)" })).toBeInTheDocument();
+  });
+
+  it("forgets the first tap on the hint button after three seconds", () => {
+    vi.useFakeTimers();
+    const { props } = renderActions();
+
+    fireEvent.click(screen.getByRole("button", { name: "Use a hint (−2)" }));
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Use a hint (−2)" }));
+
+    expect(props.onHint).not.toHaveBeenCalled();
   });
 
   it("shows the hint button with its cost while hints are left", () => {

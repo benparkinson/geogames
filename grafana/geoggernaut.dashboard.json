@@ -1153,6 +1153,232 @@
       ],
       "title": "Heap used",
       "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 75
+      },
+      "id": 31,
+      "panels": [],
+      "title": "Traffic",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "Averaged over each point's window; zoom in to see minute-by-minute peaks.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "unit": "reqpm"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 76
+      },
+      "id": 32,
+      "interval": "2m",
+      "targets": [
+        {
+          "expr": "sum(rate(http_server_requests_seconds_count{uri!=\"/health\"}[$__rate_interval])) * 60 or histogram_count(sum(rate(http_server_requests_seconds{uri!=\"/health\"}[$__rate_interval]))) * 60",
+          "legendFormat": "Requests",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        },
+        {
+          "expr": "sum(rate(http_server_requests_seconds_count{uri=\"/health\"}[$__rate_interval])) * 60 or histogram_count(sum(rate(http_server_requests_seconds{uri=\"/health\"}[$__rate_interval]))) * 60",
+          "legendFormat": "Health checks",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Requests per minute",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "Averaged over each point's window; zoom in to see minute-by-minute peaks.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "unit": "reqpm"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 76
+      },
+      "id": 33,
+      "interval": "2m",
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "mean",
+            "max"
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
+        }
+      },
+      "targets": [
+        {
+          "expr": "topk(10, (sum by (uri) (rate(http_server_requests_seconds_count{uri!=\"/health\"}[$__rate_interval])) * 60 or histogram_count(sum by (uri) (rate(http_server_requests_seconds{uri!=\"/health\"}[$__rate_interval]))) * 60))",
+          "legendFormat": "{{uri}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Requests per minute by path",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "The busiest minute in the time range (rate over 2 minutes, checked every minute).",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "unit": "reqpm"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 84
+      },
+      "id": 34,
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "max_over_time((sum(rate(http_server_requests_seconds_count{uri!=\"/health\"}[2m])) * 60 or histogram_count(sum(rate(http_server_requests_seconds{uri!=\"/health\"}[2m]))) * 60)[$__range:1m])",
+          "instant": true,
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Peak requests per minute",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "Requests in the time range divided by its length in minutes, health checks excluded.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "unit": "reqpm"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 88
+      },
+      "id": 35,
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "sum(increase(http_server_requests_seconds_count{uri!=\"/health\"}[$__range])) / ($__range_s / 60) or histogram_count(sum(increase(http_server_requests_seconds{uri!=\"/health\"}[$__range]))) / ($__range_s / 60)",
+          "instant": true,
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Average requests per minute",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "Averaged over each point's window; zoom in to see minute-by-minute peaks.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            }
+          },
+          "decimals": 1,
+          "unit": "reqpm"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 18,
+        "x": 6,
+        "y": 84
+      },
+      "id": 36,
+      "interval": "2m",
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(http_server_requests_seconds_count{uri!=\"/health\"}[$__rate_interval])) * 60 or histogram_count(sum by (status) (rate(http_server_requests_seconds{uri!=\"/health\"}[$__rate_interval]))) * 60",
+          "legendFormat": "{{status}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Requests per minute by status",
+      "type": "timeseries"
     }
   ],
   "refresh": "5m",

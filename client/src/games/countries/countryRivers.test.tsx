@@ -6,6 +6,7 @@ import { countryNames, makeCountryRiversRoundData, makeCountryShapeData, makeRou
 import { renderWithClient } from "../../test/render";
 import countryRivers from "./countryRivers";
 import type { CountryRiversRound } from "./model";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./CountryRiversMapWrapper", () => ({
   default: ({ gameOver, hintsUsed }: { gameOver: boolean; hintsUsed: number }) => (
@@ -39,14 +40,14 @@ describe("Waterways", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Its longest river is the Rhine")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Its coastline is on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "2");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “N”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
@@ -60,9 +61,9 @@ describe("Waterways", () => {
       }),
     );
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Its name has 11 letters")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     expect(screen.getByText("It has no coastline")).toBeInTheDocument();
   });

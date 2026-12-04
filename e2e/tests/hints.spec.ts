@@ -11,6 +11,7 @@ test("a refresh keeps a hint taken, and its cost", async ({ page, api }) => {
   );
   await expect(page.getByRole("img", { name: "3 of 3 hints left, 2 points each" })).toBeVisible();
   await page.getByRole("button", { name: "Use a hint (−2)" }).click();
+  await page.getByRole("button", { name: "Tap again to spend a hint" }).click();
   await expect(page.getByRole("img", { name: "2 of 3 hints left, 2 points each" })).toBeVisible();
   await saved;
 

@@ -5,6 +5,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { lakeNames, makeLakeData, makeLakeRoundData, makeRoundProps } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
 import LakeGame from "./LakeGame";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./LakeShapesMapWrapper", () => ({
   default: ({ gameOver, gaveUp }: { gameOver: boolean; gaveUp: boolean }) => (
@@ -53,11 +54,11 @@ describe("LakeGame", () => {
     const user = userEvent.setup();
     await renderLake();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Continent: Asia")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Lies entirely in Russia")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “B”, not counting words like “Lake” or “River”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
@@ -67,9 +68,9 @@ describe("LakeGame", () => {
     await renderLake(makeLakeRoundData(), makeRoundProps({ hintCount: 2, difficulty: "EASY", continents: ["Asia"] }));
     expect(screen.getByText("Continent: Asia")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Lies entirely in Russia")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “B”, not counting words like “Lake” or “River”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
     expect(screen.getAllByText(/^Continent/)).toHaveLength(1);
@@ -79,8 +80,8 @@ describe("LakeGame", () => {
     const user = userEvent.setup();
     await renderLake({ lake: { ...makeLakeData(), countries: ["Tanzania", "Kenya", "Uganda"] } });
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
+    await takeHint(user);
 
     expect(screen.getByText("Its longest shoreline is in Tanzania")).toBeInTheDocument();
   });

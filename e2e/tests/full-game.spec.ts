@@ -20,6 +20,7 @@ test("a Tripoint game with a hint, a reveal and running out of guesses", async (
   await expect(answerBox(page)).toBeVisible();
   const first = await api.round(id, 0);
   await page.getByRole("button", { name: /^Use a hint/ }).click();
+  await page.getByRole("button", { name: "Tap again to spend a hint" }).click();
   await expect(page.getByRole("button", { name: /^Use a hint/ })).toBeVisible();
   await guess(page, first.answers[0].name);
   const firstPosted = nextAnswerPosted(page);

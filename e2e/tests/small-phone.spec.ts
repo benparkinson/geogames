@@ -81,7 +81,8 @@ for (const { type, title, list } of GAMES) {
     }
     // Hints come after the guesses: each one takes room from the list that already shows them.
     // Once the last is used the button reads "No hints left" and is disabled.
-    const hint = page.getByRole("button", { name: /^(Use a hint|No hints left)/ });
+    // A hint takes two taps: the first changes the button's label.
+    const hint = page.getByRole("button", { name: /^(Use a hint|Tap again to spend a hint|No hints left)/ });
     while (await hint.isEnabled()) {
       await hint.click();
     }

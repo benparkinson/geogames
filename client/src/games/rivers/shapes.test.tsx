@@ -5,6 +5,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { makeRiverRoundData, makeRoundProps, riverNames } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
 import shapes from "./shapes";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./RiverShapesMapWrapper", () => ({
   default: ({ gameOver }: { gameOver: boolean }) => <div data-testid="map" data-game-over={String(gameOver)} />,
@@ -29,13 +30,13 @@ describe("River Shapes", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Continent: Europe")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Its longest stretch is in Romania")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “D”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
@@ -55,9 +56,9 @@ describe("River Shapes", () => {
     // The continent is shown from the start, as the first line of the list, and not as a hint.
     expect(screen.getByText("Continent: Europe")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Its longest stretch is in Romania")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “D”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
     expect(screen.getAllByText(/^Continent/)).toHaveLength(1);

@@ -5,6 +5,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { countryNames, makeCountryTrioRoundData, makeRoundProps } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
 import mergedCountriesTrio from "./mergedCountriesTrio";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./MergedCountriesTrioMapWrapper", () => ({
   default: ({ gameOver, hintsUsed }: { gameOver: boolean; hintsUsed: number }) => (
@@ -52,14 +53,14 @@ describe("Merged Countries Trio", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("The surrounding countries are on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "1");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("The borders between them are on the map")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Their names start with “B”, “L” and “N”")).toBeInTheDocument();
   });
 

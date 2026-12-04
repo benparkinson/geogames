@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeRoundProps } from "../../test/fixtures";
 import MapGame from "./MapGame";
 import type { HintConfig } from "./hints";
+import { takeHint } from "../../test/takeHint";
 
 const ANSWERS = [
   { name: "France", additionalNames: [] },
@@ -340,7 +341,7 @@ describe("MapGame continent line", () => {
       hints: { description: "A clue", text: () => "First letter: K" },
     });
 
-    await user.click(screen.getByRole("button", { name: /hint/i }));
+    await takeHint(user);
 
     const items = within(screen.getByRole("list", { name: "Hints" }))
       .getAllByRole("listitem")
@@ -380,11 +381,11 @@ describe("MapGame hints", () => {
     const { hints, text } = hintConfig();
     renderGame({ hints, round: makeRoundProps({ hintCount: 2 }) });
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(text).toHaveBeenLastCalledWith(0, [[]]);
     expect(screen.getByText("Continent: Europe")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(text).toHaveBeenLastCalledWith(1, [[], []]);
   });
 
@@ -393,8 +394,8 @@ describe("MapGame hints", () => {
     const { hints } = hintConfig();
     renderGame({ hints, round: makeRoundProps({ hintCount: 2 }) });
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
+    await takeHint(user);
 
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
     expect(screen.getAllByText(/Continent/)).toHaveLength(1);
@@ -404,7 +405,7 @@ describe("MapGame hints", () => {
     const user = userEvent.setup();
     renderGame({ hints: { description: "Changes the map" }, round: makeRoundProps({ hintCount: 1 }) });
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
@@ -421,7 +422,7 @@ describe("MapGame hints", () => {
       },
     });
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     expect(seen[0]).toBe(0);
     expect(seen[seen.length - 1]).toBe(1);
@@ -440,7 +441,7 @@ describe("MapGame hints", () => {
     });
 
     await guess(user, "France");
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     expect(seen[seen.length - 1]).toEqual([["France"]]);
   });
@@ -452,7 +453,7 @@ describe("MapGame hints", () => {
       round: makeRoundProps({ hintCount: 3 }),
     });
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     await guess(user, "France");
     await guess(user, "Spain");
 
@@ -472,8 +473,8 @@ describe("MapGame hints", () => {
       round: makeRoundProps({ hintCount: 3 }),
     });
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
+    await takeHint(user);
     await reveal(user);
 
     expect(submitAnswer).toHaveBeenCalledWith({
@@ -490,11 +491,11 @@ describe("MapGame hints", () => {
     const bulbs = (left: number) => screen.getByRole("img", { name: new RegExp(`^${left} of 3 hints left`) });
     expect(bulbs(3)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(bulbs(2)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(bulbs(1)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(bulbs(0)).toBeInTheDocument();
   });
 
@@ -809,9 +810,9 @@ describe("MapGame saving hints", () => {
     const user = userEvent.setup();
     const { props } = renderGame({ hints, round: makeRoundProps({ hintCount: 3 }) });
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     await guess(user, "Italy");
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     expect((props.round.recordHint as ReturnType<typeof vi.fn>).mock.calls).toEqual([
       [{ hint: 0, guessesBefore: 0 }],
@@ -830,7 +831,7 @@ describe("MapGame saving hints", () => {
     renderGame({ hints, round, submitAnswer, answerCount: 1, answers: [ANSWERS[0]] });
     const user = userEvent.setup();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     await guess(user, "France");
 
     expect(order).toEqual(["hint", "guess", "answer"]);

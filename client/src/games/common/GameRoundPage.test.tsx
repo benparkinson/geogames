@@ -8,6 +8,7 @@ import { callsTo, mockFetch } from "../../test/fetchMock";
 import { countryNames, riverNames, makeGameRounds, makeRound } from "../../test/fixtures";
 import { AnswerState } from "./Model";
 import GameRoundPage from "./GameRoundPage";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("next/head", () => ({ default: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 const router = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn(), query: {} as Record<string, string> }));
@@ -273,7 +274,7 @@ describe("GameRoundPage playing", () => {
     renderPage();
     await screen.findByText(TRIPOINT_PROMPT);
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     await waitFor(() => {
       const posts = callsTo(fetchMock).filter((c) => c.method === "POST");

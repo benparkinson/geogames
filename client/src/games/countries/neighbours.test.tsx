@@ -5,6 +5,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { countryNames, makeCountryShapeData, makeCountryShapeRoundData, makeRoundProps } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
 import neighbours from "./neighbours";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./NeighboursMapWrapper", () => ({
   default: ({ gameOver, hintsUsed }: { gameOver: boolean; hintsUsed: number }) => (
@@ -46,14 +47,14 @@ describe("Missing Country", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Its coastline is on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "1");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Longest border: Germany")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “N”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
@@ -62,7 +63,7 @@ describe("Missing Country", () => {
     const user = userEvent.setup();
     renderGame(makeCountryShapeRoundData({ country: makeCountryShapeData({ coastKm: 0 }) }));
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     expect(screen.getByText("Its name has 11 letters")).toBeInTheDocument();
   });
