@@ -2,7 +2,7 @@ import { MapProps } from "../../map/MapProps";
 import { AnswerCandidate } from "./answers";
 import GameLayout from "./GameLayout";
 import GameTopBar from "./GameTopBar";
-import type { GuessClue } from "./guessReducer";
+import { foundAnswers, type GuessClue } from "./guessReducer";
 import type { HintConfig } from "./hints";
 import { Round, RoundAnswer } from "./Model";
 import RoundPanel from "./RoundPanel";
@@ -46,6 +46,7 @@ function MapGame<Type>({
       gaveUp={gaveUp}
       hintsUsed={hintsUsed}
       foundAtHint={state.foundAtHint}
+      found={foundAnswers(state)}
     />
   );
 

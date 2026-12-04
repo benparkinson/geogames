@@ -112,12 +112,25 @@ class GameApiIT {
   @Test
   void everyGameTypeShowsAContinentInAnEasyGame() throws Exception {
     for (GameType type : GameType.values()) {
+      if (!type.showsContinentOnEasy()) {
+        continue;
+      }
       String id = TestFixtures.createGame(mockMvc, type.name(), 1, ",\"difficulty\":\"EASY\"");
 
       assertThat((List<?>) JsonPath.read(getRound(id, 0), "$.continents"))
           .as(type.name())
           .isNotEmpty();
     }
+  }
+
+  @Test
+  void anEasyTripointGameShowsNoContinent() throws Exception {
+    String id = TestFixtures.createGame(mockMvc, "TRIPOINT", 1, ",\"difficulty\":\"EASY\"");
+
+    String json = getRound(id, 0);
+
+    assertThat((List<?>) JsonPath.read(json, "$.continents")).isEmpty();
+    assertThat((int) JsonPath.read(json, "$.gameType.guessLimit")).isEqualTo(8);
   }
 
   @Test

@@ -16,14 +16,21 @@ vi.mock("./TripointMapWrapper", () => ({
     gaveUp,
     hintsUsed,
     foundAtHint,
+    found,
   }: {
     data: TripointRoundData;
     gameOver: boolean;
     gaveUp: boolean;
     hintsUsed: number;
     foundAtHint?: string[][];
+    found?: string[];
   }) => (
     <div data-testid="map" data-game-over={String(gameOver)} data-gave-up={String(gaveUp)}>
+      {(data.outlineFound ? (found ?? []) : []).map((name) => (
+        <span key={name} data-testid="found-border">
+          {name}
+        </span>
+      ))}
       {hintedCountries(data.hintOrder, hintsUsed, foundAtHint).map((name) => (
         <span key={name} data-testid="hint-border">
           {name}
@@ -37,10 +44,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function renderTripoint(tripoint = makeTripointData()) {
+function renderTripoint(tripoint = makeTripointData(), round = makeRoundProps()) {
   const submitAnswer = vi.fn();
   const view = renderWithClient(
-    <TripointGame data={tripoint} round={makeRoundProps()} answerCount={3} submitAnswer={submitAnswer} />,
+    <TripointGame data={tripoint} round={round} answerCount={3} submitAnswer={submitAnswer} />,
   );
   return { ...view, tripoint, submitAnswer };
 }
@@ -234,5 +241,27 @@ describe("Tripoint hints", () => {
     );
 
     expect(screen.getAllByTestId("hint-border").map((e) => e.textContent)).toEqual(["Belgium"]);
+  });
+});
+
+describe("Tripoint on Easy", () => {
+  it("outlines each country as it is named, and shows no continent", async () => {
+    mockFetch([{ url: /\/api\/countries$/, body: countryNames }]);
+    renderTripoint(makeTripointData(), makeRoundProps({ difficulty: "EASY" }));
+    expect(screen.queryByText(/Continent/)).not.toBeInTheDocument();
+    expect(screen.queryAllByTestId("found-border")).toHaveLength(0);
+
+    await guess(userEvent.setup(), "holland");
+
+    expect(screen.getAllByTestId("found-border").map((e) => e.textContent)).toEqual(["Netherlands"]);
+  });
+
+  it("outlines nothing for a named country on Normal", async () => {
+    mockFetch([{ url: /\/api\/countries$/, body: countryNames }]);
+    renderTripoint();
+
+    await guess(userEvent.setup(), "Belgium");
+
+    expect(screen.queryAllByTestId("found-border")).toHaveLength(0);
   });
 });

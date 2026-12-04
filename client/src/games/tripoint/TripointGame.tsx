@@ -10,6 +10,7 @@ export default function TripointGame(props: GameComponentProps<TripointModel>): 
   const [data] = useState<TripointRoundData>(() => ({
     ...props.data,
     hintOrder: shuffle(props.data.countries.map((country) => country.name)),
+    outlineFound: props.round.difficulty === "EASY",
   }));
 
   return (

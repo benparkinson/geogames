@@ -405,7 +405,9 @@ public class GameService {
         recordedGuesses(round),
         List.copyOf(round.getHintsTakenAt()),
         game.difficulty().name(),
-        game.difficulty() == Difficulty.EASY ? roundContinents.of(data) : List.of());
+        game.difficulty() == Difficulty.EASY && round.getGameType().showsContinentOnEasy()
+            ? roundContinents.of(data)
+            : List.of());
   }
 
   /** The answer's response has no round data, so it needs no rebuild and no serialising. */

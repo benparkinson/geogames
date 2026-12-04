@@ -7,7 +7,14 @@ import { answerPathOptions } from "../../map/constants";
 import { tripointIcon } from "../../map/markerIcons";
 import { hintedCountries, TripointRoundData } from "./model";
 
-function TripointMap({ data: tripoint, gaveUp, gameOver, hintsUsed, foundAtHint }: MapProps<TripointRoundData>) {
+function TripointMap({
+  data: tripoint,
+  gaveUp,
+  gameOver,
+  hintsUsed,
+  foundAtHint,
+  found = [],
+}: MapProps<TripointRoundData>) {
   const color = answerPathOptions(gaveUp);
   const position: [number, number] = [tripoint.coordinate.latitude, tripoint.coordinate.longitude];
 
@@ -17,9 +24,13 @@ function TripointMap({ data: tripoint, gaveUp, gameOver, hintsUsed, foundAtHint 
     </GeoJSON>
   ));
 
-  const hinted = hintedCountries(tripoint.hintOrder, hintsUsed, foundAtHint);
+  // While playing: the hinted countries, and on Easy the ones found, each drawn once.
+  const outlined = new Set([
+    ...hintedCountries(tripoint.hintOrder, hintsUsed, foundAtHint),
+    ...(tripoint.outlineFound ? found : []),
+  ]);
   const clueBorders = tripoint.countries
-    .filter((country) => hinted.includes(country.name))
+    .filter((country) => outlined.has(country.name))
     .map((country) => <GeoJSON key={country.name} data={country.geoData} pathOptions={color}></GeoJSON>);
 
   return (

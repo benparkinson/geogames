@@ -865,3 +865,17 @@ describe("MapGame saving hints", () => {
     expect(screen.getByRole("img", { name: /^1 of 3 hints left/ })).toBeInTheDocument();
   });
 });
+
+describe("MapGame found answers", () => {
+  it("gives the map the canonical name of an answer guessed by an alias", async () => {
+    function FoundStub({ found }: { data: unknown; found?: string[] }) {
+      return <div data-testid="map">{found?.join(",")}</div>;
+    }
+    renderGame({ MapComponent: FoundStub, answers: [{ name: "France", additionalNames: ["Frankreich"] }, ANSWERS[1]] });
+    expect(map()).toBeEmptyDOMElement();
+
+    await guess(userEvent.setup(), "frankreich");
+
+    expect(map()).toHaveTextContent(/^France$/);
+  });
+});

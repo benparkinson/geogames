@@ -59,3 +59,18 @@ describe("DifficultyToggle", () => {
     expect(screen.getByRole("radio", { name: "Hard" })).toBeChecked();
   });
 });
+
+describe("DifficultyToggle with a game's own Easy text", () => {
+  it("replaces the Easy text and leaves Normal and Hard as they are", async () => {
+    const user = userEvent.setup();
+    render(<DifficultyToggle hasClues={false} easyDescription="Easy here is different." />);
+    expect(screen.getByText("Each wrong guess costs a point.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "Easy" }));
+    expect(screen.getByText("Easy here is different.")).toBeInTheDocument();
+    expect(screen.queryByText("The continent is shown and 3 wrong guesses cost nothing.")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "Hard" }));
+    expect(screen.getByText("This game gives no clues, so Hard plays as Normal.")).toBeInTheDocument();
+  });
+});

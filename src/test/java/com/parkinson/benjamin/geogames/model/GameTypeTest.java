@@ -86,6 +86,13 @@ class GameTypeTest {
   }
 
   @Test
+  void everyTypeButTripointShowsItsContinentOnEasy() {
+    for (GameType type : GameType.values()) {
+      assertThat(type.showsContinentOnEasy()).as(type.name()).isEqualTo(type != GameType.TRIPOINT);
+    }
+  }
+
+  @Test
   void easyDropsTheContinentHintOfRiverAndLakeShapesOnly() {
     for (GameType type : GameType.values()) {
       boolean dropsOne = type == GameType.RIVERS_BY_SHAPE || type == GameType.LAKES_BY_SHAPE;
