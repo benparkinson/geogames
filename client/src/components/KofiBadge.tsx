@@ -15,7 +15,7 @@ export default function KofiBadge(): React.JSX.Element {
       rel="noopener noreferrer"
       className={buttonClass({ variant: "quiet", size: "sm", pill: true })}
     >
-      <SupportIcon aria-hidden="true" className="kofi-icon" /> Buy me a coffee
+      <SupportIcon aria-hidden="true" /> Buy me a coffee
     </a>
   );
 }

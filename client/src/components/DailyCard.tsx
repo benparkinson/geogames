@@ -17,11 +17,18 @@ export default function DailyCard(): React.JSX.Element {
   const todaysDaily = entryFor(useDailyEntry(), now === null ? null : localDateString(now));
   const today = now === null ? null : localDateString(now);
   const challenge = useDailyChallenge(today, useHasPlayedDaily());
-  const dailyStatus = todaysDaily?.result
-    ? `Done: ${todaysDaily.result.score} / ${todaysDaily.result.maxScore}`
-    : todaysDaily
-      ? "Continue"
-      : "Start";
+  const dailyStatus = todaysDaily?.result ? (
+    <>
+      Done:{" "}
+      <span className="gg-mono">
+        {todaysDaily.result.score} / {todaysDaily.result.maxScore}
+      </span>
+    </>
+  ) : todaysDaily ? (
+    "Continue"
+  ) : (
+    "Start"
+  );
 
   return (
     // A link, outside the list of games, so the arrow keys through the games don't reach it.
@@ -32,8 +39,8 @@ export default function DailyCard(): React.JSX.Element {
           <>
             <span className="gg-ticket__status">{dailyStatus}</span>
             {todaysDaily?.result && now !== null && (
-              <span className="gg-mono" data-countdown>
-                Next in {formatCountdown(secondsToNextDaily(now))}
+              <span data-countdown>
+                Next daily in <span className="gg-mono">{formatCountdown(secondsToNextDaily(now))}</span>
               </span>
             )}
           </>

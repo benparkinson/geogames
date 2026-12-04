@@ -118,3 +118,8 @@ export const BorderShapeIcon = gameIcon("BorderShapeIcon", [
     filled: true,
   },
 ]);
+
+/** A flame, marking the extra difficult games. */
+export const ExtraDifficultIcon = gameIcon("ExtraDifficultIcon", [
+  { d: "M21 4c1 7 11 11 11 21a12 11 0 0 1-24 0c0-5 2-8 5-11 0 4 2 6 4 6 3-5 1-10 4-16Z", width: 3 },
+]);

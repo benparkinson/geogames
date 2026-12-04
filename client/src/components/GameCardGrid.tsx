@@ -87,7 +87,7 @@ export default function GameCardGrid({
       <div className="game-picker__list">{STANDARD_OPTIONS.map(renderRow)}</div>
       <div role="group" aria-labelledby="extra-difficult-label" className="game-picker__extra">
         <h3 id="extra-difficult-label" className="game-picker__heading game-picker__heading--sub">
-          <ExtraDifficultIcon className="gg-text-danger" aria-hidden="true" /> Extra difficult
+          <ExtraDifficultIcon aria-hidden="true" /> Extra difficult
         </h3>
         <div className="game-picker__list">{EXTRA_DIFFICULT_OPTIONS.map(renderRow)}</div>
       </div>

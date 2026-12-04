@@ -49,17 +49,10 @@
   pointer-events: none;
 }
 
-/* Primary is the one filled button on a screen: ink with paper text. Outline is its equal partner; the others are underlined text actions. */
+/* Primary is the one filled button on a screen: ink with paper text. The others are underlined text actions. */
 .gg-btn--primary {
   --gg-btn-color: var(--gg-color-accent);
   --gg-btn-fg-hover: var(--gg-color-on-accent);
-}
-/* Outline: the partner of the filled button in a pair of equal choices (Share result and Free play). */
-.gg-btn--outline {
-  --gg-btn-color: var(--gg-color-text);
-  --gg-btn-fg-hover: var(--gg-color-surface);
-  border-width: 1.5px;
-  font-weight: var(--gg-font-weight-semibold);
 }
 .gg-btn--secondary,
 .gg-btn--hint,
@@ -262,10 +255,6 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.kofi-icon {
-  color: var(--gg-color-coffee);
 }
 
 /* ---- Text tones ---- */
@@ -570,15 +559,15 @@
 }
 .home-after__inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   gap: var(--gg-space-3);
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
 }
 .home-after .gg-footer {
+  width: 100%;
   margin-top: 0;
 }
 
@@ -1389,6 +1378,12 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-guess-form__box .gg-input:focus {
   position: relative;
   z-index: 1;
+  box-shadow: none;
+}
+/* The ring goes round the joined box and button. A focused button draws its own. */
+.gg-guess-form:has(.gg-input:focus) {
+  border-radius: var(--gg-radius);
+  box-shadow: var(--gg-focus-ring);
 }
 .gg-guess-form > .gg-btn {
   border-top-left-radius: 0;
@@ -1595,12 +1590,10 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   grid-template-columns: 2rem minmax(0, 1fr) auto auto;
   align-items: baseline;
   gap: var(--gg-space-2);
-  padding: 0.7rem 0;
+  padding: 0.7rem var(--gg-space-2);
   border-bottom: 1px solid var(--gg-color-rule-light);
 }
 .gg-leaderboard__row[data-you] {
-  padding-inline: var(--gg-space-2);
-  margin-inline: calc(-1 * var(--gg-space-2));
   font-weight: 600;
   color: var(--gg-color-on-hint);
   background: var(--gg-color-accent-subtle);
@@ -1720,13 +1713,8 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
   grid-column: 1 / -1;
   min-height: 0;
 }
-.gg-results__daily {
-  margin: var(--gg-space-4) 0 0;
-}
-.gg-results__daily a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.gg-results__actions > .gg-results__daily {
+  grid-column: 1 / -1;
 }
 .gg-results__side {
   display: flex;
@@ -2135,6 +2123,11 @@ button.gg-summary__row:focus-visible {
   font-stretch: normal;
   font-weight: var(--gg-font-weight-bold);
   line-height: 1.5;
+}
+.gg-daily-strip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gg-space-2);
 }
 .gg-daily-results .gg-results__side > .gg-daily-comparison,
 .gg-daily-results .gg-results__side > div[aria-live] {

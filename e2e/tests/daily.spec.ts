@@ -73,7 +73,7 @@ test("the daily: play, share, come back, and a second player gets the same round
   await page.goto("/");
   await expect(page.getByRole("banner").locator("[data-streak]")).toHaveText(/1-day streak/);
   await expect(page.getByRole("link", { name: /Daily challenge/ })).toHaveAccessibleName(
-    /Next in [0-9]+:[0-9][0-9]:[0-9][0-9]/,
+    /Next daily in [0-9]+:[0-9][0-9]:[0-9][0-9]/,
   );
 
   // 5. Another player (empty storage) gets a game of their own with the same rounds.

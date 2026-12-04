@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import Link from "next/link";
-import { Button, Spinner } from "../../ui";
+import { Button, buttonClass, Spinner } from "../../ui";
 import KofiBadge from "../../components/KofiBadge";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { useQueries } from "@tanstack/react-query";
@@ -117,12 +117,12 @@ export default function GameSummary({
               >
                 {creating ? <Spinner size="sm" /> : "Play another"}
               </Button>
+              {offerDaily && (
+                <Link href="/daily" className={buttonClass({ variant: "secondary", className: "gg-results__daily" })}>
+                  Play today&apos;s daily
+                </Link>
+              )}
             </div>
-            {offerDaily && (
-              <p className="gg-results__daily">
-                <Link href="/daily">Play today&apos;s daily</Link>
-              </p>
-            )}
 
             {table?.canEnterInitials && <InitialsForm gameId={gameId} />}
             {table && !initialsOnly && (

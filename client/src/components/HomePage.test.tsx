@@ -600,11 +600,11 @@ describe("HomePage daily countdown", () => {
     writeDaily(finished);
     renderHome();
 
-    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next in 1:00:00");
+    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next daily in 1:00:00");
     act(() => {
       vi.advanceTimersByTime(1000);
     });
-    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next in 0:59:59");
+    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next daily in 0:59:59");
   });
 
   it("shows no countdown when there is no daily", () => {
@@ -637,6 +637,6 @@ describe("HomePage daily countdown", () => {
     renderHome();
 
     expect(screen.getByRole("banner").querySelector("[data-streak]")).toHaveAttribute("data-streak", "4");
-    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next in 1:00:00");
+    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next daily in 1:00:00");
   });
 });

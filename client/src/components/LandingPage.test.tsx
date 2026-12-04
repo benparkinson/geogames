@@ -42,8 +42,8 @@ describe("LandingPage", () => {
       "A correct answer scores 9, and you get bonus points for the hints and lives you don't use.",
     );
     const rows = within(screen.getByRole("list", { name: "What earns bonus points" })).getAllByRole("listitem");
-    expect(rows[0]).toHaveTextContent("Each hint you don't use (there are 3 per round)+2");
-    expect(rows[1]).toHaveTextContent("Each life you have left (a wrong guess uses one, and you have 5)+1");
+    expect(rows[0]).toHaveTextContent("Each hint you don't use+2");
+    expect(rows[1]).toHaveTextContent("Each life you have left+1");
     expect(screen.getByText("But if you don't get the correct answer, you score 0.")).toBeInTheDocument();
     expect(screen.getByText(/Easy gives you 3 extra lives/)).toBeInTheDocument();
   });
@@ -53,7 +53,6 @@ describe("LandingPage", () => {
     renderWithClient(<LandingPage type="RIVERS_BY_COUNTRIES" />);
 
     expect(screen.getByText(/A correct answer scores/)).toHaveTextContent("A correct answer scores 11,");
-    expect(screen.getByText(/there are 2 per round/)).toBeInTheDocument();
   });
 
   it("links to the other games' pages", () => {

@@ -17,7 +17,7 @@ describe("NextDaily", () => {
   it("counts down to midnight, then links to the new day", () => {
     render(<NextDaily date="2026-06-10" />);
 
-    expect(screen.getByText("Next daily in 0:00:02")).toHaveAttribute("data-countdown");
+    expect(document.querySelector("[data-countdown]")).toHaveTextContent("Next daily in 0:00:02");
     act(() => {
       vi.advanceTimersByTime(2000);
     });

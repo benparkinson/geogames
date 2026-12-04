@@ -8,6 +8,7 @@ import RoundTable from "../games/common/RoundTable";
 import ScoreHead from "../games/common/ScoreHead";
 import type { GameSummaryView } from "../games/common/summaryView";
 import { buttonClass } from "../ui";
+import { DailyIcon } from "../ui/icons";
 import DailyComparison, { useDailyStanding } from "./DailyComparison";
 import NextDaily from "./NextDaily";
 import ShareButton from "./ShareButton";
@@ -40,7 +41,9 @@ export default function DailyResults({
     <PageShell topBarEnd={<KofiBadge />} layout="results">
       <div className="gg-results gg-daily-results">
         <h1 className="gg-daily-strip">
-          <span>Daily challenge</span>
+          <span className="gg-daily-strip__label">
+            <DailyIcon aria-hidden="true" /> Daily challenge
+          </span>
           <span className="gg-mono">{ticketDate(new Date(year, month - 1, day))}</span>
         </h1>
         <div className="gg-results__side">
@@ -55,7 +58,7 @@ export default function DailyResults({
           <DailyComparison date={date} difficulty={difficulty} score={score} height={90} />
           <div className="gg-results__actions">
             {share !== null && <ShareButton text={share} label="Share result" />}
-            <Link href="/#free-play" className={buttonClass({ variant: "outline" })}>
+            <Link href="/#free-play" className={buttonClass({ variant: "secondary" })}>
               Free play
             </Link>
           </div>
