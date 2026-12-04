@@ -6,6 +6,7 @@ import { makeRiverRoundData, makeRoundProps, riverNames } from "../../test/fixtu
 import { renderWithClient } from "../../test/render";
 import { makeRiverGame } from "./RiverGame";
 import { continentHint, textHints } from "./riverHints";
+import { takeHint } from "../../test/takeHint";
 
 const RiverGame = makeRiverGame({
   MapComponent: ({ gameOver, gaveUp }: { gameOver: boolean; gaveUp: boolean }) => (
@@ -117,7 +118,7 @@ describe("makeRiverGame with the shape configuration", () => {
     const user = userEvent.setup();
     await renderRiver();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     expect(screen.getByText("Continent: Europe")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();

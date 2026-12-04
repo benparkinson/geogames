@@ -5,6 +5,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { countryNames, makeCountryPairRoundData, makeRoundProps } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
 import borderShapes from "./borderShapes";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./BorderShapesMapWrapper", () => ({
   default: ({ gameOver, hintsUsed }: { gameOver: boolean; hintsUsed: number }) => (
@@ -43,15 +44,15 @@ describe("Border Shapes", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("The rest of both countries' land borders are on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "1");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Both coastlines are on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "2");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Their names start with “B” and “N”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });

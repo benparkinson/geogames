@@ -6,6 +6,7 @@ import { countryNames, makeCountryCitiesRoundData, makeCountryShapeData, makeRou
 import { renderWithClient } from "../../test/render";
 import cities from "./cities";
 import type { CountryCitiesRound } from "./model";
+import { takeHint } from "../../test/takeHint";
 
 vi.mock("./CountryCitiesMapWrapper", () => ({
   default: ({ gameOver, hintsUsed }: { gameOver: boolean; hintsUsed: number }) => (
@@ -39,14 +40,14 @@ describe("City Map", () => {
     const user = userEvent.setup();
     renderGame();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Its coastline is on the map")).toBeInTheDocument();
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints", "1");
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("One of its largest cities is Rotterdam")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
     expect(screen.getByText("Starts with “N”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
@@ -55,7 +56,7 @@ describe("City Map", () => {
     const user = userEvent.setup();
     renderGame(makeCountryCitiesRoundData({ country: makeCountryShapeData({ coastKm: 0 }) }));
 
-    await user.click(screen.getByRole("button", { name: /^Use a hint/ }));
+    await takeHint(user);
 
     expect(screen.getByText("It has no coastline")).toBeInTheDocument();
   });
