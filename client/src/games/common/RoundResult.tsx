@@ -6,13 +6,6 @@ import type { RoundView } from "./roundView";
 import { freeGuesses, HINT_COST, WRONG_GUESS_COST } from "./scoring";
 import { NextIcon, WrongIcon } from "../../ui/icons";
 
-/** The verdict of a solved round: "Both" and "All three" for rounds with 2 and 3 answers. */
-function solvedTitle(answerCount: number): string {
-  if (answerCount === 2) return "Both";
-  if (answerCount === 3) return "All three";
-  return "Correct!";
-}
-
 /** A duration token ("600ms" or "0.6s") in milliseconds. */
 function durationToken(name: string, fallback: number): number {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -206,7 +199,7 @@ export default function RoundResult({
             <span ref={check} aria-hidden="true">
               ✓
             </span>{" "}
-            {solvedTitle(view.answerCount)}
+            Correct!
           </>
         ) : (
           <>

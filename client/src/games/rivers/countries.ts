@@ -12,7 +12,8 @@ export default defineGame({
   hasClues: true,
   Component: makeRiverGame({
     MapComponent: RiverCountriesMapWrapper,
-    prompt: "Which river flows through all of these countries?",
+    prompt: ({ countries }) =>
+      `Which river flows through ${countries.length === 2 ? "both" : "all"} of these countries?`,
     blankMap: true,
     hints: (river) =>
       hintsFrom(

@@ -55,11 +55,7 @@ function expectResult(text: string): void {
   const banner = document.querySelector(".round-result__banner");
   const normalised = (element: Element | null) => element?.textContent?.replace(/\s+/g, " ").trim();
   const [, verdict, points] = /^(.*) \+(\d+)$/.exec(text) ?? [];
-  if (verdict === "Correct!") {
-    expect(normalised(banner)).toMatch(/^✓ (Correct!|Both|All three)$/);
-  } else {
-    expect(normalised(banner)).toBe(`× ${verdict}`);
-  }
+  expect(normalised(banner)).toBe(`${verdict === "Correct!" ? "✓" : "×"} ${verdict}`);
   expect(screen.getByTestId("round-score")).toHaveTextContent(new RegExp(`^${points}$`));
 }
 
