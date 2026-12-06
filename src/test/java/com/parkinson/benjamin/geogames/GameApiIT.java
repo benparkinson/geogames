@@ -100,12 +100,12 @@ class GameApiIT {
   }
 
   @Test
-  void anEasyLakeGameHasOneHintFewerAndShowsItsContinent() throws Exception {
+  void anEasyLakeGameHasThreeHintsAndShowsItsContinent() throws Exception {
     String id = TestFixtures.createGame(mockMvc, "LAKES_BY_SHAPE", 1, ",\"difficulty\":\"EASY\"");
 
     String json = getRound(id, 0);
 
-    assertThat((int) JsonPath.read(json, "$.gameType.hintCount")).isEqualTo(2);
+    assertThat((int) JsonPath.read(json, "$.gameType.hintCount")).isEqualTo(3);
     assertThat((List<?>) JsonPath.read(json, "$.continents")).hasSize(1);
   }
 

@@ -23,6 +23,17 @@ class GameTypeResponseTest {
   }
 
   @Test
+  void everyTypeHasThreeHintsOnEveryDifficulty() {
+    for (GameType type : GameType.values()) {
+      for (Difficulty difficulty : Difficulty.values()) {
+        assertThat(GameTypeResponse.from(type, difficulty).hintCount())
+            .as("%s %s", type, difficulty)
+            .isEqualTo(3);
+      }
+    }
+  }
+
+  @Test
   void serialisesToTheNameAndCountsObjectTheFrontendReads() {
     ObjectMapper objectMapper = JsonMapper.builder().build();
 

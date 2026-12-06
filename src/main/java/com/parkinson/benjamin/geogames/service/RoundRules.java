@@ -27,7 +27,7 @@ public class RoundRules {
   }
 
   /** @return whether the round changed */
-  boolean addHint(GameRoundEntity round, Difficulty difficulty, int hint, int guessesBefore) {
+  boolean addHint(GameRoundEntity round, int hint, int guessesBefore) {
     if (round.getAnswerState() != AnswerState.UNANSWERED) {
       throw new RoundClosedException(round.getRoundNumber());
     }
@@ -39,7 +39,7 @@ public class RoundRules {
     if (hint != taken) {
       throw new BadRequestException("Hint %d can't be taken before hint %d".formatted(hint, taken));
     }
-    int hintCount = round.getGameType().hintCount(difficulty);
+    int hintCount = round.getGameType().hintCount();
     if (hint >= hintCount) {
       throw new BadRequestException(
           "A round of %s has %d hints".formatted(round.getGameType(), hintCount));
@@ -97,7 +97,7 @@ public class RoundRules {
       int hintsUsed,
       Integer wrongGuesses,
       Integer answersFound) {
-    validateHintsUsed(round, difficulty, hintsUsed);
+    validateHintsUsed(round, hintsUsed);
     validateWrongGuesses(round, difficulty, answerState, wrongGuesses);
     validateAnswersFound(round, answerState, answersFound);
   }
@@ -130,9 +130,8 @@ public class RoundRules {
     }
   }
 
-  private static void validateHintsUsed(
-      GameRoundEntity round, Difficulty difficulty, int hintsUsed) {
-    int hintCount = round.getGameType().hintCount(difficulty);
+  private static void validateHintsUsed(GameRoundEntity round, int hintsUsed) {
+    int hintCount = round.getGameType().hintCount();
     if (hintsUsed < 0 || hintsUsed > hintCount) {
       throw new BadRequestException(
           "A round of %s has %d hints, so %d can't have been used"

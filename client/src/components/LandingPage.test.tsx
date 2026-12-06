@@ -48,13 +48,6 @@ describe("LandingPage", () => {
     expect(screen.getByText(/Easy gives you 3 extra lives/)).toBeInTheDocument();
   });
 
-  it("counts a game's own hints in the scoring", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
-    renderWithClient(<LandingPage type="RIVERS_BY_COUNTRIES" />);
-
-    expect(screen.getByText(/A correct answer scores/)).toHaveTextContent("A correct answer scores 11,");
-  });
-
   it("links to the other games' pages", () => {
     mockFetch([{ url: HEALTH, body: "ok" }]);
     renderWithClient(<LandingPage type="TRIPOINT" />);

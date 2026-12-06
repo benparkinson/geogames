@@ -10,11 +10,13 @@ import SiteHeader from "./SiteHeader";
 import SiteTitle from "./SiteTitle";
 import StartPanel from "./StartPanel";
 
+/** Every game has as many: the backend's `GameType.hintCount`. */
+const HINT_COUNT = 3;
 const NORMAL_LIVES = 5;
 
 /** One game's own page, for people arriving from a search: what it is, a Start button and how to play. */
 export default function LandingPage({ type }: { type: LandingType }): React.JSX.Element {
-  const { heading, intro, howToPlay, hintCount = 3 } = LANDING[type];
+  const { heading, intro, howToPlay } = LANDING[type];
   // Every landing type is a registered game, which the landing tests check.
   const option = MENU_OPTIONS.find((candidate) => candidate.type === type)!;
   useWakeServer();
@@ -40,7 +42,7 @@ export default function LandingPage({ type }: { type: LandingType }): React.JSX.
 
         <h2 className="gg-page__section">Scoring</h2>
         <p>
-          A correct answer scores <strong>{correctPoints(hintCount, NORMAL_LIVES)}</strong>, and you get bonus points
+          A correct answer scores <strong>{correctPoints(HINT_COUNT, NORMAL_LIVES)}</strong>, and you get bonus points
           for the hints and lives you don&apos;t use.
         </p>
         <ul className="gg-scoring" aria-label="What earns bonus points">

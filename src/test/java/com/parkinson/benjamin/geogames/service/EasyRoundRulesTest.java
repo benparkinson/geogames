@@ -13,8 +13,10 @@ import com.parkinson.benjamin.geogames.model.LocatedPlaceName;
 import java.util.List;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
-/** The rules of an Easy game: more guesses, and no continent hint for rivers and lakes. */
+/** The rules of an Easy game: more guesses, and as many hints as any other. */
 class EasyRoundRulesTest {
 
   private static final List<String> COUNTRIES =
@@ -78,17 +80,20 @@ class EasyRoundRulesTest {
     rules.validateAnswer(round, Difficulty.EASY, AnswerState.GAVE_UP, 0, 5, null);
   }
 
-  @Test
-  void anEasyRiverByShapeRoundHasTwoHints() {
-    GameRoundEntity round = fresh(GameType.RIVERS_BY_SHAPE);
-    rules.addHint(round, Difficulty.EASY, 0, 0);
-    rules.addHint(round, Difficulty.EASY, 1, 0);
+  @ParameterizedTest
+  @ValueSource(strings = {"RIVERS_BY_SHAPE", "LAKES_BY_SHAPE", "RIVERS_BY_COUNTRIES"})
+  void anEasyRoundTakesAThirdHintAndRejectsAFourth(GameType type) {
+    GameRoundEntity round = fresh(type);
+    rules.addHint(round, 0, 0);
+    rules.addHint(round, 1, 0);
 
-    assertThatThrownBy(() -> rules.addHint(round, Difficulty.EASY, 2, 0))
+    assertThat(rules.addHint(round, 2, 0)).isTrue();
+    assertThatThrownBy(() -> rules.addHint(round, 3, 0))
         .isInstanceOf(IllegalArgumentException.class)
-        .hasMessageContaining("2 hints");
+        .hasMessageContaining("3 hints");
+    rules.validateAnswer(round, Difficulty.EASY, AnswerState.CORRECT, 3, null, null);
     assertThatThrownBy(
-            () -> rules.validateAnswer(round, Difficulty.EASY, AnswerState.CORRECT, 3, null, null))
+            () -> rules.validateAnswer(round, Difficulty.EASY, AnswerState.CORRECT, 4, null, null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 
@@ -99,15 +104,5 @@ class EasyRoundRulesTest {
 
     assertThat(GameResults.pointsFor(round, Difficulty.EASY)).isEqualTo(16);
     assertThat(GameResults.pointsFor(round, Difficulty.NORMAL)).isEqualTo(16);
-  }
-
-  @Test
-  void aTypeWithoutAContinentHintKeepsItsHintsInEasy() {
-    GameRoundEntity round = fresh(GameType.RIVERS_BY_COUNTRIES);
-    rules.addHint(round, Difficulty.EASY, 0, 0);
-    rules.addHint(round, Difficulty.EASY, 1, 0);
-
-    assertThatThrownBy(() -> rules.addHint(round, Difficulty.EASY, 2, 0))
-        .isInstanceOf(IllegalArgumentException.class);
   }
 }
