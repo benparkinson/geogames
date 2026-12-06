@@ -5,6 +5,7 @@ import { mockFetch } from "../../test/fetchMock";
 import { makeRiverRoundData, makeRoundProps, riverNames } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
 import countries from "./countries";
+import type { Country } from "../common/country";
 import { takeHint } from "../../test/takeHint";
 
 vi.mock("./RiverCountriesMapWrapper", () => ({
@@ -46,6 +47,20 @@ describe("Follow the River", () => {
 
     expect(screen.getByRole("main")).not.toHaveAttribute("data-blank-map");
     expect(screen.getByTestId("map")).toHaveAttribute("data-game-over", "true");
+  });
+
+  it.each([
+    [2, "Which river flows through both of these countries?"],
+    [3, "Which river flows through all of these countries?"],
+  ])("with %i countries shown asks: %s", (count, question) => {
+    const countries = ["Germany", "Austria", "Hungary"].slice(0, count).map((name) => ({
+      name,
+      additionalNames: [],
+      geoData: {} as Country["geoData"],
+    }));
+    renderGame({}, makeRiverRoundData({ countries }));
+
+    expect(screen.getByRole("heading", { level: 1, name: question })).toBeInTheDocument();
   });
 
   it("marks the start and end on the map, then names the main country, then the first letter", async () => {

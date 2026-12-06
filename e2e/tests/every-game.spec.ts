@@ -19,7 +19,7 @@ for (const { type, title } of GAMES) {
       for (const answer of answers) {
         await guess(page, answer.name);
       }
-      await expect(roundResult(page)).toHaveText(/✓ (Correct!|Both|All three)/);
+      await expect(roundResult(page)).toHaveText(/✓ Correct!/);
       await expect(roundScore(page)).toHaveText("20");
 
       await page
