@@ -80,7 +80,9 @@ function PrivacyPage(): React.JSX.Element {
         <p>
           If you have played the daily challenge before, the home page also asks the server for the game types of
           today&apos;s challenge. The request holds only the date. It never creates the challenge, and if the server is
-          slow or has none for today, the page simply shows no preview.
+          slow or has none for today, the page simply shows no preview. Once you have finished today&apos;s challenge,
+          the home page also asks for that day&apos;s anonymous totals, to show where your score stands. The request
+          holds only the date and your difficulty.
         </p>
 
         <p>

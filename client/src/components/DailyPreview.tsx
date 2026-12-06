@@ -1,23 +1,32 @@
 import { findGameModule } from "../games/registry";
 
 /**
- * One icon per round of today's daily. Shows nothing if a type is unknown to this version of the site (a newer
- * server), rather than a row with a gap.
+ * One icon per round of today's daily, named for screen readers only, with the round's points under it once
+ * `points` are given. Shows nothing if a type is unknown to this version of the site (a newer server), rather
+ * than a row with a gap.
  */
-export default function DailyPreview({ gameTypes }: { gameTypes: string[] }): React.JSX.Element | null {
+export default function DailyPreview({
+  gameTypes,
+  points,
+}: {
+  gameTypes: string[];
+  points?: number[];
+}): React.JSX.Element | null {
   const modules = gameTypes.map(findGameModule);
   if (modules.length === 0 || modules.some((module) => module === undefined)) return null;
   return (
-    <ul className="gg-ticket__rounds" aria-label="Today's games">
+    <ol className="gg-ticket__rounds" aria-label={points ? "Points per puzzle" : "Today's games"}>
       {modules.map((module, index) => {
         const { Icon, title } = module!;
         return (
           <li key={index}>
-            <Icon aria-hidden="true" />
-            <span className="gg-visually-hidden">{title}</span>
+            <span className="gg-ticket__round-icon" role="img" aria-label={title}>
+              <Icon aria-hidden="true" />
+            </span>
+            {points && <span className="gg-mono">{points[index]}</span>}
           </li>
         );
       })}
-    </ul>
+    </ol>
   );
 }
