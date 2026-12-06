@@ -41,14 +41,14 @@ describe("River Shapes", () => {
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
 
-  it("offers two hints in Easy, where the continent is already shown, so the first is the countries", async () => {
+  it("starts with the number of countries in Easy, where the continent is already shown", async () => {
     const user = userEvent.setup();
     const Component = shapes.Component;
     mockFetch([{ url: /\/api\/rivers$/, body: riverNames }]);
     renderWithClient(
       <Component
         data={makeRiverRoundData()}
-        round={makeRoundProps({ hintCount: 2, difficulty: "EASY", continents: ["Europe"] })}
+        round={makeRoundProps({ hintCount: 3, difficulty: "EASY", continents: ["Europe"] })}
         answerCount={1}
         submitAnswer={vi.fn()}
       />,
@@ -56,6 +56,8 @@ describe("River Shapes", () => {
     // The continent is shown from the start, as the first line of the list, and not as a hint.
     expect(screen.getByText("Continent: Europe")).toBeInTheDocument();
 
+    await takeHint(user);
+    expect(screen.getByText(/^Flows through (one country|\d+ countries)$/)).toBeInTheDocument();
     await takeHint(user);
     expect(screen.getByText("Its longest stretch is in Romania")).toBeInTheDocument();
     await takeHint(user);

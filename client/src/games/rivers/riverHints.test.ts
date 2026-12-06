@@ -1,12 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { makeRiverData } from "../../test/fixtures";
-import { continentHint, mainCountryHint, firstLetterHint, textHints } from "./riverHints";
+import { continentHint, countryCountHint, mainCountryHint, firstLetterHint, textHints } from "./riverHints";
 
 describe("riverHints", () => {
   const river = makeRiverData();
 
   it("names the continent", () => {
     expect(continentHint(river)).toBe("Continent: Europe");
+  });
+
+  it("counts the countries it flows through", () => {
+    expect(countryCountHint({ ...river, countries: [] })).toBeNull();
+    expect(countryCountHint({ ...river, countries: ["Russia"] })).toBe("Flows through one country");
+    expect(countryCountHint({ ...river, countries: ["Romania", "Serbia", "Austria"] })).toBe(
+      "Flows through 3 countries",
+    );
   });
 
   it("names the country with the longest stretch, or the only one", () => {

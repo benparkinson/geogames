@@ -1,7 +1,7 @@
 import { defineGame } from "../types";
 import { makeRiverGame } from "./RiverGame";
 import RiverShapesMapWrapper from "./RiverShapesMapWrapper";
-import { continentHint, mainCountryHint, firstLetterHint, textHints } from "./riverHints";
+import { continentHint, countryCountHint, mainCountryHint, firstLetterHint, textHints } from "./riverHints";
 import { RiverShapesIcon } from "../../ui/icons";
 
 export default defineGame({
@@ -15,7 +15,7 @@ export default defineGame({
     prompt: "Which river is this?",
     blankMap: true,
     hints: (river, continentShown) =>
-      textHints(river, ...(continentShown ? [] : [continentHint]), mainCountryHint, firstLetterHint),
+      textHints(river, continentShown ? countryCountHint : continentHint, mainCountryHint, firstLetterHint),
   }),
   answers: (round) => [round.river],
 });

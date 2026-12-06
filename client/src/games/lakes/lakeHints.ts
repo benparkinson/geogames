@@ -10,6 +10,15 @@ import type { Lake } from "./model";
 
 export const continentHint = (lake: Lake): string => `Continent: ${lake.continent}`;
 
+/** How many countries the lake's shore touches. */
+export const countryCountHint = (lake: Lake): string | null => {
+  const count = lake.countries.length;
+  if (count === 0) {
+    return null;
+  }
+  return count === 1 ? "Lies in one country" : `Its shore touches ${count} countries`;
+};
+
 /**
  * The country with the longest shoreline (`countries` is sorted longest first), or that it lies in one country. Says
  * how long the name is instead when the country's name is part of the lake's (Lake Nicaragua).
@@ -28,12 +37,10 @@ export const mainCountryHint = (lake: Lake): string | null => {
 export const firstLetterHint = (lake: Lake): string | null => firstLetter(lake.name);
 
 /**
- * The hints of the lake game, revealed in order: three, or two when the round already shows the continent (Easy), so
- * the first hint doesn't repeat it.
+ * The three hints of the lake game, revealed in order. When the round already shows the continent (Easy), the number
+ * of countries takes the continent's place.
  */
 export function lakeHints(lake: Lake, continentShown = false): HintConfig {
-  const builders = continentShown
-    ? [mainCountryHint, firstLetterHint]
-    : [continentHint, mainCountryHint, firstLetterHint];
+  const builders = [continentShown ? countryCountHint : continentHint, mainCountryHint, firstLetterHint];
   return hintsFrom(cluesDescription(builders.length), lake, ...builders);
 }

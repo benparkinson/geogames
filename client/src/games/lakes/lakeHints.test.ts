@@ -1,12 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { makeLakeData } from "../../test/fixtures";
-import { continentHint, mainCountryHint, firstLetterHint, lakeHints } from "./lakeHints";
+import { continentHint, countryCountHint, mainCountryHint, firstLetterHint, lakeHints } from "./lakeHints";
 
 describe("lakeHints", () => {
   const lake = makeLakeData();
 
   it("names the continent", () => {
     expect(continentHint(lake)).toBe("Continent: Asia");
+  });
+
+  it("counts the countries on its shore", () => {
+    expect(countryCountHint({ ...lake, countries: [] })).toBeNull();
+    expect(countryCountHint(lake)).toBe("Lies in one country");
+    expect(countryCountHint({ ...lake, countries: ["Tanzania", "Kenya", "Uganda"] })).toBe(
+      "Its shore touches 3 countries",
+    );
   });
 
   it("says a lake with one country lies entirely in it", () => {
@@ -40,14 +48,15 @@ describe("lakeHints", () => {
     expect(text?.(3, [])).toBeNull();
   });
 
-  it("leaves the continent out when the round already shows it", () => {
+  it("counts the countries instead of naming the continent when the round already shows it", () => {
     const { text, description } = lakeHints(lake, true);
 
     expect([0, 1, 2].map((i) => text?.(i, []))).toEqual([
+      "Lies in one country",
       "Lies entirely in Russia",
       "Starts with “B”, not counting words like “Lake” or “River”",
-      null,
     ]);
-    expect(description).toBe("Shows 2 clues, one at a time");
+    expect(text?.(3, [])).toBeNull();
+    expect(description).toBe("Shows 3 clues, one at a time");
   });
 });
