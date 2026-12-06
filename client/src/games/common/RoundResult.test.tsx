@@ -90,18 +90,9 @@ describe("RoundResult", () => {
     expect(next()).toBeEnabled();
   });
 
-  it("says Both and All three for rounds with two and three answers", () => {
-    const { rerender } = renderResult(makeView({ answerCount: 2 }), makeRoundProps());
-    expect(screen.getByText("Both")).toBeInTheDocument();
-    rerender(
-      <RoundResult
-        view={makeView({ answerCount: 3 })}
-        round={makeRoundProps()}
-        answers={["A", "B", "C"]}
-        wrongGuesses={[]}
-      />,
-    );
-    expect(screen.getByText("All three")).toBeInTheDocument();
+  it.each([2, 3])("says Correct! for a round with %i answers", (answerCount) => {
+    renderResult(makeView({ answerCount }), makeRoundProps());
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
   });
 
   it("lists each wrong guess on its own, leaving the cross unread", () => {
