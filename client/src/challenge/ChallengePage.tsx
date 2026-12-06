@@ -6,14 +6,21 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import PageShell from "../components/PageShell";
 import Ticket from "../components/Ticket";
 import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
+import ScoreHead from "../games/common/ScoreHead";
+import { LANDING, landingPath, type LandingType } from "../games/landing";
 import { GAME_NAMES, type GameTypeName } from "../games/names";
-import { Button, buttonClass, Notice, Spinner } from "../ui";
-import { NextIcon } from "../ui/icons";
+import { Button, buttonClass, Notice, Spinner, StatusLine } from "../ui";
+import ChallengeAside from "./ChallengeAside";
 import { saveChallengeScore, useChallengePlayed } from "./challengeStorage";
+import { challengeMeta, difficultyName, sameRounds } from "./challengeText";
 import Leaderboard from "./Leaderboard";
 
+function capitalise(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /**
- * A friend's challenge: what they played and what to beat, and a Play button. A game is only made on the click,
+ * A friend's challenge: what they played and what to beat, and a button to start. A game is only made on the click,
  * never on load, because crawlers fetch the page. A browser that has already finished (or made) the challenge is
  * shown its result instead.
  */
@@ -31,7 +38,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
     const expired = hasStatus(error, 404) || hasStatus(error, 400);
     return (
       <PageShell bare>
-        <Ticket stripTag="h1" label="Challenge">
+        <Ticket variant="friend" stripTag="h1">
           <h2 className="gg-ticket__heading">
             {expired ? "This challenge has expired" : "Couldn't load the challenge"}
           </h2>
@@ -50,12 +57,10 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
 
   const challenge = data;
   const challengeId = id;
+  const mixed = data.gameMode === "RANDOM";
   const name = GAME_NAMES[data.gameMode as GameTypeName] ?? data.gameMode;
-  const settings = [
-    name,
-    `${data.roundCount} ${data.roundCount === 1 ? "round" : "rounds"}`,
-    ...DIFFICULTY_LABEL[data.difficulty],
-  ];
+  const gameType = mixed ? null : data.gameMode;
+  const meta = challengeMeta(mixed ? null : name, data.roundCount);
 
   if (played) {
     // The leaderboard includes this player, so a second entry on the top score is a tie.
@@ -68,17 +73,17 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
         : `The top score is ${data.score === data.maxScore ? "full marks, " : ""}${data.score} / ${data.maxScore}.`;
     return (
       <PageShell bare>
-        <Ticket stripTag="h1" label="Challenge">
+        <Ticket variant="friend" stripTag="h1" meta={meta}>
           <h2 className="gg-ticket__heading">You&apos;ve played this challenge</h2>
-          <p className="gg-daily__text gg-mono">{settings.join(" · ")}</p>
+          {DIFFICULTY_LABEL[data.difficulty].map((label) => (
+            <p key={label} className="gg-daily__text gg-mono">
+              {label}
+            </p>
+          ))}
           <p className="gg-daily__text">{`You scored ${played.score} / ${played.maxScore}. ${standing}`}</p>
           {!!data.entries?.length && <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="Top" />}
-          <Link
-            href="/"
-            className={buttonClass({ variant: "primary", block: true, arrow: true, className: "gg-ticket__action" })}
-          >
+          <Link href="/" className={buttonClass({ variant: "secondary" })}>
             Home
-            <NextIcon aria-hidden="true" />
           </Link>
         </Ticket>
       </PageShell>
@@ -92,20 +97,29 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
     play.mutate(challengeId, { onSuccess: (game) => saveChallengeScore({ gameId: game.id, score, maxScore }) });
   }
 
+  const nobodyYet = data.entryCount === 0;
+  // Nobody's initials are known until somebody has finished.
+  const initials = data.entries?.[0]?.initials;
+  // Full marks can't be beaten, only matched.
+  const verb = data.score === data.maxScore ? "match" : "beat";
+
   return (
-    <PageShell bare>
-      <Ticket stripTag="h1" label="Challenge">
-        <h2 className="gg-ticket__heading">A friend challenged you</h2>
-        <p className="gg-daily__text gg-mono">{settings.join(" · ")}</p>
-        <p className="gg-daily__text">
-          {data.entryCount === 0
-            ? "Nobody has finished it yet. Be the first to set a score."
-            : data.score === data.maxScore
-              ? `The top score is full marks, ${data.score} / ${data.maxScore}. Can you match it?`
-              : `The score to beat is ${data.score} / ${data.maxScore}. Can you do it?`}
+    <PageShell layout="challenge" aside={<ChallengeAside gameType={gameType} />}>
+      <Ticket variant="friend" stripTag="h1" meta={meta}>
+        <h2 className="gg-ticket__heading">{initials ? `${initials} challenged you` : "A friend challenged you"}</h2>
+        <p className="gg-ticket__text gg-text-muted gg-challenge__summary">
+          {`${capitalise(sameRounds(gameType, data.roundCount))} on ${difficultyName(data.difficulty)}.`}
+          {!nobodyYet && ` Can you ${verb} their score?`}
         </p>
-        {!!data.entries?.length && (
-          <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="To beat" />
+        {nobodyYet ? (
+          <StatusLine>Your friend hasn&apos;t played yet</StatusLine>
+        ) : (
+          <ScoreHead score={data.score} maxScore={data.maxScore} tag={{ rest: "Score to beat" }} />
+        )}
+        {data.entries && (
+          <div className="gg-challenge__board">
+            <Leaderboard entries={data.entries} entryCount={data.entryCount} pendingYou />
+          </div>
         )}
         <div aria-live="polite" className="gg-daily__status">
           {!!play.error && !play.isPending && (
@@ -118,9 +132,17 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
               <Spinner size="sm" decorative /> Starting…
             </>
           ) : (
-            "Play"
+            "Start round 1"
           )}
         </Button>
+        {gameType !== null && gameType in LANDING && (
+          <Link
+            href={landingPath(gameType as LandingType)}
+            className={buttonClass({ variant: "quiet", className: "gg-challenge__text-link gg-challenge__how" })}
+          >
+            How {name} works
+          </Link>
+        )}
       </Ticket>
     </PageShell>
   );

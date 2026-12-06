@@ -44,17 +44,19 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   const link = new URL(copied.split("\n").find((line) => line.includes("/challenge?id="))!);
   expect(link.origin).toBe("https://geoggernaut.com");
 
-  // 3. A friend opens the link (on this server, not the live site): nothing starts until Play, and each Play is a
+  // 3. A friend opens the link (on this server, not the live site): nothing starts until Start round 1, and each one is a
   // new game.
   const friend = await browser.newContext({ baseURL });
   const friendPage = await friend.newPage();
   const gameIds: string[] = [];
   for (let i = 0; i < 2; i++) {
     await friendPage.goto(link.pathname + link.search);
-    await expect(friendPage.getByText(/The score to beat is 0 \/ 60/)).toBeVisible();
-    await friendPage.getByRole("button", { name: "Play" }).click();
+    await expect(
+      friendPage.getByText("The same three tripoints on Normal. Can you beat their score?"),
+    ).toBeVisible();
+    await friendPage.getByRole("button", { name: "Start round 1" }).click();
     await expect(friendPage).toHaveURL(/\/games\/[0-9a-f-]{36}$/);
-    await expect(friendPage.getByText("Challenge", { exact: true })).toBeVisible();
+    await expect(friendPage.getByText("Challenge · Tripoints", { exact: true })).toBeVisible();
     gameIds.push(friendPage.url().split("/").pop()!);
   }
   expect(gameIds[0]).not.toBe(gameIds[1]);
@@ -86,14 +88,14 @@ test("challenge a friend: finish a game, share the link, and a friend plays the 
   expect(reply).toContain("0 / 60, 2nd of 2\n");
   expect(reply).toContain(link.href);
 
-  // 6. Both browsers have played it now: opening the link again shows the result, not Play.
+  // 6. Both browsers have played it now: opening the link again shows the result, not Start round 1.
   for (const played of [friendPage, page]) {
     await played.goto(link.pathname + link.search);
     await expect(
       played.getByRole("heading", { name: "You've played this challenge" }),
     ).toBeVisible();
     await expect(played.getByText("You scored 0 / 60. You're tied for the lead!")).toBeVisible();
-    await expect(played.getByRole("button", { name: "Play" })).toHaveCount(0);
+    await expect(played.getByRole("button", { name: "Start round 1" })).toHaveCount(0);
   }
   await friend.close();
 });
@@ -115,7 +117,7 @@ test("challenge a friend before playing: the friend plays first and both reach t
   await expect(answerBox(page)).toHaveCount(0);
 
   await page.getByRole("button", { name: "Copy challenge link" }).click();
-  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain(
     "I've set you a Geoggernaut Tripoints challenge: 3 rounds. Can you beat me?",
@@ -126,11 +128,9 @@ test("challenge a friend before playing: the friend plays first and both reach t
   const friend = await browser.newContext({ baseURL });
   const friendPage = await friend.newPage();
   await friendPage.goto(link.pathname + link.search);
-  await expect(
-    friendPage.getByText("Nobody has finished it yet. Be the first to set a score."),
-  ).toBeVisible();
-  await friendPage.getByRole("button", { name: "Play" }).click();
-  await expect(friendPage.getByText("Challenge", { exact: true })).toBeVisible();
+  await expect(friendPage.getByText("Your friend hasn't played yet")).toBeVisible();
+  await friendPage.getByRole("button", { name: "Start round 1" }).click();
+  await expect(friendPage.getByText("Challenge · Tripoints", { exact: true })).toBeVisible();
   await giveUpEveryRound(friendPage);
 
   // 3. The creator starts, finishes and joins the leaderboard.

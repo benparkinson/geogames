@@ -16,6 +16,11 @@ const NO_CLUES_DESCRIPTIONS: Record<Difficulty, string> = {
   HARD: "This game gives no clues, so Hard plays as Normal.",
 };
 
+/** What Normal does in a game with or without distance clues. */
+export function normalDescription(hasClues: boolean): string {
+  return (hasClues ? DESCRIPTIONS : NO_CLUES_DESCRIPTIONS).NORMAL;
+}
+
 /** The Difficulty control, on the start screens only: a game keeps the difficulty it started with. */
 export default function DifficultyToggle({
   hasClues = true,

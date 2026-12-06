@@ -660,9 +660,12 @@
   font-stretch: 100%;
   font-size: var(--gg-font-size-sm);
   font-weight: var(--gg-font-weight-bold);
+  white-space: nowrap;
 }
+/* A long game name wraps here, not in the title beside it. */
 .gg-ticket__meta {
   font-size: var(--gg-font-size-sm);
+  text-align: right;
 }
 .gg-ticket__body {
   padding: var(--gg-space-3);
@@ -720,6 +723,80 @@
   .gg-ticket__footer .gg-btn {
     font-size: 1rem;
   }
+}
+
+/* ---- Friend challenge: the card, with how the game works beside it on a wide screen ---- */
+.gg-challenge {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--gg-space-3);
+}
+.gg-challenge__columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3.5rem;
+}
+.gg-challenge__card {
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 520px;
+}
+.gg-challenge__aside {
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 520px;
+}
+.gg-challenge__aside > h2 {
+  padding-bottom: var(--gg-space-2);
+  border-bottom: 1.5px solid var(--gg-color-rule);
+  font-size: 1.875rem;
+}
+.gg-challenge__back {
+  margin-bottom: var(--gg-space-3);
+}
+/* A text link or button that lines up with the card's text. */
+.gg-btn.gg-challenge__text-link,
+.gg-challenge__copy .gg-btn {
+  padding-inline: 0;
+}
+.gg-btn.gg-challenge__how {
+  margin-top: var(--gg-space-2);
+}
+@media (min-width: 780px) {
+  .gg-challenge {
+    padding: var(--gg-space-4);
+  }
+  .gg-btn.gg-challenge__how {
+    display: none;
+  }
+}
+@media (max-width: 779.98px) {
+  .gg-challenge__aside,
+  .gg-challenge__back {
+    display: none;
+  }
+  .gg-challenge__card {
+    margin-inline: auto;
+  }
+}
+.gg-challenge__preview {
+  margin-top: var(--gg-space-3);
+  padding: var(--gg-space-3);
+  border: 1px solid var(--gg-color-rule-light);
+}
+.gg-challenge__copy {
+  margin-top: var(--gg-space-2);
+}
+.gg-challenge__summary {
+  margin-bottom: var(--gg-space-3);
+}
+.gg-challenge__board {
+  margin-top: var(--gg-space-3);
+}
+.gg-challenge__board > .gg-leaderboard {
+  margin-bottom: 0;
 }
 
 /* ---- Start panel and difficulty ---- */
@@ -1673,6 +1750,12 @@
 }
 .gg-leaderboard__row[data-you] .gg-leaderboard__rank {
   color: inherit;
+}
+.gg-leaderboard__row[data-pending] > .gg-leaderboard__initials {
+  grid-column: 2 / 4;
+}
+.gg-leaderboard__row[data-pending] > .gg-leaderboard__score {
+  color: var(--gg-color-text-muted);
 }
 .gg-leaderboard__initials[data-anonymous] {
   font-style: italic;

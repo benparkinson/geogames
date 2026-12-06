@@ -16,18 +16,21 @@ function prefersShareSheet(): boolean {
 }
 
 /**
- * One button. On a touch device it opens the share sheet; elsewhere it copies the share text and briefly says Copied. `navigator.clipboard` needs a secure context and a click, so it is called straight from
+ * One button. On a touch device it opens the share sheet; elsewhere it copies the share text and briefly says so. `navigator.clipboard` needs a secure context and a click, so it is called straight from
  * the handler. If it is missing or refuses, the text is shown selected so the player can copy it by hand.
  */
 export default function ShareButton({
   text,
   label = "Copy result",
+  copiedLabel = "Copied",
   variant = "primary",
 }: {
   text: string;
   variant?: ButtonVariant;
   /** What the copy button says before it is clicked. */
   label?: string;
+  /** What it briefly says after copying. */
+  copiedLabel?: string;
 }): React.JSX.Element {
   const textareaId = useId();
   const [copied, setCopied] = useState(false);
@@ -69,7 +72,7 @@ export default function ShareButton({
           <span style={{ visibility: copied ? "hidden" : "visible" }}>
             <ShareIcon aria-hidden="true" /> {label}
           </span>
-          <span style={{ visibility: copied ? "visible" : "hidden" }}>Copied</span>
+          <span style={{ visibility: copied ? "visible" : "hidden" }}>{copiedLabel}</span>
         </span>
       </Button>
       {manual && (

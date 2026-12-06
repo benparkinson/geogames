@@ -1,9 +1,13 @@
+import Link from "next/link";
 import { useCreateChallenge } from "../api/challenges";
 import type { Difficulty } from "../api/types";
 import ShareButton from "../daily/ShareButton";
 import PageShell from "../components/PageShell";
 import Ticket from "../components/Ticket";
-import { Button, Notice, Spinner } from "../ui";
+import { Button, buttonClass, Notice, Spinner } from "../ui";
+import { ShareIcon } from "../ui/icons";
+import ChallengeAside from "./ChallengeAside";
+import { challengeMeta, sameRounds } from "./challengeText";
 import { challengeInviteLine, challengeInviteText } from "./shareText";
 
 /**
@@ -12,13 +16,15 @@ import { challengeInviteLine, challengeInviteText } from "./shareText";
  */
 export default function ChallengeInvite({
   gameId,
+  gameType,
   gameTitle,
   roundCount,
   difficulty,
   onStart,
 }: {
   gameId: string;
-  /** The type of the game's rounds; null for a Mixed game. */
+  /** The type of the game's rounds and its name; both null for a Mixed game. */
+  gameType: string | null;
   gameTitle: string | null;
   roundCount: number;
   difficulty: Difficulty;
@@ -27,23 +33,40 @@ export default function ChallengeInvite({
   const { data, isError } = useCreateChallenge(gameId);
 
   return (
-    <PageShell bare>
-      <Ticket stripTag="h1" label="Challenge">
+    <PageShell
+      layout="challenge"
+      aside={<ChallengeAside gameType={gameType} />}
+      back={
+        <Link href="/#free-play" className={buttonClass({ variant: "quiet", className: "gg-challenge__text-link" })}>
+          Back to free play
+        </Link>
+      }
+    >
+      <Ticket variant="friend" stripTag="h1" meta={challengeMeta(gameTitle, roundCount)}>
         <h2 className="gg-ticket__heading">Challenge a friend</h2>
-        <p className="gg-daily__text">{challengeInviteLine(gameTitle, roundCount, difficulty)}</p>
-        {isError ? (
-          <Notice>Couldn&apos;t make a challenge link</Notice>
-        ) : data ? (
-          <ShareButton
-            text={challengeInviteText(gameTitle, roundCount, difficulty, data.id)}
-            label="Copy challenge link"
-            variant="secondary"
-          />
-        ) : (
-          <Button variant="secondary" disabled>
-            <Spinner size="sm" decorative /> Copy challenge link
-          </Button>
-        )}
+        <p className="gg-ticket__text gg-text-muted">
+          Your friend gets {sameRounds(gameType, roundCount)}. Send the link now, or after you play so they know the
+          score to beat.
+        </p>
+        <p className="gg-ticket__text gg-challenge__preview">
+          {challengeInviteLine(gameTitle, roundCount, difficulty)}
+        </p>
+        <div className="gg-challenge__copy">
+          {isError ? (
+            <Notice>Couldn&apos;t make a challenge link</Notice>
+          ) : data ? (
+            <ShareButton
+              text={challengeInviteText(gameTitle, roundCount, difficulty, data.id)}
+              label="Copy challenge link"
+              copiedLabel="Link copied"
+              variant="secondary"
+            />
+          ) : (
+            <Button variant="secondary" disabled>
+              <Spinner size="sm" decorative /> <ShareIcon aria-hidden="true" /> Copy challenge link
+            </Button>
+          )}
+        </div>
         <Button variant="primary" block arrow className="gg-ticket__action" onClick={onStart}>
           Start round 1
         </Button>

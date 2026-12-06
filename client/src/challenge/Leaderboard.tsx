@@ -3,19 +3,21 @@ import type { ChallengeEntry } from "../api/types";
 
 /**
  * A challenge's leaderboard. `yours` is the player's own row when it is below `entries`, shown after a gap.
- * `topLabel` names the first row.
+ * `topLabel` names the first row. `pendingYou` adds an empty row for a player who hasn't played yet.
  */
 export default function Leaderboard({
   entries,
   yours,
   topLabel,
   entryCount,
+  pendingYou = false,
 }: {
   entries: ChallengeEntry[];
   yours?: ChallengeEntry | null;
   topLabel?: string;
   /** The players in the leaderboard, which can be more than the rows shown. */
   entryCount?: number;
+  pendingYou?: boolean;
 }): React.JSX.Element {
   const headingId = useId();
   const count = entryCount ?? entries.length + (yours ? 1 : 0);
@@ -26,9 +28,11 @@ export default function Leaderboard({
         <h2 id={headingId} className="gg-leaderboard__heading">
           Leaderboard
         </h2>
-        <span className="gg-leaderboard__count gg-mono">
-          {count} {count === 1 ? "player" : "players"}
-        </span>
+        {count > 0 && (
+          <span className="gg-leaderboard__count gg-mono">
+            {count} {count === 1 ? "player" : "players"}
+          </span>
+        )}
       </div>
       <ol className="gg-leaderboard__list" aria-labelledby={headingId}>
         {rows.map((entry, i) => (
@@ -47,6 +51,13 @@ export default function Leaderboard({
             <span className="gg-leaderboard__score gg-mono">{entry.score}</span>
           </li>
         ))}
+        {pendingYou && (
+          <li className="gg-leaderboard__row" data-pending>
+            <span className="gg-leaderboard__rank gg-mono">–</span>{" "}
+            <span className="gg-leaderboard__initials">You</span>{" "}
+            <span className="gg-leaderboard__score gg-mono">–</span>
+          </li>
+        )}
       </ol>
     </section>
   );

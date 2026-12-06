@@ -24,13 +24,35 @@ beforeEach(() => {
 const wake = { url: HEALTH, body: {} };
 
 describe("ChallengePage", () => {
+  it("names who challenged, the score to beat and an empty row for this player, as a friend challenge", async () => {
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ gameMode: "TRIPOINT", roundCount: 3 }) }, wake]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+
+    expect(await screen.findByRole("heading", { name: "ABC challenged you" })).toBeInTheDocument();
+    expect(screen.getByText("Tripoints · 3 rounds").closest("[data-variant]")).toHaveAttribute(
+      "data-variant",
+      "friend",
+    );
+    expect(screen.queryByText("Daily challenge")).toBeNull();
+    expect(screen.getByText("The same three tripoints on Normal. Can you beat their score?")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Your score" })).toHaveTextContent("320out of 500Score to beat");
+    expect(screen.getByRole("list", { name: "Leaderboard" })).toHaveTextContent("– You –");
+    expect(screen.getByRole("link", { name: "How Tripoints works" })).toHaveAttribute("href", "/play/tripoints");
+    expect(screen.getByRole("heading", { name: "How Tripoints works" })).toBeInTheDocument();
+    const primaries = screen.getAllByRole("button").filter((b) => b.classList.contains("gg-btn--primary"));
+    expect(primaries).toEqual([screen.getByRole("button", { name: "Start round 1" })]);
+  });
+
   it("shows the settings and the score to beat, and starts nothing on load", async () => {
     const fetchMock = mockFetch([{ url: INFO, body: makeChallengeResponse({ difficulty: "HARD" }) }, wake]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
-    expect(await screen.findByText("The score to beat is 320 / 500. Can you do it?")).toBeInTheDocument();
-    expect(screen.getByText("Mixed · 5 rounds · Hard mode")).toBeInTheDocument();
+    expect(await screen.findByText("The same five rounds on Hard. Can you beat their score?")).toBeInTheDocument();
+    expect(screen.getByText("Mixed · 5 rounds")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "How scoring works" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /How .* works/ })).toBeNull();
     expect(callsTo(fetchMock).filter((c) => c.method === "POST")).toHaveLength(0);
   });
 
@@ -39,16 +61,16 @@ describe("ChallengePage", () => {
 
     renderWithClient(<ChallengePage id="c1" />);
 
-    expect(await screen.findByText("The top score is full marks, 500 / 500. Can you match it?")).toBeInTheDocument();
+    expect(await screen.findByText(/Can you match their score\?/)).toBeInTheDocument();
   });
 
-  it("shows the leaderboard with the score to beat labelled", async () => {
+  it("shows the challenger on the leaderboard", async () => {
     mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
     const table = await screen.findByRole("list", { name: "Leaderboard" });
-    expect(table).toHaveTextContent("1 ABC To beat 320");
+    expect(table).toHaveTextContent("1 ABC 320");
   });
 
   it("invites the first score when nobody has finished, and saves no score to beat", async () => {
@@ -60,9 +82,11 @@ describe("ChallengePage", () => {
 
     renderWithClient(<ChallengePage id="c1" />);
 
-    expect(await screen.findByText("Nobody has finished it yet. Be the first to set a score.")).toBeInTheDocument();
-    expect(screen.queryByRole("list", { name: "Leaderboard" })).toBeNull();
-    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    expect(await screen.findByText("Your friend hasn't played yet")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A friend challenged you" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Your score" })).toBeNull();
+    expect(screen.getByRole("list", { name: "Leaderboard" })).toHaveTextContent("– You –");
+    await userEvent.click(screen.getByRole("button", { name: "Start round 1" }));
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/games/g9"));
     // Still remembered as a challenge game, just with nothing to beat.
     expect(JSON.parse(localStorage.getItem("gg-challenges")!)).toEqual([{ gameId: "g9", score: null, maxScore: 500 }]);
@@ -73,7 +97,7 @@ describe("ChallengePage", () => {
 
     renderWithClient(<ChallengePage id="c1" />);
 
-    await screen.findByRole("button", { name: "Play" });
+    await screen.findByRole("button", { name: "Start round 1" });
     expect(screen.queryByRole("list", { name: "Leaderboard" })).not.toBeInTheDocument();
   });
 
@@ -86,7 +110,7 @@ describe("ChallengePage", () => {
     expect(screen.getAllByRole("link", { name: "Home" }).every((l) => l.getAttribute("href") === "/")).toBe(true);
   });
 
-  it("shows the result, with no Play button, for a challenge already played", async () => {
+  it("shows the result, with no start button, for a challenge already played", async () => {
     recordChallengePlayed({ challengeId: "c1", score: 120, maxScore: 500 });
     mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
 
@@ -97,7 +121,7 @@ describe("ChallengePage", () => {
     expect(screen.getByText("Mixed · 5 rounds")).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Leaderboard" })).toHaveTextContent("1 ABC Top 320");
     expect(screen.getAllByRole("link", { name: "Home" }).every((l) => l.getAttribute("href") === "/")).toBe(true);
-    expect(screen.queryByRole("button", { name: "Play" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Start round 1" })).not.toBeInTheDocument();
   });
 
   it("says when the top score of a played challenge is full marks", async () => {
@@ -134,13 +158,13 @@ describe("ChallengePage", () => {
     expect(await screen.findByText("You scored 500 / 500. You're tied for the lead!")).toBeInTheDocument();
   });
 
-  it("still offers Play when only another challenge was played", async () => {
+  it("still offers to start when only another challenge was played", async () => {
     recordChallengePlayed({ challengeId: "c2", score: 120, maxScore: 500 });
     mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
-    expect(await screen.findByRole("button", { name: "Play" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Start round 1" })).toBeInTheDocument();
   });
 
   it("says a played challenge has expired on a 404", async () => {
@@ -152,7 +176,7 @@ describe("ChallengePage", () => {
     expect(await screen.findByRole("heading", { name: "This challenge has expired" })).toBeInTheDocument();
   });
 
-  it("Play makes a game, remembers the score to beat and replaces the route", async () => {
+  it("Start round 1 makes a game, remembers the score to beat and replaces the route", async () => {
     mockFetch([
       { url: INFO, body: makeChallengeResponse() },
       { method: "POST", url: PLAY, body: { id: "new-game" } },
@@ -160,7 +184,7 @@ describe("ChallengePage", () => {
     ]);
 
     renderWithClient(<ChallengePage id="c1" />);
-    await userEvent.click(await screen.findByRole("button", { name: "Play" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Start round 1" }));
 
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/games/new-game"));
     expect(JSON.parse(localStorage.getItem("gg-challenges")!)).toEqual([
@@ -176,7 +200,7 @@ describe("ChallengePage", () => {
     ]);
 
     renderWithClient(<ChallengePage id="c1" />);
-    await userEvent.click(await screen.findByRole("button", { name: "Play" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Start round 1" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Too many new games");
     expect(router.replace).not.toHaveBeenCalled();
@@ -198,8 +222,8 @@ describe("ChallengePage", () => {
     ]);
 
     renderWithClient(<ChallengePage id="c1" />);
-    expect(await screen.findByText(/^NEW_MODE .+ 1 round$/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    expect(await screen.findByText("NEW_MODE · 1 round")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Start round 1" }));
 
     expect(await screen.findByRole("button", { name: /Starting/ })).toBeDisabled();
   });
