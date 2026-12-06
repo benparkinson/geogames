@@ -28,17 +28,7 @@ export default function ChallengeInvite({
 
   return (
     <PageShell bare>
-      <Ticket
-        stripTag="h1"
-        label="Challenge"
-        date={null}
-        footerBar
-        footer={
-          <Button variant="primary" block onClick={onStart}>
-            Start round 1
-          </Button>
-        }
-      >
+      <Ticket stripTag="h1" label="Challenge">
         <h2 className="gg-ticket__heading">Challenge a friend</h2>
         <p className="gg-daily__text">{challengeInviteLine(gameTitle, roundCount, difficulty)}</p>
         {isError ? (
@@ -47,12 +37,16 @@ export default function ChallengeInvite({
           <ShareButton
             text={challengeInviteText(gameTitle, roundCount, difficulty, data.id)}
             label="Copy challenge link"
+            variant="secondary"
           />
         ) : (
-          <Button variant="primary" disabled>
+          <Button variant="secondary" disabled>
             <Spinner size="sm" decorative /> Copy challenge link
           </Button>
         )}
+        <Button variant="primary" block arrow className="gg-ticket__action" onClick={onStart}>
+          Start round 1
+        </Button>
       </Ticket>
     </PageShell>
   );
