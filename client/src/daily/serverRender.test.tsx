@@ -60,7 +60,7 @@ describe("the daily pages and the header on the server", () => {
     const html = renderToString(withClient(<DailyIntro />));
 
     expect(html).toContain("Start");
-    expect(html).not.toContain("gg-ticket__date");
+    expect(html).not.toContain("gg-ticket__meta");
   });
 
   it("renders a finished daily with no countdown and no date of today", () => {

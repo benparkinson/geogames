@@ -8,6 +8,7 @@ import Ticket from "../components/Ticket";
 import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
 import { GAME_NAMES, type GameTypeName } from "../games/names";
 import { Button, buttonClass, Notice, Spinner } from "../ui";
+import { NextIcon } from "../ui/icons";
 import { saveChallengeScore, useChallengePlayed } from "./challengeStorage";
 import Leaderboard from "./Leaderboard";
 
@@ -30,16 +31,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
     const expired = hasStatus(error, 404) || hasStatus(error, 400);
     return (
       <PageShell bare>
-        <Ticket
-          stripTag="h1"
-          label="Challenge"
-          date={null}
-          footer={
-            <Link href="/" className={buttonClass({ variant: "secondary" })}>
-              Home
-            </Link>
-          }
-        >
+        <Ticket stripTag="h1" label="Challenge">
           <h2 className="gg-ticket__heading">
             {expired ? "This challenge has expired" : "Couldn't load the challenge"}
           </h2>
@@ -48,6 +40,9 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
               ? "Challenges are kept for a week. Ask your friend for a new one, or play a game of your own."
               : "The server may be down. Try again in a moment."}
           </p>
+          <Link href="/" className={buttonClass({ variant: "secondary", className: "gg-ticket__action" })}>
+            Home
+          </Link>
         </Ticket>
       </PageShell>
     );
@@ -73,21 +68,18 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
         : `The top score is ${data.score === data.maxScore ? "full marks, " : ""}${data.score} / ${data.maxScore}.`;
     return (
       <PageShell bare>
-        <Ticket
-          stripTag="h1"
-          label="Challenge"
-          date={null}
-          footerBar
-          footer={
-            <Link href="/" className={buttonClass({ variant: "primary", block: true })}>
-              Home
-            </Link>
-          }
-        >
+        <Ticket stripTag="h1" label="Challenge">
           <h2 className="gg-ticket__heading">You&apos;ve played this challenge</h2>
           <p className="gg-daily__text gg-mono">{settings.join(" · ")}</p>
           <p className="gg-daily__text">{`You scored ${played.score} / ${played.maxScore}. ${standing}`}</p>
           {!!data.entries?.length && <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="Top" />}
+          <Link
+            href="/"
+            className={buttonClass({ variant: "primary", block: true, arrow: true, className: "gg-ticket__action" })}
+          >
+            Home
+            <NextIcon aria-hidden="true" />
+          </Link>
         </Ticket>
       </PageShell>
     );
@@ -102,23 +94,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
 
   return (
     <PageShell bare>
-      <Ticket
-        stripTag="h1"
-        label="Challenge"
-        date={null}
-        footerBar
-        footer={
-          <Button variant="primary" block onClick={start} disabled={play.isPending}>
-            {play.isPending ? (
-              <>
-                <Spinner size="sm" decorative /> Starting…
-              </>
-            ) : (
-              "Play"
-            )}
-          </Button>
-        }
-      >
+      <Ticket stripTag="h1" label="Challenge">
         <h2 className="gg-ticket__heading">A friend challenged you</h2>
         <p className="gg-daily__text gg-mono">{settings.join(" · ")}</p>
         <p className="gg-daily__text">
@@ -136,6 +112,15 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
             <Notice>{creationErrorMessage(play.error, "Couldn't start. The server may be down. Try again.")}</Notice>
           )}
         </div>
+        <Button variant="primary" block arrow className="gg-ticket__action" onClick={start} disabled={play.isPending}>
+          {play.isPending ? (
+            <>
+              <Spinner size="sm" decorative /> Starting…
+            </>
+          ) : (
+            "Play"
+          )}
+        </Button>
       </Ticket>
     </PageShell>
   );

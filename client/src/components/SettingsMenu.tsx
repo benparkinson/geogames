@@ -3,7 +3,7 @@ import DistanceUnitSelector from "./DistanceUnitSelector";
 import ThemeSelector from "./ThemeSelector";
 import { SettingsIcon } from "../ui/icons";
 
-/** The home page header's cog button and the small panel it opens. Closed on the server. */
+/** The site header's cog button and the small panel it opens. Closed on the server. */
 export default function SettingsMenu(): React.JSX.Element {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
