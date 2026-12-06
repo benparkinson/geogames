@@ -61,7 +61,7 @@ test("the daily: play, share, come back, and a second player gets the same round
   await page.getByRole("link", { name: "Free play" }).click();
   const freePlay = page.getByRole("heading", { level: 2, name: "Free play" });
   await expect(freePlay).toBeInViewport();
-  if (page.viewportSize()!.width < 900) {
+  if (page.viewportSize()!.width < 856) {
     await expect.poll(async () => (await freePlay.boundingBox())!.y).toBeLessThan(80);
   } else {
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
@@ -72,9 +72,9 @@ test("the daily: play, share, come back, and a second player gets the same round
   expect(JSON.parse(streak!).count).toBe(1);
   await page.goto("/");
   await expect(page.getByRole("banner").locator("[data-streak]")).toHaveText(/1-day streak/);
-  await expect(page.getByRole("link", { name: /Daily challenge/ })).toHaveAccessibleName(
-    /Next daily in [0-9]+:[0-9][0-9]:[0-9][0-9]/,
-  );
+  const dailyCard = page.getByRole("region", { name: "Daily challenge" });
+  await expect(dailyCard).toContainText(/Next daily in [0-9]+:[0-9][0-9]:[0-9][0-9]/);
+  await expect(dailyCard.getByRole("link", { name: "See your answers" })).toBeVisible();
 
   // 5. Another player (empty storage) gets a game of their own with the same rounds.
   const other = await browser.newContext({ baseURL });
