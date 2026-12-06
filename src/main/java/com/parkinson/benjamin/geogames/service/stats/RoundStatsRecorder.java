@@ -38,9 +38,8 @@ public class RoundStatsRecorder {
   @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
   public void record(RoundAnswered event) {
     try {
-      // The rules the round was played under: an Easy round has its own hint count and guess limit.
+      // The rules the round was played under: an Easy round has its own guess limit.
       Difficulty played = Difficulty.orNormal(event.difficulty());
-      int hintCount = event.gameType().hintCount(played);
       store.insert(
           new RoundResult(
               event.answeredOn(),
@@ -53,7 +52,7 @@ public class RoundStatsRecorder {
               event.answerState().name(),
               event.hintsUsed(),
               event.wrongGuesses(),
-              hintCount,
+              event.gameType().hintCount(),
               event.gameType().guessLimit(played),
               Scoring.roundPoints(
                   event.answerState(),

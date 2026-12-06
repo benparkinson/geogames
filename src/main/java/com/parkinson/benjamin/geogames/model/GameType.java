@@ -10,12 +10,12 @@ import java.util.Set;
  */
 public enum GameType {
   TRIPOINT(3, 3, 5, PlaceKind.COUNTRIES, Trait.NO_EASY_CONTINENT),
-  RIVERS_BY_SHAPE(1, 3, 5, PlaceKind.RIVERS, Trait.EXTRA_DIFFICULT, Trait.FIRST_HINT_IS_CONTINENT),
-  RIVERS_BY_COUNTRIES(1, 2, 5, PlaceKind.RIVERS),
+  RIVERS_BY_SHAPE(1, 3, 5, PlaceKind.RIVERS, Trait.EXTRA_DIFFICULT),
+  RIVERS_BY_COUNTRIES(1, 3, 5, PlaceKind.RIVERS),
   COUNTRIES_BY_NEIGHBOURS(1, 3, 5, PlaceKind.COUNTRIES),
   COUNTRIES_BY_COASTLINE(1, 3, 5, PlaceKind.COUNTRIES),
   COUNTRIES_BY_LAND_BORDERS(1, 3, 5, PlaceKind.COUNTRIES),
-  LAKES_BY_SHAPE(1, 3, 5, PlaceKind.LAKES, Trait.EXTRA_DIFFICULT, Trait.FIRST_HINT_IS_CONTINENT),
+  LAKES_BY_SHAPE(1, 3, 5, PlaceKind.LAKES, Trait.EXTRA_DIFFICULT),
   BORDERS_BY_SHAPE(2, 3, 5, PlaceKind.COUNTRIES, Trait.EXTRA_DIFFICULT),
   MERGED_COUNTRIES(2, 3, 5, PlaceKind.COUNTRIES),
   COUNTRIES_BY_CITIES(1, 3, 5, PlaceKind.COUNTRIES),
@@ -26,8 +26,6 @@ public enum GameType {
   enum Trait {
     /** In the home page's "Extra difficult" section, and never in the daily challenge. */
     EXTRA_DIFFICULT,
-    /** The first hint is the continent, which an Easy game shows from the start. */
-    FIRST_HINT_IS_CONTINENT,
     /** Easy shows no continent; the client gives another aid instead. */
     NO_EASY_CONTINENT,
     /** Its frontend may not be live yet, so it is kept out of the daily challenge. */
@@ -61,10 +59,8 @@ public enum GameType {
   }
 
   /**
-   * How many hints the client offers for a round of this type at Normal difficulty. Each hint
-   * used costs two points ({@code Scoring.HINT_COST}). A rule check must use {@link
-   * #hintCount(Difficulty)} with the game's difficulty instead; this is for the Normal values (the
-   * daily round picker and stats lookups).
+   * How many hints the client offers for a round of this type, the same on every difficulty. Each
+   * hint used costs two points ({@code Scoring.HINT_COST}).
    */
   public int hintCount() {
     return hintCount;
@@ -77,13 +73,6 @@ public enum GameType {
    */
   public int guessLimit() {
     return guessLimit;
-  }
-
-  /** The hints a game of this difficulty offers: Easy drops a continent hint it already shows. */
-  public int hintCount(Difficulty difficulty) {
-    return difficulty == Difficulty.EASY && traits.contains(Trait.FIRST_HINT_IS_CONTINENT)
-        ? hintCount - 1
-        : hintCount;
   }
 
   /** Whether an Easy game of this type shows the round's continent from the start. */

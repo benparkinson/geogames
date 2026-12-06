@@ -43,7 +43,7 @@
     "type": "RIVERS_BY_COUNTRIES",
     "title": "Follow the River",
     "answerCount": 1,
-    "hintCount": 2,
+    "hintCount": 3,
     "guessLimit": 5,
     "placeKind": "RIVERS",
     "extraDifficult": false,
