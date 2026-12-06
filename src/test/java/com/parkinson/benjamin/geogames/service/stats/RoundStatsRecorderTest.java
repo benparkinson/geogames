@@ -87,7 +87,7 @@ class RoundStatsRecorderTest {
 
     RoundResult row = recorded();
     assertThat(row.difficulty()).isEqualTo(Difficulty.EASY);
-    assertThat(row.hintCount()).isEqualTo(2);
+    assertThat(row.hintCount()).isEqualTo(3);
     assertThat(row.guessLimit()).isEqualTo(8);
     // 1 hint costs 2; the 2 wrong guesses are among Easy's 3 free ones
     assertThat(row.points()).isEqualTo(18);

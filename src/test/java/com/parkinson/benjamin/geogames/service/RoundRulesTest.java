@@ -206,8 +206,8 @@ class RoundRulesTest {
     GameRoundEntity entity = guessRound(GameType.TRIPOINT, AnswerState.UNANSWERED);
     rules.addGuess(entity, Difficulty.NORMAL, "France", false);
 
-    rules.addHint(entity, Difficulty.NORMAL, 0, 0);
-    rules.addHint(entity, Difficulty.NORMAL, 1, 1);
+    rules.addHint(entity, 0, 0);
+    rules.addHint(entity, 1, 1);
 
     assertThat(entity.getHintsTakenAt()).containsExactly(0, 1);
   }
@@ -216,15 +216,15 @@ class RoundRulesTest {
   void aSkippedHintAHintPastTheCountAndANegativeCountAreRejected() {
     GameRoundEntity entity = guessRound(GameType.TRIPOINT, AnswerState.UNANSWERED);
 
-    assertThatThrownBy(() -> rules.addHint(entity, Difficulty.NORMAL, 1, 0))
+    assertThatThrownBy(() -> rules.addHint(entity, 1, 0))
         .isInstanceOf(IllegalArgumentException.class);
-    assertThatThrownBy(() -> rules.addHint(entity, Difficulty.NORMAL, 0, -1))
+    assertThatThrownBy(() -> rules.addHint(entity, 0, -1))
         .isInstanceOf(IllegalArgumentException.class);
     for (int i = 0; i < GameType.TRIPOINT.hintCount(); i++) {
-      rules.addHint(entity, Difficulty.NORMAL, i, 0);
+      rules.addHint(entity, i, 0);
     }
     int past = GameType.TRIPOINT.hintCount();
-    assertThatThrownBy(() -> rules.addHint(entity, Difficulty.NORMAL, past, 0))
+    assertThatThrownBy(() -> rules.addHint(entity, past, 0))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("hints");
     assertThat(entity.getHintsTakenAt()).hasSize(past);
@@ -235,7 +235,7 @@ class RoundRulesTest {
     GameRoundEntity entity = guessRound(GameType.TRIPOINT, AnswerState.UNANSWERED);
     rules.addGuess(entity, Difficulty.NORMAL, "France", false);
 
-    rules.addHint(entity, Difficulty.NORMAL, 0, 4);
+    rules.addHint(entity, 0, 4);
 
     assertThat(entity.getHintsTakenAt()).containsExactly(1);
   }
@@ -244,8 +244,7 @@ class RoundRulesTest {
   void aHintOnAnAnsweredRoundIsAConflict() {
     GameRoundEntity entity = guessRound(GameType.TRIPOINT, AnswerState.GAVE_UP);
 
-    assertThatThrownBy(() -> rules.addHint(entity, Difficulty.NORMAL, 0, 0))
-        .isInstanceOf(RoundClosedException.class);
+    assertThatThrownBy(() -> rules.addHint(entity, 0, 0)).isInstanceOf(RoundClosedException.class);
   }
 
   // ------------------------------------------------------ answers found
