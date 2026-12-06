@@ -13,7 +13,7 @@ export interface RiverVariant {
   blankMap?: boolean;
   /**
    * The hints. `continentShown` is true when the round shows the continent from the start (Easy), so a hint that
-   * repeats it is left out: the server's hint count is one fewer then.
+   * repeats it is replaced by another rather than dropped.
    */
   hints: (river: River, continentShown: boolean) => HintConfig;
 }

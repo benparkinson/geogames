@@ -11,6 +11,15 @@ import type { River } from "./model";
 
 export const continentHint: HintBuilder<River> = (river) => `Continent: ${river.continent}`;
 
+/** How many countries the river flows through. */
+export const countryCountHint: HintBuilder<River> = (river) => {
+  const count = river.countries.length;
+  if (count === 0) {
+    return null;
+  }
+  return count === 1 ? "Flows through one country" : `Flows through ${count} countries`;
+};
+
 /**
  * The country with the longest stretch of the river (`countries` is sorted longest first), or that it has only one.
  * Says how long the name is instead when the country's name is part of the river's (the Congo).
