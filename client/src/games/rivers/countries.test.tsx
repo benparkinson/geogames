@@ -21,7 +21,7 @@ function renderGame(round: Parameters<typeof makeRoundProps>[0] = {}, data = mak
   renderWithClient(
     <Component
       data={data}
-      round={makeRoundProps({ hintCount: 2, ...round })}
+      round={makeRoundProps({ hintCount: 3, ...round })}
       answerCount={1}
       submitAnswer={submitAnswer}
     />,
@@ -63,7 +63,7 @@ describe("Follow the River", () => {
     expect(screen.getByRole("heading", { level: 1, name: question })).toBeInTheDocument();
   });
 
-  it("first hint marks the start and end on the map, second gives the first letter", async () => {
+  it("marks the start and end on the map, then names the main country, then the first letter", async () => {
     const user = userEvent.setup();
     renderGame();
 
@@ -72,8 +72,27 @@ describe("Follow the River", () => {
     expect(screen.getByTestId("map")).toHaveAttribute("data-hints-used", "1");
 
     await takeHint(user);
+    expect(screen.getByText("Its longest stretch is in Romania")).toBeInTheDocument();
+
+    await takeHint(user);
     expect(screen.getByText("Starts with “D”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
+  });
+
+  it("says how long the name is instead when it contains the main country", async () => {
+    const user = userEvent.setup();
+    const { river } = makeRiverRoundData();
+    renderGame(
+      {},
+      makeRiverRoundData({
+        river: { ...river, name: "Congo", additionalNames: [], countries: ["Democratic Republic of the Congo"] },
+      }),
+    );
+
+    await takeHint(user);
+    await takeHint(user);
+
+    expect(screen.getByText("Its name has 5 letters")).toBeInTheDocument();
   });
 
   it("has clues", () => {

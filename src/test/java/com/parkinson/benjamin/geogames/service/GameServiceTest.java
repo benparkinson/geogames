@@ -370,7 +370,7 @@ class GameServiceTest {
     assertThat(result.difficulty()).isEqualTo("EASY");
     assertThat(result.continents()).containsExactly("Europe", "Asia");
     assertThat(result.gameType().guessLimit()).isEqualTo(8);
-    assertThat(result.gameType().hintCount()).isEqualTo(2);
+    assertThat(result.gameType().hintCount()).isEqualTo(3);
   }
 
   @Test

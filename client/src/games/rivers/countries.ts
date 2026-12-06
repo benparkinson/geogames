@@ -2,7 +2,7 @@ import { defineGame } from "../types";
 import { makeRiverGame } from "./RiverGame";
 import RiverCountriesMapWrapper from "./RiverCountriesMapWrapper";
 import { hintsFrom, mapHint } from "../common/hints";
-import { firstLetterHint } from "./riverHints";
+import { firstLetterHint, mainCountryHint } from "./riverHints";
 import { FollowTheRiverIcon } from "../../ui/icons";
 
 export default defineGame({
@@ -17,9 +17,10 @@ export default defineGame({
     blankMap: true,
     hints: (river) =>
       hintsFrom(
-        "Shows where the river starts and ends, then its first letter",
+        "Shows where the river starts and ends, then the country with its longest stretch, then its first letter",
         river,
         mapHint("The start and end are marked on the map"),
+        mainCountryHint,
         firstLetterHint,
       ),
   }),

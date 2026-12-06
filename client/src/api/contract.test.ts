@@ -50,9 +50,9 @@ const rounds = contract.rounds as unknown as Record<string, Shape>;
 const endpoints = contract.endpoints as unknown as Record<string, Shape>;
 
 function roundFixtures(): Record<string, GameRoundResponse> {
-  const riverOf = (name: string) => makeRiverRound({ gameType: { name, answerCount: 1, hintCount: 2, guessLimit: 5 } });
+  const riverOf = (name: string) => makeRiverRound({ gameType: { name, answerCount: 1, hintCount: 3, guessLimit: 5 } });
   const countriesRiver = makeRiverRound({
-    gameType: { name: "RIVERS_BY_COUNTRIES", answerCount: 1, hintCount: 2, guessLimit: 5 },
+    gameType: { name: "RIVERS_BY_COUNTRIES", answerCount: 1, hintCount: 3, guessLimit: 5 },
     jsonBlob: JSON.stringify(
       makeRiverRoundData({
         countries: makeTripointData().countries,

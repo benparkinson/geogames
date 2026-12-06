@@ -63,11 +63,13 @@ describe("LakeGame", () => {
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
   });
 
-  it("offers two hints in Easy, where the continent is already shown", async () => {
+  it("starts with the number of countries in Easy, where the continent is already shown", async () => {
     const user = userEvent.setup();
-    await renderLake(makeLakeRoundData(), makeRoundProps({ hintCount: 2, difficulty: "EASY", continents: ["Asia"] }));
+    await renderLake(makeLakeRoundData(), makeRoundProps({ hintCount: 3, difficulty: "EASY", continents: ["Asia"] }));
     expect(screen.getByText("Continent: Asia")).toBeInTheDocument();
 
+    await takeHint(user);
+    expect(screen.getByText("Lies in one country")).toBeInTheDocument();
     await takeHint(user);
     expect(screen.getByText("Lies entirely in Russia")).toBeInTheDocument();
     await takeHint(user);

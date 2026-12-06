@@ -25,7 +25,7 @@ Read the closest existing family in the backend `CLAUDE.md` ("Game families") an
 | Decision | Where it goes |
 |---|---|
 | `GameType` constant, `<SUBJECT>S_BY_<CLUE>` (e.g. `COUNTRIES_BY_RIVERS`). It is stored in the database by name: never rename it later. | `model/GameType` |
-| `answerCount` (things to name), `hintCount`, `guessLimit` (5 unless there's a reason), `PlaceKind`, `extraDifficult`, `firstHintIsContinent` | `GameType` constructor |
+| `answerCount` (things to name), `hintCount` (always 3), `guessLimit` (5 unless there's a reason), `PlaceKind`, `extraDifficult` | `GameType` constructor |
 | The answers come from the countries, rivers or lakes list (`PlaceKind`) | if not, see "Size" |
 | The round record: an existing one (`CountryShapeRound`, `RiverRound`, `CountryPairRound`, ...) or a new one in `model/` | `GameData` |
 | The subject id, shared with the other types about the same thing (`country:<name>`, `river:<QID>`, `lake:<QID>`, `pair:<A>\|<B>`), so a Mixed game never asks about one thing twice | `model/SubjectIds` |

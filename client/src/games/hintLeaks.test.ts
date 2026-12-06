@@ -12,7 +12,12 @@ import type { City, CountryShape } from "./countries/model";
 import { lakeHints } from "./lakes/lakeHints";
 import type { Lake } from "./lakes/model";
 import type { River } from "./rivers/model";
-import { continentHint, firstLetterHint as riverFirstLetter, mainCountryHint } from "./rivers/riverHints";
+import {
+  continentHint,
+  countryCountHint,
+  firstLetterHint as riverFirstLetter,
+  mainCountryHint,
+} from "./rivers/riverHints";
 
 const PROCESSED = join(process.cwd(), "..", "src", "main", "resources", "processed");
 
@@ -44,7 +49,7 @@ describe("hints never show a word of the answer", () => {
     const found = load<River>("rivers").flatMap((river) =>
       leaks(
         [river.name, ...river.additionalNames],
-        [continentHint(river), mainCountryHint(river), riverFirstLetter(river)],
+        [continentHint(river), countryCountHint(river), mainCountryHint(river), riverFirstLetter(river)],
       ).map((hint) => `${river.name}: ${hint}`),
     );
     expect(found).toEqual([]);

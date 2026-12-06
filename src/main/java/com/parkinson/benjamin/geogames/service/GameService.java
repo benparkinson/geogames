@@ -244,7 +244,7 @@ public class GameService {
         gameId,
         round,
         (game, r) -> {
-          if (rules.addHint(r, game.difficulty(), hint, guessesBefore)) {
+          if (rules.addHint(r, hint, guessesBefore)) {
             gameRepository.save(game);
           }
           return new RoundHintsResponse(List.copyOf(r.getHintsTakenAt()));

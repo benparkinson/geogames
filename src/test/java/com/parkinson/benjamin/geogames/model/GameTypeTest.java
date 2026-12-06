@@ -50,15 +50,15 @@ class GameTypeTest {
   @Test
   void aNewOrExtraDifficultTypeIsKeptOutOfTheDaily() {
     assertThat(GameType.inDaily(Set.of())).isTrue();
-    assertThat(GameType.inDaily(Set.of(Trait.FIRST_HINT_IS_CONTINENT))).isTrue();
     assertThat(GameType.inDaily(Set.of(Trait.NEW))).isFalse();
     assertThat(GameType.inDaily(Set.of(Trait.EXTRA_DIFFICULT))).isFalse();
   }
 
+  /** So that a round's maximum score is the same everywhere. */
   @Test
-  void everyTypeHasANonNegativeHintCount() {
+  void everyTypeHasThreeHints() {
     for (GameType type : GameType.values()) {
-      assertThat(type.hintCount()).isGreaterThanOrEqualTo(0);
+      assertThat(type.hintCount()).as(type.name()).isEqualTo(3);
     }
   }
 
@@ -89,18 +89,6 @@ class GameTypeTest {
   void everyTypeButTripointShowsItsContinentOnEasy() {
     for (GameType type : GameType.values()) {
       assertThat(type.showsContinentOnEasy()).as(type.name()).isEqualTo(type != GameType.TRIPOINT);
-    }
-  }
-
-  @Test
-  void easyDropsTheContinentHintOfRiverAndLakeShapesOnly() {
-    for (GameType type : GameType.values()) {
-      boolean dropsOne = type == GameType.RIVERS_BY_SHAPE || type == GameType.LAKES_BY_SHAPE;
-      assertThat(type.hintCount(Difficulty.EASY))
-          .as(type.name())
-          .isEqualTo(dropsOne ? type.hintCount() - 1 : type.hintCount());
-      assertThat(type.hintCount(Difficulty.NORMAL)).isEqualTo(type.hintCount());
-      assertThat(type.hintCount(Difficulty.HARD)).isEqualTo(type.hintCount());
     }
   }
 }

@@ -16,8 +16,6 @@ export interface Landing {
   intro: string[];
   /** Never states hint counts or guess limits, which change. */
   howToPlay: string[];
-  /** The game's hints at Normal, for the scoring section, when it isn't 3. The backend's `GameType.hintCount`. */
-  hintCount?: number;
 }
 
 const CLUES = "A wrong guess tells you how far off you are and in which direction, except on Hard.";
@@ -94,8 +92,11 @@ export const LANDING: Record<LandingType, Landing> = {
       "You see a handful of country outlines and nothing else. One river passes through every one of them.",
       "Work out where on Earth you are, then think about which waterway could link them all.",
     ],
-    howToPlay: ["Work out which countries are shown.", "Type the river that flows through all of them.", HINTS],
-    hintCount: 2,
+    howToPlay: [
+      "Work out which countries are shown.",
+      "Type the river that flows through all of them.",
+      "Stuck? Hints mark where the river starts and ends, name the country with its longest stretch, then give its first letter. Hints and lives you don't use earn bonus points.",
+    ],
   },
   COUNTRIES_BY_LAND_BORDERS: {
     slug: "land-borders",
