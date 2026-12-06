@@ -26,11 +26,14 @@
   --gg-marker: #d9481c;
   --gg-marker-text: #b23a14;
   --gg-stone: #4a4a46;
+  --gg-raised: #ecebe6;
 
   /* ---- Semantic: surfaces and text ---- */
   --gg-color-page-bg: var(--gg-paper);
   --gg-color-panel-bg: var(--gg-white);
   --gg-color-surface: var(--gg-white);
+  /* A band set off from the card it sits on: the friend challenge header. */
+  --gg-color-surface-raised: var(--gg-raised);
   --gg-color-surface-muted: rgb(26 26 26 / 0.06);
   --gg-color-text: var(--gg-ink);
   --gg-color-text-muted: var(--gg-stone);
@@ -168,6 +171,7 @@
   --gg-found: #5bb8c0;
   --gg-marker-text: #ff8f66;
   --gg-stone: #b8b8b2;
+  --gg-raised: #2a2a27;
 
   --gg-color-page-bg: var(--gg-paper);
   --gg-color-panel-bg: var(--gg-dark-panel);

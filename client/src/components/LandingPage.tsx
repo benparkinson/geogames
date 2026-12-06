@@ -1,18 +1,14 @@
 import Link from "next/link";
 import { useWakeServer } from "../api/health";
-import { correctPoints, EASY_FREE_GUESSES, HINT_COST, WRONG_GUESS_COST } from "../games/common/scoring";
-import { HintIcon, LifeIcon } from "../ui/icons";
+import { EASY_FREE_GUESSES } from "../games/common/scoring";
 import { LANDING, type LandingType } from "../games/landing";
 import { MENU_OPTIONS } from "../games/registry";
 import GameLinks from "./GameLinks";
+import HowItWorks from "./HowItWorks";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import SiteTitle from "./SiteTitle";
 import StartPanel from "./StartPanel";
-
-/** Every game has as many: the backend's `GameType.hintCount`. */
-const HINT_COUNT = 3;
-const NORMAL_LIVES = 5;
 
 /** One game's own page, for people arriving from a search: what it is, a Start button and how to play. */
 export default function LandingPage({ type }: { type: LandingType }): React.JSX.Element {
@@ -40,24 +36,7 @@ export default function LandingPage({ type }: { type: LandingType }): React.JSX.
           ))}
         </ol>
 
-        <h2 className="gg-page__section">Scoring</h2>
-        <p>
-          A correct answer scores <strong>{correctPoints(HINT_COUNT, NORMAL_LIVES)}</strong>, and you get bonus points
-          for the hints and lives you don&apos;t use.
-        </p>
-        <ul className="gg-scoring" aria-label="What earns bonus points">
-          <li className="gg-scoring__row">
-            <HintIcon aria-hidden="true" className="gg-token" data-kind="hint" data-state="unused" />
-            <span className="gg-scoring__what">Each hint you don&apos;t use</span>
-            <span className="gg-scoring__bonus">+{HINT_COST}</span>
-          </li>
-          <li className="gg-scoring__row">
-            <LifeIcon aria-hidden="true" className="gg-token" data-kind="life" data-state="unused" />
-            <span className="gg-scoring__what">Each life you have left</span>
-            <span className="gg-scoring__bonus">+{WRONG_GUESS_COST}</span>
-          </li>
-        </ul>
-        <p>But if you don&apos;t get the correct answer, you score 0.</p>
+        <HowItWorks heading="Scoring" />
         <p>Easy gives you {EASY_FREE_GUESSES} extra lives. They are used first and don&apos;t change your score.</p>
         <p>Geoggernaut is free, needs no account and is played in your browser.</p>
 

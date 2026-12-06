@@ -14,7 +14,14 @@ afterEach(() => {
 
 function renderInvite(onStart = vi.fn()) {
   renderWithClient(
-    <ChallengeInvite gameId="g1" gameTitle="City Map" roundCount={3} difficulty="EASY" onStart={onStart} />,
+    <ChallengeInvite
+      gameId="g1"
+      gameType="COUNTRIES_BY_CITIES"
+      gameTitle="City Map"
+      roundCount={3}
+      difficulty="EASY"
+      onStart={onStart}
+    />,
   );
   return onStart;
 }
@@ -35,6 +42,21 @@ describe("ChallengeInvite", () => {
       "I've set you a Geoggernaut City Map challenge: 3 rounds on Easy. Can you beat me?\n" +
         "https://geoggernaut.com/challenge?id=abc",
     );
+  });
+
+  it("looks like a friend challenge, with one primary button and the message to be sent", async () => {
+    mockFetch([{ method: "POST", url: CREATE, body: makeChallengeCreationResponse() }]);
+    renderInvite();
+
+    expect(screen.getByText("City Map · 3 rounds").closest("[data-variant]")).toHaveAttribute("data-variant", "friend");
+    expect(screen.queryByText("Daily challenge")).toBeNull();
+    expect(screen.getByText(/Your friend gets the same three maps\./)).toBeInTheDocument();
+    expect(screen.getByText(/set you a Geoggernaut City Map challenge/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "How City Map works" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to free play" })).toHaveAttribute("href", "/#free-play");
+    expect(await screen.findByRole("button", { name: "Copy challenge link" })).not.toHaveClass("gg-btn--primary");
+    const primaries = screen.getAllByRole("button").filter((b) => b.classList.contains("gg-btn--primary"));
+    expect(primaries).toEqual([screen.getByRole("button", { name: "Start round 1" })]);
   });
 
   it("still lets the player start when no link could be made", async () => {

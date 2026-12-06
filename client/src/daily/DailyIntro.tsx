@@ -17,22 +17,7 @@ export default function DailyIntro(): React.JSX.Element {
 
   return (
     <PageShell bare>
-      <Ticket
-        stripTag="h1"
-        footerBar
-        date={nowSeconds === null ? null : ticketDate(new Date(nowSeconds * 1000))}
-        footer={
-          <Button variant="primary" block onClick={play} disabled={isPending}>
-            {isPending ? (
-              <>
-                <Spinner size="sm" decorative /> Starting…
-              </>
-            ) : (
-              "Start"
-            )}
-          </Button>
-        }
-      >
+      <Ticket stripTag="h1" meta={nowSeconds === null ? null : ticketDate(new Date(nowSeconds * 1000))}>
         <h2 className="gg-ticket__heading">Today&apos;s five</h2>
         <p className="gg-daily__text">
           Five geography puzzles from a variety of game modes. Each hint and each wrong guess costs a point.
@@ -46,6 +31,15 @@ export default function DailyIntro(): React.JSX.Element {
             <Notice>{creationErrorMessage(error, "Couldn't start. The server may be down. Try again.")}</Notice>
           )}
         </div>
+        <Button variant="primary" block arrow className="gg-ticket__action" onClick={play} disabled={isPending}>
+          {isPending ? (
+            <>
+              <Spinner size="sm" decorative /> Starting…
+            </>
+          ) : (
+            "Start"
+          )}
+        </Button>
       </Ticket>
     </PageShell>
   );

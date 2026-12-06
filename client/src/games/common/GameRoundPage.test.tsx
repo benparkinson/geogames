@@ -131,7 +131,7 @@ describe("GameRoundPage game types", () => {
     fakeServer(["TRIPOINT"]);
     renderPage();
 
-    expect(await screen.findByText("Challenge")).toBeInTheDocument();
+    expect(await screen.findByText("Challenge · Tripoints")).toBeInTheDocument();
     expect(screen.queryByText("Free play")).not.toBeInTheDocument();
   });
 

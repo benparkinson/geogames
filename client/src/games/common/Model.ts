@@ -86,4 +86,6 @@ export interface Round {
   dailyDate?: string;
   /** Set when the game was started from a friend's challenge link on this device: the title shows Challenge. */
   fromChallenge: boolean;
+  /** The challenge's game; unset for a Mixed one, and until all its rounds have loaded. */
+  challengeTitle?: string;
 }

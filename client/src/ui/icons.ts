@@ -8,6 +8,8 @@ export {
   ArrowUp as BearingIcon,
   GearFill as SettingsIcon,
   CalendarCheck as DailyIcon,
+  Clock as ClockIcon,
+  People as FriendChallengeIcon,
   CheckLg as FoundIcon,
   CupHot as SupportIcon,
   EyeFill as RevealIcon,

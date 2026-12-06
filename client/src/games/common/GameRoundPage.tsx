@@ -30,6 +30,7 @@ function buildRound(
   hasClues: boolean,
   dailyDate: string | undefined,
   fromChallenge: boolean,
+  challengeTitle: string | undefined,
   actions: RoundActions,
 ): Round {
   return {
@@ -57,6 +58,7 @@ function buildRound(
     roundFirstGuess: data.gameResult.roundFirstGuess,
     dailyDate,
     fromChallenge,
+    challengeTitle,
   };
 }
 
@@ -81,10 +83,17 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
   const router = useRouter();
   // A game started with "Challenge a friend" opens on the invite, until the player starts or answers round 1.
   const inviting = !daily && !!router.query.invite && currentRound === 0 && data?.answerState === UNANSWERED;
-  // The invite names the game's type, or none for a mixed game, which only all the rounds together tell.
-  const inviteRounds = useQueries({
-    queries: Array.from({ length: inviting ? data.totalRoundCount : 0 }, (_v, i) => roundQuery(gameId, i)),
+  // The invite and a challenge's top bar name the game's type, or none for a mixed game, which only all the rounds
+  // together tell.
+  const gameRounds = useQueries({
+    queries: Array.from({ length: data && (inviting || fromChallenge) ? data.totalRoundCount : 0 }, (_v, i) =>
+      roundQuery(gameId, i),
+    ),
   });
+  const loadedRounds = gameRounds.flatMap((r) => (r.data ? [r.data] : []));
+  // A round that failed to load only costs the invite and the top bar the game's name.
+  const game =
+    loadedRounds.length > 0 && loadedRounds.length === data?.totalRoundCount ? summariseGame(loadedRounds) : null;
 
   // A round answered before this page loaded: its next round is the likely next click. Does nothing when cached.
   const answered = data !== undefined && data.answerState !== UNANSWERED;
@@ -150,15 +159,24 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
       );
     }
     const kind = { title: gameModule.title, Icon: gameModule.Icon };
-    const round = buildRound(data, currentRound, kind, !!gameModule.hasClues, daily?.date, fromChallenge, {
-      answerSave,
-      retryAnswer,
-      nextRound,
-      goToRound,
-      showSummary: showSummaryPage,
-      recordHint: (hint) => recordHintMutation.mutate(hint),
-      recordGuess: (guess) => recordGuessMutation.mutate(guess),
-    });
+    const round = buildRound(
+      data,
+      currentRound,
+      kind,
+      !!gameModule.hasClues,
+      daily?.date,
+      fromChallenge,
+      game?.gameTitle ?? undefined,
+      {
+        answerSave,
+        retryAnswer,
+        nextRound,
+        goToRound,
+        showSummary: showSummaryPage,
+        recordHint: (hint) => recordHintMutation.mutate(hint),
+        recordGuess: (guess) => recordGuessMutation.mutate(guess),
+      },
+    );
 
     // The key resets the round's state, and the game type can change between rounds of a mixed game.
     return (
@@ -173,15 +191,14 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
   }
 
   function renderInvite(data: GameRoundView) {
-    if (inviteRounds.some((r) => r.isPending)) {
+    if (gameRounds.some((r) => r.isPending)) {
       return <LoadingSpinner fullPage className="gg-text-correct" />;
     }
-    const rounds = inviteRounds.flatMap((r) => (r.data ? [r.data] : []));
     return (
       <ChallengeInvite
         gameId={gameId}
-        // A round that failed to load only costs the invite the game's name.
-        gameTitle={rounds.length === data.totalRoundCount ? summariseGame(rounds).gameTitle : null}
+        gameType={game && !game.mixed ? game.playAgainType : null}
+        gameTitle={game?.gameTitle ?? null}
         roundCount={data.totalRoundCount}
         difficulty={data.difficulty}
         onStart={() => void router.replace("/games/" + gameId)}

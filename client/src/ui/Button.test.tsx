@@ -39,6 +39,17 @@ describe("Button", () => {
     expect(screen.getByRole("button")).toHaveClass("gg-btn--primary", "gg-btn--lg", "gg-btn--block", "extra");
   });
 
+  it("adds a trailing decorative arrow when asked, leaving the name alone", () => {
+    const { rerender } = render(<Button arrow>Go</Button>);
+
+    const button = screen.getByRole("button", { name: "Go" });
+    expect(button.lastElementChild?.tagName).toBe("svg");
+    expect(button.lastElementChild).toHaveAttribute("aria-hidden", "true");
+
+    rerender(<Button>Go</Button>);
+    expect(screen.getByRole("button").querySelector("svg")).toBeNull();
+  });
+
   it("forwards props and clicks, and ignores clicks when disabled", async () => {
     const onClick = vi.fn();
     const { rerender } = render(

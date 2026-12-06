@@ -37,6 +37,12 @@ describe("GameTopBar", () => {
     expect(screen.queryByText("Free play")).not.toBeInTheDocument();
   });
 
+  it("names the game of a challenge", () => {
+    renderBar({ fromChallenge: true, challengeTitle: "City Map" });
+
+    expect(screen.getByText("Challenge · City Map")).toBeInTheDocument();
+  });
+
   it("keeps a daily Daily even with a challenge flag", () => {
     renderBar({ dailyDate: "2026-11-18", fromChallenge: true });
 

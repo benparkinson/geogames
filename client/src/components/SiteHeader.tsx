@@ -22,15 +22,17 @@ export default function SiteHeader({
 
   return (
     <header className="gg-site-header">
-      <div className="gg-site-header__name">{title}</div>
-      <div className="gg-site-header__end">
-        {extra}
-        {streak >= 1 && (
-          <span className="gg-site-header__streak gg-mono" data-streak={streak}>
-            <StreakIcon aria-hidden="true" /> {streak}-day streak
-          </span>
-        )}
-        {trailing}
+      <div className="gg-site-header__inner">
+        <div className="gg-site-header__name">{title}</div>
+        <div className="gg-site-header__end">
+          {extra}
+          {streak >= 1 && (
+            <span className="gg-site-header__streak gg-mono" data-streak={streak}>
+              <StreakIcon aria-hidden="true" /> {streak}-day streak
+            </span>
+          )}
+          {trailing}
+        </div>
       </div>
     </header>
   );

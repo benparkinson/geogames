@@ -14,31 +14,30 @@ describe("ticketDate", () => {
 
 describe("Ticket", () => {
   it("shows the date in the strip", () => {
-    render(
-      <Ticket date="Sun 22 Nov 2026" footer="Start">
-        Body
-      </Ticket>,
-    );
+    render(<Ticket meta="Sun 22 Nov 2026">Body</Ticket>);
 
     expect(screen.getByText("Sun 22 Nov 2026")).toBeInTheDocument();
   });
 
-  it("leaves the date out while it is unknown (pre-rendering)", () => {
-    const { container } = render(
-      <Ticket date={null} footer="Start">
-        Body
-      </Ticket>,
-    );
+  it("is only the strip and the body, with no footer bar and no date while it is unknown", () => {
+    const { container } = render(<Ticket>Body</Ticket>);
 
-    expect(container).toHaveTextContent(/^Daily challengeBodyStart$/);
+    expect(container).toHaveTextContent(/^Daily challengeBody$/);
+    expect(container.firstElementChild!.children).toHaveLength(2);
+  });
+
+  it.each([
+    ["daily", "Daily challenge"],
+    ["friend", "Friend challenge"],
+  ] as const)("titles the %s variant %s", (variant, title) => {
+    const { container } = render(<Ticket variant={variant}>Body</Ticket>);
+
+    expect(container.firstElementChild).toHaveAttribute("data-variant", variant);
+    expect(screen.getByText(title)).toBeInTheDocument();
   });
 
   it("makes the strip the page's heading when asked", () => {
-    render(
-      <Ticket date={null} stripTag="h1" footer="Start">
-        Body
-      </Ticket>,
-    );
+    render(<Ticket stripTag="h1">Body</Ticket>);
 
     expect(screen.getByRole("heading", { level: 1, name: "Daily challenge" })).toBeInTheDocument();
   });

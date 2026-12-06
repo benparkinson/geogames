@@ -17,7 +17,7 @@ function HomePage(): React.JSX.Element {
     <div className="home page-bg">
       <SiteHeader title={<SiteHeading />} trailing={<SettingsMenu />} />
       <div className="home-layout">
-        <section className="home-daily">
+        <section className="home-daily" aria-label="Daily challenge">
           <DailyCard />
         </section>
         <section id="free-play" className="home-main">

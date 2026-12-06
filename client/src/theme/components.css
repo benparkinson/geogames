@@ -62,7 +62,7 @@
   padding-inline: 0.25rem;
   border-color: transparent;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 4px;
 }
 .gg-btn--danger {
   --gg-btn-color: var(--gg-color-danger-text);
@@ -125,6 +125,42 @@
 }
 .gg-btn--pill {
   border-radius: var(--gg-radius-pill);
+}
+/* A card's main action: the label at the start, the arrow at the end. */
+.gg-btn.gg-btn--arrow {
+  display: flex;
+  justify-content: space-between;
+  min-height: 52px;
+  padding-inline: var(--gg-space-3);
+  text-align: left;
+}
+.gg-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* ---- Status line: something that can't be tapped, so no fill, border or underline ---- */
+.gg-status-line {
+  display: flex;
+  align-items: center;
+  gap: var(--gg-space-2);
+  margin: 0;
+  color: var(--gg-color-text-muted);
+  font-family: var(--gg-font-mono);
+  font-weight: var(--gg-font-weight-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.gg-status-line > svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+@media (min-width: 780px) {
+  .gg-status-line {
+    font-size: 0.875rem;
+  }
 }
 
 /* ---- ToggleGroup: radio inputs drawn as joined buttons ---- */
@@ -469,19 +505,29 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- Site header: name, streak and theme switch over an ink rule ---- */
-/* Full width on every page; on a phone the end (Ko-fi, streak, theme) wraps rather than widening the page. */
+/* ---- Site header: name, streak and settings over an ink rule ---- */
+/* The rule is full width on every page; the content is centred. On a phone the end (Ko-fi, streak, settings)
+   wraps rather than widening the page. */
 .gg-site-header {
+  width: 100%;
+  border-bottom: 2px solid var(--gg-color-rule);
+}
+.gg-site-header__inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
   gap: var(--gg-space-2);
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 4rem;
   margin: 0 auto;
-  padding: var(--gg-space-2) var(--gg-space-3);
-  border-bottom: 2px solid var(--gg-color-rule);
+  padding: var(--gg-space-1) var(--gg-space-2) var(--gg-space-1) var(--gg-space-3);
+}
+@media (min-width: 780px) {
+  .gg-site-header__inner {
+    padding-inline: var(--gg-space-4);
+  }
 }
 .gg-site-header__title {
   margin: 0;
@@ -518,26 +564,35 @@
   min-height: 100vh;
   min-height: 100dvh;
 }
+/* The daily beside free play, which wraps below it when the two don't fit. */
 .home-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gg-space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gg-space-5);
   width: 100%;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: var(--gg-space-3);
 }
-@media (min-width: 900px) {
+@media (min-width: 780px) {
   .home-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: start;
+    padding-inline: var(--gg-space-4);
   }
+}
+.home-daily {
+  flex: 1 1 340px;
+  min-width: 0;
+  max-width: 460px;
 }
 /* Where a link to #free-play lands: below the daily on a narrow screen. */
 .home-main {
+  flex: 2 1 420px;
+  min-width: 0;
   scroll-margin-top: var(--gg-space-3);
 }
-@media (min-width: 900px) {
+/* From here the two fit side by side (340 + 420, the gap and the padding). */
+@media (min-width: 856px) {
   /* Beside the daily it is already on screen, so the page stays at the top. */
   .home-main {
     scroll-margin-top: 100vh;
@@ -563,7 +618,7 @@
   align-items: center;
   gap: var(--gg-space-3);
   width: 100%;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 .home-after .gg-footer {
@@ -571,12 +626,7 @@
   margin-top: 0;
 }
 
-/* ---- Daily ticket: highlighter strip, white body, ink footer bar ---- */
-.gg-ticket-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
+/* ---- Ticket: a header strip (highlighter for the Daily, a raised band for a friend) over a body ---- */
 .gg-ticket {
   display: flex;
   flex-direction: column;
@@ -596,6 +646,11 @@
   color: var(--gg-color-on-hint);
   border-bottom: 2px solid var(--gg-color-rule);
 }
+.gg-ticket[data-variant="friend"] > .gg-ticket__strip {
+  background: var(--gg-color-surface-raised);
+  color: var(--gg-color-text);
+  border-bottom: 1.5px dashed var(--gg-color-rule);
+}
 .gg-ticket__label {
   display: inline-flex;
   align-items: center;
@@ -605,61 +660,143 @@
   font-stretch: 100%;
   font-size: var(--gg-font-size-sm);
   font-weight: var(--gg-font-weight-bold);
+  white-space: nowrap;
 }
-.gg-ticket__date {
+/* A long game name wraps here, not in the title beside it. */
+.gg-ticket__meta {
   font-size: var(--gg-font-size-sm);
+  text-align: right;
 }
 .gg-ticket__body {
   padding: var(--gg-space-3);
 }
 .gg-ticket__heading {
   margin-bottom: var(--gg-space-2);
-  font-size: var(--gg-font-size-h3);
+  font-size: 2.125rem;
 }
 .gg-ticket__text {
   margin-bottom: 0;
+  font-size: 0.9375rem;
 }
-.gg-ticket__foot {
+.gg-ticket .gg-score-head__score {
+  font-size: 4.5rem;
+}
+@media (min-width: 780px) {
+  .gg-ticket__heading {
+    font-size: 2.625rem;
+  }
+  .gg-ticket__text {
+    font-size: 1rem;
+  }
+  .gg-ticket .gg-score-head__score {
+    font-size: 6rem;
+  }
+}
+/* The card's action, inset in the body under its text. */
+.gg-ticket__action {
+  margin-top: var(--gg-space-3);
+}
+.gg-ticket .gg-btn--secondary,
+.gg-ticket .gg-btn--quiet {
+  min-height: 44px;
+}
+.gg-ticket__body > .gg-status-line {
+  margin-top: var(--gg-space-3);
+}
+/* A finished card's last row: a status at the start and a secondary action at the end. */
+.gg-ticket__footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--gg-space-2);
-  padding: var(--gg-space-2) var(--gg-space-3);
-  background: var(--gg-color-text);
-  color: var(--gg-color-page-bg);
-  font-weight: var(--gg-font-weight-semibold);
+  column-gap: var(--gg-space-2);
+  /* A little wider than the body, so both fit on one row of a 390px phone. */
+  margin: 0 calc(-1 * var(--gg-space-1)) calc(-1 * var(--gg-space-2));
+  padding-top: var(--gg-space-2);
 }
-.gg-ticket__foot:empty {
-  display: none;
+.gg-ticket__footer .gg-btn {
+  margin-left: auto;
+  padding-inline: 0;
+  font-size: 0.9375rem;
 }
-a.gg-ticket-link:hover .gg-ticket__foot,
-a.gg-ticket-link:focus-visible .gg-ticket__foot {
-  text-decoration: underline;
-}
-/* The one filled button on the page sits on the ink bar, so it is turned the other way round. */
-.gg-ticket__foot .gg-ticket__play {
-  --gg-btn-bg: var(--gg-color-page-bg);
-  --gg-btn-fg: var(--gg-color-text);
-  --gg-btn-border: var(--gg-color-page-bg);
+@media (min-width: 780px) {
+  .gg-ticket__footer .gg-btn {
+    font-size: 1rem;
+  }
 }
 
-/* The footer as one button filling the ink bar: no corners or outline of its own. */
-.gg-ticket__foot--bar {
-  padding: 0;
+/* ---- Friend challenge: the card, with how the game works beside it on a wide screen ---- */
+.gg-challenge {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--gg-space-3);
 }
-.gg-ticket__foot--bar > .gg-btn.gg-btn--primary,
-.gg-ticket__foot--bar > .gg-btn.gg-btn--primary:hover,
-.gg-ticket__foot--bar > .gg-btn.gg-btn--primary:active {
-  --gg-btn-bg: var(--gg-color-text);
-  --gg-btn-fg: var(--gg-color-page-bg);
-  --gg-btn-border: var(--gg-color-text);
-  justify-content: flex-start;
-  padding: var(--gg-space-2) var(--gg-space-3);
-  border-radius: 0;
+.gg-challenge__columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3.5rem;
 }
-.gg-ticket__foot--bar > .gg-btn.gg-btn--primary:hover {
-  text-decoration: underline;
+.gg-challenge__card {
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 520px;
+}
+.gg-challenge__aside {
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 520px;
+}
+.gg-challenge__aside > h2 {
+  padding-bottom: var(--gg-space-2);
+  border-bottom: 1.5px solid var(--gg-color-rule);
+  font-size: 1.875rem;
+}
+.gg-challenge__back {
+  margin-bottom: var(--gg-space-3);
+}
+/* A text link or button that lines up with the card's text. */
+.gg-btn.gg-challenge__text-link,
+.gg-challenge__copy .gg-btn {
+  padding-inline: 0;
+}
+.gg-btn.gg-challenge__how {
+  margin-top: var(--gg-space-2);
+}
+@media (min-width: 780px) {
+  .gg-challenge {
+    padding: var(--gg-space-4);
+  }
+  .gg-btn.gg-challenge__how {
+    display: none;
+  }
+}
+@media (max-width: 779.98px) {
+  .gg-challenge__aside,
+  .gg-challenge__back {
+    display: none;
+  }
+  .gg-challenge__card {
+    margin-inline: auto;
+  }
+}
+.gg-challenge__preview {
+  margin-top: var(--gg-space-3);
+  padding: var(--gg-space-3);
+  border: 1px solid var(--gg-color-rule-light);
+}
+.gg-challenge__copy {
+  margin-top: var(--gg-space-2);
+}
+.gg-challenge__summary {
+  margin-bottom: var(--gg-space-3);
+}
+.gg-challenge__board {
+  margin-top: var(--gg-space-3);
+}
+.gg-challenge__board > .gg-leaderboard {
+  margin-bottom: 0;
 }
 
 /* ---- Start panel and difficulty ---- */
@@ -872,7 +1009,11 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 }
 .gg-settings__button {
   display: inline-flex;
-  padding: var(--gg-space-1);
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;
@@ -1610,6 +1751,12 @@ a.gg-ticket-link:focus-visible .gg-ticket__foot {
 .gg-leaderboard__row[data-you] .gg-leaderboard__rank {
   color: inherit;
 }
+.gg-leaderboard__row[data-pending] > .gg-leaderboard__initials {
+  grid-column: 2 / 4;
+}
+.gg-leaderboard__row[data-pending] > .gg-leaderboard__score {
+  color: var(--gg-color-text-muted);
+}
 .gg-leaderboard__initials[data-anonymous] {
   font-style: italic;
   color: var(--gg-color-text-muted);
@@ -1967,21 +2114,27 @@ button.gg-summary__row:focus-visible {
   font-weight: var(--gg-font-weight-bold);
 }
 
-/* The daily ticket's row of today's game icons: five equal cells with thin rules. */
+/* The daily ticket's row of today's games: five equal cells with thin rules, across the whole card. */
 .gg-ticket__rounds {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  margin: var(--gg-space-3) 0 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: var(--gg-space-3) calc(-1 * var(--gg-space-3)) 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--gg-color-border);
+  border-block: 1px solid var(--gg-color-border);
 }
 .gg-ticket__rounds > li {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--gg-space-1);
   min-height: var(--gg-space-5);
   padding: var(--gg-space-2) 0;
+}
+.gg-ticket__round-icon {
+  display: inline-flex;
+  font-size: 1.5rem;
 }
 .gg-ticket__rounds > li + li {
   border-left: 1px solid var(--gg-color-border);
