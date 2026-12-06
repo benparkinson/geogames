@@ -8,7 +8,8 @@ import type { River, RiverRound } from "./model";
 /** What differs between the river games; everything else is shared. */
 export interface RiverVariant {
   MapComponent: ComponentType<MapProps<RiverRound>>;
-  prompt: string;
+  /** The question; a function when it depends on the round. */
+  prompt: string | ((round: RiverRound) => string);
   /** Show a grey map instead of the real one while playing. */
   blankMap?: boolean;
   /**
@@ -28,7 +29,7 @@ export function makeRiverGame(variant: RiverVariant) {
         MapComponent={variant.MapComponent}
         answers={[game.data.river]}
         blankMap={variant.blankMap}
-        prompt={variant.prompt}
+        prompt={typeof variant.prompt === "function" ? variant.prompt(game.data) : variant.prompt}
         hints={variant.hints(game.data.river, game.round.continents.length > 0)}
       />
     );
