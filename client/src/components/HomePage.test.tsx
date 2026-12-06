@@ -118,8 +118,9 @@ describe("HomePage choosing a game", () => {
   it("shows the date and the heading on the daily ticket", () => {
     renderHome();
 
-    expect(screen.getByRole("link", { name: /Daily challenge/ })).toHaveTextContent("Today's five");
-    expect(screen.getByRole("link", { name: /Daily challenge/ })).toHaveTextContent("Start");
+    const daily = screen.getByRole("region", { name: "Daily challenge" });
+    expect(daily).toHaveTextContent("Today's five");
+    expect(within(daily).getByRole("link", { name: "Play the daily" })).toBeInTheDocument();
   });
 
   it("keeps the start panel before the Ko-fi link in the tab order", async () => {
@@ -485,13 +486,15 @@ describe("HomePage daily challenge card", () => {
     resetDailyStreakForTests();
   });
 
+  const dailyCard = () => screen.getByRole("region", { name: "Daily challenge" });
+
   it("links to /daily, outside the game cards, without creating a game", () => {
     const fetchMock = mockFetch([{ url: HEALTH, body: "ok" }]);
     renderHome();
 
-    const link = screen.getByRole("link", { name: /Daily challenge/ });
+    const link = within(dailyCard()).getByRole("link", { name: "Play the daily" });
     expect(link).toHaveAttribute("href", "/daily");
-    expect(cards().queryByRole("link", { name: /Daily challenge/ })).toBeNull();
+    expect(cards().queryByRole("link", { name: "Play the daily" })).toBeNull();
     expect(callsTo(fetchMock).filter((c) => c.method === "POST")).toEqual([]);
   });
 
@@ -500,7 +503,7 @@ describe("HomePage daily challenge card", () => {
     writeDaily(entry);
     renderHome();
 
-    expect(screen.getByRole("link", { name: /Daily challenge/ })).toHaveTextContent("Continue");
+    expect(within(dailyCard()).getByRole("link", { name: "Continue the daily" })).toBeInTheDocument();
   });
 
   it("shows the score once today's game is finished", () => {
@@ -515,7 +518,7 @@ describe("HomePage daily challenge card", () => {
     });
     renderHome();
 
-    expect(screen.getByRole("link", { name: /Daily challenge/ })).toHaveTextContent("Done: 50 / 50");
+    expect(within(dailyCard()).getByRole("region", { name: "Your score" })).toHaveTextContent("50out of 50");
   });
 
   it.each([
@@ -564,7 +567,7 @@ describe("HomePage daily challenge card", () => {
     writeDaily({ ...entry, date: "2020-01-01" });
     renderHome();
 
-    expect(screen.getByRole("link", { name: /Daily challenge/ })).not.toHaveTextContent("Continue");
+    expect(within(dailyCard()).getByRole("link", { name: "Play the daily" })).toBeInTheDocument();
   });
 });
 
@@ -581,7 +584,8 @@ describe("HomePage daily countdown", () => {
       rounds: ["full", "full", "full", "full", "full"],
     },
   };
-  const dailyLink = () => screen.getByRole("link", { name: /Daily challenge/ });
+  const dailyCard = () => screen.getByRole("region", { name: "Daily challenge" });
+  const countdown = () => dailyCard().querySelector("[data-countdown]");
 
   beforeEach(() => {
     resetDailyStorageForTests();
@@ -600,35 +604,33 @@ describe("HomePage daily countdown", () => {
     writeDaily(finished);
     renderHome();
 
-    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next daily in 1:00:00");
+    expect(countdown()).toHaveTextContent("Next daily in 1:00:00");
     act(() => {
       vi.advanceTimersByTime(1000);
     });
-    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next daily in 0:59:59");
+    expect(countdown()).toHaveTextContent("Next daily in 0:59:59");
   });
 
-  it("shows no countdown when there is no daily", () => {
+  it.each([
+    ["there is no daily", undefined],
+    ["the daily is unfinished", { ...finished, result: undefined }],
+  ])("counts down to the end of the day when %s", (_, stored) => {
+    if (stored) writeDaily(stored);
     renderHome();
-    expect(dailyLink().querySelector("[data-countdown]")).toBeNull();
+    expect(countdown()).toHaveTextContent("Ends in 1:00:00");
   });
 
-  it("shows no countdown for an unfinished daily", () => {
-    writeDaily({ ...finished, result: undefined });
-    renderHome();
-    expect(dailyLink().querySelector("[data-countdown]")).toBeNull();
-  });
-
-  it("rolls over at midnight to the intro text, with no countdown", () => {
+  it("rolls over at midnight to the new day's challenge", () => {
     writeDaily(finished);
     renderHome();
-    expect(dailyLink()).toHaveTextContent("Done: 50 / 50");
+    expect(dailyCard()).toHaveTextContent("out of 50");
 
     act(() => {
       vi.advanceTimersByTime(3600 * 1000);
     });
 
-    expect(dailyLink()).toHaveTextContent("a new challenge every day");
-    expect(dailyLink().querySelector("[data-countdown]")).toBeNull();
+    expect(dailyCard()).toHaveTextContent("the same for everyone today");
+    expect(countdown()).toHaveTextContent("Ends in 24:00:00");
   });
 
   it("shows the streak in the header beside the countdown", () => {
@@ -637,6 +639,6 @@ describe("HomePage daily countdown", () => {
     renderHome();
 
     expect(screen.getByRole("banner").querySelector("[data-streak]")).toHaveAttribute("data-streak", "4");
-    expect(dailyLink().querySelector("[data-countdown]")).toHaveTextContent("Next daily in 1:00:00");
+    expect(countdown()).toHaveTextContent("Next daily in 1:00:00");
   });
 });
