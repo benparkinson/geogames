@@ -5,7 +5,7 @@ import { makeRoundProps } from "../../test/fixtures";
 import type { Round } from "./Model";
 import RoundResult from "./RoundResult";
 import type { RoundView } from "./roundView";
-import { roundPoints } from "./scoring";
+import { HINT_COST, roundPoints, WRONG_GUESS_COST } from "./scoring";
 
 function makeView(overrides: Partial<RoundView> = {}): RoundView {
   return {
@@ -45,6 +45,10 @@ function tokenStates(container: HTMLElement, kind: string): (string | null)[] {
 }
 const tag = (kind: string) => screen.queryByTestId(`${kind}-tag`);
 const next = () => screen.getByRole("button", { name: /Next round/ });
+
+const banner = () => document.querySelector(".round-result__banner")!;
+/** The answer's "+N" in the banner. */
+const answerTag = () => banner().querySelector(".round-result__answer-tag");
 
 /** The text of each "+N" label over the score box. */
 function gains(container: HTMLElement): (string | null)[] {
@@ -88,6 +92,51 @@ describe("RoundResult", () => {
     expect(screen.getByText("Correct!")).toBeInTheDocument();
     expect(score()).toHaveTextContent(String(expected));
     expect(next()).toBeEnabled();
+  });
+
+  it("shows the answer's points next to Correct!", () => {
+    const round = makeRoundProps();
+    renderResult(makeView(), round);
+
+    const gain = 20 - HINT_COST * round.hintCount - WRONG_GUESS_COST * round.guessLimit;
+    expect(answerTag()).toHaveTextContent(`+${gain}`);
+    expect(banner()).toHaveTextContent(`✓ Correct! +${gain}`);
+  });
+
+  it("marks a correct partial round as correct, with the answer's points", () => {
+    renderResult(makeView({ points: 9, outcome: "partial", hintsUsed: 3, wrongGuesses: 4 }), makeRoundProps());
+
+    expect(banner()).toHaveAttribute("data-result", "correct");
+    expect(banner()).toHaveAttribute("data-outcome", "partial");
+    // 9, less the one life left.
+    expect(answerTag()).toHaveTextContent("+8");
+  });
+
+  it("adds the answer's points to the banner as its flight lands", () => {
+    vi.useFakeTimers();
+    renderResult(makeView(), makeRoundProps(), { animate: true });
+
+    act(() => void vi.advanceTimersByTime(1));
+    expect(answerTag()).toBeNull();
+    act(() => void vi.advanceTimersByTime(449));
+    expect(answerTag()).toHaveTextContent("+9");
+  });
+
+  it("shows the answer's points at once when the animation is skipped", () => {
+    vi.useFakeTimers();
+    renderResult(makeView(), makeRoundProps(), { animate: true });
+    expect(answerTag()).toBeNull();
+
+    fireEvent.click(screen.getByText("Round score"));
+
+    expect(answerTag()).toHaveTextContent("+9");
+  });
+
+  it.each(["revealed", "outOfGuesses"] as const)("gives a %s banner no points", (result) => {
+    renderResult(makeView({ outcome: "missed", result, points: 0, answersFound: 0 }), makeRoundProps());
+
+    expect(answerTag()).toBeNull();
+    expect(banner()).not.toHaveTextContent("+");
   });
 
   it.each([2, 3])("says Correct! for a round with %i answers", (answerCount) => {
@@ -338,6 +387,7 @@ describe("RoundResult", () => {
     });
     expect(score()).toHaveTextContent(/^3$/);
     expect(next()).toBeEnabled();
+    expect(answerTag()).toBeNull();
   });
 
   it("leaves the outcome off a banner whose view has none", () => {

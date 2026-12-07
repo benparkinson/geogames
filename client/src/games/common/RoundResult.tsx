@@ -60,6 +60,8 @@ export default function RoundResult({
   const none = { hint: 0, life: 0 };
   const [banked, setBanked] = useState(playing ? none : allBanked);
   const [tagged, setTagged] = useState(playing ? none : allTagged);
+  // Whether the banner shows the answer's points: once they have landed.
+  const [answerTagged, setAnswerTagged] = useState(!playing);
   const stage = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const check = useRef<HTMLSpanElement>(null);
@@ -91,6 +93,7 @@ export default function RoundResult({
       added.forEach((element) => element.remove());
       setBanked(allBanked);
       setTagged(allTagged);
+      setAnswerTagged(true);
       setShown(points);
       setDone(true);
     };
@@ -166,6 +169,7 @@ export default function RoundResult({
               showGain(flight);
               total += flight.gain;
               if (group) setTagged((sums) => ({ ...sums, [group]: sums[group] + flight.gain }));
+              else setAnswerTagged(true);
               if (i === flights.length - 1) {
                 finished = true;
                 setShown(points);
@@ -183,6 +187,7 @@ export default function RoundResult({
       added.forEach((element) => element.remove());
       setBanked(none);
       setTagged(none);
+      setAnswerTagged(false);
     };
     // A finished round's view doesn't change, so this runs once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -199,7 +204,13 @@ export default function RoundResult({
             <span ref={check} aria-hidden="true">
               ✓
             </span>{" "}
-            Correct!
+            <span>Correct!</span>
+            {answerTagged && answerGain > 0 && (
+              <>
+                {" "}
+                <span className="round-result__answer-tag gg-mono">+{answerGain}</span>
+              </>
+            )}
           </>
         ) : (
           <>

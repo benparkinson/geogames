@@ -1569,12 +1569,15 @@
   font-size: 1.125rem;
   font-weight: var(--gg-font-weight-semibold);
 }
-.round-result__banner[data-outcome="full"],
-.round-result__banner[data-outcome="good"] {
+/* By the result, not the outcome tier: a solved round is green however few points it kept. */
+.round-result__banner[data-result="correct"] {
   color: var(--gg-color-correct);
 }
-.round-result__banner[data-outcome="missed"] {
+.round-result__banner:not([data-result="correct"]) {
   color: var(--gg-color-cost);
+}
+.round-result__answer-tag {
+  font-weight: var(--gg-font-weight-mono-strong);
 }
 .round-result__lead,
 .round-result__answers,
