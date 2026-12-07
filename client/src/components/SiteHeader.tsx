@@ -5,15 +5,13 @@ import { StreakIcon } from "../ui/icons";
 
 /**
  * The top of the home page and the static pages: the site name (`title`) at the start, then at the far end
- * `extra`, the daily streak (from one day, never while pre-rendering), then `trailing`. An ink rule closes it.
+ * the daily streak (from one day, never while pre-rendering) and `trailing`. An ink rule closes it.
  */
 export default function SiteHeader({
   title,
-  extra,
   trailing,
 }: {
   title: React.ReactNode;
-  extra?: React.ReactNode;
   trailing?: React.ReactNode;
 }): React.JSX.Element {
   const nowSeconds = useNowSeconds();
@@ -25,7 +23,6 @@ export default function SiteHeader({
       <div className="gg-site-header__inner">
         <div className="gg-site-header__name">{title}</div>
         <div className="gg-site-header__end">
-          {extra}
           {streak >= 1 && (
             <span className="gg-site-header__streak gg-mono" data-streak={streak}>
               <StreakIcon aria-hidden="true" /> {streak}-day streak

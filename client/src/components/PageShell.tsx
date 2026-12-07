@@ -1,3 +1,4 @@
+import FooterBar from "./FooterBar";
 import SettingsMenu from "./SettingsMenu";
 import SiteTitle from "./SiteTitle";
 import SiteFooter from "./SiteFooter";
@@ -5,14 +6,14 @@ import SiteHeader from "./SiteHeader";
 
 /**
  * The frame of a page with one card on it: the site header (home link, streak and settings), the card and the
- * footer. `topBarEnd` goes in the header before the streak; `wide` makes the card wider; `bare` drops the card's
- * own border and padding, for content (the daily ticket) that draws its own; `layout="results"` lets the results
- * card turn into two columns on a wide screen. `layout="challenge"` draws no card of its own: `children` and
- * `aside` are two columns on a wide screen, under `back`, and a narrow screen shows `children` alone.
+ * footer. `kofi` adds the Ko-fi link above the footer; `wide` makes the card wider; `bare` drops the card's own
+ * border and padding, for content (the daily ticket) that draws its own; `layout="results"` lets the results card
+ * turn into two columns on a wide screen. `layout="challenge"` draws no card of its own: `children` and `aside`
+ * are two columns on a wide screen, under `back`, and a narrow screen shows `children` alone.
  */
 export default function PageShell({
   children,
-  topBarEnd,
+  kofi = false,
   wide = false,
   bare = false,
   layout = "card",
@@ -20,7 +21,7 @@ export default function PageShell({
   back,
 }: {
   children: React.ReactNode;
-  topBarEnd?: React.ReactNode;
+  kofi?: boolean;
   wide?: boolean;
   bare?: boolean;
   layout?: "card" | "results" | "challenge";
@@ -29,7 +30,7 @@ export default function PageShell({
 }): React.JSX.Element {
   return (
     <div className="gg-page page-full-height page-bg">
-      <SiteHeader title={<SiteTitle />} extra={topBarEnd} trailing={<SettingsMenu />} />
+      <SiteHeader title={<SiteTitle />} trailing={<SettingsMenu />} />
       {layout === "challenge" ? (
         <div className="gg-challenge">
           {back && <div className="gg-challenge__back">{back}</div>}
@@ -50,7 +51,7 @@ export default function PageShell({
           {children}
         </div>
       )}
-      <SiteFooter pinned />
+      {kofi ? <FooterBar kofi /> : <SiteFooter pinned />}
     </div>
   );
 }

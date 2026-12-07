@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { useWakeServer } from "../api/health";
 import DailyCard from "./DailyCard";
+import FooterBar from "./FooterBar";
 import GameCardGrid from "./GameCardGrid";
-import KofiBadge from "./KofiBadge";
 import SettingsMenu from "./SettingsMenu";
-import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import { SiteHeading } from "./SiteTitle";
 import StartPanel from "./StartPanel";
@@ -28,12 +27,7 @@ function HomePage(): React.JSX.Element {
           />
         </section>
       </div>
-      <div className="home-after">
-        <div className="home-after__inner">
-          <KofiBadge />
-          <SiteFooter />
-        </div>
-      </div>
+      <FooterBar kofi />
     </div>
   );
 }

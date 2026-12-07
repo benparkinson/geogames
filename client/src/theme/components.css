@@ -598,7 +598,7 @@
     scroll-margin-top: 100vh;
   }
 }
-.home-after {
+.gg-footer-bar {
   /* The bottom bar: at the foot of a short page, and stuck to the bottom of the screen on a long one (room for an ad later). */
   position: sticky;
   bottom: 0;
@@ -612,7 +612,7 @@
   /* Keeps a scrolled-to panel clear of the sticky bottom bar. */
   scroll-margin-bottom: 6rem;
 }
-.home-after__inner {
+.gg-footer-bar__inner {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -621,7 +621,7 @@
   max-width: 1200px;
   margin: 0 auto;
 }
-.home-after .gg-footer {
+.gg-footer-bar .gg-footer {
   width: 100%;
   margin-top: 0;
 }

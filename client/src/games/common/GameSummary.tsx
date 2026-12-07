@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { Button, buttonClass, Spinner } from "../../ui";
-import KofiBadge from "../../components/KofiBadge";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { useQueries } from "@tanstack/react-query";
 import { roundQuery, useCreateGame } from "../../api/games";
@@ -94,7 +93,7 @@ export default function GameSummary({
     // The only player so far: the initials come before there is a leaderboard worth showing.
     const initialsOnly = !!table?.canEnterInitials && table.entryCount <= 1;
     return (
-      <PageShell topBarEnd={<KofiBadge />} layout="results">
+      <PageShell kofi layout="results">
         <div className="gg-results">
           <div className="gg-results__side">
             <ScoreHead

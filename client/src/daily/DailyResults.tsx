@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Difficulty } from "../api/types";
-import KofiBadge from "../components/KofiBadge";
 import PageShell from "../components/PageShell";
 import { ticketDate } from "../components/Ticket";
 import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
@@ -38,7 +37,7 @@ export default function DailyResults({
   const [year, month, day] = date.split("-").map(Number);
   const difficultyNote = DIFFICULTY_LABEL[difficulty];
   return (
-    <PageShell topBarEnd={<KofiBadge />} layout="results">
+    <PageShell kofi layout="results">
       <div className="gg-results gg-daily-results">
         <h1 className="gg-daily-strip">
           <span className="gg-daily-strip__label">
