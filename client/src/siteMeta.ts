@@ -2,7 +2,7 @@ import { LANDING, LANDING_TYPES, landingPath, type LandingType } from "./games/l
 import { GAME_NAMES } from "./games/names";
 import { SITE_NAME, SITE_URL } from "./siteName";
 
-type FixedPageKey = "site" | "daily" | "privacy" | "challenge" | "game";
+type FixedPageKey = "site" | "daily" | "privacy" | "challenge" | "intro" | "game";
 
 /**
  * The pages with their own head tags (a game type is its landing page); any other page gets only the site's
@@ -59,6 +59,12 @@ const FIXED_PAGES: Record<FixedPageKey, Page> = {
     // The page is static (the challenge is in ?id=), so the text can't name the score.
     title: `You've been challenged on ${SITE_NAME}`,
     description: "A friend played these geography puzzles. Can you beat their score?",
+    indexable: false,
+  },
+  intro: {
+    path: "/intro",
+    title: `Intro round | ${SITE_NAME}`,
+    description: `Five easy geography puzzles to learn how ${SITE_NAME} works.`,
     indexable: false,
   },
   game: { path: "/", description: SITE_DESCRIPTION, indexable: false },

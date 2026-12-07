@@ -52,6 +52,13 @@ describe("HomePage on load", () => {
     expect(screen.getByRole("heading", { name: "Geoggernaut", level: 1 })).toBeInTheDocument();
   });
 
+  it("offers a new browser the intro round", () => {
+    mockFetch([{ url: HEALTH, body: "ok" }]);
+    renderHome();
+
+    expect(screen.getByRole("heading", { name: "New here?" })).toBeInTheDocument();
+  });
+
   it("shows the site footer", () => {
     mockFetch([{ url: HEALTH, body: "ok" }]);
     renderHome();

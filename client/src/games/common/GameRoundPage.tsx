@@ -29,6 +29,7 @@ function buildRound(
   kind: Round["kind"],
   hasClues: boolean,
   dailyDate: string | undefined,
+  intro: boolean,
   fromChallenge: boolean,
   challengeTitle: string | undefined,
   actions: RoundActions,
@@ -57,13 +58,25 @@ function buildRound(
     roundHintsUsed: data.gameResult.roundHintsUsed,
     roundFirstGuess: data.gameResult.roundFirstGuess,
     dailyDate,
+    intro,
     fromChallenge,
     challengeTitle,
   };
 }
 
-/** `daily` is set when the game is a daily challenge: the title says so, and the summary shares instead of replaying. */
-function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo }): React.JSX.Element {
+/**
+ * `daily` is set when the game is a daily challenge: the title says so, and the summary shares instead of replaying.
+ * `intro` is set for the intro round, whose summary leads on to the daily and the other games.
+ */
+function GameRoundPage({
+  gameId,
+  daily,
+  intro = false,
+}: {
+  gameId: string;
+  daily?: DailyInfo;
+  intro?: boolean;
+}): React.JSX.Element {
   // Until the player acts, resume at the first unanswered round, which the first round's game result tells us.
   const [chosenRound, setRound] = useState<number | null>(null);
   const [summaryChoice, setSummaryChoice] = useState<boolean | null>(null);
@@ -165,6 +178,7 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
       kind,
       !!gameModule.hasClues,
       daily?.date,
+      intro,
       fromChallenge,
       game?.gameTitle ?? undefined,
       {
@@ -216,7 +230,7 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
     if (daily) {
       return <title>{`Daily ${daily.date} | ${SITE_NAME}`}</title>;
     }
-    return <title>{`${gameModule.title} | ${SITE_NAME}`}</title>;
+    return <title>{`${intro ? "Intro round" : gameModule.title} | ${SITE_NAME}`}</title>;
   }
 
   return (
@@ -229,7 +243,13 @@ function GameRoundPage({ gameId, daily }: { gameId: string; daily?: DailyInfo })
       ) : isLoading || !data ? (
         <LoadingSpinner fullPage className="gg-text-correct" />
       ) : showSummary ? (
-        <GameSummary gameId={gameId} totalRoundCount={data.totalRoundCount} onOpenRound={goToRound} daily={daily} />
+        <GameSummary
+          gameId={gameId}
+          totalRoundCount={data.totalRoundCount}
+          onOpenRound={goToRound}
+          daily={daily}
+          intro={intro}
+        />
       ) : inviting ? (
         renderInvite(data)
       ) : (

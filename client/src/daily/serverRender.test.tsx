@@ -1,6 +1,6 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import DailyCard from "../components/DailyCard";
 import SiteHeader from "../components/SiteHeader";
 import { newTestClient } from "../test/render";
@@ -9,6 +9,8 @@ import DailyIntro from "./DailyIntro";
 import DailyPage from "./DailyPage";
 import { writeDaily } from "./dailyStorage";
 import { localDateString } from "../api/daily";
+
+vi.mock("next/router", () => ({ useRouter: () => ({ push: vi.fn(), query: {} }) }));
 
 const withClient = (ui: React.ReactElement) => <QueryClientProvider client={newTestClient()}>{ui}</QueryClientProvider>;
 

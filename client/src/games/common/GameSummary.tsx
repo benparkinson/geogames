@@ -13,6 +13,7 @@ import { entryFor, useDailyEntry, type DailyInfo } from "../../daily/dailyStorag
 import { useDailyShareText } from "../../daily/useDailyShareText";
 import { useToday } from "../../daily/useToday";
 import PageShell from "../../components/PageShell";
+import IntroResults from "../../intro/IntroResults";
 import RoundTable from "./RoundTable";
 import ScoreHead from "./ScoreHead";
 import { ordinal } from "../../challenge/shareText";
@@ -43,12 +44,15 @@ export default function GameSummary({
   totalRoundCount,
   onOpenRound,
   daily,
+  intro = false,
 }: {
   gameId: string;
   totalRoundCount: number;
   onOpenRound: (round: number) => void;
   /** Set for a daily challenge: the Daily page. */
   daily?: DailyInfo;
+  /** Set for the intro round, which can't be made into a challenge. */
+  intro?: boolean;
 }): React.JSX.Element {
   const results = useQueries({
     queries: Array.from({ length: totalRoundCount }, (_v, i) => roundQuery(gameId, i)),
@@ -62,7 +66,7 @@ export default function GameSummary({
   const today = useToday();
   const stored = useDailyEntry();
   const todaysDaily = entryFor(stored, today);
-  const freePlayFinished = !daily && all[0]?.gameResult.gameState === FINISHED;
+  const freePlayFinished = !daily && !intro && all[0]?.gameResult.gameState === FINISHED;
   // The table exists once this game has made its challenge (ChallengeShare shares this request), and from the
   // start in a game that came from one.
   const challenge = useCreateChallenge(gameId, freePlayFinished);
@@ -88,6 +92,10 @@ export default function GameSummary({
       {creationErrorMessage(createError, "Couldn't start a new game. Try again.")}
     </div>
   );
+
+  if (intro) {
+    return <IntroResults summary={summary} onOpenRound={onOpenRound} />;
+  }
 
   if (!daily) {
     // The only player so far: the initials come before there is a leaderboard worth showing.

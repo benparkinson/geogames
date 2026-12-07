@@ -377,6 +377,26 @@
   max-width: 720px;
 }
 
+/* ---- Welcome card: the offer of the intro round, and the intro's own start screen ---- */
+.gg-welcome__heading {
+  margin-bottom: var(--gg-space-1);
+  font-size: var(--gg-font-size-h3);
+}
+.gg-welcome__text {
+  margin-bottom: var(--gg-space-3);
+}
+.gg-welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gg-space-2);
+}
+/* As a card it sits above the daily. */
+.gg-card.gg-welcome {
+  max-width: none;
+  margin-bottom: var(--gg-space-3);
+  padding: var(--gg-space-3);
+}
+
 /* ---- Text input ---- */
 .gg-input {
   display: block;

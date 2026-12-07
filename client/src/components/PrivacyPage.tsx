@@ -54,20 +54,23 @@ function PrivacyPage(): React.JSX.Element {
 
         <h2 className="gg-page__section">On your device</h2>
         <p>
-          Your browser keeps up to eight items in its local storage: <code>gg-theme</code>, <code>gg-difficulty</code>{" "}
+          Your browser keeps up to nine items in its local storage: <code>gg-theme</code>, <code>gg-difficulty</code>{" "}
           (your difficulty setting), <code>gg-units</code>, <code>gg-daily</code>, <code>gg-daily-streak</code>,{" "}
-          <code>gg-daily-played</code>, <code>gg-challenges</code> and <code>gg-challenges-played</code>. The first
-          three are set only if you use their control (the Appearance, difficulty and Distances settings; System default
-          removes the first, Kilometres removes the third, and it is never sent anywhere). The fourth is set only when
-          you play the daily challenge: it holds today&apos;s game id, its difficulty and, once you finish, your score
-          and how each round ended. It is replaced the next day and never sent anywhere. The fifth holds the date you
-          last finished the daily challenge and how many days in a row you have finished it. It is set only when you
-          finish one and is never sent anywhere. The sixth is set when you start a daily challenge and only records that
-          you have played one, so the home page can show you today&apos;s games; it is never sent anywhere. The seventh
-          is set when you start a game from a challenge and records your latest 20 such games, each with its score to
-          beat if there was one yet. The eighth is set when you finish a challenge, or make one, and holds your score in
-          each of the latest 50, so that opening its link again shows your result. Neither of these two is ever sent
-          anywhere. Clearing site data removes all eight.
+          <code>gg-daily-played</code>, <code>gg-challenges</code>, <code>gg-challenges-played</code> and{" "}
+          <code>gg-intro</code>. The first three are set only if you use their control (the Appearance, difficulty and
+          Distances settings; System default removes the first, Kilometres removes the third, and it is never sent
+          anywhere). The fourth is set only when you play the daily challenge: it holds today&apos;s game id, its
+          difficulty and, once you finish, your score and how each round ended. It is replaced the next day and never
+          sent anywhere. The fifth holds the date you last finished the daily challenge and how many days in a row you
+          have finished it. It is set only when you finish one and is never sent anywhere. The sixth is set when you
+          start a daily challenge and only records that you have played one, so the home page can show you today&apos;s
+          games; it is never sent anywhere. The seventh is set when you start a game from a challenge and records your
+          latest 20 such games, each with its score to beat if there was one yet. The eighth is set when you finish a
+          challenge, or make one, and holds your score in each of the latest 50, so that opening its link again shows
+          your result. Neither of these two is ever sent anywhere. The ninth is set only if you start the intro round or
+          say no thanks to it: it holds which of the two you did and, if you started it, that game&apos;s id, so the
+          intro is not offered again and you can come back to it. The id is sent to the server only to load that game.
+          Clearing site data removes all nine.
         </p>
         <p>
           Everyone who plays the daily challenge on a date gets the same rounds. The server stores which rounds those
@@ -130,7 +133,7 @@ function PrivacyPage(): React.JSX.Element {
         </p>
 
         <h2 className="gg-page__section">Changes</h2>
-        <p className="gg-page__last">Last updated: 30 November 2026.</p>
+        <p className="gg-page__last">Last updated: 7 December 2026.</p>
       </main>
     </div>
   );

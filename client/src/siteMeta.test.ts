@@ -23,7 +23,7 @@ const INDEXABLE: [PageKey, string][] = [
   ["privacy", "/privacy"],
   ...LANDING_TYPES.map((type): [PageKey, string] => [type, landingPath(type)]),
 ];
-const HIDDEN: PageKey[] = ["challenge", "game"];
+const HIDDEN: PageKey[] = ["challenge", "intro", "game"];
 
 function content(page: PageKey, key: string): string {
   return pageMeta(page).tags.find((tag) => tag.key === key)?.content ?? "";

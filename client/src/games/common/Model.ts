@@ -84,6 +84,8 @@ export interface Round {
   roundFirstGuess: boolean[];
   /** Set when this round is part of a daily challenge: the title shows "Daily <date>". */
   dailyDate?: string;
+  /** Set for the intro round: the title says so. */
+  intro?: boolean;
   /** Set when the game was started from a friend's challenge link on this device: the title shows Challenge. */
   fromChallenge: boolean;
   /** The challenge's game; unset for a Mixed one, and until all its rounds have loaded. */

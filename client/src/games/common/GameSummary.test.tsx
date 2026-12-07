@@ -7,8 +7,10 @@ import {
   makeChallengeCreationResponse,
   makeChallengeTableResponse,
   makeDailyScore,
+  makeIntroGameResponse,
   makeGameRounds,
 } from "../../test/fixtures";
+import { readIntro, resetIntroStorageForTests } from "../../intro/introStorage";
 import { renderWithClient } from "../../test/render";
 import { GameRoundResponse } from "../../api/types";
 import GameSummary from "./GameSummary";
@@ -39,6 +41,7 @@ vi.mock("../../challenge/ChallengeShare", () => ({ default: () => <div>challenge
 
 afterEach(() => {
   localStorage.clear();
+  resetIntroStorageForTests();
   resetChallengeStorageForTests();
   resetDailyStorageForTests();
   Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
@@ -65,6 +68,69 @@ function holdGameCreation(): void {
     init?.method === "POST" ? new Promise<Response>(() => {}) : original(input, init),
   );
 }
+
+describe("GameSummary for the intro round", () => {
+  const done = makeGameRounds([
+    { answerState: "CORRECT", firstGuess: true },
+    { river: true, answerState: "GAVE_UP" },
+  ]);
+
+  function renderIntro() {
+    return renderWithClient(<GameSummary gameId="g1" totalRoundCount={2} onOpenRound={vi.fn()} intro />);
+  }
+
+  it("leads on to the daily and the other games, with no replay or challenge", async () => {
+    const fetchMock = mockFetch([roundsRoute(done)]);
+    renderIntro();
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Intro round" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Play today's daily" })).toHaveAttribute("href", "/daily");
+    expect(screen.getByRole("link", { name: "All games" })).toHaveAttribute("href", "/");
+    expect(screen.queryByRole("button", { name: "Play another" })).not.toBeInTheDocument();
+    expect(screen.queryByText("challenge share")).not.toBeInTheDocument();
+    expect(callsTo(fetchMock).filter((c) => c.method === "POST")).toEqual([]);
+  });
+
+  it("starts a new intro game", async () => {
+    mockFetch([
+      roundsRoute(done),
+      { method: "POST", url: "http://localhost:8080/api/intro-games", body: makeIntroGameResponse() },
+    ]);
+    renderIntro();
+
+    await userEvent.click(await screen.findByRole("button", { name: "Play the intro again" }));
+
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith("/intro"));
+    expect(readIntro()).toEqual({ v: 1, status: "started", gameId: makeIntroGameResponse().id });
+  });
+
+  it("takes no second click while a new one is starting", async () => {
+    mockFetch([roundsRoute(done)]);
+    holdGameCreation();
+    renderIntro();
+
+    const again = await screen.findByRole("button", { name: "Play the intro again" });
+    await userEvent.click(again);
+
+    await waitFor(() => expect(again).toBeDisabled());
+  });
+
+  it("says when a new one can't be started", async () => {
+    mockFetch([roundsRoute(done), { method: "POST", url: "http://localhost:8080/api/intro-games", status: 500 }]);
+    renderIntro();
+
+    await userEvent.click(await screen.findByRole("button", { name: "Play the intro again" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't start");
+  });
+
+  it("marks a perfect game", async () => {
+    mockFetch([roundsRoute(makeGameRounds([{ answerState: "CORRECT", firstGuess: true }]))]);
+    renderWithClient(<GameSummary gameId="g1" totalRoundCount={1} onOpenRound={vi.fn()} intro />);
+
+    expect(await screen.findByText("Perfect game")).toBeInTheDocument();
+  });
+});
 
 describe("GameSummary for a daily challenge", () => {
   const daily = { date: "2026-11-18" };
