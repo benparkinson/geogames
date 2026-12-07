@@ -123,7 +123,14 @@ for (const { type, title, list } of GAMES) {
 }
 
 test("on a small phone short wrong guesses sit side by side as chips", async ({ page, api, request }) => {
-  // Tripoint guesses carry no distance clue, so two short names always fit on one line.
+  // On Hard a wrong guess carries no distance clue, so two short names always fit on one line.
+  await page.goto("/");
+  await page
+    .getByRole("button")
+    .filter({ has: page.getByText("Tripoints", { exact: true }) })
+    .click();
+  await page.getByRole("group", { name: "Difficulty" }).getByText("Hard", { exact: true }).click();
+
   const id = await startGame(page, "Tripoints", 3);
   await expect(answerBox(page)).toBeVisible();
   const answers = (await api.round(id, 0)).answers.map(answer => answer.name);

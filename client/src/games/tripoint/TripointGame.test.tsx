@@ -94,12 +94,24 @@ describe("Tripoint guessing", () => {
     expect(screen.getByText("France")).toBeInTheDocument();
   });
 
-  it("gives no distance clue, because the map shows where the answers are", async () => {
+  it("says how far the nearest country you still need is after a wrong guess", async () => {
     mockFetch([{ url: /\/api\/countries$/, body: countryNames }]);
-    renderTripoint();
+    const { client } = renderTripoint(makeTripointData(), makeRoundProps({ hasClues: true, difficulty: "NORMAL" }));
+    await waitFor(() => expect(client.getQueryData(["placeNames", "countries"])).toBeDefined());
 
     await guess(userEvent.setup(), "France");
 
+    expect(screen.getByText(/[\d,]+ km (north|south|east|west)/)).toBeInTheDocument();
+  });
+
+  it("gives no clue in Hard mode", async () => {
+    mockFetch([{ url: /\/api\/countries$/, body: countryNames }]);
+    const { client } = renderTripoint(makeTripointData(), makeRoundProps({ hasClues: true, difficulty: "HARD" }));
+    await waitFor(() => expect(client.getQueryData(["placeNames", "countries"])).toBeDefined());
+
+    await guess(userEvent.setup(), "France");
+
+    expect(screen.getByText("France")).toBeInTheDocument();
     expect(screen.queryByText(/ km /)).not.toBeInTheDocument();
   });
 

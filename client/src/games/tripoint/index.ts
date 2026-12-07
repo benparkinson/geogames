@@ -8,5 +8,6 @@ export default defineGame({
   easyDescription: "Each country you name is outlined on the map, and 3 wrong guesses cost nothing.",
   Icon: TripointIcon,
   Component: TripointGame,
+  hasClues: true,
   answers: (tripoint) => tripoint.countries,
 });
