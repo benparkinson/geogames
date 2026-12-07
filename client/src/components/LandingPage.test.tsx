@@ -25,6 +25,20 @@ describe("LandingPage", () => {
     expect(fetchMock).toHaveBeenCalledWith(HEALTH, { mode: "no-cors" });
   });
 
+  it("keeps the game and its Start panel before how to play", () => {
+    mockFetch([{ url: HEALTH, body: "ok" }]);
+    renderWithClient(<LandingPage type="TRIPOINT" />);
+
+    const inOrder = [
+      screen.getByRole("heading", { level: 1 }),
+      screen.getByRole("complementary", { name: "Start a game" }),
+      screen.getByRole("heading", { level: 2, name: "How to play" }),
+    ];
+    for (let i = 1; i < inOrder.length; i++) {
+      expect(inOrder[i - 1].compareDocumentPosition(inOrder[i])).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    }
+  });
+
   it("says the site is free apart from the scoring", () => {
     mockFetch([{ url: HEALTH, body: "ok" }]);
     renderWithClient(<LandingPage type="TRIPOINT" />);

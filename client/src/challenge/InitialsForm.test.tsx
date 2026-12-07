@@ -11,13 +11,27 @@ const input = () => screen.getByRole("textbox", { name: "Your initials for the l
 const save = () => screen.getByRole("button", { name: "Save" });
 
 describe("InitialsForm", () => {
-  it("upper-cases what is typed, drops anything but letters and stops at three", async () => {
+  it("upper-cases what is typed, drops what isn't allowed and stops at three", async () => {
     renderWithClient(<InitialsForm gameId="g1" />);
     expect(save()).toBeDisabled();
 
-    await userEvent.type(input(), "a1- bcd");
+    await userEvent.type(input(), 'a1< >";bcd');
 
     expect(input()).toHaveValue("ABC");
+  });
+
+  it.each([
+    ["j.p", "J.P"],
+    ["!?*", "!?*"],
+    ["m&_", "M&_"],
+    [",-'", ",-'"],
+    ["o\u2019b", "O'B"],
+  ])("keeps punctuation (%s)", async (typed, shown) => {
+    renderWithClient(<InitialsForm gameId="g1" />);
+
+    await userEvent.type(input(), typed);
+
+    expect(input()).toHaveValue(shown);
   });
 
   it("saves the initials and takes the box away", async () => {

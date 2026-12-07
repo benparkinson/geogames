@@ -116,6 +116,15 @@ describe("GameSummary for a daily challenge", () => {
     );
   });
 
+  it("has one Ko-fi link, outside the header", async () => {
+    mockFetch([roundsRoute(done), scoresRoute]);
+    renderDaily();
+
+    await screen.findByRole("region", { name: "Your score" });
+    expect(screen.getByRole("link", { name: /Buy me a coffee/ })).toBeInTheDocument();
+    expect(within(screen.getByRole("banner")).queryByRole("link", { name: /Buy me a coffee/ })).not.toBeInTheDocument();
+  });
+
   it("labels each round of the table with its game", async () => {
     mockFetch([roundsRoute(done), scoresRoute]);
     renderDaily();
@@ -442,6 +451,15 @@ describe("GameSummary", () => {
 
     expect(await screen.findByRole("button", { name: "Play another" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Copy result" })).not.toBeInTheDocument();
+  });
+
+  it("has one Ko-fi link, outside the header, in an ordinary game", async () => {
+    mockFetch([roundsRoute(mixed)]);
+    renderSummary();
+
+    await screen.findByRole("region", { name: "Your score" });
+    expect(screen.getByRole("link", { name: /Buy me a coffee/ })).toBeInTheDocument();
+    expect(within(screen.getByRole("banner")).queryByRole("link", { name: /Buy me a coffee/ })).not.toBeInTheDocument();
   });
 
   it("shows the hint and wrong guess counts of each round, and their totals", async () => {

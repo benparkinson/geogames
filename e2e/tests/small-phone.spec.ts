@@ -123,7 +123,14 @@ for (const { type, title, list } of GAMES) {
 }
 
 test("on a small phone short wrong guesses sit side by side as chips", async ({ page, api, request }) => {
-  // Tripoint guesses carry no distance clue, so two short names always fit on one line.
+  // On Hard a wrong guess carries no distance clue, so two short names always fit on one line.
+  await page.goto("/");
+  await page
+    .getByRole("button")
+    .filter({ has: page.getByText("Tripoints", { exact: true }) })
+    .click();
+  await page.getByRole("group", { name: "Difficulty" }).getByText("Hard", { exact: true }).click();
+
   const id = await startGame(page, "Tripoints", 3);
   await expect(answerBox(page)).toBeVisible();
   const answers = (await api.round(id, 0)).answers.map(answer => answer.name);
@@ -180,4 +187,30 @@ test("on a small phone a lost round shows both answers and the map gives them ro
   const found = await box(next);
   expect(found.y + found.height).toBeLessThanOrEqual(HEIGHT + 1);
   expect((await box(map)).height).toBeLessThan(mapHeight);
+});
+
+test("on a small phone the results header stays on one row, with Ko-fi below the results", async ({ page }) => {
+  await page.goto("/daily");
+  await page.getByRole("button", { name: "Start" }).click();
+  for (let round = 0; round < 5; round++) {
+    await expect(answerBox(page)).toBeVisible();
+    await page.getByRole("button", { name: "Give up", exact: true }).click();
+    await page.getByRole("button", { name: "Tap again to give up" }).click();
+    await page.getByRole("button", { name: round < 4 ? "Next round" : "See results" }).click();
+  }
+  await expect(page.getByRole("heading", { level: 1, name: /^Daily challenge/ })).toBeVisible();
+
+  // Finishing started a streak, so the header holds all it can: the title, the streak and the gear.
+  const header = page.getByRole("banner");
+  await expect(header.locator("[data-streak]")).toBeVisible();
+  const title = await box(header.getByRole("link", { name: "Home" }));
+  const gear = await box(header.getByRole("button", { name: "Settings" }));
+  expect(gear.y).toBeLessThan(title.y + title.height);
+
+  const kofi = page.getByRole("link", { name: /Buy me a coffee/ });
+  await expect(kofi).toBeInViewport();
+  // At the end of the page, where the sticky bar is no longer over the content.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const results = await box(page.getByRole("link", { name: "Free play" }));
+  expect((await box(kofi)).y).toBeGreaterThanOrEqual(results.y + results.height);
 });

@@ -425,20 +425,15 @@ describe("HomePage difficulty", () => {
     }
   });
 
-  it("describes Normal by the clues the chosen game gives", async () => {
+  it("promises distance clues on Normal for Tripoints", async () => {
     mockFetch([{ url: HEALTH, body: "ok" }]);
     const user = userEvent.setup();
     renderHome();
-    const clues = "A distance and direction clue after each wrong guess.";
-    const noClues = "Each wrong guess costs a point.";
 
     await user.click(card(/Tripoints/));
-    expect(screen.getByText(noClues)).toBeInTheDocument();
-    expect(screen.queryByText(clues)).not.toBeInTheDocument();
 
-    await user.click(card(/Missing Country/));
-    expect(screen.getByText(clues)).toBeInTheDocument();
-    expect(screen.queryByText(noClues)).not.toBeInTheDocument();
+    expect(screen.getByText("A distance and direction clue after each wrong guess.")).toBeInTheDocument();
+    expect(screen.queryByText("Each wrong guess costs a point.")).not.toBeInTheDocument();
   });
 });
 
@@ -465,11 +460,11 @@ describe("HomePage difficulty when starting", () => {
     expect((await startWith("hard", /Mixed/)).difficulty).toBe("HARD");
   });
 
-  it("sends Normal for a game without clues when Hard is chosen", async () => {
-    expect((await startWith("hard", /Tripoints/)).difficulty).toBe("NORMAL");
+  it("sends Hard for Tripoints", async () => {
+    expect((await startWith("hard", /Tripoints/)).difficulty).toBe("HARD");
   });
 
-  it("sends Easy for a game without clues", async () => {
+  it("sends Easy for Tripoints", async () => {
     expect((await startWith("easy", /Tripoints/)).difficulty).toBe("EASY");
   });
 

@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.parkinson.benjamin.geogames.api.BadRequestException;
+import java.util.Locale;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
@@ -20,9 +21,19 @@ class InitialsTest {
   }
 
   @ParameterizedTest
+  @ValueSource(strings = {"A.", "o'b", "J-P", "M&S", "!?*", "_,_"})
+  void punctuationIsAllowed(String text) {
+    assertThat(initials.normalise(text)).isEqualTo(text.toUpperCase(Locale.ROOT));
+  }
+
+  @ParameterizedTest
   @NullAndEmptySource
-  @ValueSource(strings = {"   ", "ABCD", "A1", "A B", "A.", "\u00c9", "\u00df"})
-  void anythingButOneToThreeLettersIsRejected(String text) {
+  @ValueSource(
+      strings = {
+        "   ", "ABCD", "A...", "A1", "A B", "<b>", "A<", "A>", "A\"", "A;", "A\\", "A`", "A/", "A=",
+        "A%", "A\nB", "A\0B", "\u2019", "\u00c9", "\u00df"
+      })
+  void anythingButOneToThreeAllowedCharactersIsRejected(String text) {
     assertThatThrownBy(() -> initials.normalise(text)).isInstanceOf(BadRequestException.class);
   }
 
@@ -30,6 +41,17 @@ class InitialsTest {
   @ValueSource(strings = {"ass", "FUK", "fgt", " kkk "})
   void blockedWordsAreRejected(String text) {
     assertThatThrownBy(() -> initials.normalise(text)).isInstanceOf(BadRequestException.class);
+  }
+
+  @Test
+  void punctuationDoesNotGetABlockedWordThrough() {
+    Initials extended = new Initials(new String[] {"XY", "F*K", ""});
+
+    for (String word : new String[] {"x.y", "-XY", "f*k"}) {
+      assertThatThrownBy(() -> extended.normalise(word)).isInstanceOf(BadRequestException.class);
+    }
+    assertThat(extended.visible("X.Y")).isNull();
+    assertThat(extended.normalise("...")).isEqualTo("...");
   }
 
   @Test

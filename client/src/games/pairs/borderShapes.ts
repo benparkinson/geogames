@@ -1,8 +1,8 @@
 import { defineGame } from "../types";
 import BorderShapesMapWrapper from "./BorderShapesMapWrapper";
 import { makePairGame } from "./PairGame";
-import { hintsFrom, mapHint } from "../common/hints";
-import { firstLettersHint } from "./pairHints";
+import { hintsFrom } from "../common/hints";
+import { coastlinesHint, firstLettersHint, otherBordersHint } from "./pairHints";
 import type { CountryPairRound } from "./model";
 import { BorderShapeIcon } from "../../ui/icons";
 
@@ -15,13 +15,13 @@ export default defineGame<CountryPairRound>({
   Component: makePairGame<CountryPairRound>({
     MapComponent: BorderShapesMapWrapper,
     prompt: "Which two countries does this border separate?",
-    // The first two hints change the map; they only say so.
+    // The first two hints change the map and say so, or say why there is nothing to draw.
     hints: (round) =>
       hintsFrom(
         "Shows the rest of their land borders, then their coastlines, then their first letters",
         round,
-        mapHint("The rest of both countries' land borders are on the map"),
-        mapHint("Both coastlines are on the map"),
+        otherBordersHint,
+        coastlinesHint,
         firstLettersHint,
       ),
   }),

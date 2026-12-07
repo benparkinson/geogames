@@ -4,6 +4,8 @@ import { hasStatus } from "../api/http";
 import { Button, Notice, Spinner } from "../ui";
 
 const MAX_LENGTH = 3;
+/** Must match the server's allowlist (`service/challenge/Initials`). */
+const NOT_ALLOWED = /[^a-z.,'_!?&*-]/gi;
 
 /** Arcade-style initials for a score near the top of a leaderboard. They are entered once: saving removes the box. */
 export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.Element | null {
@@ -13,8 +15,9 @@ export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     save.reset();
-    const letters = e.currentTarget.value.replace(/[^a-z]/gi, "");
-    setValue(letters.slice(0, MAX_LENGTH).toUpperCase());
+    // Phone keyboards type curly apostrophes.
+    const allowed = e.currentTarget.value.replace(/[\u2018\u2019]/g, "'").replace(NOT_ALLOWED, "");
+    setValue(allowed.slice(0, MAX_LENGTH).toUpperCase());
   }
 
   function handleSubmit(e: React.FormEvent) {

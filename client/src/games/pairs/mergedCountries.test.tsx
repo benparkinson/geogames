@@ -13,16 +13,11 @@ vi.mock("./MergedCountriesMapWrapper", () => ({
   ),
 }));
 
-function renderGame(submitAnswer = vi.fn()) {
+function renderGame(submitAnswer = vi.fn(), data = makeCountryPairRoundData()) {
   const Component = mergedCountries.Component;
   mockFetch([{ url: /\/api\/countries$/, body: countryNames }]);
   renderWithClient(
-    <Component
-      data={makeCountryPairRoundData()}
-      round={makeRoundProps({ hintCount: 3 })}
-      answerCount={2}
-      submitAnswer={submitAnswer}
-    />,
+    <Component data={data} round={makeRoundProps({ hintCount: 3 })} answerCount={2} submitAnswer={submitAnswer} />,
   );
   return submitAnswer;
 }
@@ -53,6 +48,15 @@ describe("Merged Countries", () => {
 
     await takeHint(user);
     expect(screen.getByText("Their names start with “B” and “N”")).toBeInTheDocument();
+  });
+
+  it("says why when there are no surrounding countries to draw", async () => {
+    const user = userEvent.setup();
+    renderGame(vi.fn(), makeCountryPairRoundData({ neighbours: [] }));
+
+    await takeHint(user);
+
+    expect(screen.getByText("Neither country has any other land border")).toBeInTheDocument();
   });
 
   it("finishes the round when both countries are named", async () => {

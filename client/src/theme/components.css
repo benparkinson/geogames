@@ -598,7 +598,7 @@
     scroll-margin-top: 100vh;
   }
 }
-.home-after {
+.gg-footer-bar {
   /* The bottom bar: at the foot of a short page, and stuck to the bottom of the screen on a long one (room for an ad later). */
   position: sticky;
   bottom: 0;
@@ -612,7 +612,7 @@
   /* Keeps a scrolled-to panel clear of the sticky bottom bar. */
   scroll-margin-bottom: 6rem;
 }
-.home-after__inner {
+.gg-footer-bar__inner {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -621,7 +621,7 @@
   max-width: 1200px;
   margin: 0 auto;
 }
-.home-after .gg-footer {
+.gg-footer-bar .gg-footer {
   width: 100%;
   margin-top: 0;
 }
@@ -1569,12 +1569,15 @@
   font-size: 1.125rem;
   font-weight: var(--gg-font-weight-semibold);
 }
-.round-result__banner[data-outcome="full"],
-.round-result__banner[data-outcome="good"] {
+/* By the result, not the outcome tier: a solved round is green however few points it kept. */
+.round-result__banner[data-result="correct"] {
   color: var(--gg-color-correct);
 }
-.round-result__banner[data-outcome="missed"] {
+.round-result__banner:not([data-result="correct"]) {
   color: var(--gg-color-cost);
+}
+.round-result__answer-tag {
+  font-weight: var(--gg-font-weight-mono-strong);
 }
 .round-result__lead,
 .round-result__answers,
@@ -2350,14 +2353,16 @@ button.gg-summary__row:focus-visible {
   text-underline-offset: 4px;
 }
 
-/* ---- Results pages on a wide screen: score and actions on the left, the round table on the right ---- */
+/* ---- Results and landing pages on a wide screen: what you act on to the left, what you read to the right ---- */
 @media (min-width: 960px) {
-  .gg-page__card--results {
+  .gg-page__card--results,
+  .gg-page__card--landing {
     max-width: 1100px;
     border: 0;
     background: transparent;
   }
-  .gg-results {
+  .gg-results,
+  .gg-landing {
     display: grid;
     grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
     column-gap: 4rem;
@@ -2367,7 +2372,8 @@ button.gg-summary__row:focus-visible {
   .gg-daily-results .gg-results__rounds > .gg-summary__list {
     margin-top: 0;
   }
-  .gg-results .gg-score-head__title {
+  .gg-results .gg-score-head__title,
+  .gg-landing .gg-page__heading {
     font-size: 2.25rem;
   }
   .gg-results .gg-score-head__score {
@@ -2378,5 +2384,34 @@ button.gg-summary__row:focus-visible {
     /* Edge to edge, directly under the header: out over the card's margin and padding, and the viewport's sides. */
     margin: calc(-2 * var(--gg-space-3)) calc(50% - 50vw) var(--gg-space-4);
     padding-inline: calc(50vw - 50%);
+  }
+  /* Headed like the challenge page's aside, which shows the same scoring block. */
+  .gg-landing__guide > .gg-page__section {
+    padding-bottom: var(--gg-space-2);
+    border-bottom: 1.5px solid var(--gg-color-rule);
+    font-size: 1.875rem;
+  }
+  .gg-landing__guide > .gg-page__section ~ .gg-page__section {
+    margin-top: var(--gg-space-4);
+  }
+  /* The steps are ruled rows, like the scoring rows below them; the heading's rule is the one above the first. */
+  .gg-landing__steps {
+    padding: 0;
+    list-style: none;
+    counter-reset: gg-step;
+  }
+  .gg-landing__steps > li {
+    display: flex;
+    gap: var(--gg-space-2);
+    padding: var(--gg-space-2) 0;
+    border-bottom: 1px solid var(--gg-color-rule);
+    counter-increment: gg-step;
+  }
+  .gg-landing__steps > li::before {
+    content: counter(gg-step);
+    flex: none;
+    width: 2ch;
+    font-family: var(--gg-font-mono);
+    font-weight: 600;
   }
 }
