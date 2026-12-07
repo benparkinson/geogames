@@ -13,12 +13,12 @@ vi.mock("./BorderShapesMapWrapper", () => ({
   ),
 }));
 
-function renderGame(submitAnswer = vi.fn()) {
+function renderGame(submitAnswer = vi.fn(), data = makeCountryPairRoundData()) {
   const Component = borderShapes.Component;
   mockFetch([{ url: /\/api\/countries$/, body: countryNames }]);
   renderWithClient(
     <Component
-      data={makeCountryPairRoundData()}
+      data={data}
       round={makeRoundProps({ hintCount: 3, hasClues: true })}
       answerCount={2}
       submitAnswer={submitAnswer}
@@ -55,6 +55,22 @@ describe("Border Shapes", () => {
     await takeHint(user);
     expect(screen.getByText("Their names start with “B” and “N”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "No hints left" })).toBeDisabled();
+  });
+
+  it("says why when a map hint has nothing to draw", async () => {
+    const user = userEvent.setup();
+    const countries = makeCountryPairRoundData().countries.map((country) => ({
+      ...country,
+      coastKm: 0,
+      neighbours: [],
+    }));
+    renderGame(vi.fn(), makeCountryPairRoundData({ countries }));
+
+    await takeHint(user);
+    expect(screen.getByText("Neither country has any other land border")).toBeInTheDocument();
+
+    await takeHint(user);
+    expect(screen.getByText("Neither country has a coastline")).toBeInTheDocument();
   });
 
   it("finishes the round when both countries are named, one by an alias", async () => {
