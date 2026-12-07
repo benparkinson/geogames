@@ -131,6 +131,9 @@
       "hintsTakenAt" : {
         "array" : "number"
       }
+    },
+    "POST /api/intro-games" : {
+      "id" : "string"
     }
   },
   "rounds" : {

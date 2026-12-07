@@ -30,6 +30,17 @@ class GameEntityTest {
   }
 
   @Test
+  void aGameInIntroModeHasTheIntroOrigin() {
+    GameEntity intro =
+        new GameEntity(
+            List.of(new GameRoundEntity(0, GameType.TRIPOINT, "tripoint:a")),
+            GameEntity.INTRO_GAME_MODE,
+            Difficulty.NORMAL);
+
+    assertThat(intro.origin()).isEqualTo(GameOrigin.INTRO);
+  }
+
+  @Test
   void linkingAChallengeKeepsItsIdAndTheEntryAndLeavesTheOrigin() {
     GameEntity game = game(null, null);
 

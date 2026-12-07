@@ -3,6 +3,7 @@ import { creationErrorMessage } from "../api/http";
 import PageShell from "../components/PageShell";
 import DifficultyToggle from "../components/DifficultyToggle";
 import Ticket, { ticketDate } from "../components/Ticket";
+import WelcomeCard from "../intro/WelcomeCard";
 import { Button, Notice, Spinner } from "../ui";
 import { useDelayedFlag } from "../ui/useDelayedFlag";
 import { useNowSeconds } from "./useNowSeconds";
@@ -17,6 +18,7 @@ export default function DailyIntro(): React.JSX.Element {
 
   return (
     <PageShell bare>
+      <WelcomeCard />
       <Ticket stripTag="h1" meta={nowSeconds === null ? null : ticketDate(new Date(nowSeconds * 1000))}>
         <h2 className="gg-ticket__heading">Today&apos;s five</h2>
         <p className="gg-daily__text">

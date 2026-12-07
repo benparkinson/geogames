@@ -155,6 +155,19 @@ describe("GameRoundPage game types", () => {
     expect(title()).toBe("Daily 2026-11-18 | Geoggernaut");
   });
 
+  it("calls the intro round by its name in the title and the top bar", async () => {
+    fakeServer(["TRIPOINT"]);
+    render(
+      <QueryClientProvider client={client}>
+        <GameRoundPage gameId="g1" intro />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByText(TRIPOINT_PROMPT)).toBeInTheDocument();
+    expect(title()).toBe("Intro round | Geoggernaut");
+    expect(screen.getByText("Intro round")).toBeInTheDocument();
+  });
+
   it("renders the tripoint game and title", async () => {
     fakeServer(["TRIPOINT"]);
     renderPage();

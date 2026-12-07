@@ -225,6 +225,9 @@ class ApiContractIT {
                     post("/api/daily-games")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}")))));
+    endpoints.put(
+        "POST /api/intro-games",
+        JsonShape.of(objectMapper.readTree(body(post("/api/intro-games")))));
     endpoints.put("GET /api/daily-challenges/{date}", dailyChallengeShape());
     challengeShapes(endpoints);
     endpoints.put("GET /api/daily-scores/{date}", dailyScoreShape());

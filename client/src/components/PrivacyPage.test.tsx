@@ -44,7 +44,8 @@ describe("PrivacyPage", () => {
     expect(screen.getByText("gg-daily-played")).toBeInTheDocument();
     expect(screen.getByText("gg-challenges")).toBeInTheDocument();
     expect(screen.getByText("gg-challenges-played")).toBeInTheDocument();
-    expect(screen.getByText(/up to eight items/)).toBeInTheDocument();
+    expect(screen.getByText("gg-intro")).toBeInTheDocument();
+    expect(screen.getByText(/up to nine items/)).toBeInTheDocument();
   });
 
   it("says what a challenge to a friend stores and for how long", () => {

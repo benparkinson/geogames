@@ -1414,9 +1414,14 @@
             "selected": false,
             "text": "CHALLENGE",
             "value": "CHALLENGE"
+          },
+          {
+            "selected": false,
+            "text": "INTRO",
+            "value": "INTRO"
           }
         ],
-        "query": "FREE_PLAY,DAILY,CHALLENGE",
+        "query": "FREE_PLAY,DAILY,CHALLENGE,INTRO",
         "type": "custom",
         "valuesFormat": "csv"
       }

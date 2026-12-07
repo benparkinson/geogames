@@ -57,7 +57,10 @@ public class GameEntity {
   @Column(nullable = false, updatable = false)
   private UUID playId;
 
-  /** What the player asked for: a {@code GameType} name, or {@code RANDOM}. */
+  /** The mode of a game made from the intro's fixed rounds. */
+  public static final String INTRO_GAME_MODE = "INTRO";
+
+  /** What the player asked for: a {@code GameType} name, {@code RANDOM}, DAILY or INTRO. */
   @Column(nullable = false, updatable = false)
   private String gameMode;
 
@@ -109,7 +112,7 @@ public class GameEntity {
   /**
    * A game always has at least one round, so its result is never "finished" with nothing played.
    *
-   * @param gameMode what was requested: a {@code GameType} name, or {@code RANDOM}
+   * @param gameMode what was requested: a {@code GameType} name, {@code RANDOM}, DAILY or INTRO
    * @param difficulty how the game is played, or null if unknown
    * @param dailyDate the challenge's date for a daily game, or null
    * @param challengeScore the score to beat for a game started from a challenge, or null
@@ -164,10 +167,13 @@ public class GameEntity {
     return challengeScore;
   }
 
-  /** Derived from the daily date and the challenge score, not stored. */
+  /** Derived from the daily date, the game mode and the challenge score, not stored. */
   public GameOrigin origin() {
     if (dailyDate != null) {
       return GameOrigin.DAILY;
+    }
+    if (INTRO_GAME_MODE.equals(gameMode)) {
+      return GameOrigin.INTRO;
     }
     return challengeScore != null ? GameOrigin.CHALLENGE : GameOrigin.FREE_PLAY;
   }

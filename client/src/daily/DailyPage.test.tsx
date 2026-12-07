@@ -10,6 +10,7 @@ import { DailyEntry, readDaily, resetDailyStorageForTests, writeDaily } from "./
 import { previousDay, resetDailyStreakForTests } from "./dailyStreak";
 import { resetClockForTests } from "./useNowSeconds";
 
+vi.mock("next/router", () => ({ useRouter: () => ({ push: vi.fn(), query: {} }) }));
 vi.mock("../games/common/GameRoundPage", () => ({
   default: ({ gameId, daily }: { gameId: string; daily: { date: string } }) => (
     <div>
@@ -52,6 +53,16 @@ describe("DailyPage intro", () => {
     expect(await screen.findByText(/Five geography puzzles from a variety of game modes/)).toHaveTextContent(
       "Each hint and each wrong guess costs a point.",
     );
+  });
+});
+
+describe("DailyPage for a new browser", () => {
+  it("offers the intro round above the daily", async () => {
+    mockFetch([{ url: API + "/health", body: "ok" }]);
+    renderWithClient(<DailyPage />);
+
+    expect(await screen.findByRole("heading", { name: "New here?" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument();
   });
 });
 

@@ -36,8 +36,8 @@ public class WebConfig implements WebMvcConfigurer {
   }
 
   /**
-   * The static export writes privacy.html, daily.html and challenge.html, which the jar would only
-   * serve at /privacy.html and so on. These forwards make /privacy, /daily and /challenge load
+   * The static export writes privacy.html, daily.html and so on, which the jar would only serve at
+   * /privacy.html and so on. These forwards make /privacy, /daily, /challenge and /intro load
    * directly too (the games pages have no such forward). /daily and /challenge are share links.
    */
   @Override
@@ -45,5 +45,6 @@ public class WebConfig implements WebMvcConfigurer {
     registry.addViewController("/privacy").setViewName("forward:/privacy.html");
     registry.addViewController("/daily").setViewName("forward:/daily.html");
     registry.addViewController("/challenge").setViewName("forward:/challenge.html");
+    registry.addViewController("/intro").setViewName("forward:/intro.html");
   }
 }

@@ -12,6 +12,7 @@ import type { RoundView } from "./roundView";
 import { freeGuesses } from "./scoring";
 import type { Suggestion } from "./suggestions";
 import { ContinentIcon, HintIcon } from "../../ui/icons";
+import IntroTip from "../../intro/IntroTip";
 
 export interface RoundPanelProps {
   round: Round;
@@ -73,6 +74,7 @@ export default function RoundPanel({
           ))}
         </ul>
       )}
+      {round.intro && !gameOver && <IntroTip round={round.currentRound} />}
       <div className="round-panel__body">
         {gameOver ? (
           <>

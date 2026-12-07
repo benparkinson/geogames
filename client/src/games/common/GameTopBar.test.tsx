@@ -37,6 +37,13 @@ describe("GameTopBar", () => {
     expect(screen.queryByText("Free play")).not.toBeInTheDocument();
   });
 
+  it("calls the intro round Intro round", () => {
+    renderBar({ intro: true });
+
+    expect(screen.getByText("Intro round")).toBeInTheDocument();
+    expect(screen.queryByText("Free play")).not.toBeInTheDocument();
+  });
+
   it("names the game of a challenge", () => {
     renderBar({ fromChallenge: true, challengeTitle: "City Map" });
 

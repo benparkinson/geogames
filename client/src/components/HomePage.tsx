@@ -7,6 +7,7 @@ import SettingsMenu from "./SettingsMenu";
 import SiteHeader from "./SiteHeader";
 import { SiteHeading } from "./SiteTitle";
 import StartPanel from "./StartPanel";
+import WelcomeCard from "../intro/WelcomeCard";
 
 function HomePage(): React.JSX.Element {
   const [selected, setSelected] = useState<string | null>(null);
@@ -17,6 +18,7 @@ function HomePage(): React.JSX.Element {
       <SiteHeader title={<SiteHeading />} trailing={<SettingsMenu />} />
       <div className="home-layout">
         <section className="home-daily" aria-label="Daily challenge">
+          <WelcomeCard />
           <DailyCard />
         </section>
         <section id="free-play" className="home-main">

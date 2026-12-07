@@ -1,6 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { INTRO_TIPS } from "../../intro/introTips";
 import { callsTo, mockFetch } from "../../test/fetchMock";
 import { countryNames, makeRoundProps, riverNames } from "../../test/fixtures";
 import { renderWithClient } from "../../test/render";
@@ -126,5 +127,20 @@ describe("PlaceGame", () => {
 
       await waitFor(() => expect(round.recordGuess).toHaveBeenCalledWith({ text: "Spaan", correct: false }));
     });
+  });
+
+  it("shows an intro round's tip while it is being played", () => {
+    renderPlaceGame("countries", false, makeRoundProps({ intro: true }));
+
+    expect(screen.getByRole("note")).toHaveTextContent(INTRO_TIPS[0]);
+  });
+
+  it.each([
+    ["a game that isn't the intro", {}],
+    ["an intro round that is over", { intro: true, answerState: "GAVE_UP" }],
+  ] as const)("shows no tip for %s", (_, overrides) => {
+    renderPlaceGame("countries", false, makeRoundProps(overrides));
+
+    expect(screen.queryByRole("note")).not.toBeInTheDocument();
   });
 });

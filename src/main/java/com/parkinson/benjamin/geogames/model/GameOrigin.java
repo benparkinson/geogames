@@ -4,5 +4,6 @@ package com.parkinson.benjamin.geogames.model;
 public enum GameOrigin {
   FREE_PLAY,
   DAILY,
-  CHALLENGE
+  CHALLENGE,
+  INTRO
 }

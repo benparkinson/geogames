@@ -216,7 +216,8 @@ public class GameMetrics {
 
   private void registerAtZero() {
     List<String> gameTypes = names(GameType.values());
-    List<String> modes = Stream.concat(Stream.of("RANDOM", "DAILY"), gameTypes.stream()).toList();
+    List<String> modes =
+        Stream.concat(Stream.of("RANDOM", "DAILY", "INTRO"), gameTypes.stream()).toList();
     List<String> difficulties =
         Stream.concat(names(Difficulty.values()).stream(), Stream.of(UNKNOWN)).toList();
     List<String> answerStates =
