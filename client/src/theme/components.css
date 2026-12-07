@@ -281,6 +281,22 @@
   --gg-notice-border: var(--gg-color-danger-border);
 }
 
+.gg-intro-tip {
+  display: flex;
+  align-items: center;
+  gap: var(--gg-space-2);
+  margin-bottom: var(--gg-space-2);
+  padding: var(--gg-space-1) var(--gg-space-2);
+  font-size: var(--gg-font-size-sm);
+}
+.gg-intro-tip p {
+  flex: 1;
+  margin: 0;
+}
+.gg-intro-tip .gg-btn {
+  flex-shrink: 0;
+}
+
 .gg-visually-hidden {
   position: absolute;
   width: 1px;

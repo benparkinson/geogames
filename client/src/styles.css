@@ -97,6 +97,7 @@ code {
   padding: 0.5rem 1rem 0.5rem;
 }
 .game-screen--keyboard .top-bar__rounds,
+.game-screen--keyboard .gg-intro-tip,
 .game-screen--keyboard .round-actions {
   display: none;
 }
