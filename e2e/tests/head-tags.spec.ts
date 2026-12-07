@@ -99,6 +99,22 @@ test("a game starts from its landing page", async ({ page }) => {
   await expect(page).toHaveURL(/\/games\/[0-9a-f-]+$/);
 });
 
+test("a landing page is two columns on a wide screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/play/tripoints");
+  const heading = page.getByRole("heading", { name: "How to play" });
+  const h1 = page.getByRole("heading", { level: 1 });
+
+  // Wide: how to play is beside the Start panel, level with the heading. Narrow: it is below the button.
+  const panel = (await page.getByRole("complementary", { name: "Start a game" }).boundingBox())!;
+  const wide = (await heading.boundingBox())!;
+  expect(wide.x).toBeGreaterThan(panel.x + panel.width);
+  expect(Math.abs(wide.y - (await h1.boundingBox())!.y)).toBeLessThan(80);
+  await page.setViewportSize({ width: 390, height: 900 });
+  const button = (await page.getByRole("button", { name: "Start game" }).boundingBox())!;
+  expect((await heading.boundingBox())!.y).toBeGreaterThan(button.y);
+});
+
 for (const path of ["/robots.txt", "/sitemap.xml", "/llms.txt"]) {
   test(`${path} is served`, async ({ request }) => {
     expect((await request.get(path)).status()).toBe(200);
