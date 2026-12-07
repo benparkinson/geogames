@@ -508,6 +508,11 @@ export function makeDailyGameResponse(overrides: Partial<DailyGameResponse> = {}
   return { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d", date: "2026-11-18", number: 2, ...overrides };
 }
 
+/** What POST /api/intro-games returns. */
+export function makeIntroGameResponse(): { id: string } {
+  return { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" };
+}
+
 /** What GET /api/challenges/{id} returns. */
 export function makeChallengeResponse(overrides: Partial<ChallengeResponse> = {}): ChallengeResponse {
   return {

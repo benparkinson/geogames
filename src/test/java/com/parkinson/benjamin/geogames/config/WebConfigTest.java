@@ -18,4 +18,9 @@ class WebConfigTest {
   void privacyForwardsToTheStaticPage() throws Exception {
     mockMvc.perform(get("/privacy")).andExpect(forwardedUrl("/privacy.html"));
   }
+
+  @Test
+  void introForwardsToTheStaticPage() throws Exception {
+    mockMvc.perform(get("/intro")).andExpect(forwardedUrl("/intro.html"));
+  }
 }

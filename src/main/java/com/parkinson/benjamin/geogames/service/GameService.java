@@ -15,6 +15,7 @@ import com.parkinson.benjamin.geogames.dao.GameRoundEntity;
 import com.parkinson.benjamin.geogames.model.AnswerState;
 import com.parkinson.benjamin.geogames.model.Difficulty;
 import com.parkinson.benjamin.geogames.model.GameData;
+import com.parkinson.benjamin.geogames.model.GameOrigin;
 import com.parkinson.benjamin.geogames.model.GameState;
 import com.parkinson.benjamin.geogames.model.GameType;
 import com.parkinson.benjamin.geogames.service.challenge.ChallengeEntryStore;
@@ -121,7 +122,7 @@ public class GameService {
     return types;
   }
 
-  /** Makes a game from rounds that were chosen earlier (a daily challenge's pinned rounds). */
+  /** Makes a game from rounds that were chosen earlier (the daily's or the intro's). */
   @Transactional
   public GameCreationResponse createGame(
       List<PinnedRound> rounds, String gameMode, Difficulty difficulty, LocalDate dailyDate) {
@@ -153,7 +154,7 @@ public class GameService {
    * What a challenge copies from a game, or empty if there is no such game.
    * An unfinished game has no score yet.
    *
-   * @throws BadRequestException for a daily game
+   * @throws BadRequestException for a daily or intro game
    */
   @Transactional(readOnly = true)
   public Optional<ChallengeSource> challengeSource(UUID gameId) {
@@ -163,6 +164,9 @@ public class GameService {
             game -> {
               if (game.getDailyDate() != null) {
                 throw new BadRequestException("A daily game has its own share");
+              }
+              if (game.origin() == GameOrigin.INTRO) {
+                throw new BadRequestException("An intro game can't be a challenge");
               }
               GameResult result = GameResults.of(game);
               List<PinnedRound> rounds =
