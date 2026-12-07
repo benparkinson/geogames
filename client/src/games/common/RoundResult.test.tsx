@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { makeRoundProps } from "../../test/fixtures";
+import GameLayout from "./GameLayout";
 import type { Round } from "./Model";
 import RoundResult from "./RoundResult";
 import type { RoundView } from "./roundView";
@@ -284,6 +285,30 @@ describe("RoundResult", () => {
 
     expect(score()).toHaveTextContent("20");
     expect(next()).toBeEnabled();
+  });
+
+  // The disabled Next button lets taps through (`pointer-events: none`), so a tap on it or beside it hits the panel.
+  it("jumps to the final state on a tap anywhere in the panel, leaving Next to show it is still saving", () => {
+    vi.useFakeTimers();
+    const round = makeRoundProps({ answerSave: "saving" });
+    render(
+      <GameLayout
+        topBar={null}
+        map={<p>The map</p>}
+        panel={<RoundResult view={makeView()} round={round} animate answers={["Chad"]} wrongGuesses={[]} />}
+        over
+      />,
+    );
+    fireEvent.click(screen.getByText("The map"));
+    expect(score()).toHaveTextContent(/^0$/);
+
+    fireEvent.click(screen.getByRole("complementary"));
+
+    expect(score()).toHaveTextContent("20");
+    expect(next()).toBeDisabled();
+    expect(next()).toHaveAttribute("aria-busy", "true");
+    expect(within(next()).getByRole("status")).toBeInTheDocument();
+    expect(round.nextRound).not.toHaveBeenCalled();
   });
 
   it.each([

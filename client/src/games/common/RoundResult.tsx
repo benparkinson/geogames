@@ -65,7 +65,6 @@ export default function RoundResult({
   const stage = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const check = useRef<HTMLSpanElement>(null);
-  const skipRef = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
     if (!playing || !stage.current || !box.current) return;
@@ -86,7 +85,7 @@ export default function RoundResult({
     // Everything the animation adds to the stage (flyers and gain labels), so that skipping and unmounting remove it.
     const added: HTMLElement[] = [];
     let finished = false;
-    skipRef.current = () => {
+    const skip = () => {
       if (finished) return;
       finished = true;
       timers.forEach(window.clearTimeout);
@@ -97,6 +96,10 @@ export default function RoundResult({
       setShown(points);
       setDone(true);
     };
+    // A tap anywhere in the panel skips. It can't be only on the result: the disabled Next button lets taps through
+    // (`pointer-events: none`) to whatever is behind it, and a finished round's result has no box of its own.
+    const tapArea = root.closest(".game-panel") ?? root.parentElement!;
+    tapArea.addEventListener("click", skip);
     const flightMs = durationToken("--gg-duration-fly", 450);
     const stepMs = durationToken("--gg-duration-fly-step", 300);
     const pauseMs = durationToken("--gg-duration-fly-pause", 500);
@@ -183,6 +186,7 @@ export default function RoundResult({
       );
     });
     return () => {
+      tapArea.removeEventListener("click", skip);
       timers.forEach(window.clearTimeout);
       added.forEach((element) => element.remove());
       setBanked(none);
@@ -197,7 +201,7 @@ export default function RoundResult({
   const outcomeAttr = outcome ?? undefined;
 
   return (
-    <div className="round-result" onClick={() => skipRef.current()}>
+    <div className="round-result">
       <div className="round-result__banner" data-outcome={outcomeAttr} data-result={result ?? undefined}>
         {solved ? (
           <>
