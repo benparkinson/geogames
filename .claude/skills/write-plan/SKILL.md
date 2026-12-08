@@ -21,6 +21,11 @@ The plan is read cold by a cheaper model in a new session, so it must carry ever
   - Usage statistics (`stat_*` tables): their own PR and migration.
   - Metrics (`GameMetrics`, a tag, a timer): the panels to add or change in `grafana/geoggernaut.dashboard.json` (PromQL names: `.` → `_`, counters end in `_total`), and a note that the owner re-imports it after deploy.
   - UI: theme tokens and `client/src/ui/` controls only, mobile with the keyboard up, light and dark.
+  - Any words a player can see or hear (headings, labels, buttons, tips, messages, errors, `aria-label`s, alt text, share text, the `/privacy` page): the plan's `## Copy` section. See "Copy" below.
+
+## Copy
+
+No text reaches the app until the user has read it. For every new or changed string a player can see or hear, write the exact final wording in the plan (never "a message explaining X"), with where it appears. Then show the user the whole `## Copy` section and ask them to approve or edit it **before you save the plan**; put their wording in, word for word. A plan with visible text and no approved copy is not finished.
 
 ## The plan
 
@@ -33,6 +38,10 @@ Save it to `docs/plans/<kebab-name>.md` in the main checkout (`git worktree list
 
 ## Decisions
 - <Each choice made, with the one-line reason when it isn't obvious.>
+
+## Copy (approved by the user)
+- <Where it appears, e.g. results page heading>: "<exact text>"
+- The implementer uses these strings word for word. Any other text a player would see, or a change to one of these, is asked of the user before it is committed and is listed in the PR description.
 
 ## PR 1: <name> (branch `<branch>`, base `main`)
 - Files: <path>: <what changes>
@@ -53,8 +62,8 @@ Split PRs as the root CLAUDE.md says: the backend and contract first, separate b
 
 ## Refreshing a plan (`--refresh`)
 
-When main has moved on: `git fetch`, read the commits since the plan's date that touch its files (`git log --since=<date> --stat origin/main -- <paths>`), and correct the file names, steps and PR bases that no longer match. Mark the PRs that have already merged as done. Don't rewrite what is still right.
+When main has moved on: `git fetch`, read the commits since the plan's date that touch its files (`git log --since=<date> --stat origin/main -- <paths>`), and correct the file names, steps and PR bases that no longer match. Mark the PRs that have already merged as done. Don't rewrite what is still right. If the refresh adds or changes visible text, get the user's approval for it as in "Copy".
 
 ## Then
 
-Report the plan's path, the PR list in one line each, and the command that starts the work in a fresh session: `/ship-plan <plan-name>`.
+Report the plan's path, that its copy was approved (or that it has none), the PR list in one line each, and the command that starts the work in a fresh session: `/ship-plan <plan-name>`.
