@@ -48,7 +48,7 @@ export default function DailyCard(): React.JSX.Element {
       ) : (
         <>
           <h2 className="gg-ticket__heading">Today&apos;s five</h2>
-          <p className="gg-ticket__text">Five different geography puzzles, the same for everyone today.</p>
+          <p className="gg-ticket__text">Five tricky geography puzzles. How will you score?</p>
           {challenge.data && <DailyPreview gameTypes={challenge.data.gameTypes} />}
           <Link
             href="/daily"

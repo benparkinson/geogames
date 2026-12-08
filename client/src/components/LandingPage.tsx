@@ -50,7 +50,7 @@ export default function LandingPage({ type }: { type: LandingType }): React.JSX.
             <h2 className="gg-page__section">More games</h2>
             <GameLinks className="gg-landing__games" except={type} />
             <p className="gg-page__last">
-              Or take the <Link href="/daily">daily challenge</Link>: five puzzles, the same for everyone today.
+              Or take the <Link href="/daily">daily challenge</Link>: five puzzles, and then compare with friends.
             </p>
           </div>
         </div>

@@ -63,7 +63,7 @@ describe("PrivacyPage", () => {
   it("says that a game from a challenge stores the score to beat", () => {
     render(<PrivacyPage />);
 
-    expect(screen.getByText(/A game is a random id/)).toHaveTextContent(/also stores the score to beat/);
+    expect(screen.getByText(/a game is a random id/)).toHaveTextContent(/also stores the score to beat/);
   });
 
   it("says which challenge and score counts Grafana receives", () => {

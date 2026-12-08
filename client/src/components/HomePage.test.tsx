@@ -218,7 +218,7 @@ describe("HomePage choosing a game", () => {
 
     expect(screen.getByRole("heading", { level: 2, name: "Free play" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Extra difficult" })).toBeInTheDocument();
-    expect(screen.getByText(/Challenge a friend to the same rounds/)).toBeInTheDocument();
+    expect(screen.getByText(/challenge a friend if you.re feeling competitive/)).toBeInTheDocument();
   });
 
   it("anchors the Free play section for the link after the daily", () => {
@@ -633,7 +633,7 @@ describe("HomePage daily countdown", () => {
       vi.advanceTimersByTime(3600 * 1000);
     });
 
-    expect(dailyCard()).toHaveTextContent("the same for everyone today");
+    expect(dailyCard()).toHaveTextContent("How will you score?");
     expect(countdown()).toHaveTextContent("Ends in 24:00:00");
   });
 

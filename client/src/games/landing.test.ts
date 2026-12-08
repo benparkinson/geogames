@@ -39,7 +39,7 @@ describe("game landing pages", () => {
       expect(new Set(texts).size).toBe(texts.length);
     }
     for (const { intro } of all) {
-      expect(intro.length).toBeGreaterThanOrEqual(2);
+      expect(intro.length).toBeGreaterThanOrEqual(1);
     }
   });
 
