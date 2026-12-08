@@ -98,6 +98,20 @@ class CountryShapeBuilderTest {
   }
 
   @Test
+  void theCentreIsInsideTheOutline() {
+    // An L, whose centroid falls outside it.
+    Country l = polygon("L", ring(p(0, 0), p(10, 0), p(10, 1), p(1, 1), p(1, 10), p(0, 10)));
+
+    CountryShape shape = CountryShapeBuilder.build(List.of(l)).get(0);
+
+    double lat = shape.centre().latitude();
+    double lon = shape.centre().longitude();
+    assertThat(lat).isBetween(0.0, 10.0);
+    assertThat(lon).isBetween(0.0, 10.0);
+    assertThat(lat < 1 || lon < 1).isTrue();
+  }
+
+  @Test
   void riversAreSimplifiedMoreCoarselyThanTheOutline() {
     Country tiny = polygon("Tiny", square(0, 0, 0.06, 0.08)); // a diagonal of 0.1 degrees
 

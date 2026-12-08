@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.parkinson.benjamin.geogames.model.Bounds;
+import com.parkinson.benjamin.geogames.model.Coordinate;
 import com.parkinson.benjamin.geogames.model.CountryPairRound;
 import com.parkinson.benjamin.geogames.model.CountryShape;
 import com.parkinson.benjamin.geogames.model.CountryShape.Neighbour;
@@ -42,6 +43,7 @@ class CountryPairGamesConfigTest {
         areaKm2,
         List.of(neighbours),
         new Bounds(0, 0, 1, 1),
+        new Coordinate(0.5, 0.5),
         data("Polygon", List.of()),
         data("MultiLineString", List.of()),
         data("MultiLineString", border));

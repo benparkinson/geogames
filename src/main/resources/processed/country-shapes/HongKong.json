@@ -17,6 +17,10 @@
     "east" : 114.40129642000014,
     "north" : 22.56394603200006
   },
+  "centre" : {
+    "latitude" : 22.42,
+    "longitude" : 114.16
+  },
   "outline" : {
     "type" : "Feature",
     "properties" : {

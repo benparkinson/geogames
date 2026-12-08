@@ -178,6 +178,7 @@ export function makeCountryShapeData(overrides: Partial<CountryShape> = {}): Cou
       { name: "France", km: 10, mainland: false, lines: [] },
     ],
     focus: { west: 3.3, south: 50.7, east: 7.2, north: 53.6 },
+    centre: { latitude: 52.2, longitude: 5.5 },
     outline: square(1),
     coast: lines(2),
     landBorders: lines(3),

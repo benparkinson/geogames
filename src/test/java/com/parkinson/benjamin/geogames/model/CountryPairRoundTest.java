@@ -23,6 +23,7 @@ class CountryPairRoundTest {
         0,
         List.of(),
         new Bounds(0, 0, 1, 1),
+        new Coordinate(0.5, 0.5),
         data("Polygon"),
         data("MultiLineString"),
         data("MultiLineString"));

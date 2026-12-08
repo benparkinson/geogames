@@ -67,6 +67,7 @@ class RiverGamesConfigTest {
                     0,
                     List.of(),
                     new Bounds(0, 0, 10, 10),
+                    new Coordinate(5, 5),
                     null,
                     null,
                     null));

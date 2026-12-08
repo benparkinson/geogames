@@ -193,6 +193,10 @@
               "array" : "string"
             },
             "areaKm2" : "number",
+            "centre" : {
+              "latitude" : "number",
+              "longitude" : "number"
+            },
             "coast" : {
               "geometry" : {
                 "coordinates" : "coordinates",
@@ -328,6 +332,10 @@
             "array" : "string"
           },
           "areaKm2" : "number",
+          "centre" : {
+            "latitude" : "number",
+            "longitude" : "number"
+          },
           "coast" : {
             "geometry" : {
               "coordinates" : "coordinates",
@@ -434,6 +442,10 @@
             "array" : "string"
           },
           "areaKm2" : "number",
+          "centre" : {
+            "latitude" : "number",
+            "longitude" : "number"
+          },
           "coast" : {
             "geometry" : {
               "coordinates" : "coordinates",
@@ -543,6 +555,10 @@
             "array" : "string"
           },
           "areaKm2" : "number",
+          "centre" : {
+            "latitude" : "number",
+            "longitude" : "number"
+          },
           "coast" : {
             "geometry" : {
               "coordinates" : "coordinates",
@@ -664,6 +680,10 @@
             "array" : "string"
           },
           "areaKm2" : "number",
+          "centre" : {
+            "latitude" : "number",
+            "longitude" : "number"
+          },
           "coast" : {
             "geometry" : {
               "coordinates" : "coordinates",
@@ -785,6 +805,10 @@
             "array" : "string"
           },
           "areaKm2" : "number",
+          "centre" : {
+            "latitude" : "number",
+            "longitude" : "number"
+          },
           "coast" : {
             "geometry" : {
               "coordinates" : "coordinates",
@@ -999,6 +1023,10 @@
               "array" : "string"
             },
             "areaKm2" : "number",
+            "centre" : {
+              "latitude" : "number",
+              "longitude" : "number"
+            },
             "coast" : {
               "geometry" : {
                 "coordinates" : "coordinates",
@@ -1138,6 +1166,10 @@
               "array" : "string"
             },
             "areaKm2" : "number",
+            "centre" : {
+              "latitude" : "number",
+              "longitude" : "number"
+            },
             "coast" : {
               "geometry" : {
                 "coordinates" : "coordinates",
