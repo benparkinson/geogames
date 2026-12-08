@@ -269,7 +269,9 @@ describe("HomePage starting a game", () => {
 
     await user.click(card(/Tripoints/));
     expect(screen.getByRole("checkbox", { name: "Challenge a friend" })).not.toBeChecked();
+    expect(screen.queryByText("A shareable link will be created before the game")).toBeNull();
     await user.click(screen.getByRole("checkbox", { name: "Challenge a friend" }));
+    expect(screen.getByText("A shareable link will be created before the game")).toBeInTheDocument();
     await user.click(startButton());
 
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/games/g1?invite=1"));

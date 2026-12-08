@@ -862,6 +862,10 @@
 .home-start__invite {
   width: 100%;
 }
+/* The checkbox's description sits under it, as the difficulty's does under the toggle. */
+.home-start__invite > .gg-difficulty__description {
+  display: block;
+}
 /* The panel's one filled button spans it, as a bar. */
 .home-start-button {
   flex: 1 0 100%;
