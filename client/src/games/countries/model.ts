@@ -37,7 +37,7 @@ export interface CountryShape {
   /** Bounding box of the largest polygon part: what to fit the map to. */
   focus: Bounds;
   /** A point inside the largest part: its centroid unless that is near or past an edge. */
-  centre?: Coordinate;
+  centre: Coordinate;
   outline: CountryGeoData;
   /** May have no lines. */
   coast: LineGeoData;
