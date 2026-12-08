@@ -17,7 +17,7 @@ const PAGES = [
     title: "Daily geography challenge | Geoggernaut",
     canonical: `${SITE_URL}/daily`,
     description:
-      "Five tricky geography puzzles, the same for everyone today. How many can you solve?",
+      "Five tricky geography puzzles. How will you score?",
   },
   {
     path: "/challenge?id=x",

@@ -45,7 +45,7 @@ const FIXED_PAGES: Record<FixedPageKey, Page> = {
   daily: {
     path: "/daily",
     title: `Daily geography challenge | ${SITE_NAME}`,
-    description: "Five tricky geography puzzles, the same for everyone today. How many can you solve?",
+    description: "Five tricky geography puzzles. How will you score?",
     indexable: true,
   },
   privacy: {
