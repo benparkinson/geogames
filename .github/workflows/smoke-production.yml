@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      # The free tier sleeps when idle, and waking it takes a minute or so.
+      # A deploy starts a new instance, which takes a minute or so.
       - name: Wait for the backend to wake up
         run: |
           for i in $(seq 1 36); do
