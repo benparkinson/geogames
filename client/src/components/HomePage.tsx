@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useWakeServer } from "../api/health";
 import DailyCard from "./DailyCard";
 import FooterBar from "./FooterBar";
 import GameCardGrid from "./GameCardGrid";
@@ -11,7 +10,6 @@ import WelcomeCard from "../intro/WelcomeCard";
 
 function HomePage(): React.JSX.Element {
   const [selected, setSelected] = useState<string | null>(null);
-  useWakeServer();
 
   return (
     <div className="home page-bg">

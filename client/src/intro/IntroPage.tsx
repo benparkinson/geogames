@@ -1,5 +1,4 @@
 import { useRound } from "../api/games";
-import { useWakeServer } from "../api/health";
 import { hasStatus } from "../api/http";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageShell from "../components/PageShell";
@@ -10,8 +9,6 @@ import { useStartIntro } from "./useStartIntro";
 
 function IntroStart(): React.JSX.Element {
   const { start, isPending, errorMessage } = useStartIntro();
-  // Start waking a cold server while the player reads.
-  useWakeServer();
 
   return (
     <PageShell>

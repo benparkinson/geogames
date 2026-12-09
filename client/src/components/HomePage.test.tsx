@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { callsTo, mockFetch } from "../test/fetchMock";
@@ -12,8 +12,6 @@ import { resetClockForTests } from "../daily/useNowSeconds";
 
 const router = vi.hoisted(() => ({ push: vi.fn(), query: {} }));
 vi.mock("next/router", () => ({ useRouter: () => router }));
-
-const HEALTH = "http://localhost:8080/health";
 
 beforeEach(() => {
   router.push.mockClear();
@@ -38,29 +36,22 @@ const rows = () => cards().getAllByRole("button");
 const startButton = () => screen.getByRole("button", { name: /Start game|Starting/ });
 
 describe("HomePage on load", () => {
-  it("wakes the server with a no-cors health request", () => {
-    const fetchMock = mockFetch([{ url: HEALTH, body: "ok" }]);
+  it("does not ping /health", () => {
+    const fetchMock = mockFetch([]);
     renderHome();
 
-    expect(fetchMock).toHaveBeenCalledWith(HEALTH, { mode: "no-cors" });
-  });
-
-  it("still renders when the health request fails", () => {
-    mockFetch([{ url: HEALTH, networkError: true }]);
-    renderHome();
-
-    expect(screen.getByRole("heading", { name: "Geoggernaut", level: 1 })).toBeInTheDocument();
+    expect(callsTo(fetchMock).filter((c) => c.url.endsWith("/health"))).toEqual([]);
   });
 
   it("offers a new browser the intro round", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderHome();
 
     expect(screen.getByRole("heading", { name: "New here?" })).toBeInTheDocument();
   });
 
   it("shows the site footer", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderHome();
 
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
@@ -69,7 +60,7 @@ describe("HomePage on load", () => {
 
 describe("HomePage choosing a game", () => {
   beforeEach(() => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
   });
 
   it("opens no game on load, and shows no start button", () => {
@@ -252,7 +243,7 @@ describe("HomePage choosing a game", () => {
 
 describe("HomePage starting a game", () => {
   it("defaults to five rounds", async () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderHome();
     await userEvent.setup().click(card(/Tripoints/));
 
@@ -260,10 +251,7 @@ describe("HomePage starting a game", () => {
   });
 
   it("opens the new game on the invite only when Challenge a friend is ticked", async () => {
-    mockFetch([
-      { url: HEALTH, body: "ok" },
-      { method: "POST", url: "http://localhost:8080/api/games", body: { id: "g1" } },
-    ]);
+    mockFetch([{ method: "POST", url: "http://localhost:8080/api/games", body: { id: "g1" } }]);
     const user = userEvent.setup();
     renderHome();
 
@@ -279,7 +267,6 @@ describe("HomePage starting a game", () => {
 
   it("creates the chosen game with the chosen rounds and opens it", async () => {
     const fetchMock = mockFetch([
-      { url: HEALTH, body: "ok" },
       { method: "POST", url: "http://localhost:8080/api/games", body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     const user = userEvent.setup();
@@ -300,7 +287,6 @@ describe("HomePage starting a game", () => {
 
   it("starts the chosen game with five rounds by default", async () => {
     const fetchMock = mockFetch([
-      { url: HEALTH, body: "ok" },
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     const user = userEvent.setup();
@@ -320,7 +306,7 @@ describe("HomePage starting a game", () => {
   it("disables the button and says it is starting while waiting", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn((url: string) => (url === HEALTH ? Promise.resolve({}) : new Promise(() => {}))),
+      vi.fn(() => new Promise(() => {})),
     );
     renderHome();
 
@@ -331,46 +317,8 @@ describe("HomePage starting a game", () => {
     expect(await screen.findByRole("button", { name: /Starting/ })).toBeDisabled();
   });
 
-  it("explains a slow server after three seconds, and stops once the request ends", async () => {
-    vi.useFakeTimers();
-    let finish: (value: unknown) => void = () => {};
-    vi.stubGlobal(
-      "fetch",
-      vi.fn((url: string) => (url === HEALTH ? Promise.resolve({}) : new Promise((resolve) => (finish = resolve)))),
-    );
-    renderHome();
-    // Testing Library only detects Jest's fake timers, so user-event would hang here: use fireEvent.
-    fireEvent.click(card(/Tripoints/));
-    fireEvent.click(startButton());
-    const message = /Waking up the server/;
-
-    // React Query delivers the pending state through a zero-delay timer, so flush that first.
-    await act(async () => {
-      vi.advanceTimersByTime(0);
-    });
-    expect(screen.getByRole("button", { name: /Starting/ })).toBeDisabled();
-
-    await act(async () => {
-      vi.advanceTimersByTime(2900);
-    });
-    expect(screen.queryByText(message)).not.toBeInTheDocument();
-
-    await act(async () => {
-      vi.advanceTimersByTime(200);
-    });
-    expect(screen.getByText(message)).toBeInTheDocument();
-
-    await act(async () => {
-      finish({ ok: true, status: 200, json: async () => ({ id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" }) });
-    });
-    await vi.waitFor(() => expect(screen.queryByText(message)).not.toBeInTheDocument());
-  });
-
   it("shows an alert when the game could not be created", async () => {
-    mockFetch([
-      { url: HEALTH, body: "ok" },
-      { method: "POST", url: /\/api\/games$/, status: 500, body: {} },
-    ]);
+    mockFetch([{ method: "POST", url: /\/api\/games$/, status: 500, body: {} }]);
     renderHome();
 
     const user = userEvent.setup();
@@ -384,10 +332,7 @@ describe("HomePage starting a game", () => {
   });
 
   it("says when the server is busy or the network has started too many games", async () => {
-    mockFetch([
-      { url: HEALTH, body: "ok" },
-      { method: "POST", url: /\/api\/games$/, status: 429, body: {} },
-    ]);
+    mockFetch([{ method: "POST", url: /\/api\/games$/, status: 429, body: {} }]);
     renderHome();
 
     const user = userEvent.setup();
@@ -402,7 +347,7 @@ describe("HomePage starting a game", () => {
 
 describe("HomePage difficulty", () => {
   it("has a control that chooses Easy, Normal or Hard and remembers it", async () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     const user = userEvent.setup();
     renderHome();
     await user.click(card(/Missing Country/));
@@ -423,7 +368,7 @@ describe("HomePage difficulty", () => {
   });
 
   it("shows the control for every game", async () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     const user = userEvent.setup();
     renderHome();
     expect(screen.queryByRole("group", { name: "Difficulty" })).toBeNull();
@@ -435,7 +380,7 @@ describe("HomePage difficulty", () => {
   });
 
   it("promises distance clues on Normal for Tripoints", async () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     const user = userEvent.setup();
     renderHome();
 
@@ -450,7 +395,6 @@ describe("HomePage difficulty when starting", () => {
   async function startWith(stored: string | null, game: RegExp) {
     if (stored !== null) localStorage.setItem("gg-difficulty", stored);
     const fetchMock = mockFetch([
-      { url: HEALTH, body: "ok" },
       { method: "POST", url: /\/api\/games$/, body: { id: "0b7c2a8e-4f1d-4c3a-9e5b-1d2f3a4b5c6d" } },
     ]);
     const user = userEvent.setup();
@@ -493,7 +437,7 @@ describe("HomePage daily challenge card", () => {
   const dailyCard = () => screen.getByRole("region", { name: "Daily challenge" });
 
   it("links to /daily, outside the game cards, without creating a game", () => {
-    const fetchMock = mockFetch([{ url: HEALTH, body: "ok" }]);
+    const fetchMock = mockFetch([]);
     renderHome();
 
     const link = within(dailyCard()).getByRole("link", { name: "Play the daily" });
@@ -503,7 +447,7 @@ describe("HomePage daily challenge card", () => {
   });
 
   it("says Continue for a game started today", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     writeDaily(entry);
     renderHome();
 
@@ -511,7 +455,7 @@ describe("HomePage daily challenge card", () => {
   });
 
   it("shows the score once today's game is finished", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     writeDaily({
       ...entry,
       result: {
@@ -529,7 +473,7 @@ describe("HomePage daily challenge card", () => {
     ["today", 0],
     ["yesterday", 1],
   ])("shows a streak ending %s", (_, daysAgo) => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     const lastDate = daysAgo === 0 ? localDateString() : previousDay(localDateString());
     localStorage.setItem("gg-daily-streak", JSON.stringify({ v: 1, lastDate, count: 4 }));
     renderHome();
@@ -540,7 +484,7 @@ describe("HomePage daily challenge card", () => {
   });
 
   it("ends the header with the Settings cog, after the streak", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     localStorage.setItem("gg-daily-streak", JSON.stringify({ v: 1, lastDate: localDateString(), count: 4 }));
     renderHome();
 
@@ -551,7 +495,7 @@ describe("HomePage daily challenge card", () => {
   });
 
   it("shows no streak that ended two days ago", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     const lastDate = previousDay(previousDay(localDateString()));
     localStorage.setItem("gg-daily-streak", JSON.stringify({ v: 1, lastDate, count: 4 }));
     renderHome();
@@ -560,14 +504,14 @@ describe("HomePage daily challenge card", () => {
   });
 
   it("shows no streak when none is stored", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderHome();
 
     expect(screen.getByRole("banner").querySelector("[data-streak]")).toBeNull();
   });
 
   it("ignores a game from another day", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     writeDaily({ ...entry, date: "2020-01-01" });
     renderHome();
 
@@ -597,7 +541,7 @@ describe("HomePage daily countdown", () => {
     resetClockForTests();
     vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
     vi.setSystemTime(new Date(2026, 5, 10, 23, 0, 0));
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
   });
 
   afterEach(() => {

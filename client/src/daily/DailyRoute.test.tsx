@@ -9,7 +9,7 @@ vi.mock("next/router", () => ({ useRouter: () => ({ push: vi.fn(), query: {} }) 
 // The test lives here, not under pages/, because Next would treat a test file there as a route.
 describe("the /daily route", () => {
   it("renders the daily page, which makes no game until Play is clicked", async () => {
-    const fetchMock = mockFetch([{ url: "http://localhost:8080/health", body: "ok" }]);
+    const fetchMock = mockFetch([]);
     renderWithClient(<DailyRoute />);
 
     expect(await screen.findByRole("heading", { name: "Daily challenge" })).toBeInTheDocument();

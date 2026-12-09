@@ -15,7 +15,6 @@ describe("the /challenge route", () => {
     router.isReady = true;
     const fetchMock = mockFetch([
       { url: "http://localhost:8080/api/challenges/c1", body: makeChallengeResponse({ roundCount: 1 }) },
-      { url: "http://localhost:8080/health", body: "ok" },
     ]);
     renderWithClient(<ChallengeRoute />);
 
@@ -26,7 +25,7 @@ describe("the /challenge route", () => {
   it("waits for the router before asking for anything", () => {
     router.query = {};
     router.isReady = false;
-    const fetchMock = mockFetch([{ url: "http://localhost:8080/health", body: "ok" }]);
+    const fetchMock = mockFetch([]);
     renderWithClient(<ChallengeRoute />);
 
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes("/api/"))).toEqual([]);
@@ -35,10 +34,7 @@ describe("the /challenge route", () => {
   it("treats a link with no id as a challenge that can't be found", async () => {
     router.query = {};
     router.isReady = true;
-    mockFetch([
-      { url: "http://localhost:8080/api/challenges/", status: 404, body: {} },
-      { url: "http://localhost:8080/health", body: "ok" },
-    ]);
+    mockFetch([{ url: "http://localhost:8080/api/challenges/", status: 404, body: {} }]);
     renderWithClient(<ChallengeRoute />);
 
     expect(await screen.findByRole("heading", { name: "This challenge has expired" })).toBeInTheDocument();

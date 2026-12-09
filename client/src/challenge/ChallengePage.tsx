@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { useChallenge, useCreateChallengeGame } from "../api/challenges";
-import { useWakeServer } from "../api/health";
 import { creationErrorMessage, hasStatus } from "../api/http";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageShell from "../components/PageShell";
@@ -28,8 +27,6 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
   const { data, error, isPending } = useChallenge(id);
   const play = useCreateChallengeGame();
   const played = useChallengePlayed(id);
-  // Start waking a cold server while the player reads.
-  useWakeServer();
 
   if (id === null || (isPending && !error)) {
     return <LoadingSpinner fullPage className="gg-text-correct" />;

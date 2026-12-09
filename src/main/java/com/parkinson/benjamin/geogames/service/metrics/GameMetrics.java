@@ -21,9 +21,9 @@ import org.springframework.transaction.event.TransactionalEventListener;
  * enum-like values only, never an id, a round key, a score, a date or anything a player typed. The
  * counters are in-process and reset on restart.
  *
- * <p>Every series is registered at zero at start-up: the free Render instance restarts often, and
- * PromQL's {@code increase()} ignores a series' first sample, so the first event after each start
- * would otherwise be lost.
+ * <p>Every series is registered at zero at start-up: the server restarts on every deploy and after a
+ * crash, and PromQL's {@code increase()} ignores a series' first sample, so the first event after
+ * each start would otherwise be lost.
  */
 @Component
 public class GameMetrics {

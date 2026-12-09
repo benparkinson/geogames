@@ -6,7 +6,6 @@ import { LANDING, landingPath, type LandingType } from "../games/landing";
 import { useDifficulty } from "../settings/difficulty";
 import { MenuOption, ROUND_OPTIONS } from "../games/registry";
 import { Button, Checkbox, Notice, Spinner, ToggleGroup } from "../ui";
-import { useDelayedFlag } from "../ui/useDelayedFlag";
 import DifficultyToggle from "./DifficultyToggle";
 
 /**
@@ -26,7 +25,6 @@ export default function StartPanel({
   const [rounds, setRounds] = useState(5);
   // Never remembered: a challenge is asked for each time.
   const [invite, setInvite] = useState(false);
-  const slow = useDelayedFlag(isLoading, 3000);
 
   return (
     <aside className="home-start" aria-label="Start a game">
@@ -83,9 +81,6 @@ export default function StartPanel({
         </Button>
       </div>
       <div aria-live="polite" className="home-start__status">
-        {isLoading && slow && (
-          <p className="gg-text-muted">Waking up the server. The first game can take up to a minute.</p>
-        )}
         {!!error && !isLoading && <Notice>{creationErrorMessage(error)}</Notice>}
       </div>
     </aside>
