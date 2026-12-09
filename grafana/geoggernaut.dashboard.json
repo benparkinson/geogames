@@ -386,8 +386,7 @@
           "custom": {
             "drawStyle": "bars",
             "fillOpacity": 60
-          },
-          "decimals": 0
+          }
         },
         "overrides": []
       },
@@ -398,10 +397,10 @@
         "y": 14
       },
       "id": 10,
-      "interval": "1h",
+      "interval": "2m",
       "targets": [
         {
-          "expr": "sum by (timing) (increase(geogames_challenges_created_total[$__interval]))",
+          "expr": "sum by (timing) (rate(geogames_challenges_created_total[$__rate_interval])) * 3600",
           "legendFormat": "Shared ({{timing}})",
           "refId": "A",
           "datasource": {
@@ -410,7 +409,7 @@
           }
         },
         {
-          "expr": "sum(increase(geogames_challenges_started_total[$__interval]))",
+          "expr": "sum(rate(geogames_challenges_started_total[$__rate_interval])) * 3600",
           "legendFormat": "Started by a friend",
           "refId": "B",
           "datasource": {
@@ -419,7 +418,7 @@
           }
         }
       ],
-      "title": "Challenges shared and started",
+      "title": "Challenges shared and started per hour",
       "type": "timeseries"
     },
     {
@@ -639,8 +638,7 @@
             "stacking": {
               "mode": "normal"
             }
-          },
-          "decimals": 0
+          }
         },
         "overrides": []
       },
@@ -651,10 +649,10 @@
         "y": 31
       },
       "id": 13,
-      "interval": "1h",
+      "interval": "2m",
       "targets": [
         {
-          "expr": "sum by (origin) (increase(geogames_games_started_total{origin=~\"$origin\"}[$__interval]))",
+          "expr": "sum by (origin) (rate(geogames_games_started_total{origin=~\"$origin\"}[$__rate_interval])) * 3600",
           "legendFormat": "{{origin}}",
           "refId": "A",
           "datasource": {
@@ -663,7 +661,7 @@
           }
         }
       ],
-      "title": "Games started by origin",
+      "title": "Games started by origin per hour",
       "type": "timeseries"
     },
     {
@@ -952,8 +950,7 @@
           "custom": {
             "drawStyle": "bars",
             "fillOpacity": 60
-          },
-          "decimals": 0
+          }
         },
         "overrides": []
       },
@@ -964,10 +961,10 @@
         "y": 59
       },
       "id": 22,
-      "interval": "1h",
+      "interval": "2m",
       "targets": [
         {
-          "expr": "sum by (reason) (increase(geogames_games_rejected_total[$__interval]))",
+          "expr": "sum by (reason) (rate(geogames_games_rejected_total[$__rate_interval])) * 3600",
           "legendFormat": "{{reason}}",
           "refId": "A",
           "datasource": {
@@ -976,7 +973,7 @@
           }
         }
       ],
-      "title": "New games refused",
+      "title": "New games refused per hour",
       "type": "timeseries"
     },
     {
@@ -989,8 +986,7 @@
           "custom": {
             "drawStyle": "bars",
             "fillOpacity": 60
-          },
-          "decimals": 0
+          }
         },
         "overrides": []
       },
@@ -1001,10 +997,10 @@
         "y": 59
       },
       "id": 23,
-      "interval": "1h",
+      "interval": "2m",
       "targets": [
         {
-          "expr": "sum by (reason) (increase(geogames_stats_dropped_total[$__interval]))",
+          "expr": "sum by (reason) (rate(geogames_stats_dropped_total[$__rate_interval])) * 3600",
           "legendFormat": "{{reason}}",
           "refId": "A",
           "datasource": {
@@ -1013,7 +1009,7 @@
           }
         }
       ],
-      "title": "Statistics rows dropped",
+      "title": "Statistics rows dropped per hour",
       "type": "timeseries"
     },
     {
@@ -1026,8 +1022,7 @@
           "custom": {
             "drawStyle": "bars",
             "fillOpacity": 60
-          },
-          "decimals": 0
+          }
         },
         "overrides": []
       },
@@ -1038,10 +1033,10 @@
         "y": 59
       },
       "id": 24,
-      "interval": "1h",
+      "interval": "2m",
       "targets": [
         {
-          "expr": "sum by (kind) (increase(geogames_cleanup_deleted_total[$__interval]))",
+          "expr": "sum by (kind) (rate(geogames_cleanup_deleted_total[$__rate_interval])) * 3600",
           "legendFormat": "{{kind}}",
           "refId": "A",
           "datasource": {
@@ -1050,7 +1045,7 @@
           }
         }
       ],
-      "title": "Old games and challenges deleted",
+      "title": "Old games and challenges deleted per hour",
       "type": "timeseries"
     },
     {
@@ -1063,8 +1058,7 @@
           "custom": {
             "drawStyle": "bars",
             "fillOpacity": 60
-          },
-          "decimals": 0
+          }
         },
         "overrides": []
       },
@@ -1075,10 +1069,10 @@
         "y": 67
       },
       "id": 25,
-      "interval": "1h",
+      "interval": "2m",
       "targets": [
         {
-          "expr": "sum by (method, uri, status) (increase(http_server_requests_seconds_count{status=~\"5..\"}[$__interval])) > 0",
+          "expr": "sum by (method, uri, status) (rate(http_server_requests_seconds_count{status=~\"5..\"}[$__rate_interval])) * 3600 > 0",
           "legendFormat": "{{method}} {{uri}} {{status}}",
           "refId": "A",
           "datasource": {
@@ -1087,7 +1081,7 @@
           }
         }
       ],
-      "title": "5xx responses by path",
+      "title": "5xx responses by path per hour",
       "type": "timeseries"
     },
     {
