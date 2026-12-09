@@ -19,7 +19,6 @@ vi.mock("../games/common/GameRoundPage", () => ({
 }));
 
 const API = "http://localhost:8080";
-const HEALTH = { url: API + "/health", body: "ok" };
 const round0 = (id: string) => API + `/api/games/${id}/rounds/0`;
 
 beforeEach(resetIntroStorageForTests);
@@ -30,7 +29,7 @@ describe("IntroPage", () => {
     ["a dismissed intro", { v: 1, status: "dismissed" } as const],
   ])("shows the start screen with %s, and makes no game on load", (_name, entry) => {
     if (entry) writeIntro(entry);
-    const fetchMock = mockFetch([HEALTH]);
+    const fetchMock = mockFetch([]);
     renderWithClient(<IntroRoute />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Intro round" })).toBeInTheDocument();
@@ -41,7 +40,6 @@ describe("IntroPage", () => {
   it("starts a game and shows it", async () => {
     const { id } = makeIntroGameResponse();
     mockFetch([
-      HEALTH,
       { method: "POST", url: API + "/api/intro-games", body: { id } },
       { url: round0(id), body: makeGameRounds([{ answerState: "UNANSWERED" }])[0] },
     ]);
@@ -53,7 +51,7 @@ describe("IntroPage", () => {
   });
 
   it("says when the game can't be started", async () => {
-    mockFetch([HEALTH, { method: "POST", url: API + "/api/intro-games", status: 500 }]);
+    mockFetch([{ method: "POST", url: API + "/api/intro-games", status: 500 }]);
     renderWithClient(<IntroPage />);
 
     await userEvent.click(screen.getByRole("button", { name: "Start" }));
@@ -81,7 +79,7 @@ describe("IntroPage", () => {
 
   it("shows the start screen when the stored game has been deleted", async () => {
     writeIntro({ v: 1, status: "started", gameId: "g1" });
-    const fetchMock = mockFetch([HEALTH, { url: round0("g1"), status: 404 }]);
+    const fetchMock = mockFetch([{ url: round0("g1"), status: 404 }]);
     renderWithClient(<IntroPage />);
 
     expect(await screen.findByRole("button", { name: "Start" })).toBeInTheDocument();

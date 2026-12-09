@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { useWakeServer } from "../api/health";
 import { EASY_FREE_GUESSES } from "../games/common/scoring";
 import { LANDING, type LandingType } from "../games/landing";
 import { MENU_OPTIONS } from "../games/registry";
@@ -18,7 +17,6 @@ export default function LandingPage({ type }: { type: LandingType }): React.JSX.
   const { heading, intro, howToPlay } = LANDING[type];
   // Every landing type is a registered game, which the landing tests check.
   const option = MENU_OPTIONS.find((candidate) => candidate.type === type)!;
-  useWakeServer();
 
   return (
     <div className="gg-page page-full-height page-bg">

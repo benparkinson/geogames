@@ -47,7 +47,7 @@ function posts(fetchMock: ReturnType<typeof mockFetch>) {
 
 describe("DailyPage intro", () => {
   it("says what each round shows", async () => {
-    mockFetch([{ url: API + "/health", body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<DailyPage />);
 
     expect(await screen.findByText(/Five geography puzzles from a variety of game modes/)).toHaveTextContent(
@@ -58,7 +58,7 @@ describe("DailyPage intro", () => {
 
 describe("DailyPage for a new browser", () => {
   it("offers the intro round above the daily", async () => {
-    mockFetch([{ url: API + "/health", body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<DailyPage />);
 
     expect(await screen.findByRole("heading", { name: "New here?" })).toBeInTheDocument();
@@ -69,7 +69,6 @@ describe("DailyPage for a new browser", () => {
 describe("DailyPage with no game for today", () => {
   it("offers to play and creates nothing until it is clicked", async () => {
     const fetchMock = mockFetch([
-      { url: API + "/health", body: "ok" },
       { method: "POST", url: API + "/api/daily-games", body: makeDailyGameResponse({ id: "g1", number: 7 }) },
     ]);
     renderWithClient(<DailyPage />);
@@ -92,7 +91,6 @@ describe("DailyPage with no game for today", () => {
   ])("records the %s difficulty the game started with", async (stored, difficulty) => {
     localStorage.setItem("gg-difficulty", stored);
     const fetchMock = mockFetch([
-      { url: API + "/health", body: "ok" },
       { method: "POST", url: API + "/api/daily-games", body: makeDailyGameResponse({ id: "g1" }) },
     ]);
     renderWithClient(<DailyPage />);
@@ -104,10 +102,7 @@ describe("DailyPage with no game for today", () => {
   });
 
   it("says when the server can't be reached", async () => {
-    mockFetch([
-      { url: API + "/health", body: "ok" },
-      { method: "POST", url: API + "/api/daily-games", status: 500 },
-    ]);
+    mockFetch([{ method: "POST", url: API + "/api/daily-games", status: 500 }]);
     renderWithClient(<DailyPage />);
 
     await userEvent.click(await screen.findByRole("button", { name: "Start" }));
@@ -117,10 +112,7 @@ describe("DailyPage with no game for today", () => {
   });
 
   it("says when too many games were started from the network", async () => {
-    mockFetch([
-      { url: API + "/health", body: "ok" },
-      { method: "POST", url: API + "/api/daily-games", status: 429 },
-    ]);
+    mockFetch([{ method: "POST", url: API + "/api/daily-games", status: 429 }]);
     renderWithClient(<DailyPage />);
 
     await userEvent.click(await screen.findByRole("button", { name: "Start" }));
@@ -129,7 +121,7 @@ describe("DailyPage with no game for today", () => {
   });
 
   it("uses a game another tab started in the meantime", async () => {
-    const fetchMock = mockFetch([{ url: API + "/health", body: "ok" }]);
+    const fetchMock = mockFetch([]);
     renderWithClient(<DailyPage />);
     const play = await screen.findByRole("button", { name: "Start" });
     // Written straight to storage: this tab hasn't heard about it.
@@ -142,36 +134,10 @@ describe("DailyPage with no game for today", () => {
 
   it("forgets an entry from another day", async () => {
     writeDaily({ ...entry, date: "2020-01-01" });
-    mockFetch([{ url: API + "/health", body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<DailyPage />);
 
     expect(await screen.findByRole("button", { name: "Start" })).toBeInTheDocument();
-  });
-
-  it("shows a waking-up note when starting is slow", async () => {
-    vi.useFakeTimers();
-    try {
-      mockFetch([
-        { url: API + "/health", body: "ok" },
-        { method: "POST", url: API + "/api/daily-games", body: () => new Promise(() => {}) },
-      ]);
-      // A body function that never resolves isn't supported by the router, so stub fetch for the POST.
-      const base = globalThis.fetch;
-      vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
-        init?.method === "POST" ? new Promise(() => {}) : base(input, init),
-      );
-      renderWithClient(<DailyPage />);
-      const { fireEvent } = await import("@testing-library/react");
-
-      fireEvent.click(screen.getByRole("button", { name: "Start" }));
-      await act(async () => {
-        await vi.advanceTimersByTimeAsync(3100);
-      });
-
-      expect(screen.getByText("Waking up the server…")).toBeInTheDocument();
-    } finally {
-      vi.useRealTimers();
-    }
   });
 });
 
@@ -187,10 +153,7 @@ describe("DailyPage with a game for today", () => {
 
   it("clears the entry when the game is gone, so the daily can be played again", async () => {
     writeDaily(entry);
-    mockFetch([
-      { url: API + "/health", body: "ok" },
-      { url: ROUND_0, status: 404 },
-    ]);
+    mockFetch([{ url: ROUND_0, status: 404 }]);
     renderWithClient(<DailyPage />);
 
     expect(await screen.findByRole("button", { name: "Start" })).toBeInTheDocument();
@@ -274,7 +237,7 @@ describe("DailyPage with a game for today", () => {
 
 describe("DailyPage streak", () => {
   it("is not written by opening the intro", async () => {
-    mockFetch([{ url: API + "/health", body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<DailyPage />);
 
     await screen.findByRole("button", { name: "Start" });

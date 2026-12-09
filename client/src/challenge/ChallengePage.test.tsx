@@ -13,7 +13,6 @@ vi.mock("next/router", () => ({ useRouter: () => router }));
 const API = "http://localhost:8080";
 const INFO = API + "/api/challenges/c1";
 const PLAY = API + "/api/challenges/c1/games";
-const HEALTH = API + "/health";
 
 beforeEach(() => {
   localStorage.clear();
@@ -21,11 +20,9 @@ beforeEach(() => {
   router.replace.mockClear();
 });
 
-const wake = { url: HEALTH, body: {} };
-
 describe("ChallengePage", () => {
   it("names who challenged, the score to beat and an empty row for this player, as a friend challenge", async () => {
-    mockFetch([{ url: INFO, body: makeChallengeResponse({ gameMode: "TRIPOINT", roundCount: 3 }) }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ gameMode: "TRIPOINT", roundCount: 3 }) }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -45,7 +42,7 @@ describe("ChallengePage", () => {
   });
 
   it("shows the settings and the score to beat, and starts nothing on load", async () => {
-    const fetchMock = mockFetch([{ url: INFO, body: makeChallengeResponse({ difficulty: "HARD" }) }, wake]);
+    const fetchMock = mockFetch([{ url: INFO, body: makeChallengeResponse({ difficulty: "HARD" }) }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -57,7 +54,7 @@ describe("ChallengePage", () => {
   });
 
   it("asks to match full marks, which can't be beaten", async () => {
-    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, maxScore: 500 }) }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, maxScore: 500 }) }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -65,7 +62,7 @@ describe("ChallengePage", () => {
   });
 
   it("shows the challenger on the leaderboard", async () => {
-    mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse() }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -77,7 +74,6 @@ describe("ChallengePage", () => {
     mockFetch([
       { url: INFO, body: makeChallengeResponse({ score: 0, entries: [], entryCount: 0 }) },
       { method: "POST", url: PLAY, body: { id: "g9" } },
-      wake,
     ]);
 
     renderWithClient(<ChallengePage id="c1" />);
@@ -93,7 +89,7 @@ describe("ChallengePage", () => {
   });
 
   it("shows no table when the server sends no entries", async () => {
-    mockFetch([{ url: INFO, body: makeChallengeResponse({ entries: undefined }) }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ entries: undefined }) }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -102,7 +98,7 @@ describe("ChallengePage", () => {
   });
 
   it("says the challenge has expired, with a way home, on a 404", async () => {
-    mockFetch([{ url: INFO, status: 404, body: {} }, wake]);
+    mockFetch([{ url: INFO, status: 404, body: {} }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -112,7 +108,7 @@ describe("ChallengePage", () => {
 
   it("shows the result, with no start button, for a challenge already played", async () => {
     recordChallengePlayed({ challengeId: "c1", score: 120, maxScore: 500 });
-    mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse() }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -126,7 +122,7 @@ describe("ChallengePage", () => {
 
   it("says when the top score of a played challenge is full marks", async () => {
     recordChallengePlayed({ challengeId: "c1", score: 120, maxScore: 500 });
-    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, entries: undefined }) }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, entries: undefined }) }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -138,7 +134,7 @@ describe("ChallengePage", () => {
 
   it("says when the player is in the lead of a played challenge", async () => {
     recordChallengePlayed({ challengeId: "c1", score: 320, maxScore: 500 });
-    mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse() }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -151,7 +147,7 @@ describe("ChallengePage", () => {
       { rank: 1, score: 500, initials: "ABC" },
       { rank: 1, score: 500, initials: null },
     ];
-    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, entries, entryCount: 2 }) }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse({ score: 500, entries, entryCount: 2 }) }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -160,7 +156,7 @@ describe("ChallengePage", () => {
 
   it("still offers to start when only another challenge was played", async () => {
     recordChallengePlayed({ challengeId: "c2", score: 120, maxScore: 500 });
-    mockFetch([{ url: INFO, body: makeChallengeResponse() }, wake]);
+    mockFetch([{ url: INFO, body: makeChallengeResponse() }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -169,7 +165,7 @@ describe("ChallengePage", () => {
 
   it("says a played challenge has expired on a 404", async () => {
     recordChallengePlayed({ challengeId: "c1", score: 120, maxScore: 500 });
-    mockFetch([{ url: INFO, status: 404, body: {} }, wake]);
+    mockFetch([{ url: INFO, status: 404, body: {} }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -180,7 +176,6 @@ describe("ChallengePage", () => {
     mockFetch([
       { url: INFO, body: makeChallengeResponse() },
       { method: "POST", url: PLAY, body: { id: "new-game" } },
-      wake,
     ]);
 
     renderWithClient(<ChallengePage id="c1" />);
@@ -196,7 +191,6 @@ describe("ChallengePage", () => {
     mockFetch([
       { url: INFO, body: makeChallengeResponse() },
       { method: "POST", url: PLAY, status: 429, body: {} },
-      wake,
     ]);
 
     renderWithClient(<ChallengePage id="c1" />);
@@ -207,7 +201,7 @@ describe("ChallengePage", () => {
   });
 
   it("says it couldn't load the challenge when the server is down", async () => {
-    mockFetch([{ url: INFO, status: 500, body: {} }, wake]);
+    mockFetch([{ url: INFO, status: 500, body: {} }]);
 
     renderWithClient(<ChallengePage id="c1" />);
 
@@ -218,7 +212,6 @@ describe("ChallengePage", () => {
     mockFetch([
       { url: INFO, body: makeChallengeResponse({ gameMode: "NEW_MODE", roundCount: 1 }) },
       { method: "POST", url: PLAY, body: () => new Promise(() => {}) },
-      wake,
     ]);
 
     renderWithClient(<ChallengePage id="c1" />);

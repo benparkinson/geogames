@@ -15,7 +15,7 @@ export function useDailyScore(date: string, difficulty: Difficulty) {
   });
 }
 
-/** How long the home page waits for the preview before leaving the card plain (a cold server takes longer). */
+/** How long the home page waits for the preview before leaving the card plain. */
 const PREVIEW_TIMEOUT_MS = 4000;
 
 /**

@@ -10,11 +10,9 @@ import LandingPage from "./LandingPage";
 
 vi.mock("next/router", () => ({ useRouter: () => ({ push: vi.fn(), query: {} }) }));
 
-const HEALTH = "http://localhost:8080/health";
-
 describe("LandingPage", () => {
-  it("names the game, offers to start it and wakes the server", () => {
-    const fetchMock = mockFetch([{ url: HEALTH, body: "ok" }]);
+  it("names the game and offers to start it", () => {
+    mockFetch([]);
     renderWithClient(<LandingPage type="TRIPOINT" />);
 
     expect(screen.getByRole("heading", { level: 1, name: LANDING.TRIPOINT.heading })).toBeInTheDocument();
@@ -22,11 +20,10 @@ describe("LandingPage", () => {
     expect(panel.getByRole("button", { name: "Start game" })).toBeInTheDocument();
     expect(panel.queryByRole("link", { name: "How to play" })).toBeNull();
     expect(screen.getByRole("link", { name: "daily challenge" })).toHaveAttribute("href", "/daily");
-    expect(fetchMock).toHaveBeenCalledWith(HEALTH, { mode: "no-cors" });
   });
 
   it("keeps the game and its Start panel before how to play", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<LandingPage type="TRIPOINT" />);
 
     const inOrder = [
@@ -40,7 +37,7 @@ describe("LandingPage", () => {
   });
 
   it("says the site is free apart from the scoring", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<LandingPage type="TRIPOINT" />);
 
     const free = screen.getByText(/Geoggernaut is free/);
@@ -49,7 +46,7 @@ describe("LandingPage", () => {
   });
 
   it("explains the scoring", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<LandingPage type="TRIPOINT" />);
 
     expect(screen.getByText(/A correct answer scores/)).toHaveTextContent(
@@ -63,7 +60,7 @@ describe("LandingPage", () => {
   });
 
   it("links to the other games' pages", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<LandingPage type="TRIPOINT" />);
 
     const links = within(screen.getByRole("main")).getAllByRole("link");
@@ -87,7 +84,7 @@ describe("the /play/[slug] route", () => {
   });
 
   it("renders the game's page", () => {
-    mockFetch([{ url: HEALTH, body: "ok" }]);
+    mockFetch([]);
     renderWithClient(<LandingRoute type="LAKES_BY_SHAPE" />);
 
     expect(screen.getByRole("heading", { level: 1, name: LANDING.LAKES_BY_SHAPE.heading })).toBeInTheDocument();
