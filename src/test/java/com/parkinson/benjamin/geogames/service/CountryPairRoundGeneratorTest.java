@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import com.parkinson.benjamin.geogames.helper.CountryPairEligibility;
 import com.parkinson.benjamin.geogames.model.Bounds;
+import com.parkinson.benjamin.geogames.model.Coordinate;
 import com.parkinson.benjamin.geogames.model.CountryOutline;
 import com.parkinson.benjamin.geogames.model.CountryPairRound;
 import com.parkinson.benjamin.geogames.model.CountryShape;
@@ -54,6 +55,7 @@ class CountryPairRoundGeneratorTest {
         1000,
         neighbours,
         focus,
+        new Coordinate(0.5, 0.5),
         outline(name),
         new GeoData(
             "Feature", new GeoProperties(name), new GeoGeometry("MultiLineString", List.of())),

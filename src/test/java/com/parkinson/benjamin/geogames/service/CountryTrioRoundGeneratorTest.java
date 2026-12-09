@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import com.parkinson.benjamin.geogames.helper.CountryTrioEligibility;
 import com.parkinson.benjamin.geogames.model.Bounds;
+import com.parkinson.benjamin.geogames.model.Coordinate;
 import com.parkinson.benjamin.geogames.model.CountryOutline;
 import com.parkinson.benjamin.geogames.model.CountryShape;
 import com.parkinson.benjamin.geogames.model.CountryShape.Neighbour;
@@ -78,6 +79,7 @@ class CountryTrioRoundGeneratorTest {
         AREAS.get(name),
         neighbours,
         new Bounds(index, index, index + 1, index + 1),
+        new Coordinate(0.5, 0.5),
         outline(name),
         new GeoData(
             "Feature", new GeoProperties(name), new GeoGeometry("MultiLineString", List.of())),

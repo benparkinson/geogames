@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import com.parkinson.benjamin.geogames.model.Bounds;
 import com.parkinson.benjamin.geogames.model.City;
+import com.parkinson.benjamin.geogames.model.Coordinate;
 import com.parkinson.benjamin.geogames.model.CountryCities;
 import com.parkinson.benjamin.geogames.model.CountryCitiesRound;
 import com.parkinson.benjamin.geogames.model.CountryShape;
@@ -45,6 +46,7 @@ class CountryCitiesRoundGeneratorTest {
         1000,
         List.of(),
         new Bounds(0, 0, 1, 1),
+        new Coordinate(0.5, 0.5),
         data(name, "Polygon"),
         data(name, "MultiLineString"),
         data(name, "MultiLineString"));

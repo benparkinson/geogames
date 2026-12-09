@@ -58,6 +58,11 @@ export default function StartPanel({
         </div>
         <div className="home-start__invite">
           <Checkbox label="Challenge a friend" checked={invite} onChange={setInvite} />
+          {invite && (
+            <span className="gg-difficulty__description gg-text-muted">
+              A shareable link will be created before the game
+            </span>
+          )}
         </div>
         <Button
           variant="primary"

@@ -3,6 +3,7 @@ package com.parkinson.benjamin.geogames;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.sun.net.httpserver.HttpServer;
+import io.micrometer.registry.otlp.OtlpConfig;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.util.concurrent.BlockingQueue;
@@ -10,6 +11,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -34,6 +36,8 @@ class MetricsExportIT {
     registry.add("management.otlp.metrics.export.step", () -> "1s");
   }
 
+  @Autowired private OtlpConfig otlpConfig;
+
   @AfterAll
   static void stopReceiver() {
     RECEIVER.stop(0);
@@ -42,6 +46,15 @@ class MetricsExportIT {
   @Test
   void metricsArePushedWithTheConfiguredHeader() throws InterruptedException {
     assertThat(AUTHORIZATIONS.poll(30, TimeUnit.SECONDS)).isEqualTo("Basic dGVzdA==");
+  }
+
+  /**
+   * Timers go out in seconds: Grafana Cloud puts the unit in the Prometheus name, and the dashboard
+   * queries {@code http_server_requests_seconds}. Micrometer's OTLP default is milliseconds.
+   */
+  @Test
+  void timersAreExportedInSeconds() {
+    assertThat(otlpConfig.baseTimeUnit()).isEqualTo(TimeUnit.SECONDS);
   }
 
   private static HttpServer startReceiver() {

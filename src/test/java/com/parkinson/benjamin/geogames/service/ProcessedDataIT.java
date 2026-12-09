@@ -17,8 +17,8 @@ import com.parkinson.benjamin.geogames.helper.RiverPosition;
 import com.parkinson.benjamin.geogames.helper.TripointEligibility;
 import com.parkinson.benjamin.geogames.loaders.features.AliasBuilder;
 import com.parkinson.benjamin.geogames.loaders.features.Geo;
-import com.parkinson.benjamin.geogames.model.Bounds;
 import com.parkinson.benjamin.geogames.model.City;
+import com.parkinson.benjamin.geogames.model.Coordinate;
 import com.parkinson.benjamin.geogames.model.Country;
 import com.parkinson.benjamin.geogames.model.CountryCities;
 import com.parkinson.benjamin.geogames.model.CountryPairRound;
@@ -38,6 +38,7 @@ import java.io.IOException;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.stream.Collectors;
@@ -462,19 +463,80 @@ public class ProcessedDataIT {
   }
 
   @Test
-  public void everyCountryHasAPositionInsideItsFocus() {
-    CountryNameService service = new CountryNameService(new CountryShapeService(reader));
+  public void everyCountryCentreIsInsideItsLargestPart() {
     CountryShapeService shapes = new CountryShapeService(reader);
-    for (LocatedPlaceName country : service.loadCountryNames()) {
-      Bounds focus = shapes.loadShape(country.name()).focus();
-      assertTrue(Double.isFinite(country.lat()) && Double.isFinite(country.lon()), country.name());
+    for (CountryShape shape : shapes.loadShapes()) {
       assertTrue(
-          country.lat() >= focus.south() - 1
-              && country.lat() <= focus.north() + 1
-              && country.lon() >= focus.west() - 1
-              && country.lon() <= focus.east() + 1,
-          country.name() + " is outside its focus");
+          insideLargestPart(shape.outline(), shape.centre()),
+          shape.name() + " has its centre outside: " + shape.centre());
     }
+    for (LocatedPlaceName country : new CountryNameService(shapes).loadCountryNames()) {
+      Coordinate centre = shapes.loadShape(country.name()).centre();
+      assertEquals(centre, new Coordinate(country.lat(), country.lon()), country.name());
+    }
+  }
+
+  @Test
+  public void crescentCountriesHaveTheirCentreInside() {
+    Map<String, Coordinate> expected =
+        Map.of(
+            "Laos", new Coordinate(18.96, 103.41),
+            "Vietnam", new Coordinate(15.04, 108.19),
+            "Norway", new Coordinate(62.92, 11.14),
+            "Israel", new Coordinate(31.55, 34.74),
+            "Croatia", new Coordinate(45.38, 16.23),
+            "Mozambique", new Coordinate(-18.05, 35.53));
+    expected.forEach(
+        (name, centre) -> {
+          Coordinate actual = shapeService.loadShape(name).centre();
+          assertEquals(centre.latitude(), actual.latitude(), 0.05, name);
+          assertEquals(centre.longitude(), actual.longitude(), 0.05, name);
+        });
+  }
+
+  /** In the outer ring of the polygon with the largest area, and in none of its holes. */
+  private static boolean insideLargestPart(GeoData outline, Coordinate point) {
+    List<?> coordinates = outline.geometry().coordinates();
+    List<?> polygons =
+        outline.geometry().type().equals("Polygon") ? List.of(coordinates) : coordinates;
+    List<?> largest =
+        polygons.stream()
+            .<List<?>>map(polygon -> (List<?>) polygon)
+            .max(Comparator.comparingDouble(polygon -> ringArea((List<?>) polygon.get(0))))
+            .orElseThrow();
+    // Even-odd over all the rings, so a point in a hole is outside.
+    boolean inside = false;
+    for (Object ring : largest) {
+      List<?> positions = (List<?>) ring;
+      for (int i = 0, j = positions.size() - 1; i < positions.size(); j = i++) {
+        double[] a = lonLat(positions.get(i));
+        double[] b = lonLat(positions.get(j));
+        if ((a[1] > point.latitude()) != (b[1] > point.latitude())
+            && point.longitude()
+                < a[0] + (point.latitude() - a[1]) / (b[1] - a[1]) * (b[0] - a[0])) {
+          inside = !inside;
+        }
+      }
+    }
+    return inside;
+  }
+
+  private static double ringArea(List<?> ring) {
+    double meanLat = ring.stream().mapToDouble(p -> lonLat(p)[1]).average().orElse(0);
+    double sum = 0;
+    for (int i = 0, j = ring.size() - 1; i < ring.size(); j = i++) {
+      double[] a = lonLat(ring.get(i));
+      double[] b = lonLat(ring.get(j));
+      sum += a[0] * b[1] - b[0] * a[1];
+    }
+    return Math.abs(sum) * Math.cos(Math.toRadians(meanLat));
+  }
+
+  private static double[] lonLat(Object position) {
+    List<?> pair = (List<?>) position;
+    return new double[] {
+      ((Number) pair.get(0)).doubleValue(), ((Number) pair.get(1)).doubleValue()
+    };
   }
 
   @Test

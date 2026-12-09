@@ -10,7 +10,7 @@ import { renderWithClient } from "../test/render";
 import DailyCard from "./DailyCard";
 
 const URL = () => `http://localhost:8080/api/daily-challenges/${localDateString()}`;
-const TEXT = "Five different geography puzzles, the same for everyone today.";
+const TEXT = "Five tricky geography puzzles. How will you score?";
 const TYPES = ["TRIPOINT", "LAKES_BY_SHAPE", "RIVERS_BY_SHAPE", "BORDERS_BY_SHAPE", "COUNTRIES_BY_CITIES"];
 
 beforeEach(() => {

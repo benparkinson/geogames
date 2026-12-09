@@ -7,6 +7,11 @@ export interface Bounds {
   north: number;
 }
 
+export interface Coordinate {
+  latitude: number;
+  longitude: number;
+}
+
 export interface Neighbour {
   name: string;
   /** Length of the shared border, in whole kilometres. */
@@ -31,6 +36,8 @@ export interface CountryShape {
   neighbours: Neighbour[];
   /** Bounding box of the largest polygon part: what to fit the map to. */
   focus: Bounds;
+  /** A point inside the largest part: its centroid unless that is near or past an edge. */
+  centre: Coordinate;
   outline: CountryGeoData;
   /** May have no lines. */
   coast: LineGeoData;

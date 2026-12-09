@@ -17,7 +17,7 @@ function IntroStart(): React.JSX.Element {
     <PageShell>
       <div className="gg-welcome">
         <h1 className="gg-welcome__heading">Intro round</h1>
-        <p className="gg-welcome__text">Five easy rounds to learn how it works.</p>
+        <p className="gg-welcome__text">Five &apos;easy&apos; rounds to learn how it works.</p>
         {errorMessage !== null && !isPending && <Notice>{errorMessage}</Notice>}
         <Button variant="primary" block arrow onClick={start} disabled={isPending}>
           {isPending ? (

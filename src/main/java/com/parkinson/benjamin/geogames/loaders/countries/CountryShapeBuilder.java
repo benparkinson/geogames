@@ -7,6 +7,7 @@ import static com.parkinson.benjamin.geogames.loaders.countries.CountryRings.edg
 import static com.parkinson.benjamin.geogames.loaders.countries.CountryRings.end;
 import static com.parkinson.benjamin.geogames.loaders.countries.CountryRings.vertexKey;
 
+import com.parkinson.benjamin.geogames.helper.PolygonCentroid;
 import com.parkinson.benjamin.geogames.loaders.countries.BorderRuns.Run;
 import com.parkinson.benjamin.geogames.loaders.countries.CountryRings.Part;
 import com.parkinson.benjamin.geogames.loaders.countries.CountryRings.Ring;
@@ -14,6 +15,7 @@ import com.parkinson.benjamin.geogames.loaders.countries.CountryRings.Source;
 import com.parkinson.benjamin.geogames.loaders.features.Geo;
 import com.parkinson.benjamin.geogames.loaders.features.GeoPoints;
 import com.parkinson.benjamin.geogames.model.Bounds;
+import com.parkinson.benjamin.geogames.model.Coordinate;
 import com.parkinson.benjamin.geogames.model.Country;
 import com.parkinson.benjamin.geogames.model.CountryShape;
 import com.parkinson.benjamin.geogames.model.CountryShape.Neighbour;
@@ -205,6 +207,8 @@ public final class CountryShapeBuilder {
     Info info = infos.get(source.name());
     Borders borders = measureBorders(source, info, users);
     Drawn drawn = drawParts(source, info, infos, borders.labels());
+    GeoData outline = GeoData.feature(source.name(), drawn.outline());
+    double[] centre = PolygonCentroid.inner(outline);
     return new CountryShape(
         source.name(),
         source.additionalNames(),
@@ -213,7 +217,8 @@ public final class CountryShapeBuilder {
         info.areaKm2(),
         neighbours(borders, drawn),
         info.focus(),
-        GeoData.feature(source.name(), drawn.outline()),
+        new Coordinate(centre[0], centre[1]),
+        outline,
         GeoData.feature(source.name(), new GeoGeometry("MultiLineString", drawn.coastLines())),
         GeoData.feature(source.name(), new GeoGeometry("MultiLineString", drawn.borderLines())));
   }

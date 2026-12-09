@@ -3,6 +3,7 @@ package com.parkinson.benjamin.geogames.helper;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.parkinson.benjamin.geogames.model.Bounds;
+import com.parkinson.benjamin.geogames.model.Coordinate;
 import com.parkinson.benjamin.geogames.model.CountryShape;
 import com.parkinson.benjamin.geogames.model.CountryShape.Neighbour;
 import com.parkinson.benjamin.geogames.model.geojson.GeoData;
@@ -26,6 +27,7 @@ class CountryPairEligibilityTest {
         areaKm2,
         List.of(neighbours),
         new Bounds(0, 0, 1, 1),
+        new Coordinate(0.5, 0.5),
         data("Polygon"),
         data("MultiLineString"),
         data("MultiLineString"));

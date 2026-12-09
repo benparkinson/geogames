@@ -89,12 +89,10 @@ describe("NeighboursMap", () => {
 });
 
 describe("NeighboursMap pin", () => {
-  it("marks the centre of the country's focus box while playing", () => {
+  it("marks the country's centre while playing", () => {
     renderMap();
 
-    expect(drawnMarkers()).toHaveLength(1);
-    expect(drawnMarkers()[0][0]).toBeCloseTo(52.15);
-    expect(drawnMarkers()[0][1]).toBeCloseTo(5.25);
+    expect(drawnMarkers()).toEqual([[52.2, 5.5]]);
   });
 
   it("is gone once the round is over, when the outline shows the country", () => {

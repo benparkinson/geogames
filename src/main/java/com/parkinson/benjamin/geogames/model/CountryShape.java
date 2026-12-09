@@ -10,6 +10,7 @@ import java.util.List;
  * @param areaKm2 area of the largest polygon part (outer ring minus holes), at full resolution
  * @param neighbours longest shared border first, ties by name
  * @param focus bounding box of the largest polygon part
+ * @param centre inside the largest part: its centroid unless that is near or past an edge
  * @param outline simplified Polygon / MultiPolygon
  * @param coast MultiLineString, may have no lines
  * @param landBorders MultiLineString, may have no lines
@@ -23,6 +24,7 @@ public record CountryShape(
     long areaKm2,
     List<Neighbour> neighbours,
     Bounds focus,
+    Coordinate centre,
     GeoData outline,
     GeoData coast,
     GeoData landBorders) {
@@ -36,6 +38,7 @@ public record CountryShape(
       long areaKm2,
       List<Neighbour> neighbours,
       Bounds focus,
+      Coordinate centre,
       GeoData outline,
       GeoData coast,
       GeoData landBorders) {
@@ -48,6 +51,7 @@ public record CountryShape(
         areaKm2,
         neighbours,
         focus,
+        centre,
         outline,
         coast,
         landBorders);
@@ -63,6 +67,7 @@ public record CountryShape(
         areaKm2,
         neighbours,
         focus,
+        centre,
         outline,
         coast,
         landBorders);

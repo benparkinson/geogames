@@ -38,18 +38,21 @@ function PrivacyPage(): React.JSX.Element {
 
         <h2 className="gg-page__section">What we store</h2>
         <p>
-          There are no accounts, no cookies, no analytics and no advertising. A game is a random id plus the questions
-          asked, the guesses made (only names from our lists), the hints taken, the difficulty (Easy, Normal or Hard),
-          how each round ended and how many of its answers you found. A game started from a challenge also stores the
-          score to beat, and a game that made a challenge or was started from one records which, and its score there. It
-          is deleted after 24 hours. To stop abuse, the server keeps a scrambled form of your network address in memory
-          for about ten minutes after each request. It is never stored on disk or logged.
+          There are no accounts, no cookies, no analytics and no advertising. Games are stored in the database, and a
+          game is a random id plus the questions asked, the guesses made (only names from our lists), the hints taken,
+          the difficulty (Easy, Normal or Hard), how each round ended and how many of its answers you found. A game
+          started from a challenge also stores the score to beat, and a game that made a challenge or was started from
+          one records which, and its score there. It is deleted after 24 hours. To stop abuse, the server keeps a
+          scrambled form of your network address in memory temporarily after each request. It is never stored on disk or
+          logged. Simply put, we do not store any personal information and cannot identify you from what is stored.
         </p>
 
         <h2 className="gg-page__section">Anonymous statistics</h2>
         <p>
           For each answered round we keep the date, the game type, the question, the result, and the hints and wrong
           guesses used, and the difficulty. Nothing in it identifies a person or a device, so it is kept indefinitely.
+          To prevent being able to reverse engineer personal information from these statistics, only the date is kept,
+          not the time.
         </p>
 
         <h2 className="gg-page__section">On your device</h2>
@@ -95,7 +98,7 @@ function PrivacyPage(): React.JSX.Element {
           played from the link are stored with it. If a score is in the top five, its player can add up to three
           initials, which are stored with the challenge and shown to anyone with the link. Apart from those initials it
           holds no player data, no score links back to a game or a player, and it is all deleted seven days after the
-          challenge was last played or shared.
+          challenge was last played or shared. You also, of course, don&apos;t have to use your real initials :)
         </p>
 
         <h2 className="gg-page__section">Who else receives data</h2>
@@ -124,8 +127,8 @@ function PrivacyPage(): React.JSX.Element {
         <h2 className="gg-page__section">Your rights</h2>
         <p>
           You can ask what data we hold about you and ask for it to be deleted, using the contact above. We hold nothing
-          that identifies you, so there will usually be nothing to find. You can also complain to the data protection
-          authority of your German federal state. The{" "}
+          that identifies you, so there will usually be nothing to find. If you reside in Germany, you can also complain
+          to the data protection authority of your German federal state. The{" "}
           <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html">
             list of German data protection authorities
           </a>{" "}
@@ -133,7 +136,7 @@ function PrivacyPage(): React.JSX.Element {
         </p>
 
         <h2 className="gg-page__section">Changes</h2>
-        <p className="gg-page__last">Last updated: 7 December 2026.</p>
+        <p className="gg-page__last">Last updated: 8 December 2026.</p>
       </main>
     </div>
   );

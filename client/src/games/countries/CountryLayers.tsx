@@ -19,19 +19,12 @@ export function FocusFit({ country, refitKey }: { country: CountryShape; refitKe
 }
 
 /**
- * A pin in the middle of the country's largest part, so a gap between the neighbours can't be
- * mistaken for another one. It carries no name and draws no border, so the answer isn't given away.
+ * A pin at the country's centre, which is always inside its largest part, so a gap between the
+ * neighbours can't be mistaken for another one. It carries no name and draws no border, so the answer isn't given away.
  */
 export function CountryPin({ country }: { country: CountryShape }): React.JSX.Element {
-  const { south, west, north, east } = country.focus;
-  return (
-    <Marker
-      key={`${country.name}/pin`}
-      icon={targetIcon}
-      position={[(south + north) / 2, (west + east) / 2]}
-      interactive={false}
-    />
-  );
+  const { latitude, longitude } = country.centre;
+  return <Marker key={`${country.name}/pin`} icon={targetIcon} position={[latitude, longitude]} interactive={false} />;
 }
 
 /** The filled outline of each neighbour. */

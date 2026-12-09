@@ -14,7 +14,7 @@ export default function WelcomeCard(): React.JSX.Element | null {
       <h2 id="gg-welcome-heading" className="gg-welcome__heading">
         New here?
       </h2>
-      <p className="gg-welcome__text">Five easy rounds to learn how it works.</p>
+      <p className="gg-welcome__text">Five &apos;easy&apos; rounds to learn how it works.</p>
       {errorMessage !== null && !isPending && <Notice>{errorMessage}</Notice>}
       <div className="gg-welcome__actions">
         {/* Not just "Start": the daily's own Start button is right below this card. */}

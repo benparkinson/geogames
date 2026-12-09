@@ -1,6 +1,5 @@
 package com.parkinson.benjamin.geogames.service;
 
-import com.parkinson.benjamin.geogames.helper.PolygonCentroid;
 import com.parkinson.benjamin.geogames.model.LocatedPlaceName;
 import java.util.Comparator;
 import java.util.List;
@@ -34,14 +33,12 @@ public class CountryNameService {
     return shapes.loadShapes().stream()
         .filter(shape -> !NOT_IN_AUTOCOMPLETE.contains(shape.name()))
         .map(
-            shape -> {
-              double[] position = PolygonCentroid.of(shape.outline());
-              return new LocatedPlaceName(
-                  shape.name(),
-                  shape.additionalNames() == null ? List.of() : shape.additionalNames(),
-                  position[0],
-                  position[1]);
-            })
+            shape ->
+                new LocatedPlaceName(
+                    shape.name(),
+                    shape.additionalNames() == null ? List.of() : shape.additionalNames(),
+                    shape.centre().latitude(),
+                    shape.centre().longitude()))
         .sorted(Comparator.comparing(LocatedPlaceName::name))
         .toList();
   }
