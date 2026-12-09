@@ -42,9 +42,10 @@ function PrivacyPage(): React.JSX.Element {
           game is a random id plus the questions asked, the guesses made (only names from our lists), the hints taken,
           the difficulty (Easy, Normal or Hard), how each round ended and how many of its answers you found. A game
           started from a challenge also stores the score to beat, and a game that made a challenge or was started from
-          one records which, and its score there. It is deleted after 24 hours. To stop abuse, the server keeps a
-          scrambled form of your network address in memory temporarily after each request. It is never stored on disk or
-          logged. Simply put, we do not store any personal information and cannot identify you from what is stored.
+          one records which, and its score there. It is deleted after a day, or two at most. To stop abuse, the server
+          keeps a scrambled form of your network address in memory temporarily after each request. It is never stored on
+          disk or logged. Simply put, we do not store any personal information and cannot identify you from what is
+          stored.
         </p>
 
         <h2 className="gg-page__section">Anonymous statistics</h2>

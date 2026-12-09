@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 import com.parkinson.benjamin.geogames.dao.GameRepository;
+import com.parkinson.benjamin.geogames.service.DatabaseActivity;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.RejectReason;
 import java.time.Clock;
@@ -22,11 +23,14 @@ class GameCreationGuardTest {
 
   private final GameMetrics metrics = mock(GameMetrics.class);
 
+  private final DatabaseActivity activity = mock(DatabaseActivity.class);
+
   private GameCreationGuard guard(int perClient, int global, long maxLive) {
     return new GameCreationGuard(
         repository,
         Clock.systemUTC(),
         metrics,
+        activity,
         perClient,
         Duration.ofMinutes(10),
         100,
@@ -100,5 +104,7 @@ class GameCreationGuardTest {
 
     verify(metrics).gameRejected(RejectReason.CAPACITY);
     verifyNoMoreInteractions(metrics);
+    // A full cap still brings on the cleanup that empties it.
+    verify(activity).touch();
   }
 }

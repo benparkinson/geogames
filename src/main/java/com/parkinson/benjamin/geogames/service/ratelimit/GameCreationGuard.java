@@ -1,6 +1,7 @@
 package com.parkinson.benjamin.geogames.service.ratelimit;
 
 import com.parkinson.benjamin.geogames.dao.GameRepository;
+import com.parkinson.benjamin.geogames.service.DatabaseActivity;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.RejectReason;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,11 +22,13 @@ public class GameCreationGuard {
   private final LiveGameCap cap;
   private final int forwardedHops;
   private final GameMetrics metrics;
+  private final DatabaseActivity activity;
 
   public GameCreationGuard(
       GameRepository repository,
       Clock clock,
       GameMetrics metrics,
+      DatabaseActivity activity,
       @Value("${geogames.rate-limit.games-per-window:0}") int gamesPerWindow,
       @Value("${geogames.rate-limit.window:PT10M}") Duration window,
       @Value("${geogames.rate-limit.max-clients:10000}") int maxClients,
@@ -40,9 +43,12 @@ public class GameCreationGuard {
     this.cap = new LiveGameCap(repository, clock, maxLive);
     this.forwardedHops = forwardedHops;
     this.metrics = metrics;
+    this.activity = activity;
   }
 
   public void check(HttpServletRequest request) {
+    // Refused requests count too, so that a full cap brings on the cleanup that empties it.
+    activity.touch();
     if (limiter != null) {
       OptionalLong wait = limiter.tryAcquire(ClientAddress.key(request, forwardedHops));
       if (wait.isPresent()) {
