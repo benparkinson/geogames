@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resetClockForTests } from "../daily/useNowSeconds";
 import { resetInProgressStorageForTests, startInProgress } from "../games/common/inProgressStorage";
@@ -28,6 +29,12 @@ afterEach(() => {
 });
 
 describe("ResumeCard", () => {
+  it("renders nothing while pre-rendering, whatever is stored", () => {
+    startInProgress(game("a"));
+
+    expect(renderToString(<ResumeCard />)).toBe("");
+  });
+
   it("renders nothing with no entries", () => {
     const { container } = render(<ResumeCard />);
 

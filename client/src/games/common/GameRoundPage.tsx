@@ -116,12 +116,11 @@ function GameRoundPage({
   const firstResult = firstRound?.gameResult;
   const gameFinished = firstResult?.gameState === FINISHED;
   const resumeScore = firstResult?.score;
-  const hasResult = firstResult !== undefined;
   useEffect(() => {
-    if (!tracked || !hasResult) return;
+    if (!tracked || resumeScore === undefined) return;
     if (gameFinished) removeInProgress(gameId);
-    else updateInProgress(gameId, { round: resumeRound, score: resumeScore ?? 0 });
-  }, [tracked, hasResult, gameFinished, gameId, resumeRound, resumeScore]);
+    else updateInProgress(gameId, { round: resumeRound, score: resumeScore });
+  }, [tracked, gameFinished, gameId, resumeRound, resumeScore]);
   const gone = hasStatus(error, 404);
   useEffect(() => {
     if (tracked && gone) removeInProgress(gameId);

@@ -1,4 +1,6 @@
 import { renderHook } from "@testing-library/react";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   removeInProgress,
@@ -69,5 +71,23 @@ describe("inProgressStorage", () => {
     startInProgress(game("new"));
 
     expect(ids()).toEqual(["new"]);
+  });
+
+  it("writes nothing when an update changes nothing, or removes an unknown id", () => {
+    startInProgress(game("a", { round: 1, score: 5 }));
+    const before = localStorage.getItem("gg-in-progress");
+    updateInProgress("a", { round: 1, score: 5 });
+    removeInProgress("unknown");
+
+    expect(localStorage.getItem("gg-in-progress")).toBe(before);
+  });
+
+  it("has no games while pre-rendering", () => {
+    startInProgress(game("a"));
+    function Probe() {
+      return createElement("p", null, String(useInProgressGames().length));
+    }
+
+    expect(renderToString(createElement(Probe))).toContain(">0<");
   });
 });
