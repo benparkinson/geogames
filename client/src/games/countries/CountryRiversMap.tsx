@@ -16,7 +16,8 @@ import { CountryRiversRound } from "./model";
 /**
  * The rivers inside a country, clipped at its borders, with the major ones thicker, on a blank map.
  * Its lakes are drawn from the start and the second hint adds its coastline. Once the round is over the relief map and
- * the outline appear, and the rivers and lakes stay over them, each showing its name on hover.
+ * the outline appear, and the rivers and lakes stay over them, each showing its name on hover. The outline itself is
+ * not labelled: its name would cover the map wherever the pointer missed a river.
  */
 function CountryRiversMap({
   data: { country, major, minor, lakes, majorNames, minorNames, lakeNames },
@@ -32,7 +33,7 @@ function CountryRiversMap({
       {!gameOver && hasLakes && <LakeFills data={lakes} id={`${country.name}/lakes`} />}
       {!gameOver && hintsUsed >= 2 && hasCoast && <HintLines data={country.coast} id={`${country.name}/coast`} />}
       {!gameOver && <RiverLines major={major} minor={minor} id={country.name} />}
-      {gameOver && <AnswerOutline country={country} gaveUp={gaveUp} />}
+      {gameOver && <AnswerOutline country={country} gaveUp={gaveUp} labelled={false} />}
       {gameOver && hasLakes && <NamedLakeFills data={lakes} names={lakeNames} id={`${country.name}/lakes`} />}
       {gameOver && (
         <NamedRiverLines
