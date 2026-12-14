@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { answerPathOptions, RELIEF_TILE_URL } from "../../map/constants";
+import { answerPathOptions, foundPathOptions, RELIEF_TILE_URL } from "../../map/constants";
 import type { MapProps } from "../../map/MapProps";
 import { drawnLayers, drawnMarkers, drawnTileAttributions, drawnTileUrls, fakeMap } from "../../test/leafletMock";
 import { makeTripointData } from "../../test/fixtures";
@@ -57,7 +57,17 @@ describe("TripointMap", () => {
     renderMap({ data: { ...roundData(), outlineFound: true }, found: ["Netherlands"] });
 
     expect(points()).toEqual(["1,1"]);
+    expect(drawnLayers()[0].color).toBe(foundPathOptions().color);
     expect(screen.queryAllByTestId("Tooltip")).toHaveLength(0);
+  });
+
+  it("colours a hinted country teal once it is named, and leaves the others black", () => {
+    renderMap({ hintsUsed: 2, found: ["Germany"] });
+
+    const colorAt = (point: string) => drawnLayers().find((layer) => layer.point === point)?.color;
+    expect(colorAt("2,2")).toBe(foundPathOptions().color);
+    expect(colorAt("0,0")).toBe(answerPathOptions(false).color);
+    expect(foundPathOptions().color).not.toBe(answerPathOptions(false).color);
   });
 
   it("draws nothing for a found country on other difficulties", () => {
@@ -70,6 +80,7 @@ describe("TripointMap", () => {
     renderMap({ data: { ...roundData(), outlineFound: true }, hintsUsed: 1, found: ["Germany"] });
 
     expect(points()).toEqual(["2,2"]);
+    expect(drawnLayers()[0].color).toBe(foundPathOptions().color);
   });
 
   it("shows only the three named borders when an Easy round is over", () => {
@@ -80,7 +91,7 @@ describe("TripointMap", () => {
   });
 
   it("outlines all three countries, named, once the round is over", () => {
-    renderMap({ gameOver: true });
+    renderMap({ gameOver: true, found: ["Germany"] });
 
     expect(points().sort()).toEqual(["0,0", "1,1", "2,2"]);
     expect(screen.getAllByTestId("Tooltip").map((tip) => tip.textContent)).toEqual([

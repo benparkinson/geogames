@@ -8,6 +8,8 @@ export const MAP_PALETTE = {
   answer: "#1a1a1a",
   /** The answer's outline once the player gave up. */
   revealed: "#d9481c",
+  /** An answer the player has named, outlined while playing. */
+  found: "#1d5c63",
   /** Clues, hint lines, minor rivers and lakes. */
   clue: "#1d5c63",
   /** The merged shape of two countries. */

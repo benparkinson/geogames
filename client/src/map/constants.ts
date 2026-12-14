@@ -15,6 +15,11 @@ export function answerPathOptions(gaveUp: boolean): PathOptions {
   return { color: gaveUp ? REVEALED_COLOR : ANSWER_COLOR };
 }
 
+/** Outline style for an answer the player has named, while playing. */
+export function foundPathOptions(): PathOptions {
+  return { color: MAP_PALETTE.found };
+}
+
 /** Outline style for an answer that is a filled area, such as a lake. */
 export function answerFillOptions(gaveUp: boolean): PathOptions {
   return { ...answerPathOptions(gaveUp), fillOpacity: 0.35 };
