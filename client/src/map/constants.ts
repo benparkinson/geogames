@@ -93,6 +93,11 @@ export function minorRiverOptions(): PathOptions {
   return { color: CLUE_COLOR, weight: 1.25, fill: false };
 }
 
+/** An invisible, wide line under a thin named river, so it is easy to hover or tap. */
+export function riverHitLineOptions(): PathOptions {
+  return { color: CLUE_COLOR, weight: 12, opacity: 0, fill: false };
+}
+
 /** Style for a lake that a hint draws: filled more strongly than a clue outline, so it reads as water. */
 export function lakeFillOptions(): PathOptions {
   return { color: CLUE_COLOR, weight: 1, fillColor: CLUE_COLOR, fillOpacity: 0.5 };
