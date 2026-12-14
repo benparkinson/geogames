@@ -36,7 +36,8 @@ interface Children {
 
 /** The first coordinate of a GeoJSON feature, as "x,y", which tells layers with the same shape apart. */
 function firstPoint(data: unknown): string {
-  let node = (data as { geometry?: { coordinates?: unknown } } | undefined)?.geometry?.coordinates;
+  const shape = data as { coordinates?: unknown; geometry?: { coordinates?: unknown } } | undefined;
+  let node = shape?.geometry?.coordinates ?? shape?.coordinates;
   while (Array.isArray(node) && Array.isArray(node[0])) {
     node = node[0];
   }
@@ -74,7 +75,7 @@ export function GeoJSON({
 }: Children & {
   data: { properties?: { name?: string } };
   interactive?: boolean;
-  pathOptions?: { color?: string; dashArray?: string; fill?: boolean };
+  pathOptions?: { color?: string; dashArray?: string; fill?: boolean; weight?: number; opacity?: number };
 }) {
   return (
     <div
@@ -83,6 +84,8 @@ export function GeoJSON({
       data-first-point={firstPoint(data)}
       data-color={pathOptions?.color ?? ""}
       data-dash={pathOptions?.dashArray ?? ""}
+      data-weight={pathOptions?.weight ?? ""}
+      data-opacity={pathOptions?.opacity ?? ""}
       data-interactive={String(interactive ?? true)}
     >
       {children}
@@ -152,6 +155,11 @@ export interface DrawnLayer {
   point: string;
   color: string;
   dashed: boolean;
+  /** The text of the tooltip inside it, or "" for none. */
+  tooltip: string;
+  interactive: boolean;
+  weight: number;
+  opacity: number;
 }
 
 /** The GeoJSON layers currently rendered, in drawing order. */
@@ -161,6 +169,10 @@ export function drawnLayers(): DrawnLayer[] {
     point: el.dataset.firstPoint ?? "",
     color: el.dataset.color ?? "",
     dashed: (el.dataset.dash ?? "") !== "",
+    tooltip: el.querySelector('[data-testid="Tooltip"]')?.textContent ?? "",
+    interactive: el.dataset.interactive !== "false",
+    weight: Number(el.dataset.weight),
+    opacity: el.dataset.opacity === "" ? 1 : Number(el.dataset.opacity),
   }));
 }
 

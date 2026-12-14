@@ -2455,3 +2455,28 @@ button.gg-summary__row:focus-visible {
     font-weight: 600;
   }
 }
+
+/* ---- Resume card: the unfinished games, under the welcome card's layout ---- */
+.gg-resume__title {
+  margin-bottom: var(--gg-space-1);
+  font-weight: 600;
+}
+.gg-resume__subheading {
+  margin: var(--gg-space-3) 0 var(--gg-space-1);
+  font-size: var(--gg-font-size-h6);
+}
+.gg-resume__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gg-resume__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gg-space-2);
+}
+.gg-resume__link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

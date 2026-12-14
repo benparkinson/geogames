@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Yobe River"
+  "longestRiver" : "Yobe River",
+  "majorNames" : [ "Niger", "Niger" ],
+  "minorNames" : [ "Yobe River", "Yobe River" ],
+  "lakeNames" : [ ]
 }

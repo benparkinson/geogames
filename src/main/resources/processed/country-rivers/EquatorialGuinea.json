@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Benito River"
+  "longestRiver" : "Benito River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Benito River", "Benito River" ],
+  "lakeNames" : [ ]
 }

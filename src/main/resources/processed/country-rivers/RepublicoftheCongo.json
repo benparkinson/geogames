@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Kouilou-Niari River"
+  "longestRiver" : "Kouilou-Niari River",
+  "majorNames" : [ "Ubangi River", "Ubangi River", "Kasai River", "Congo", "Congo", "Congo" ],
+  "minorNames" : [ "Ogooué River", "Ogooué River", "Kouilou-Niari River", "Kouilou-Niari River", "Kouilou-Niari River", "Alima", "Alima", "Alima", "Ngounie River", "Ngounie River", "Dja River", "Kouilou-Niari River", "Kouilou-Niari River", null, "Kadeï", "Sangha" ],
+  "lakeNames" : [ ]
 }

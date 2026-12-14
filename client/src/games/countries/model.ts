@@ -87,4 +87,11 @@ export interface CountryRiversRound extends HasCountry {
   lakes: CountryGeoData;
   /** The name of its longest named river, or null when it has none. */
   longestRiver: string | null;
+  /**
+   * The name of each line of `major`, `minor` and each polygon of `lakes` (null when unnamed).
+   * Missing in data from before the names existed: then nothing is labelled.
+   */
+  majorNames?: (string | null)[];
+  minorNames?: (string | null)[];
+  lakeNames?: (string | null)[];
 }

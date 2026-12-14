@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Drina"
+  "longestRiver" : "Drina",
+  "majorNames" : [ ],
+  "minorNames" : [ "Drina", "Drina", "Sava", "Sava" ],
+  "lakeNames" : [ ]
 }

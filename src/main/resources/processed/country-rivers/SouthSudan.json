@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "White Nile"
+  "longestRiver" : "White Nile",
+  "majorNames" : [ "White Nile", "White Nile", "White Nile", "White Nile", "White Nile", "White Nile" ],
+  "minorNames" : [ "Kangen River", "Kangen River", null, "Akobo River", "Sobat River", "Sobat River", "Bahr el Zeraf" ],
+  "lakeNames" : [ ]
 }

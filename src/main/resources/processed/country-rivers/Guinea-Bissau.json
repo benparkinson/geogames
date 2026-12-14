@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Geba River"
+  "longestRiver" : "Geba River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Geba River", "Geba River", "Geba River" ],
+  "lakeNames" : [ ]
 }

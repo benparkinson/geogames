@@ -62,6 +62,9 @@ class RoundContinentsTest {
                     null,
                     null,
                     null,
+                    null,
+                    null,
+                    null,
                     null)))
         .containsExactly("South America");
   }

@@ -5,6 +5,7 @@ import {
   clueLineOptions,
   lakeFillOptions,
   minorRiverOptions,
+  riverHitLineOptions,
   RELIEF_TILE_URL,
 } from "../../map/constants";
 import type { MapProps } from "../../map/MapProps";
@@ -91,12 +92,55 @@ describe("CountryRiversMap", () => {
     expect(points()).toEqual([LAKES, MINOR, MAJOR]);
   });
 
-  it("shows the outline and the relief map instead of the rivers once the round is over", () => {
+  it("labels nothing and draws every layer as before while playing", () => {
+    renderMap({ hintsUsed: 3 });
+
+    expect(points()).toEqual([LAKES, COAST, MINOR, MAJOR]);
+    expect(drawnLayers().map((layer) => layer.tooltip)).toEqual(["", "", "", ""]);
+  });
+
+  it("shows the relief map and the outline, with the rivers and lakes over them, once the round is over", () => {
     renderMap({ gameOver: true, hintsUsed: 3 });
 
-    expect(points()).toEqual([OUTLINE]);
+    expect(points().slice(0, 1)).toEqual([OUTLINE]);
     expect(drawnLayers()[0].color).toBe(answerPathOptions(false).color);
+    expect(drawnLayers()[0].tooltip).toBe("Netherlands");
     expect(drawnTileUrls()).toEqual([RELIEF_TILE_URL]);
+    expect(points()).toContain(LAKES);
+    expect(points()).toContain(MINOR);
+    expect(points()).toContain(MAJOR);
+    expect(points()).not.toContain(COAST);
+  });
+
+  it("names the river through a wide invisible line and the lake on hover, and leaves unnamed lines silent", () => {
+    renderMap({ gameOver: true });
+
+    const layers = drawnLayers();
+    const hit = layers.find((layer) => layer.tooltip === "Rhine");
+    expect(hit?.point).toBe(MAJOR);
+    expect(hit?.weight).toBe(riverHitLineOptions().weight);
+    expect(hit?.opacity).toBe(0);
+    expect(layers.find((layer) => layer.tooltip === "IJsselmeer")?.point).toBe(LAKES);
+    const visibleRiver = layers.find((layer) => layer.point === MAJOR && layer.tooltip === "");
+    expect(visibleRiver?.interactive).toBe(false);
+    const minor = layers.filter((layer) => layer.point === MINOR);
+    expect(minor.map((layer) => layer.tooltip)).toEqual([""]);
+    expect(minor[0].interactive).toBe(false);
+    expect(layers.map((layer) => layer.tooltip).filter(Boolean)).toEqual(["Netherlands", "IJsselmeer", "Rhine"]);
+  });
+
+  it("draws the rivers and lakes with no tooltips when the names are missing", () => {
+    renderMap(
+      { gameOver: true },
+      makeCountryRiversRoundData({ majorNames: undefined, minorNames: undefined, lakeNames: undefined }),
+    );
+
+    expect(points()).toEqual(expect.arrayContaining([LAKES, MINOR, MAJOR]));
+    expect(
+      drawnLayers()
+        .map((layer) => layer.tooltip)
+        .filter(Boolean),
+    ).toEqual(["Netherlands"]);
   });
 
   it("colours the outline differently when the player gave up", () => {

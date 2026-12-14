@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Okavango River"
+  "longestRiver" : "Okavango River",
+  "majorNames" : [ "Zambezi", "Kasai River", "Kasai River", "Congo" ],
+  "minorNames" : [ "Cuito River", "Cuito River", "Cuito River", "Cuito River", "Lungwebungu River", "Lungwebungu River", "Lucala River", "Lucala River", "Lucala River", "Kwilu River", "Kwilu River", null, null, null, "Cunene River", "Cunene River", "Cunene River", "Cunene River", "Cunene River", "Cuanza", "Cuanza", "Cuanza", "Cuanza", "Cuando River", "Cuando River", "Cuando River", "Okavango River", "Okavango River", "Okavango River", "Kwango River", "Kwango River", "Kwango River" ],
+  "lakeNames" : [ ]
 }

@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Danube"
+  "longestRiver" : "Danube",
+  "majorNames" : [ "Danube", "Danube", "Danube", "Danube", "Danube", "Danube", "Danube", null, null, null, null ],
+  "minorNames" : [ "Ialomița River", "Ialomița River", "Ialomița River", "Olt River", "Olt River", "Olt River", "Mureș River", "Mureș River", "Mureș River", "Prut", "Prut", "Prut", null, "Tisza", "Tisza" ],
+  "lakeNames" : [ ]
 }

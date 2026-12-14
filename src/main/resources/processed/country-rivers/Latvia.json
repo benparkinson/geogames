@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Daugava"
+  "longestRiver" : "Daugava",
+  "majorNames" : [ ],
+  "minorNames" : [ "Daugava", "Daugava" ],
+  "lakeNames" : [ ]
 }

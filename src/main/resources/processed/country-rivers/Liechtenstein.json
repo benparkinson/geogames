@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : null
+  "longestRiver" : null,
+  "majorNames" : [ "Rhine" ],
+  "minorNames" : [ ],
+  "lakeNames" : [ ]
 }

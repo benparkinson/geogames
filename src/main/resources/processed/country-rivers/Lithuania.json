@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Neris"
+  "longestRiver" : "Neris",
+  "majorNames" : [ ],
+  "minorNames" : [ "Neris", "Neris", null, null ],
+  "lakeNames" : [ ]
 }

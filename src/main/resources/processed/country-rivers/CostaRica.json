@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Río San Juan"
+  "longestRiver" : "Río San Juan",
+  "majorNames" : [ ],
+  "minorNames" : [ null, null, "Río San Juan", "Río San Juan" ],
+  "lakeNames" : [ ]
 }

@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Baram River"
+  "longestRiver" : "Baram River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Baram River", "Baram River", "Baram River", null, null, null, null, null, null, null, "Pahang River", "Pahang River", "Pahang River", null ],
+  "lakeNames" : [ ]
 }

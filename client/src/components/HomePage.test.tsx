@@ -8,6 +8,7 @@ import { MENU_OPTIONS } from "../games/registry";
 import { localDateString } from "../api/daily";
 import { DailyEntry, resetDailyStorageForTests, writeDaily } from "../daily/dailyStorage";
 import { previousDay, resetDailyStreakForTests } from "../daily/dailyStreak";
+import { resetInProgressStorageForTests } from "../games/common/inProgressStorage";
 import { resetClockForTests } from "../daily/useNowSeconds";
 
 const router = vi.hoisted(() => ({ push: vi.fn(), query: {} }));
@@ -48,6 +49,24 @@ describe("HomePage on load", () => {
     renderHome();
 
     expect(screen.getByRole("heading", { name: "New here?" })).toBeInTheDocument();
+  });
+
+  it("shows a game in progress before the welcome card", () => {
+    localStorage.setItem(
+      "gg-in-progress",
+      JSON.stringify([
+        { v: 1, gameId: "g1", gameType: "TRIPOINT", round: 1, roundCount: 5, score: 3, expiresAt: Date.now() + 1e7 },
+      ]),
+    );
+    resetInProgressStorageForTests();
+    mockFetch([]);
+    renderHome();
+
+    const resume = screen.getByRole("heading", { name: "Game in progress" });
+    const welcome = screen.getByRole("heading", { name: "New here?" });
+    expect(resume.compareDocumentPosition(welcome) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    localStorage.clear();
+    resetInProgressStorageForTests();
   });
 
   it("shows the site footer", () => {

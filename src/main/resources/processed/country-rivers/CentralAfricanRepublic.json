@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Mbomou River"
+  "longestRiver" : "Mbomou River",
+  "majorNames" : [ "Ubangi River", "Uele River", "Uele River", "Uele River", "Uele River", "Uele River" ],
+  "minorNames" : [ null, null, "Chinko River", "Chinko River", "Lobaye River", "Lobaye River", "Lobaye River", "Bahr Aouk River", "Mbomou River", "Mbomou River", "Mbomou River", "Kotto River", "Kotto River", "Kotto River", null, null, "Chari River", "Chari River", "Lom", "Ouham River", "Ouham River", "Kadeï", "Kadeï", "Kadeï", "Kadeï" ],
+  "lakeNames" : [ ]
 }

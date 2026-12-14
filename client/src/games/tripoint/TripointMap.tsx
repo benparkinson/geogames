@@ -3,7 +3,7 @@ import { CenterUpdater } from "../../map/CenterUpdater";
 import { GameMap } from "../../map/GameMap";
 import { MapProps } from "../../map/MapProps";
 import { ReliefTiles } from "../../map/ReliefTiles";
-import { answerPathOptions } from "../../map/constants";
+import { answerPathOptions, foundPathOptions } from "../../map/constants";
 import { tripointIcon } from "../../map/markerIcons";
 import { hintedCountries, TripointRoundData } from "./model";
 
@@ -24,14 +24,20 @@ function TripointMap({
     </GeoJSON>
   ));
 
-  // While playing: the hinted countries, and on Easy the ones found, each drawn once.
+  // While playing: the hinted countries, and on Easy the ones found, each drawn once; a named one is teal.
   const outlined = new Set([
     ...hintedCountries(tripoint.hintOrder, hintsUsed, foundAtHint),
     ...(tripoint.outlineFound ? found : []),
   ]);
   const clueBorders = tripoint.countries
     .filter((country) => outlined.has(country.name))
-    .map((country) => <GeoJSON key={country.name} data={country.geoData} pathOptions={color}></GeoJSON>);
+    .map((country) => (
+      <GeoJSON
+        key={country.name}
+        data={country.geoData}
+        pathOptions={found.includes(country.name) ? foundPathOptions() : color}
+      ></GeoJSON>
+    ));
 
   return (
     <GameMap center={position} zoom={4} minZoom={4}>

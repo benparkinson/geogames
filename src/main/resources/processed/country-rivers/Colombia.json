@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Magdalena River"
+  "longestRiver" : "Magdalena River",
+  "majorNames" : [ "Magdalena River", "Magdalena River", "Magdalena River", "Magdalena River", "Magdalena River", "Orinoco River", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro", "Amazon" ],
+  "minorNames" : [ "Cauca River", "Cauca River", "Cauca River", "Cauca River", null, null, "Vaupés River", "Vaupés River", "Ajajú River", "Ajajú River", "Ajajú River", "Ajajú River", "Mira River", "Mira River", "Atrato River", "Atrato River", "Atrato River", "Putumayo River", "Putumayo River", "Putumayo River", "Putumayo River", "Putumayo River", "Putumayo River", null, null, null, null, null, "Meta River", "Meta River", "Meta River", "Meta River", "Japurá River", "Japurá River", "Japurá River", "Japurá River", "Japurá River" ],
+  "lakeNames" : [ ]
 }

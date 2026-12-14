@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Kura River"
+  "longestRiver" : "Kura River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Kura River", "Kura River" ],
+  "lakeNames" : [ ]
 }

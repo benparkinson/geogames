@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Black Volta"
+  "longestRiver" : "Black Volta",
+  "majorNames" : [ ],
+  "minorNames" : [ "Oti River", "Oti River", "Oti River", "Komoé River", "Komoé River", "Komoé River", "Komoé River", "White Volta", "White Volta", "Black Volta", "Black Volta", "Black Volta" ],
+  "lakeNames" : [ ]
 }

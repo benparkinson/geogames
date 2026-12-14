@@ -13,7 +13,10 @@ import com.parkinson.benjamin.geogames.loaders.features.GeoPoints;
 import com.parkinson.benjamin.geogames.loaders.features.NaturalEarthFeature;
 import com.parkinson.benjamin.geogames.loaders.features.NaturalEarthReader;
 import com.parkinson.benjamin.geogames.loaders.features.WikidataEntry;
+import com.parkinson.benjamin.geogames.loaders.lakes.LakeAssembler;
+import com.parkinson.benjamin.geogames.loaders.lakes.LakeCandidate;
 import com.parkinson.benjamin.geogames.loaders.lakes.LakeGeometry;
+import com.parkinson.benjamin.geogames.loaders.lakes.LakeOverride;
 import com.parkinson.benjamin.geogames.loaders.rivers.CountryLakes.Lake;
 import com.parkinson.benjamin.geogames.loaders.rivers.CountryRiverLimits.Kept;
 import com.parkinson.benjamin.geogames.loaders.rivers.RiverClipper.Run;
@@ -38,15 +41,16 @@ import tools.jackson.databind.JsonNode;
 
 /**
  * Usage: CountryRiversMain &lt;rivers.geojson&gt; &lt;wikidata.json&gt; &lt;overrides.json&gt;
- * &lt;lakes.geojson&gt; &lt;countriesDir&gt; &lt;outDir&gt;
+ * &lt;lakes.geojson&gt; &lt;lakesWikidata.json&gt; &lt;lakesOverrides.json&gt; &lt;countriesDir&gt; &lt;outDir&gt;
  *
  * <p>Cuts every river of Natural Earth's rivers file at the country borders ({@link RiverClipper}),
  * simplifies each stretch, and writes one file per country with the rivers split into {@code major}
  * and {@code minor} by importance, the lakes on its shore and the name of its longest named river
  * ({@link CountryLongestRiver}), plus {@code index.json}, which lists what is in each file. The
  * names come from {@link RiverAssembler} run over the whole file, with the same names, aliases and
- * overrides as the river games but without {@link RiverLoaderMain}'s continent quotas. Offline and
- * deterministic. Clears the {@code *.json} files in outDir first.
+ * overrides as the river games but without {@link RiverLoaderMain}'s continent quotas. Each file
+ * also has the name of every river line and lake polygon (null when unnamed), from the same names
+ * as the river and lake games. Offline and deterministic. Clears the {@code *.json} files in outDir first.
  *
  * <p>The app reads one country's file each time a round is built and holds none of them, so the
  * limits ({@link CountryRiverLimits#MAX_RIVER_POINTS}, {@link CountryLakes#MAX_LAKE_POINTS}) are
@@ -112,7 +116,9 @@ public class CountryRiversMain {
             Path.of(args[2]),
             Path.of(args[3]),
             Path.of(args[4]),
-            Path.of(args[5]));
+            Path.of(args[5]),
+            Path.of(args[6]),
+            Path.of(args[7]));
     CountryRiversSummary.printSummary(report);
   }
 
@@ -122,6 +128,8 @@ public class CountryRiversMain {
       Path wikidataFile,
       Path overridesFile,
       Path lakesFile,
+      Path lakesWikidataFile,
+      Path lakesOverridesFile,
       Path countriesDir,
       Path outDir)
       throws IOException {
@@ -143,7 +151,9 @@ public class CountryRiversMain {
     }
 
     Clipped clipped = clipRivers(riversFile, overridesFile, locator);
-    Map<String, List<Lake>> lakesByCountry = collectLakes(lakesFile, locator);
+    Map<String, List<Lake>> lakesByCountry =
+        collectLakes(
+            lakesFile, lakeNames(lakesFile, lakesWikidataFile, lakesOverridesFile), locator);
 
     // One file for each country with at least one stretch of river.
     Files.createDirectories(outDir);
@@ -163,6 +173,7 @@ public class CountryRiversMain {
               entry.getValue(),
               lakesByCountry.getOrDefault(name, List.of()),
               tolerances.get(name),
+              candidates,
               CountryLongestRiver.of(
                       namesByCountry.getOrDefault(name, List.of(name)),
                       entry.getValue(),
@@ -246,9 +257,27 @@ public class CountryRiversMain {
     return new Clipped(runsByCountry, kmByScalerank);
   }
 
+  /**
+   * Every lake's name by Wikidata ID, as {@link com.parkinson.benjamin.geogames.loaders.lakes
+   * .LakeLoaderMain} spells them (names, aliases and overrides) but without its continent quotas.
+   */
+  private static Map<String, String> lakeNames(
+      Path lakesFile, Path wikidataFile, Path overridesFile) throws IOException {
+    Map<String, WikidataEntry> wikidata = GeoJson.readValue(wikidataFile, new TypeReference<>() {});
+    Map<String, LakeOverride> overrides =
+        GeoJson.readValue(overridesFile, new TypeReference<>() {});
+    Map<String, NaturalEarthFeature> groups = new NaturalEarthReader().read(lakesFile, Set.of());
+    Map<String, String> names = new HashMap<>();
+    for (LakeCandidate candidate :
+        new LakeAssembler().assemble(groups, wikidata, overrides).candidates()) {
+      names.put(candidate.qid(), candidate.name());
+    }
+    return names;
+  }
+
   /** The big lakes, whole, given to every country on their shore. */
-  private static Map<String, List<Lake>> collectLakes(Path lakesFile, CountryLocator locator)
-      throws IOException {
+  private static Map<String, List<Lake>> collectLakes(
+      Path lakesFile, Map<String, String> namesByQid, CountryLocator locator) throws IOException {
     Map<String, List<Lake>> lakesByCountry = new TreeMap<>();
     for (JsonNode feature : GeoJson.readTree(lakesFile).path("features")) {
       List<List<List<double[]>>> raw = GeoJsonCoordinates.polygons(feature.path("geometry"));
@@ -259,7 +288,8 @@ public class CountryRiversMain {
       if (simplified.isEmpty()) {
         continue;
       }
-      Lake lake = new Lake(LakeGeometry.areaKm2(simplified), simplified);
+      String qid = NaturalEarthReader.wikidataId(feature.path("properties"));
+      Lake lake = new Lake(LakeGeometry.areaKm2(simplified), simplified, namesByQid.get(qid));
       for (String country : locator.locateRings(simplified).countries()) {
         lakesByCountry.computeIfAbsent(country, key -> new ArrayList<>()).add(lake);
       }
@@ -276,6 +306,7 @@ public class CountryRiversMain {
       List<Run> runs,
       List<Lake> countryLakes,
       double tolerance,
+      Map<String, RiverCandidate> candidates,
       String longestRiver,
       Path outDir)
       throws IOException {
@@ -291,7 +322,10 @@ public class CountryRiversMain {
         countryLakes.stream()
             .map(
                 lake ->
-                    new Lake(lake.areaKm2(), CountryLakes.simplifyLake(lake.polygons(), tolerance)))
+                    new Lake(
+                        lake.areaKm2(),
+                        CountryLakes.simplifyLake(lake.polygons(), tolerance),
+                        lake.name()))
             .toList();
     List<Lake> keptLakes = CountryLakes.withinLakeLimit(lakes);
 
@@ -306,7 +340,10 @@ public class CountryRiversMain {
             lineData(name, major),
             lineData(name, minor),
             CountryLakes.lakeData(name, keptLakes),
-            longestRiver);
+            longestRiver,
+            lineNames(major, candidates),
+            lineNames(minor, candidates),
+            CountryLakes.polygonNames(keptLakes));
     String file = convertCountryNameToFileName(name);
     Path path = outDir.resolve(file);
     Files.writeString(path, GeoJson.prettyWriter().writeValueAsString(rivers) + "\n");
@@ -326,6 +363,16 @@ public class CountryRiversMain {
             droppedForSize,
             lakes.size() - keptLakes.size(),
             Files.size(path)));
+  }
+
+  /** The name of each line of {@link #lineData}: its river's, or null when it isn't a named one. */
+  private static List<String> lineNames(List<Kept> kept, Map<String, RiverCandidate> candidates) {
+    List<String> names = new ArrayList<>();
+    for (Kept k : kept) {
+      RiverCandidate candidate = k.run().qid() == null ? null : candidates.get(k.run().qid());
+      names.add(candidate == null ? null : candidate.name());
+    }
+    return names;
   }
 
   private static GeoData lineData(String name, List<Kept> kept) {

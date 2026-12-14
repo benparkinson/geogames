@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Gambia River"
+  "longestRiver" : "Gambia River",
+  "majorNames" : [ "Senegal River", "Senegal River", "Senegal River", "Senegal River" ],
+  "minorNames" : [ "Gambia River", "Gambia River" ],
+  "lakeNames" : [ ]
 }

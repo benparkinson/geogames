@@ -15,6 +15,11 @@ export function answerPathOptions(gaveUp: boolean): PathOptions {
   return { color: gaveUp ? REVEALED_COLOR : ANSWER_COLOR };
 }
 
+/** Outline style for an answer the player has named, while playing. */
+export function foundPathOptions(): PathOptions {
+  return { color: MAP_PALETTE.found };
+}
+
 /** Outline style for an answer that is a filled area, such as a lake. */
 export function answerFillOptions(gaveUp: boolean): PathOptions {
   return { ...answerPathOptions(gaveUp), fillOpacity: 0.35 };
@@ -86,6 +91,11 @@ export function capitalDotOptions(): PathOptions {
 /** Style for the minor rivers of Waterways: thinner than the clue line the major rivers use. */
 export function minorRiverOptions(): PathOptions {
   return { color: CLUE_COLOR, weight: 1.25, fill: false };
+}
+
+/** An invisible, wide line under a thin named river, so it is easy to hover or tap. */
+export function riverHitLineOptions(): PathOptions {
+  return { color: CLUE_COLOR, weight: 12, opacity: 0, fill: false };
 }
 
 /** Style for a lake that a hint draws: filled more strongly than a clue outline, so it reads as water. */

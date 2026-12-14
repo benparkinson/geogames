@@ -5,6 +5,7 @@ import { callsTo, mockFetch } from "../test/fetchMock";
 import { makeChallengeResponse } from "../test/fixtures";
 import { renderWithClient } from "../test/render";
 import ChallengePage from "./ChallengePage";
+import { resetInProgressStorageForTests } from "../games/common/inProgressStorage";
 import { recordChallengePlayed, resetChallengeStorageForTests } from "./challengeStorage";
 
 const router = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn(), query: {} }));
@@ -17,6 +18,7 @@ const PLAY = API + "/api/challenges/c1/games";
 beforeEach(() => {
   localStorage.clear();
   resetChallengeStorageForTests();
+  resetInProgressStorageForTests();
   router.replace.mockClear();
 });
 
@@ -184,6 +186,21 @@ describe("ChallengePage", () => {
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/games/new-game"));
     expect(JSON.parse(localStorage.getItem("gg-challenges")!)).toEqual([
       { gameId: "new-game", score: 320, maxScore: 500 },
+    ]);
+  });
+
+  it("remembers the new game as in progress, with the challenge's mode and round count", async () => {
+    mockFetch([
+      { url: INFO, body: makeChallengeResponse({ gameMode: "RANDOM", roundCount: 5 }) },
+      { method: "POST", url: PLAY, body: { id: "new-game" } },
+    ]);
+
+    renderWithClient(<ChallengePage id="c1" />);
+    await userEvent.click(await screen.findByRole("button", { name: "Start round 1" }));
+
+    await waitFor(() => expect(router.replace).toHaveBeenCalled());
+    expect(JSON.parse(localStorage.getItem("gg-in-progress")!)).toMatchObject([
+      { gameId: "new-game", gameType: "RANDOM", roundCount: 5, round: 0, score: 0 },
     ]);
   });
 

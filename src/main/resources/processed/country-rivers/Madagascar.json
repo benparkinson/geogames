@@ -30,5 +30,8 @@
       "coordinates" : [ [ [ [ 48.5788, -17.3273 ], [ 48.5961, -17.4021 ], [ 48.4813, -17.6461 ], [ 48.4634, -17.5243 ], [ 48.5267, -17.4348 ], [ 48.5423, -17.3468 ], [ 48.5788, -17.3273 ] ] ] ]
     }
   },
-  "longestRiver" : "Betsiboka River"
+  "longestRiver" : "Betsiboka River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Maningory River", "Maningory River", "Maningory River", "Onilahy River", "Onilahy River", "Onilahy River", "Betsiboka River", "Betsiboka River", "Betsiboka River", "Betsiboka River", "Mania River", "Mania River", "Mania River", null, null, null, null, "Mangoky River", "Mangoky River", "Mangoky River" ],
+  "lakeNames" : [ "Lake Alaotra" ]
 }

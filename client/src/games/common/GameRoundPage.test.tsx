@@ -7,6 +7,7 @@ import { pageActions } from "../../components/UpdateNotice";
 import { callsTo, mockFetch } from "../../test/fetchMock";
 import { countryNames, riverNames, makeGameRounds, makeRound } from "../../test/fixtures";
 import { AnswerState } from "./Model";
+import { resetInProgressStorageForTests, startInProgress } from "./inProgressStorage";
 import GameRoundPage from "./GameRoundPage";
 import { takeHint } from "../../test/takeHint";
 
@@ -34,6 +35,7 @@ afterEach(() => {
   client.clear();
   localStorage.clear();
   resetChallengeStorageForTests();
+  resetInProgressStorageForTests();
 });
 
 type Kind = "TRIPOINT" | "RIVERS_BY_SHAPE";
@@ -436,5 +438,59 @@ describe("GameRoundPage invite", () => {
     // The page resumes at round 2.
     expect(await screen.findByText(TRIPOINT_PROMPT)).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Challenge a friend" })).toBeNull();
+  });
+});
+
+describe("GameRoundPage resume card entry", () => {
+  const entry = { gameId: "g1", gameType: "TRIPOINT", roundCount: 2, round: 0, score: 0, expiresAt: Date.now() + 1e7 };
+  const stored = () => JSON.parse(localStorage.getItem("gg-in-progress") ?? "[]");
+
+  it("moves the entry on to the first unanswered round and the score", async () => {
+    startInProgress(entry);
+    fakeServer(["TRIPOINT", "TRIPOINT"], ["CORRECT", "UNANSWERED"]);
+    renderPage();
+
+    await waitFor(() => expect(stored()[0].round).toBe(1));
+    expect(stored()[0].score).toBeGreaterThan(0);
+  });
+
+  it("removes the entry of a finished game", async () => {
+    startInProgress({ ...entry, roundCount: 1 });
+    fakeServer(["TRIPOINT"], ["CORRECT"]);
+    renderPage();
+
+    await waitFor(() => expect(stored()).toEqual([]));
+  });
+
+  it("removes the entry of a game the server no longer has", async () => {
+    startInProgress(entry);
+    mockFetch([{ url: /\/rounds\/0$/, status: 404, body: {} }]);
+    renderPage();
+
+    await waitFor(() => expect(stored()).toEqual([]));
+  });
+
+  it("never adds an entry", async () => {
+    fakeServer(["TRIPOINT", "TRIPOINT"], ["CORRECT", "UNANSWERED"]);
+    renderPage();
+
+    await screen.findByText("Free play");
+    expect(localStorage.getItem("gg-in-progress")).toBeNull();
+  });
+
+  it.each(["daily", "intro"])("leaves the entry of a %s game alone", async (kind) => {
+    startInProgress(entry);
+    const fetchMock = fakeServer(["TRIPOINT", "TRIPOINT"], ["CORRECT", "UNANSWERED"]);
+    render(
+      <QueryClientProvider client={client}>
+        <GameRoundPage
+          gameId="g1"
+          {...(kind === "daily" ? { daily: { date: "2026-12-14" } as never } : { intro: true })}
+        />
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() => expect(callsTo(fetchMock).length).toBeGreaterThan(0));
+    expect(stored()[0].round).toBe(0);
   });
 });

@@ -30,5 +30,8 @@
       "coordinates" : [ [ [ [ 6.8712, 46.4587 ], [ 6.9354, 46.4231 ], [ 6.4994, 46.4093 ], [ 6.3837, 46.348 ], [ 6.2948, 46.3739 ], [ 6.1332, 46.2047 ], [ 6.1765, 46.3001 ], [ 6.3346, 46.4614 ], [ 6.5977, 46.5223 ], [ 6.8712, 46.4587 ] ] ] ]
     }
   },
-  "longestRiver" : "Loire"
+  "longestRiver" : "Loire",
+  "majorNames" : [ "Seine", "Seine", "Seine", "Seine", "Rhine", "Rhine" ],
+  "minorNames" : [ "Litani", "Litani", "Maroni", "Maroni", "Vienne", "Vienne", "Vienne", "Durance", "Durance", "Durance", "Tarn", "Tarn", "Tarn", "Marne", "Marne", "Marne", "Segre", "Dordogne", "Dordogne", "Dordogne", "Dordogne", "Meuse", "Meuse", "Meuse", "Yonne", "Yonne", "Scheldt", "Scheldt", "Doubs", "Doubs", "Doubs", "Doubs", null, "Moselle", "Moselle", "Rhone", "Rhone", "Rhone", "Rhone", "Rhone", null, "Garonne", null, "Garonne", "Garonne", "Loire", "Loire", "Loire", "Loire", "Garonne", "Garonne", "Loire" ],
+  "lakeNames" : [ "Lake Geneva" ]
 }

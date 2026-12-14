@@ -863,6 +863,9 @@
           }
         },
         "gameType" : "string",
+        "lakeNames" : {
+          "array" : "string"
+        },
         "lakes" : {
           "geometry" : {
             "coordinates" : "coordinates",
@@ -884,6 +887,9 @@
           },
           "type" : "string"
         },
+        "majorNames" : {
+          "array" : "string"
+        },
         "minor" : {
           "geometry" : {
             "coordinates" : "coordinates",
@@ -893,6 +899,9 @@
             "name" : "string"
           },
           "type" : "string"
+        },
+        "minorNames" : {
+          "array" : "string"
         }
       },
       "points" : "number",

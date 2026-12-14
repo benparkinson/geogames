@@ -9,7 +9,10 @@ import {
   hintLineOptions,
   lakeFillOptions,
   minorRiverOptions,
+  riverHitLineOptions,
 } from "../../map/constants";
+import type { PathOptions } from "leaflet";
+import type { Geometry } from "geojson";
 import type { CountryGeoData, LineGeoData } from "../common/country";
 import type { CountryOutline, CountryShape } from "./model";
 
@@ -104,4 +107,96 @@ export function RiverLines({
 /** Lakes a hint draws, filled. */
 export function LakeFills({ data, id }: { data: CountryGeoData; id: string }): React.JSX.Element {
   return <GeoJSON key={id} data={data} pathOptions={lakeFillOptions()} />;
+}
+
+/** The coordinates of each part of a multi-geometry, or none when it has no parts. */
+function parts(data: { geometry: { coordinates: unknown } }): unknown[] {
+  return data.geometry.coordinates as unknown[];
+}
+
+/**
+ * Rivers once the round is over: each named line shows its name on hover, through a wide invisible line under it,
+ * and the unnamed lines are drawn together, out of the way of the hover. A missing `names` labels nothing.
+ */
+export function NamedRiverLines({
+  data,
+  names,
+  id,
+  pathOptions,
+}: {
+  data: LineGeoData;
+  names: (string | null)[] | undefined;
+  id: string;
+  pathOptions: PathOptions;
+}): React.JSX.Element {
+  const lines = parts(data);
+  const named: number[] = [];
+  const unnamed: unknown[] = [];
+  lines.forEach((line, index) => {
+    if (names?.[index]) {
+      named.push(index);
+    } else {
+      unnamed.push(line);
+    }
+  });
+  const unnamedData = { ...data, geometry: { ...data.geometry, coordinates: unnamed } } as LineGeoData;
+  return (
+    <>
+      {unnamed.length > 0 && (
+        <GeoJSON key={`${id}/unnamed`} data={unnamedData} pathOptions={pathOptions} interactive={false} />
+      )}
+      {named.map((index) => {
+        const line = { type: "LineString", coordinates: lines[index] } as Geometry;
+        return <GeoJSON key={`${id}/${index}`} data={line} pathOptions={pathOptions} interactive={false} />;
+      })}
+      {named.map((index) => (
+        <GeoJSON
+          key={`${id}/${index}/hit`}
+          data={{ type: "LineString", coordinates: lines[index] } as Geometry}
+          pathOptions={riverHitLineOptions()}
+        >
+          <Tooltip sticky>{names?.[index]}</Tooltip>
+        </GeoJSON>
+      ))}
+    </>
+  );
+}
+
+/** Lakes once the round is over: each named polygon shows its name on hover. */
+export function NamedLakeFills({
+  data,
+  names,
+  id,
+}: {
+  data: CountryGeoData;
+  names: (string | null)[] | undefined;
+  id: string;
+}): React.JSX.Element {
+  const polygons = parts(data);
+  const unnamed: unknown[] = [];
+  const named: number[] = [];
+  polygons.forEach((polygon, index) => {
+    if (names?.[index]) {
+      named.push(index);
+    } else {
+      unnamed.push(polygon);
+    }
+  });
+  const unnamedData = { ...data, geometry: { ...data.geometry, coordinates: unnamed } } as CountryGeoData;
+  return (
+    <>
+      {unnamed.length > 0 && (
+        <GeoJSON key={`${id}/unnamed`} data={unnamedData} pathOptions={lakeFillOptions()} interactive={false} />
+      )}
+      {named.map((index) => (
+        <GeoJSON
+          key={`${id}/${index}`}
+          data={{ type: "Polygon", coordinates: polygons[index] } as Geometry}
+          pathOptions={lakeFillOptions()}
+        >
+          <Tooltip sticky>{names?.[index]}</Tooltip>
+        </GeoJSON>
+      ))}
+    </>
+  );
 }

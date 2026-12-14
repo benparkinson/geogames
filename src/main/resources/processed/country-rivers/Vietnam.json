@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Black River"
+  "longestRiver" : "Black River",
+  "majorNames" : [ "Mekong", "Mekong" ],
+  "minorNames" : [ null, null, null, "Black River", "Black River", "Cả River", "Cả River", "Cả River", "Zuo River", "Zuo River", null, null, null, "Sekong River", "Red River", "Red River", "Red River", null, null ],
+  "lakeNames" : [ ]
 }

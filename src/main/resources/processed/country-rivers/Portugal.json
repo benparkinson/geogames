@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Douro"
+  "longestRiver" : "Douro",
+  "majorNames" : [ ],
+  "minorNames" : [ "Minho River", "Guadiana", "Guadiana", "Douro", "Douro", "Tagus", "Tagus", "Tagus" ],
+  "lakeNames" : [ ]
 }

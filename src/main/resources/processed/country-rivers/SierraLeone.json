@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Rokel River"
+  "longestRiver" : "Rokel River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Rokel River", "Rokel River", "Rokel River" ],
+  "lakeNames" : [ ]
 }

@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { resetInProgressStorageForTests } from "../games/common/inProgressStorage";
 import { GAME_MODULES } from "../games/registry";
 import { callsTo, mockFetch } from "../test/fetchMock";
 import {
@@ -361,6 +362,21 @@ describe("useCreateGame", () => {
     expect(call.method).toBe("POST");
     expect(call.body).toEqual({ gameType: "TRIPOINT", numberOfRounds: 5, difficulty: "EASY" });
     expect(new Headers(call.init?.headers).get("Content-Type")).toBe("application/json");
+  });
+
+  it("remembers the new game as in progress", async () => {
+    resetInProgressStorageForTests();
+    router.push.mockClear();
+    mockFetch([{ method: "POST", url: "http://localhost:8080/api/games", body: { id: "g9" } }]);
+    const { result } = renderHook(() => useCreateGame(), { wrapper: clientWrapper() });
+
+    act(() => result.current.createGame("RANDOM", 10, "NORMAL"));
+
+    await waitFor(() => expect(router.push).toHaveBeenCalled());
+    expect(JSON.parse(localStorage.getItem("gg-in-progress")!)).toMatchObject([
+      { v: 1, gameId: "g9", gameType: "RANDOM", roundCount: 10, round: 0, score: 0 },
+    ]);
+    resetInProgressStorageForTests();
   });
 
   it("lists every game the page has when creating a Mixed game", async () => {

@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Nakdong River"
+  "longestRiver" : "Nakdong River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Nakdong River", "Nakdong River", "Nakdong River", "Namhan River", "Namhan River", "Namhan River", null ],
+  "lakeNames" : [ ]
 }

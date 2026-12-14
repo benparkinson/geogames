@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
+import { IN_PROGRESS_LIFETIME_MS, startInProgress } from "../games/common/inProgressStorage";
 import { fetchJson, putJson } from "./http";
 import { queryKeys } from "./queryKeys";
 import type {
@@ -44,11 +45,19 @@ export function useChallenge(id: string | null) {
 export function useCreateChallengeGame() {
   const router = useRouter();
   return useMutation({
-    mutationFn: (challengeId: string) =>
+    mutationFn: ({ challengeId }: { challengeId: string; gameMode: string; roundCount: number }) =>
       fetchJson<GameCreationResponse>(`/api/challenges/${challengeId}/games`, "start challenge game", {
         method: "POST",
       }),
-    onSuccess: (data) => {
+    onSuccess: (data, { gameMode, roundCount }) => {
+      startInProgress({
+        gameId: data.id,
+        gameType: gameMode,
+        roundCount,
+        round: 0,
+        score: 0,
+        expiresAt: Date.now() + IN_PROGRESS_LIFETIME_MS,
+      });
       router.replace("/games/" + data.id);
     },
   });
