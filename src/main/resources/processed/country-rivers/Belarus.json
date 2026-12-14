@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Dnieper"
+  "longestRiver" : "Dnieper",
+  "majorNames" : [ "Dnieper", "Dnieper" ],
+  "minorNames" : [ null, "Western Bug", null, null, "Pripyat River", "Pripyat River", "Pripyat River", "Pripyat River", "Neris", "Neris", "Daugava" ],
+  "lakeNames" : [ ]
 }

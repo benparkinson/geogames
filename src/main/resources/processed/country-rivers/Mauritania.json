@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Senegal River"
+  "longestRiver" : "Senegal River",
+  "majorNames" : [ "Senegal River", "Senegal River", "Senegal River" ],
+  "minorNames" : [ ],
+  "lakeNames" : [ ]
 }

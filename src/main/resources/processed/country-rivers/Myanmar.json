@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Irrawaddy River"
+  "longestRiver" : "Irrawaddy River",
+  "majorNames" : [ "Derung-Nmai River", "Derung-Nmai River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Salween River", "Salween River", "Salween River", "Salween River", "Salween River", "Mekong", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River" ],
+  "minorNames" : [ "Kaladan River", "Kaladan River", "Kaladan River", "Kaladan River", "Kaladan River", "Myittha River", "Myittha River", null, null, null, "Ping River", "Chindwin River", "Chindwin River", "Chindwin River", "Chindwin River", "Chindwin River", null, null, null ],
+  "lakeNames" : [ ]
 }

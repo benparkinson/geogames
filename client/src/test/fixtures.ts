@@ -226,6 +226,9 @@ export function makeCountryRiversRoundData(overrides: Partial<CountryRiversRound
     minor: lines(11),
     lakes: square(12),
     longestRiver: "Rhine",
+    majorNames: ["Rhine"],
+    minorNames: [null],
+    lakeNames: ["IJsselmeer"],
     ...overrides,
   } as unknown as CountryRiversRound;
 }

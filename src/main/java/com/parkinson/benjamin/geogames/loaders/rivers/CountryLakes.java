@@ -18,8 +18,8 @@ final class CountryLakes {
   /** A lake needs this area to be a hint. */
   static final double MIN_LAKE_KM2 = 100;
 
-  /** A lake on a country's shore. */
-  record Lake(double areaKm2, List<List<List<double[]>>> polygons) {}
+  /** A lake on a country's shore; {@code name} is null when the lake has none. */
+  record Lake(double areaKm2, List<List<List<double[]>>> polygons, String name) {}
 
   private CountryLakes() {}
 
@@ -62,6 +62,17 @@ final class CountryLakes {
       }
     }
     return kept;
+  }
+
+  /** The name of each polygon of {@link #lakeData}, in the same order (a lake repeats its name). */
+  static List<String> polygonNames(List<Lake> lakes) {
+    List<String> names = new ArrayList<>();
+    for (Lake lake : lakes) {
+      for (int i = 0; i < lake.polygons().size(); i++) {
+        names.add(lake.name());
+      }
+    }
+    return names;
   }
 
   static GeoData lakeData(String name, List<Lake> lakes) {

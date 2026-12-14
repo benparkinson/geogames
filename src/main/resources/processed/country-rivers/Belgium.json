@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Meuse"
+  "longestRiver" : "Meuse",
+  "majorNames" : [ ],
+  "minorNames" : [ "Meuse", "Scheldt", "Scheldt", "Meuse", "Meuse" ],
+  "lakeNames" : [ ]
 }

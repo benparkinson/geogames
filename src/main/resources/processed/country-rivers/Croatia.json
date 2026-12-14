@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Sava"
+  "longestRiver" : "Sava",
+  "majorNames" : [ "Danube" ],
+  "minorNames" : [ "Sava", "Sava", "Mur", "Mur", "Mur", null, "Drava" ],
+  "lakeNames" : [ ]
 }

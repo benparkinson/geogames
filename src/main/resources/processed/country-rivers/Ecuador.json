@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Napo River"
+  "longestRiver" : "Napo River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Santiago River", "Santiago River", "Mira River", "Mira River", "Napo River", "Napo River", "Napo River", "Tumbes River", "Tumbes River", "Putumayo River" ],
+  "lakeNames" : [ ]
 }

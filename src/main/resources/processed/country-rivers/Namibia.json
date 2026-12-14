@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Orange River"
+  "longestRiver" : "Orange River",
+  "majorNames" : [ "Orange River", "Orange River", "Zambezi" ],
+  "minorNames" : [ null, null, "Cunene River", "Cunene River", "Cuando River", "Cuando River", "Cuando River", "Cuando River", "Okavango River", "Okavango River", "Okavango River" ],
+  "lakeNames" : [ ]
 }

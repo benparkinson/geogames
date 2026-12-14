@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Orange River"
+  "longestRiver" : "Orange River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Caledon River", "Caledon River", "Orange River", "Orange River" ],
+  "lakeNames" : [ ]
 }

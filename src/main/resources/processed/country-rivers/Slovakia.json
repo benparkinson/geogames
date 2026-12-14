@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Danube"
+  "longestRiver" : "Danube",
+  "majorNames" : [ "Danube", "Danube" ],
+  "minorNames" : [ "Morava" ],
+  "lakeNames" : [ ]
 }

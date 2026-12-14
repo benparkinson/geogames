@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Drava"
+  "longestRiver" : "Drava",
+  "majorNames" : [ ],
+  "minorNames" : [ "Sava", "Sava", "Mur", "Mur", "Drava", "Drava" ],
+  "lakeNames" : [ ]
 }

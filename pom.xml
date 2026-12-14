@@ -453,6 +453,8 @@
                     <argument>geodata/rivers/wikidata.json</argument>
                     <argument>geodata/rivers/overrides.json</argument>
                     <argument>geodata/lakes/naturalearth/ne_10m_lakes.geojson</argument>
+                    <argument>geodata/lakes/wikidata.json</argument>
+                    <argument>geodata/lakes/overrides.json</argument>
                     <argument>target/regen/countries</argument>
                     <argument>target/regen/country-rivers</argument>
                   </arguments>

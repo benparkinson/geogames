@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Oti River"
+  "longestRiver" : "Oti River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Oti River" ],
+  "lakeNames" : [ ]
 }

@@ -28,6 +28,8 @@ class CountryRiversMainTest {
   private Path wikidata;
   private Path overrides;
   private Path lakes;
+  private Path lakesWikidata;
+  private Path lakesOverrides;
   private Path countries;
 
   @BeforeEach
@@ -37,11 +39,14 @@ class CountryRiversMainTest {
     wikidata = fixtures.resolve("wikidata.json");
     overrides = fixtures.resolve("overrides.json");
     lakes = fixtures.resolve("lakes.geojson");
+    lakesWikidata = fixtures.resolve("lakes-wikidata.json");
+    lakesOverrides = fixtures.resolve("lakes-overrides.json");
     countries = Path.of(getClass().getResource("/fixtures/loaders/countries-processed").toURI());
   }
 
   private CountryRiversMain.Report run() throws IOException {
-    return CountryRiversMain.run(rivers, wikidata, overrides, lakes, countries, out);
+    return CountryRiversMain.run(
+        rivers, wikidata, overrides, lakes, lakesWikidata, lakesOverrides, countries, out);
   }
 
   private static int lineCount(com.parkinson.benjamin.geogames.model.geojson.GeoData data) {
@@ -151,13 +156,63 @@ class CountryRiversMainTest {
   }
 
   @Test
+  void everyNamesArrayHasTheLengthOfItsGeometry() throws IOException {
+    CountryRiversMain.Report report = run();
+
+    for (CountryRivers file : report.rivers().values()) {
+      assertThat(file.majorNames()).hasSize(lineCount(file.major()));
+      assertThat(file.minorNames()).hasSize(lineCount(file.minor()));
+      assertThat(file.lakeNames()).hasSize(file.lakes().geometry().coordinates().size());
+    }
+  }
+
+  @Test
+  void aStretchOfANamedRiverCarriesItsNameAndAnUnnamedOneNull() throws IOException {
+    CountryRivers alpha = run().rivers().get("Alpha");
+    CountryRivers beta = run().rivers().get("Beta");
+
+    assertThat(alpha.majorNames()).containsExactly("Crossing");
+    assertThat(alpha.minorNames()).containsExactly("Along the border");
+    // The border river, then two lake centerline lines with no Wikidata ID.
+    assertThat(beta.minorNames()).containsOnlyOnce("Along the border");
+    assertThat(beta.minorNames().stream().filter(java.util.Objects::isNull)).hasSize(2);
+  }
+
+  @Test
+  void aLakeWithAKnownIdCarriesTheLakeGamesNameAndOthersNull() throws IOException {
+    CountryRivers alpha = run().rivers().get("Alpha");
+    CountryRivers beta = run().rivers().get("Beta");
+
+    assertThat(alpha.lakeNames()).containsExactly("Shared Lake");
+    assertThat(beta.lakeNames()).containsExactly("Shared Lake", null);
+  }
+
+  @Test
+  void aLakesNameSurvivesSimplifyingAndTheNamesFollowEveryPolygon() {
+    Lake named = new Lake(900, List.of(List.of(), List.of()), "Big");
+    Lake unnamed = new Lake(500, List.of(List.of()), null);
+
+    assertThat(CountryLakes.polygonNames(List.of(named, unnamed)))
+        .containsExactly("Big", "Big", null);
+    assertThat(CountryLakes.withinLakeLimit(List.of(unnamed, named)).get(0).name())
+        .isEqualTo("Big");
+  }
+
+  @Test
   void anUnlinkedFeatureIsNeverNamedAsTheLongestRiver() throws IOException {
     Path unlinking = out.resolve("overrides-unlink.json");
     Files.writeString(unlinking, "{\"Q1\": {\"unlinkNames\": [\"Crossing\"]}}");
 
     CountryRiversMain.Report report =
         CountryRiversMain.run(
-            rivers, wikidata, unlinking, lakes, countries, Files.createDirectory(out.resolve("o")));
+            rivers,
+            wikidata,
+            unlinking,
+            lakes,
+            lakesWikidata,
+            lakesOverrides,
+            countries,
+            Files.createDirectory(out.resolve("o")));
 
     assertThat(report.rivers().get("Alpha").longestRiver()).isNotEqualTo("Crossing");
     assertThat(report.rivers().get("Beta").longestRiver()).isNotEqualTo("Crossing");
@@ -205,7 +260,7 @@ class CountryRiversMainTest {
     for (int i = 0; i < points; i++) {
       ring.add(new double[] {i, i});
     }
-    return new Lake(area, List.of(List.of(ring)));
+    return new Lake(area, List.of(List.of(ring)), null);
   }
 
   @Test
@@ -259,6 +314,8 @@ class CountryRiversMainTest {
                       wikidata.toString(),
                       overrides.toString(),
                       lakes.toString(),
+                      lakesWikidata.toString(),
+                      lakesOverrides.toString(),
                       countries.toString(),
                       out.toString()
                     }));

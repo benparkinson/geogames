@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Danube"
+  "longestRiver" : "Danube",
+  "majorNames" : [ "Danube", "Danube" ],
+  "minorNames" : [ "Drina", "Drina", "Great Morava", "Great Morava", "Sava", "Sava", "Sava", null, "Tisza" ],
+  "lakeNames" : [ ]
 }

@@ -78,7 +78,10 @@ class CountryRiversRoundGeneratorTest {
                       data(e.name(), "MultiLineString"),
                       data(e.name(), "MultiLineString"),
                       data(e.name(), "MultiPolygon"),
-                      "The " + e.name() + " River"));
+                      "The " + e.name() + " River",
+                      List.of("Major " + e.name()),
+                      List.of(),
+                      List.of("Lake " + e.name())));
     }
     List<CountryShape> all = List.of(shape("A"), shape("B"), shape("Few"), shape("Short"));
     when(shapes.loadShapes()).thenReturn(all);
@@ -135,6 +138,9 @@ class CountryRiversRoundGeneratorTest {
     assertThat(round.roundKey()).isEqualTo("country:B");
     assertThat(round.country()).isSameAs(shapes.loadShape("B"));
     assertThat(round.major().properties().name()).isEqualTo("B");
+    assertThat(round.majorNames()).containsExactly("Major B");
+    assertThat(round.minorNames()).isEmpty();
+    assertThat(round.lakeNames()).containsExactly("Lake B");
     assertThat(round.minor().geometry().type()).isEqualTo("MultiLineString");
     assertThat(round.lakes().geometry().type()).isEqualTo("MultiPolygon");
   }

@@ -34,7 +34,10 @@ class CountryRiversServiceTest {
         lines(name),
         lines(name),
         new GeoData("Feature", new GeoProperties(name), new GeoGeometry("MultiPolygon", List.of())),
-        null);
+        null,
+        List.of(),
+        List.of(),
+        List.of());
   }
 
   @BeforeEach

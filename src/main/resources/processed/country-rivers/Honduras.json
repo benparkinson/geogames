@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Coco River"
+  "longestRiver" : "Coco River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Motagua River", "Lempa River", "Lempa River", "Lempa River", null, null, null, "Coco River", "Coco River", "Coco River" ],
+  "lakeNames" : [ ]
 }

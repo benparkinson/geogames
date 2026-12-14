@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Niger"
+  "longestRiver" : "Niger",
+  "majorNames" : [ "Bafing River", "Bafing River", "Niger", "Niger" ],
+  "minorNames" : [ "Rokel River", "Saint Paul River", "Saint Paul River", "Gambia River", "Gambia River", "Geba River", "Geba River", "Geba River" ],
+  "lakeNames" : [ ]
 }

@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Saint Paul River"
+  "longestRiver" : "Saint Paul River",
+  "majorNames" : [ ],
+  "minorNames" : [ null, null, null, "Saint Paul River", "Saint Paul River", "Saint Paul River" ],
+  "lakeNames" : [ ]
 }

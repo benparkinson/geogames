@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Tekezé River"
+  "longestRiver" : "Tekezé River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Tekezé River" ],
+  "lakeNames" : [ ]
 }

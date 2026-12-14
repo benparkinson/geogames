@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Essequibo River"
+  "longestRiver" : "Essequibo River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Courantyne River", "Courantyne River", "Courantyne River", "Cuyuni River", "Cuyuni River", "Cuyuni River", "Essequibo River", "Essequibo River", "Essequibo River", "Essequibo River", "Courantyne River", "Courantyne River", "Courantyne River" ],
+  "lakeNames" : [ ]
 }

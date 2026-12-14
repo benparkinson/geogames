@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Ghaghara River"
+  "longestRiver" : "Ghaghara River",
+  "majorNames" : [ ],
+  "minorNames" : [ "Gandaki River", "Gandaki River", "Ghaghara River", "Ghaghara River", null ],
+  "lakeNames" : [ ]
 }

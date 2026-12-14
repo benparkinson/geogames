@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Vltava"
+  "longestRiver" : "Vltava",
+  "majorNames" : [ "Oder", "Oder" ],
+  "minorNames" : [ "Vltava", "Vltava", "Vltava", "Morava", "Morava", "Elbe", "Elbe", "Elbe", "Elbe" ],
+  "lakeNames" : [ ]
 }

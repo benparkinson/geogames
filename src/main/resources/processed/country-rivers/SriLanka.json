@@ -30,5 +30,8 @@
       "coordinates" : [ ]
     }
   },
-  "longestRiver" : "Mahaweli River"
+  "longestRiver" : "Mahaweli River",
+  "majorNames" : [ ],
+  "minorNames" : [ null, null, null, "Mahaweli River", "Mahaweli River", "Mahaweli River", "Mahaweli River", "Mahaweli River" ],
+  "lakeNames" : [ ]
 }
