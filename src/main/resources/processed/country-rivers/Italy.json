@@ -33,5 +33,36 @@
   "longestRiver" : "Po",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, null, "Ticino", "Adige", "Adige", "Adige", "Ticino", "Ticino", "Tiber", "Tiber", null, "Po", "Po", "Drava", "Po", "Po", "Po" ],
-  "lakeNames" : [ "Lake Garda", "Lake Como", "Lake Bracciano" ]
+  "lakeNames" : [ "Lake Garda", "Lake Como", "Lake Bracciano" ],
+  "nameTranslations" : {
+    "Adige" : {
+      "de" : [ "Etsch" ]
+    },
+    "Drava" : {
+      "de" : [ "Drau" ],
+      "fr" : [ "Drave" ]
+    },
+    "Lake Bracciano" : {
+      "de" : [ "Braccianosee" ],
+      "fr" : [ "Bracciano" ]
+    },
+    "Lake Como" : {
+      "de" : [ "Comer" ],
+      "fr" : [ "Côme" ]
+    },
+    "Lake Garda" : {
+      "de" : [ "Gardasee" ],
+      "fr" : [ "Garde" ]
+    },
+    "Po" : {
+      "fr" : [ "Pô" ]
+    },
+    "Tiber" : {
+      "fr" : [ "Tibre" ]
+    },
+    "Ticino" : {
+      "de" : [ "Tessin" ],
+      "fr" : [ "Tessin" ]
+    }
+  }
 }

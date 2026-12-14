@@ -387,6 +387,7 @@
                     <argument>geodata/countries/officialNames.json</argument>
                     <argument>geodata/countries/additionalNames.json</argument>
                     <argument>geodata/countries/excludedNames.json</argument>
+                    <argument>geodata/countries/translations.json</argument>
                     <argument>target/regen/countries</argument>
                   </arguments>
                 </configuration>

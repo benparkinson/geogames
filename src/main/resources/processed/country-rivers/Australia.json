@@ -33,5 +33,153 @@
   "longestRiver" : "Murray River",
   "majorNames" : [ "Wambuul Macquarie River", "Wambuul Macquarie River", "Wambuul Macquarie River", "Wambuul Macquarie River", "Wambuul Macquarie River", "Barwon River", null, null, "Barwon River", "Barwon River", "Barwon River", "Darling River", "Darling River", "Darling River", "Darling River", "Murray River", "Murray River", "Lachlan River", "Lachlan River", "Lachlan River", "Lachlan River", "Lachlan River", "Lachlan River", "Murray River", "Murray River", "Murray River", "Murray River", "Murray River", "Murray River", "Murray River", "Murray River", "Murray River" ],
   "minorNames" : [ "Burnett River", "Fitzroy River", "Fitzroy River", "Fitzroy River", "Fitzroy River", "Ord River", "Ord River", "Ord River", "Ord River", "Ord River", "Victoria River", "Victoria River", "Victoria River", "Roper River", "Roper River", "Katherine River", "Katherine River", "Roper River", "Daly River", "Daly River", "Mitchell River", "Mitchell River", "Mitchell River", "Burdekin River", "Burdekin River", "Burdekin River", "Burdekin River", "Burnett River", "Burnett River", "Mackenzie River", "Fitzroy River", "Mackenzie River", "Mackenzie River", "Fitzroy River", null, null, null, null, null, null, null, null, null, null, "Blackwood River", "Blackwood River", "Blackwood River", "Blackwood River", "Swan", "Swan", "Swan" ],
-  "lakeNames" : [ "Lake Eyre North", "Lake Torrens", "Lake Gairdner", "Lake Mackay", "Lake Frome", "Lake Barlee", "Lake Argyle", "Lake Carnegie", "Lake Moore", "Lake Eyre South", "Lake Everard", "Kumpupintil Lake", "Lake Amadeus", "Lake Carey", "Lake Cowan", "Lake Wells", "Lake Ballard", null, null, null, null, null, "Lake Neale", "Lake Goongarrie", null, "Lake Gordon", "Lake Pedder", "Lake Burrendong", "Lake Hume" ]
+  "lakeNames" : [ "Lake Eyre North", "Lake Torrens", "Lake Gairdner", "Lake Mackay", "Lake Frome", "Lake Barlee", "Lake Argyle", "Lake Carnegie", "Lake Moore", "Lake Eyre South", "Lake Everard", "Kumpupintil Lake", "Lake Amadeus", "Lake Carey", "Lake Cowan", "Lake Wells", "Lake Ballard", null, null, null, null, null, "Lake Neale", "Lake Goongarrie", null, "Lake Gordon", "Lake Pedder", "Lake Burrendong", "Lake Hume" ],
+  "nameTranslations" : {
+    "Barwon River" : {
+      "de" : [ "Barwon" ],
+      "fr" : [ "Barwon" ]
+    },
+    "Blackwood River" : {
+      "de" : [ "Blackwood" ],
+      "fr" : [ "Blackwood" ]
+    },
+    "Burdekin River" : {
+      "de" : [ "Burdekin" ],
+      "fr" : [ "Burdekin" ]
+    },
+    "Burnett River" : {
+      "de" : [ "Burnett" ],
+      "fr" : [ "Burnett" ]
+    },
+    "Daly River" : {
+      "de" : [ "Daly" ],
+      "fr" : [ "Daly" ]
+    },
+    "Darling River" : {
+      "de" : [ "Darling" ],
+      "fr" : [ "Darling" ]
+    },
+    "Fitzroy River" : {
+      "de" : [ "Fitzroy" ],
+      "fr" : [ "Fitzroy" ]
+    },
+    "Katherine River" : {
+      "de" : [ "Katherine" ],
+      "fr" : [ "Katherine" ]
+    },
+    "Kumpupintil Lake" : {
+      "de" : [ "Kumpupintil" ],
+      "fr" : [ "Disappointment" ]
+    },
+    "Lachlan River" : {
+      "de" : [ "Lachlan" ],
+      "fr" : [ "Lachlan" ]
+    },
+    "Lake Amadeus" : {
+      "de" : [ "Amadeus" ],
+      "fr" : [ "Amédée" ]
+    },
+    "Lake Argyle" : {
+      "de" : [ "Argyle" ],
+      "fr" : [ "Argyle" ]
+    },
+    "Lake Ballard" : {
+      "fr" : [ "Ballard" ]
+    },
+    "Lake Barlee" : {
+      "de" : [ "Barlee" ],
+      "fr" : [ "Barlee" ]
+    },
+    "Lake Burrendong" : {
+      "de" : [ "Burrendong-Stausee" ],
+      "fr" : [ "Lac Burrendong" ]
+    },
+    "Lake Carey" : {
+      "de" : [ "Carey" ],
+      "fr" : [ "Carey" ]
+    },
+    "Lake Carnegie" : {
+      "fr" : [ "Carnegie" ]
+    },
+    "Lake Cowan" : {
+      "de" : [ "Cowan Lake" ],
+      "fr" : [ "Cowan" ]
+    },
+    "Lake Everard" : {
+      "fr" : [ "Everard" ]
+    },
+    "Lake Eyre North" : {
+      "fr" : [ "Eyre North" ]
+    },
+    "Lake Eyre South" : {
+      "fr" : [ "Eyre South" ]
+    },
+    "Lake Frome" : {
+      "de" : [ "Frome" ],
+      "fr" : [ "Frome" ]
+    },
+    "Lake Gairdner" : {
+      "de" : [ "Gairdner" ],
+      "fr" : [ "Gairdner" ]
+    },
+    "Lake Goongarrie" : {
+      "fr" : [ "Goongarrie" ]
+    },
+    "Lake Gordon" : {
+      "de" : [ "Gordon" ],
+      "fr" : [ "Gordon" ]
+    },
+    "Lake Hume" : {
+      "fr" : [ "Hume" ]
+    },
+    "Lake Mackay" : {
+      "de" : [ "Mackay" ],
+      "fr" : [ "Mackay" ]
+    },
+    "Lake Moore" : {
+      "fr" : [ "Moore" ]
+    },
+    "Lake Neale" : {
+      "fr" : [ "Neale" ]
+    },
+    "Lake Pedder" : {
+      "de" : [ "Pedder" ],
+      "fr" : [ "Pedder" ]
+    },
+    "Lake Torrens" : {
+      "de" : [ "Torrens" ],
+      "fr" : [ "Torrens" ]
+    },
+    "Lake Wells" : {
+      "fr" : [ "Wells" ]
+    },
+    "Mackenzie River" : {
+      "de" : [ "Mackenzie" ],
+      "fr" : [ "fleuve Mackenzie" ]
+    },
+    "Mitchell River" : {
+      "de" : [ "Mitchell" ],
+      "fr" : [ "Mitchell" ]
+    },
+    "Murray River" : {
+      "de" : [ "Murray" ],
+      "fr" : [ "Murray" ]
+    },
+    "Ord River" : {
+      "de" : [ "Ord" ],
+      "fr" : [ "Ord" ]
+    },
+    "Roper River" : {
+      "de" : [ "Roper" ],
+      "fr" : [ "Roper" ]
+    },
+    "Victoria River" : {
+      "de" : [ "Victoria" ],
+      "fr" : [ "Victoria" ]
+    },
+    "Wambuul Macquarie River" : {
+      "de" : [ "Macquarie" ],
+      "fr" : [ "Macquarie" ]
+    }
+  }
 }

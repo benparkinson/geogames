@@ -33,5 +33,30 @@
   "longestRiver" : "Mekong",
   "majorNames" : [ "Mekong", "Mekong", "Mekong", "Mekong", "Mekong" ],
   "minorNames" : [ null, null, null, null, "Cả River", "Cả River", "Yom River", "Nam Ou", "Nam Ou", "Nam Ou", "Sekong River", "Sekong River" ],
-  "lakeNames" : [ "Nam Ngum Dam" ]
+  "lakeNames" : [ "Nam Ngum Dam" ],
+  "nameTranslations" : {
+    "Cả River" : {
+      "de" : [ "Ca" ],
+      "fr" : [ "Ca" ]
+    },
+    "Mekong" : {
+      "fr" : [ "Mékong" ]
+    },
+    "Nam Ngum Dam" : {
+      "de" : [ "Nam-Ngum-Talsperre" ],
+      "fr" : [ "Barrage Nam Ngum" ]
+    },
+    "Nam Ou" : {
+      "de" : [ "Ou" ],
+      "fr" : [ "Ou" ]
+    },
+    "Sekong River" : {
+      "de" : [ "Kong" ],
+      "fr" : [ "Kong" ]
+    },
+    "Yom River" : {
+      "de" : [ "Yom" ],
+      "fr" : [ "Yom" ]
+    }
+  }
 }

@@ -49,7 +49,8 @@ public class RiverWriter {
         geoData,
         facts.source(),
         facts.mouth(),
-        facts.countries());
+        facts.countries(),
+        candidate.translations());
   }
 
   static String fileName(RiverCandidate river) {

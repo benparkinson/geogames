@@ -33,5 +33,38 @@
   "longestRiver" : "Loire",
   "majorNames" : [ "Seine", "Seine", "Seine", "Seine", "Rhine", "Rhine" ],
   "minorNames" : [ "Litani", "Litani", "Maroni", "Maroni", "Vienne", "Vienne", "Vienne", "Durance", "Durance", "Durance", "Tarn", "Tarn", "Tarn", "Marne", "Marne", "Marne", "Segre", "Dordogne", "Dordogne", "Dordogne", "Dordogne", "Meuse", "Meuse", "Meuse", "Yonne", "Yonne", "Scheldt", "Scheldt", "Doubs", "Doubs", "Doubs", "Doubs", null, "Moselle", "Moselle", "Rhone", "Rhone", "Rhone", "Rhone", "Rhone", null, "Garonne", null, "Garonne", "Garonne", "Loire", "Loire", "Loire", "Loire", "Garonne", "Garonne", "Loire" ],
-  "lakeNames" : [ "Lake Geneva" ]
+  "lakeNames" : [ "Lake Geneva" ],
+  "nameTranslations" : {
+    "Doubs" : {
+      "de" : [ "Dub" ]
+    },
+    "Lake Geneva" : {
+      "de" : [ "Genfersee" ],
+      "fr" : [ "Léman" ]
+    },
+    "Litani" : {
+      "fr" : [ "Itany" ]
+    },
+    "Meuse" : {
+      "de" : [ "Maas" ]
+    },
+    "Moselle" : {
+      "de" : [ "Mosel" ]
+    },
+    "Rhine" : {
+      "de" : [ "Rhein" ],
+      "fr" : [ "Rhin" ]
+    },
+    "Rhone" : {
+      "de" : [ "Rhône" ],
+      "fr" : [ "Rhône" ]
+    },
+    "Scheldt" : {
+      "de" : [ "Schelde" ],
+      "fr" : [ "Escaut" ]
+    },
+    "Segre" : {
+      "fr" : [ "Sègre" ]
+    }
+  }
 }

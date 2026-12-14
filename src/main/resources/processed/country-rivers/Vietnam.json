@@ -33,5 +33,30 @@
   "longestRiver" : "Black River",
   "majorNames" : [ "Mekong", "Mekong" ],
   "minorNames" : [ null, null, null, "Black River", "Black River", "Cả River", "Cả River", "Cả River", "Zuo River", "Zuo River", null, null, null, "Sekong River", "Red River", "Red River", "Red River", null, null ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Black River" : {
+      "de" : [ "Schwarzer Fluss" ],
+      "fr" : [ "Noire" ]
+    },
+    "Cả River" : {
+      "de" : [ "Ca" ],
+      "fr" : [ "Ca" ]
+    },
+    "Mekong" : {
+      "fr" : [ "Mékong" ]
+    },
+    "Red River" : {
+      "de" : [ "Red" ],
+      "fr" : [ "Rouge" ]
+    },
+    "Sekong River" : {
+      "de" : [ "Kong" ],
+      "fr" : [ "Kong" ]
+    },
+    "Zuo River" : {
+      "de" : [ "Zuo" ],
+      "fr" : [ "Zuo" ]
+    }
+  }
 }

@@ -21,5 +21,9 @@
     "latitude" : 41.3111,
     "longitude" : -73.9473
   },
-  "countries" : [ "United States of America" ]
+  "countries" : [ "United States of America" ],
+  "translations" : {
+    "de" : [ "Hudson" ],
+    "fr" : [ "Hudson" ]
+  }
 }

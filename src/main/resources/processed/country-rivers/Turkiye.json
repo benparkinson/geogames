@@ -33,5 +33,69 @@
   "longestRiver" : "Kızılırmak River",
   "majorNames" : [ "Tigris", "Tigris", "Tigris", "Euphrates", "Euphrates", "Euphrates", "Euphrates", "Euphrates", "Euphrates", "Euphrates", "Euphrates", "Euphrates" ],
   "minorNames" : [ "Murat River", "Murat River", "Murat River", "Simav Brook", "Simav Brook", "Simav Brook", "Kelkit Brook", "Kelkit Brook", "Kelkit Brook", "Sakarya River", "Sakarya River", "Sakarya River", "Kura River", "Kura River", "Kura River", "Great Menderes River", "Great Menderes River", "Great Menderes River", "Great Menderes River", "Great Menderes River", "Aras River", "Maritsa", "Maritsa", "Kızılırmak River", "Kızılırmak River", "Kızılırmak River", "Ceyhan River", "Ceyhan River", "Ceyhan River" ],
-  "lakeNames" : [ "Lake Van", "Lake Tuz", null, null, "Lake Beyşehir", "Lake Eğirdir", null ]
+  "lakeNames" : [ "Lake Van", "Lake Tuz", null, null, "Lake Beyşehir", "Lake Eğirdir", null ],
+  "nameTranslations" : {
+    "Aras River" : {
+      "de" : [ "Aras" ],
+      "fr" : [ "Araxe" ]
+    },
+    "Ceyhan River" : {
+      "de" : [ "Ceyhan" ],
+      "fr" : [ "Ceyhan" ]
+    },
+    "Euphrates" : {
+      "de" : [ "Euphrat" ],
+      "fr" : [ "Euphrate" ]
+    },
+    "Great Menderes River" : {
+      "de" : [ "Großer Mäander" ],
+      "fr" : [ "Méandre" ]
+    },
+    "Kelkit Brook" : {
+      "de" : [ "Kelkit Çayı" ],
+      "fr" : [ "Kelkit" ]
+    },
+    "Kura River" : {
+      "de" : [ "Kura" ],
+      "fr" : [ "Koura" ]
+    },
+    "Kızılırmak River" : {
+      "de" : [ "Kızılırmak" ],
+      "fr" : [ "Kızılırmak" ]
+    },
+    "Lake Beyşehir" : {
+      "de" : [ "Beyşehir" ],
+      "fr" : [ "Beyşehir" ]
+    },
+    "Lake Eğirdir" : {
+      "de" : [ "Eğirdir" ],
+      "fr" : [ "Eğirdir" ]
+    },
+    "Lake Tuz" : {
+      "de" : [ "Tuz" ],
+      "fr" : [ "Tuz" ]
+    },
+    "Lake Van" : {
+      "de" : [ "Vansee" ],
+      "fr" : [ "Van" ]
+    },
+    "Maritsa" : {
+      "de" : [ "Mariza" ]
+    },
+    "Murat River" : {
+      "de" : [ "Murat" ],
+      "fr" : [ "Murat" ]
+    },
+    "Sakarya River" : {
+      "de" : [ "Sakarya" ],
+      "fr" : [ "Sakarya" ]
+    },
+    "Simav Brook" : {
+      "de" : [ "Simav Çayı" ],
+      "fr" : [ "Simav Çayı" ]
+    },
+    "Tigris" : {
+      "fr" : [ "Tigre" ]
+    }
+  }
 }

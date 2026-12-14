@@ -33,5 +33,21 @@
   "longestRiver" : "Danube",
   "majorNames" : [ "Danube", "Danube" ],
   "minorNames" : [ "Drina", "Drina", "Great Morava", "Great Morava", "Sava", "Sava", "Sava", null, "Tisza" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Danube" : {
+      "de" : [ "Donau" ]
+    },
+    "Great Morava" : {
+      "de" : [ "Morava" ],
+      "fr" : [ "Morava" ]
+    },
+    "Sava" : {
+      "de" : [ "Save" ],
+      "fr" : [ "Save" ]
+    },
+    "Tisza" : {
+      "de" : [ "Theiß" ]
+    }
+  }
 }

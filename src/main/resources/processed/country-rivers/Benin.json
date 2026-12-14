@@ -33,5 +33,15 @@
   "longestRiver" : "Ouémé River",
   "majorNames" : [ "Niger" ],
   "minorNames" : [ "Oti River", "Oti River", "Oti River", "Oti River", "Oti River", "Ouémé River", "Ouémé River", "Ouémé River", "Ouémé River", "Ouémé River", "Ouémé River", "Ouémé River" ],
-  "lakeNames" : [ null ]
+  "lakeNames" : [ null ],
+  "nameTranslations" : {
+    "Oti River" : {
+      "de" : [ "Oti" ],
+      "fr" : [ "Pendjari" ]
+    },
+    "Ouémé River" : {
+      "de" : [ "Ouémé" ],
+      "fr" : [ "Ouémé" ]
+    }
+  }
 }

@@ -33,5 +33,11 @@
   "longestRiver" : "Lempa River",
   "majorNames" : [ ],
   "minorNames" : [ "Lempa River", "Lempa River", "Lempa River", "Lempa River", "Lempa River", "Lempa River" ],
-  "lakeNames" : [ null ]
+  "lakeNames" : [ null ],
+  "nameTranslations" : {
+    "Lempa River" : {
+      "de" : [ "Lempa" ],
+      "fr" : [ "Lempa" ]
+    }
+  }
 }

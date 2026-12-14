@@ -33,5 +33,50 @@
   "longestRiver" : "Orange River",
   "majorNames" : [ "Orange River", "Orange River", "Orange River", "Orange River", "Vaal River", "Vaal River", "Vaal River", "Vaal River", "Vaal River", "Vaal River", "Vaal River" ],
   "minorNames" : [ "Gamtoos River", "Gamtoos River", "Gamtoos River", "Notwane River", "Notwane River", "Mogalakwena River", "Mogalakwena River", null, null, null, "Great Kei River", "Great Kei River", "Great Kei River", "Olifants River", "Olifants River", "Molopo River", "Molopo River", "Molopo River", null, null, null, null, null, null, null, "Caledon River", "Caledon River", "Tugela River", "Tugela River", "Tugela River", null, null, "Orange River", "Orange River", "Orange River", "Orange River", "Orange River", "Orange River", "Limpopo River", "Limpopo River", "Limpopo River", "Limpopo River" ],
-  "lakeNames" : [ null, null, null, null ]
+  "lakeNames" : [ null, null, null, null ],
+  "nameTranslations" : {
+    "Caledon River" : {
+      "de" : [ "Caledon" ],
+      "fr" : [ "Caledon" ]
+    },
+    "Gamtoos River" : {
+      "de" : [ "Gamtoos" ],
+      "fr" : [ "Gamtoos" ]
+    },
+    "Great Kei River" : {
+      "de" : [ "Great Kei" ],
+      "fr" : [ "Grand Kei" ]
+    },
+    "Limpopo River" : {
+      "de" : [ "Limpopo" ],
+      "fr" : [ "Limpopo" ]
+    },
+    "Mogalakwena River" : {
+      "fr" : [ "Mogalakwena" ]
+    },
+    "Molopo River" : {
+      "de" : [ "Molopo" ],
+      "fr" : [ "Molopo" ]
+    },
+    "Notwane River" : {
+      "de" : [ "Notwane" ],
+      "fr" : [ "Notwani" ]
+    },
+    "Olifants River" : {
+      "de" : [ "Olifants" ],
+      "fr" : [ "Olifants" ]
+    },
+    "Orange River" : {
+      "de" : [ "Oranje" ],
+      "fr" : [ "Orange" ]
+    },
+    "Tugela River" : {
+      "de" : [ "Tugela" ],
+      "fr" : [ "Tugela" ]
+    },
+    "Vaal River" : {
+      "de" : [ "Vaal" ],
+      "fr" : [ "Vaal" ]
+    }
+  }
 }

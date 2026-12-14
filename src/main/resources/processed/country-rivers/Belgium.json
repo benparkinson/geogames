@@ -33,5 +33,14 @@
   "longestRiver" : "Meuse",
   "majorNames" : [ ],
   "minorNames" : [ "Meuse", "Scheldt", "Scheldt", "Meuse", "Meuse" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Meuse" : {
+      "de" : [ "Maas" ]
+    },
+    "Scheldt" : {
+      "de" : [ "Schelde" ],
+      "fr" : [ "Escaut" ]
+    }
+  }
 }

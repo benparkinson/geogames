@@ -33,5 +33,15 @@
   "longestRiver" : "Jubba River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, "Shebelle River", "Jubba River", "Jubba River" ],
-  "lakeNames" : [ null ]
+  "lakeNames" : [ null ],
+  "nameTranslations" : {
+    "Jubba River" : {
+      "de" : [ "Juba" ],
+      "fr" : [ "Jubba" ]
+    },
+    "Shebelle River" : {
+      "de" : [ "Shabelle" ],
+      "fr" : [ "Chébéli" ]
+    }
+  }
 }

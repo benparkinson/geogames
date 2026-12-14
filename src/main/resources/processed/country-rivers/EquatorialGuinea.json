@@ -33,5 +33,11 @@
   "longestRiver" : "Benito River",
   "majorNames" : [ ],
   "minorNames" : [ "Benito River", "Benito River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Benito River" : {
+      "de" : [ "Mbini" ],
+      "fr" : [ "Mbini" ]
+    }
+  }
 }

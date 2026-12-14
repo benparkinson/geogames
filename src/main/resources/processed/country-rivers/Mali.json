@@ -33,5 +33,27 @@
   "longestRiver" : "Niger",
   "majorNames" : [ "Bafing River", "Senegal River", "Senegal River", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger" ],
   "minorNames" : [ "Bagoé", "Bagoé", "Bagoé", "Bagoé", "Bagoé", "Baoulé", "Baoulé", null, "Komoé River", "Baoulé", "Baoulé", "Baoulé", "Bani River", "Bani River" ],
-  "lakeNames" : [ "Lake Débo" ]
+  "lakeNames" : [ "Lake Débo" ],
+  "nameTranslations" : {
+    "Bafing River" : {
+      "de" : [ "Bafing" ],
+      "fr" : [ "Bafing" ]
+    },
+    "Bani River" : {
+      "de" : [ "Bani" ],
+      "fr" : [ "Bani" ]
+    },
+    "Komoé River" : {
+      "de" : [ "Comoé" ],
+      "fr" : [ "Comoé" ]
+    },
+    "Lake Débo" : {
+      "de" : [ "Débo" ],
+      "fr" : [ "Débo" ]
+    },
+    "Senegal River" : {
+      "de" : [ "Senegal" ],
+      "fr" : [ "Sénégal" ]
+    }
+  }
 }

@@ -33,5 +33,15 @@
   "longestRiver" : "Gambia River",
   "majorNames" : [ "Senegal River", "Senegal River", "Senegal River", "Senegal River" ],
   "minorNames" : [ "Gambia River", "Gambia River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Gambia River" : {
+      "de" : [ "Gambia" ],
+      "fr" : [ "Gambie" ]
+    },
+    "Senegal River" : {
+      "de" : [ "Senegal" ],
+      "fr" : [ "Sénégal" ]
+    }
+  }
 }

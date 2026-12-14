@@ -21,5 +21,9 @@
     "latitude" : -28.5729,
     "longitude" : 16.4871
   },
-  "countries" : [ "South Africa", "Lesotho", "Namibia" ]
+  "countries" : [ "South Africa", "Lesotho", "Namibia" ],
+  "translations" : {
+    "de" : [ "Oranje" ],
+    "fr" : [ "Orange" ]
+  }
 }

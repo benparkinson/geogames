@@ -33,5 +33,55 @@
   "longestRiver" : "Magdalena River",
   "majorNames" : [ "Magdalena River", "Magdalena River", "Magdalena River", "Magdalena River", "Magdalena River", "Orinoco River", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro", "Amazon" ],
   "minorNames" : [ "Cauca River", "Cauca River", "Cauca River", "Cauca River", null, null, "Vaupés River", "Vaupés River", "Ajajú River", "Ajajú River", "Ajajú River", "Ajajú River", "Mira River", "Mira River", "Atrato River", "Atrato River", "Atrato River", "Putumayo River", "Putumayo River", "Putumayo River", "Putumayo River", "Putumayo River", "Putumayo River", null, null, null, null, null, "Meta River", "Meta River", "Meta River", "Meta River", "Japurá River", "Japurá River", "Japurá River", "Japurá River", "Japurá River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Ajajú River" : {
+      "de" : [ "Ajajú Fluss" ],
+      "fr" : [ "Rivière Ajajú" ]
+    },
+    "Amazon" : {
+      "de" : [ "Amazonas" ],
+      "fr" : [ "Amazone" ]
+    },
+    "Atrato River" : {
+      "de" : [ "Atrato" ],
+      "fr" : [ "Atrato" ]
+    },
+    "Cauca River" : {
+      "de" : [ "Cauca" ],
+      "fr" : [ "Cauca" ]
+    },
+    "Japurá River" : {
+      "de" : [ "Japurá" ],
+      "fr" : [ "Caquetá" ]
+    },
+    "Magdalena River" : {
+      "de" : [ "Magdalena" ],
+      "fr" : [ "Magdalena" ]
+    },
+    "Meta River" : {
+      "de" : [ "Meta" ],
+      "fr" : [ "Meta" ]
+    },
+    "Mira River" : {
+      "de" : [ "Mira" ],
+      "fr" : [ "Mira" ]
+    },
+    "Orinoco River" : {
+      "de" : [ "Orinoco" ],
+      "fr" : [ "Orénoque" ]
+    },
+    "Putumayo River" : {
+      "de" : [ "Putumayo" ],
+      "fr" : [ "Putumayo" ]
+    },
+    "Rio Negro" : {
+      "de" : [ "Negro" ],
+      "fr" : [ "Negro" ]
+    },
+    "Vaupés River" : {
+      "de" : [ "Vaupés" ],
+      "fr" : [ "Vaupés" ]
+    }
+  }
 }

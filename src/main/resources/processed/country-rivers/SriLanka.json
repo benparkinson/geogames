@@ -33,5 +33,11 @@
   "longestRiver" : "Mahaweli River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, "Mahaweli River", "Mahaweli River", "Mahaweli River", "Mahaweli River", "Mahaweli River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Mahaweli River" : {
+      "de" : [ "Mahaweli" ],
+      "fr" : [ "Mahaweli" ]
+    }
+  }
 }

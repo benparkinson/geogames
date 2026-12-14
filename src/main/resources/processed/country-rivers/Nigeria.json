@@ -33,5 +33,43 @@
   "longestRiver" : "Niger",
   "majorNames" : [ "Benue River", "Benue River", "Benue River", "Benue River", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger", "Niger" ],
   "minorNames" : [ "Hadejia River", "Hadejia River", "Hadejia River", "Hadejia River", "Hadejia River", "Ogun River", "Ogun River", "Ogun River", null, null, "Gongola River", "Gongola River", "Yobe River", "Yobe River", "Yobe River", "Kaduna River", "Kaduna River", "Sokoto River", "Sokoto River", "Sokoto River", null, null, "Chari River" ],
-  "lakeNames" : [ "Kainji Lake" ]
+  "lakeNames" : [ "Kainji Lake" ],
+  "nameTranslations" : {
+    "Benue River" : {
+      "de" : [ "Benue" ],
+      "fr" : [ "Bénoué" ]
+    },
+    "Chari River" : {
+      "de" : [ "Schari" ],
+      "fr" : [ "Chari" ]
+    },
+    "Gongola River" : {
+      "de" : [ "Gongola" ],
+      "fr" : [ "Gongola" ]
+    },
+    "Hadejia River" : {
+      "de" : [ "Hadejia" ],
+      "fr" : [ "Hadejia" ]
+    },
+    "Kaduna River" : {
+      "de" : [ "Kaduna" ],
+      "fr" : [ "Kaduna" ]
+    },
+    "Kainji Lake" : {
+      "de" : [ "Kainji-Stausee" ],
+      "fr" : [ "Kainji" ]
+    },
+    "Ogun River" : {
+      "de" : [ "Ogun" ],
+      "fr" : [ "Ogun" ]
+    },
+    "Sokoto River" : {
+      "de" : [ "Sokoto" ],
+      "fr" : [ "Sokoto" ]
+    },
+    "Yobe River" : {
+      "de" : [ "Komadugu Yobe" ],
+      "fr" : [ "Komadougou Yobé" ]
+    }
+  }
 }

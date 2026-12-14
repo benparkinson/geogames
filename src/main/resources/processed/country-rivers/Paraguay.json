@@ -33,5 +33,27 @@
   "longestRiver" : "Paraná River",
   "majorNames" : [ "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River" ],
   "minorNames" : [ "Rio Verde", "Rio Verde", "Rio Verde", "Rio Verde", "Jejuí Guazú River", null, "Pilcomayo River", "Pilcomayo River" ],
-  "lakeNames" : [ "Itaipu Reservoir", null ]
+  "lakeNames" : [ "Itaipu Reservoir", null ],
+  "nameTranslations" : {
+    "Itaipu Reservoir" : {
+      "de" : [ "Itaipu-Stausee" ],
+      "fr" : [ "Barrage d'Itaipu" ]
+    },
+    "Jejuí Guazú River" : {
+      "de" : [ "Rio Jejuí Guazú" ],
+      "fr" : [ "Río Jejuí Guazú" ]
+    },
+    "Paraná River" : {
+      "de" : [ "Paraná" ],
+      "fr" : [ "Paraná" ]
+    },
+    "Pilcomayo River" : {
+      "de" : [ "Río Pilcomayo" ],
+      "fr" : [ "Pilcomayo" ]
+    },
+    "Rio Verde" : {
+      "de" : [ "Verde River" ],
+      "fr" : [ "Verde" ]
+    }
+  }
 }

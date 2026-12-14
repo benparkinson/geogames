@@ -33,5 +33,31 @@
   "longestRiver" : "Chari River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, "Bahr Aouk River", "Yobe River", "Logone River", "Chari River", "Chari River", "Chari River", "Chari River", "Ouham River" ],
-  "lakeNames" : [ "Lake Chad" ]
+  "lakeNames" : [ "Lake Chad" ],
+  "nameTranslations" : {
+    "Bahr Aouk River" : {
+      "de" : [ "Bahr Aouk" ],
+      "fr" : [ "Bahr Aouk" ]
+    },
+    "Chari River" : {
+      "de" : [ "Schari" ],
+      "fr" : [ "Chari" ]
+    },
+    "Lake Chad" : {
+      "de" : [ "Tschadsee" ],
+      "fr" : [ "Tchad" ]
+    },
+    "Logone River" : {
+      "de" : [ "Logone" ],
+      "fr" : [ "Logone" ]
+    },
+    "Ouham River" : {
+      "de" : [ "Ouham" ],
+      "fr" : [ "Bahr Sara" ]
+    },
+    "Yobe River" : {
+      "de" : [ "Komadugu Yobe" ],
+      "fr" : [ "Komadougou Yobé" ]
+    }
+  }
 }

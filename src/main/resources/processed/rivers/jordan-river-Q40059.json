@@ -21,5 +21,9 @@
     "latitude" : 31.2305,
     "longitude" : 35.4006
   },
-  "countries" : [ "Israel", "Palestine", "Jordan", "Lebanon" ]
+  "countries" : [ "Israel", "Palestine", "Jordan", "Lebanon" ],
+  "translations" : {
+    "de" : [ "Jordan" ],
+    "fr" : [ "Jourdain" ]
+  }
 }

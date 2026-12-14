@@ -21,5 +21,9 @@
     "latitude" : 72.2944,
     "longitude" : 126.6897
   },
-  "countries" : [ "Russia" ]
+  "countries" : [ "Russia" ],
+  "translations" : {
+    "de" : [ "Lena" ],
+    "fr" : [ "Léna" ]
+  }
 }

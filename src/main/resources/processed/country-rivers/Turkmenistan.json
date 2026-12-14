@@ -33,5 +33,27 @@
   "longestRiver" : "Amu Darya",
   "majorNames" : [ ],
   "minorNames" : [ "Hari River", "Zeravshan", "Atrek River", "Atrek River", "Amu Darya", "Amu Darya", "Amu Darya" ],
-  "lakeNames" : [ "Sarygamysh Lake" ]
+  "lakeNames" : [ "Sarygamysh Lake" ],
+  "nameTranslations" : {
+    "Amu Darya" : {
+      "de" : [ "Amudarja" ],
+      "fr" : [ "Amou-Daria" ]
+    },
+    "Atrek River" : {
+      "de" : [ "Atrak" ],
+      "fr" : [ "Atrak" ]
+    },
+    "Hari River" : {
+      "de" : [ "Hari Rud" ],
+      "fr" : [ "Hari Rûd" ]
+    },
+    "Sarygamysh Lake" : {
+      "de" : [ "Sarykamyschsee" ],
+      "fr" : [ "Sary Kamysh" ]
+    },
+    "Zeravshan" : {
+      "de" : [ "Serafschan" ],
+      "fr" : [ "Zeravchan" ]
+    }
+  }
 }

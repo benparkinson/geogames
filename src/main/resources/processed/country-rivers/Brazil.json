@@ -33,5 +33,287 @@
   "longestRiver" : "Amazon",
   "majorNames" : [ "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Araguaia River", "Araguaia River", "Araguaia River", "Araguaia River", "Araguaia River", "Araguaia River", "Araguaia River", "Araguaia River", "São Francisco River", "São Francisco River", "São Francisco River", "São Francisco River", "São Francisco River", "São Francisco River", "São Francisco River", "São Francisco River", "Paranaíba River", "Paranaíba River", "Paranaíba River", "Paranaíba River", "Paranaíba River", "Paranaíba River", "Paranaíba River", "Paranaíba River", "Tocantins River", "Tocantins River", "Indaiá River", "Indaiá River", "Javaés River", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro", "Guaporé River", "Madeira River", "Madeira River", "Madeira River", "Madeira River", "Madeira River", "Madeira River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Amazon", "Amazon", "Amazon", "Amazon", "Amazon", "Amazon", "Amazon", "Amazon", "Amazon", "Amazon", "Amazon", "Amazon" ],
   "minorNames" : [ "Coari River", "Coari River", "Coari River", "Coari River", "Dos Bois River", "Dos Bois River", "Dos Bois River", "Dos Bois River", "Vaupés River", "Vaupés River", "Vaupés River", "Aripuanã River", "Aripuanã River", "Aripuanã River", "Aripuanã River", "Teles Pires River", "Teles Pires River", "Unini River", "Unini River", "Unini River", "Jutai River", "Jutai River", "Jutai River", "Rio das Mortes", "Rio das Mortes", "Rio das Mortes", "Miranda River", "Miranda River", "Miranda River", "Rio Verde", "Rio Verde", "Rio Verde", "Taquari River", "Taquari River", "Taquari River", "Ivaí River", "river Pardo", "river Pardo", null, null, "Javary River", "Javary River", "Javary River", "Javary River", null, null, null, "Corumbá River", "Corumbá River", "Corumbá River", "Tietê River", "Tietê River", "Tietê River", "Tietê River", "Tietê River", "Tietê River", "Tietê River", "Tietê River", "Mearim River", "Mearim River", "Mearim River", "Mearim River", "Mearim River", null, null, null, null, "Contas River", "Contas River", "Contas River", "Maicuru River", "Maicuru River", "Maicuru River", "Una River", "Una River", "Una River", "Piauí River", "Piauí River", "Piauí River", "Ribeira River", "Ribeira River", "Ribeira River", "Ituxi River", "Ituxi River", "Ituxi River", "Ituxi River", null, null, null, null, "Nhamundá River", "Nhamundá River", "Nhamundá River", "Itiquira River", "Itiquira River", "Ivinhema River", "Ivinhema River", "Ivinhema River", "Río Verde", "Río Verde", "Río Verde", "Ibicuí River", "Ibicuí River", "Ibicuí River", "Guaporé River", "Guaporé River", "Guaporé River", "Guaporé River", "Río Negro", "Paranapanema River", "Paranapanema River", "Paranapanema River", "Paranapanema River", "Paranapanema River", "Paranapanema River", "Paranapanema River", "Paranapanema River", "Paranapanema River", "Trombetas River", "Trombetas River", "Trombetas River", "Trombetas River", "Trombetas River", "Jari River", "Jari River", "Jari River", "Juruá River", "Juruá River", "Juruá River", "Juruá River", "Parnaíba River", "Parnaíba River", "Parnaíba River", "Parnaíba River", "Jamanxim River", "Jamanxim River", "Jamanxim River", null, null, "Iriri River", "Iriri River", "Iriri River", "Iriri River", "Gurupí River", "Gurupí River", "Gurupí River", "Gurupí River", "Rio Amapari", "Rio Amapari", "Rio Amapari", "Rio Amapari", "Doce River", "Doce River", "Doce River", "Doce River", "Putumayo River", null, null, "Jequitinhonha River", "Jequitinhonha River", "Jequitinhonha River", "Jequitinhonha River", "Branco River", "Branco River", "Branco River", "Branco River", "Purus River", "Purus River", "Purus River", "Purus River", "Madre de Dios River", null, null, null, null, "Uruguay River", "Uruguay River", "Uruguay River", "Uruguay River", "Tocantins River", "Tocantins River", "Tocantins River", "Tocantins River", "Grande River", "Grande River", "Grande River", "Grande River", "Grande River", "Grande River", "Grande River", "Grande River", "Grande River", "Grande River", "Grande River", "Culuene River", "Culuene River", "Juruena River", "Juruena River", "Xingu River", "Xingu River", "Xingu River", "Tapajós River", "Tapajós River", "Tapajós River", "Japurá River", "Japurá River" ],
-  "lakeNames" : [ "Sobradinho Reservoir", "Lagoa Mirim", "Lago Tucuruí", "Itaipu Reservoir", "Lagoa dos Bois", null, "Bariri Reservoir", null, "Três Marias Dam", null, null, "Água Vermelha Reservoir", null, null, null, null, "Barra Bonita Reservoir", "Lagoa do Erepecur", null, null, "Lago Grande", null, null ]
+  "lakeNames" : [ "Sobradinho Reservoir", "Lagoa Mirim", "Lago Tucuruí", "Itaipu Reservoir", "Lagoa dos Bois", null, "Bariri Reservoir", null, "Três Marias Dam", null, null, "Água Vermelha Reservoir", null, null, null, null, "Barra Bonita Reservoir", "Lagoa do Erepecur", null, null, "Lago Grande", null, null ],
+  "nameTranslations" : {
+    "Amazon" : {
+      "de" : [ "Amazonas" ],
+      "fr" : [ "Amazone" ]
+    },
+    "Araguaia River" : {
+      "de" : [ "Araguaia" ],
+      "fr" : [ "Araguaia" ]
+    },
+    "Aripuanã River" : {
+      "de" : [ "Aripuanã" ],
+      "fr" : [ "Aripuanã" ]
+    },
+    "Bariri Reservoir" : {
+      "de" : [ "Bariri" ],
+      "fr" : [ "Power Plant Bariri" ]
+    },
+    "Barra Bonita Reservoir" : {
+      "de" : [ "Barra Bonita" ],
+      "fr" : [ "Barra Bonita" ]
+    },
+    "Branco River" : {
+      "de" : [ "Branco" ],
+      "fr" : [ "Branco" ]
+    },
+    "Coari River" : {
+      "de" : [ "Rio Coari" ],
+      "fr" : [ "Coari" ]
+    },
+    "Contas River" : {
+      "de" : [ "Rio de Contas" ],
+      "fr" : [ "Contas" ]
+    },
+    "Corumbá River" : {
+      "de" : [ "Corumbá" ],
+      "fr" : [ "Corumbá" ]
+    },
+    "Culuene River" : {
+      "de" : [ "Culuene" ],
+      "fr" : [ "Culuene" ]
+    },
+    "Doce River" : {
+      "de" : [ "Doce" ],
+      "fr" : [ "Doce" ]
+    },
+    "Dos Bois River" : {
+      "de" : [ "Bois" ],
+      "fr" : [ "Bois" ]
+    },
+    "Grande River" : {
+      "de" : [ "Grande" ],
+      "fr" : [ "Grande" ]
+    },
+    "Guaporé River" : {
+      "de" : [ "Guaporé" ],
+      "fr" : [ "Guaporé" ]
+    },
+    "Gurupí River" : {
+      "de" : [ "Rio Gurupí" ],
+      "fr" : [ "Gurupi" ]
+    },
+    "Ibicuí River" : {
+      "de" : [ "Rio Ibicuí" ],
+      "fr" : [ "Ibicuí" ]
+    },
+    "Indaiá River" : {
+      "de" : [ "Rio Indaiá" ],
+      "fr" : [ "Indaiá" ]
+    },
+    "Iriri River" : {
+      "de" : [ "Iriri" ],
+      "fr" : [ "Iriri" ]
+    },
+    "Itaipu Reservoir" : {
+      "de" : [ "Itaipu-Stausee" ],
+      "fr" : [ "Barrage d'Itaipu" ]
+    },
+    "Itiquira River" : {
+      "de" : [ "Rio Itiquira" ],
+      "fr" : [ "Itiquira" ]
+    },
+    "Ituxi River" : {
+      "de" : [ "Ituxi" ],
+      "fr" : [ "Rio Ituxi" ]
+    },
+    "Ivaí River" : {
+      "de" : [ "Ivaí" ],
+      "fr" : [ "Ivaí" ]
+    },
+    "Ivinhema River" : {
+      "de" : [ "Rio Ivinhema" ],
+      "fr" : [ "Ivinhema" ]
+    },
+    "Jamanxim River" : {
+      "de" : [ "Rio Jamanxim" ],
+      "fr" : [ "Jamanxim" ]
+    },
+    "Japurá River" : {
+      "de" : [ "Japurá" ],
+      "fr" : [ "Caquetá" ]
+    },
+    "Jari River" : {
+      "de" : [ "Rio Jari" ],
+      "fr" : [ "Rio Jari" ]
+    },
+    "Javary River" : {
+      "de" : [ "Javari" ],
+      "fr" : [ "Javari" ]
+    },
+    "Javaés River" : {
+      "de" : [ "Javaés" ],
+      "fr" : [ "Braço Menor do Araguaia" ]
+    },
+    "Jequitinhonha River" : {
+      "de" : [ "Rio Jequitinhonha" ],
+      "fr" : [ "Jequitinhonha" ]
+    },
+    "Juruena River" : {
+      "de" : [ "Juruena" ],
+      "fr" : [ "Juruena" ]
+    },
+    "Juruá River" : {
+      "de" : [ "Juruá" ],
+      "fr" : [ "Juruá" ]
+    },
+    "Jutai River" : {
+      "de" : [ "Rio Jutaí" ],
+      "fr" : [ "Jutaí" ]
+    },
+    "Lago Tucuruí" : {
+      "de" : [ "Tucuruí-Stausee" ],
+      "fr" : [ "Tucuruí" ]
+    },
+    "Lagoa Mirim" : {
+      "de" : [ "Merín" ]
+    },
+    "Lagoa do Erepecur" : {
+      "de" : [ "Lago de  Erepecu" ],
+      "fr" : [ "Lago de Erepecu" ]
+    },
+    "Lagoa dos Bois" : {
+      "de" : [ "Furnas-Stausee" ],
+      "fr" : [ "Barrage de Furnas" ]
+    },
+    "Madeira River" : {
+      "de" : [ "Madeira" ],
+      "fr" : [ "Madeira" ]
+    },
+    "Madre de Dios River" : {
+      "de" : [ "Madre de Dios" ],
+      "fr" : [ "Madre de Dios" ]
+    },
+    "Maicuru River" : {
+      "de" : [ "Maicuru-Fluss" ],
+      "fr" : [ "Maicuru" ]
+    },
+    "Mearim River" : {
+      "de" : [ "Mearim" ],
+      "fr" : [ "Mearim" ]
+    },
+    "Miranda River" : {
+      "de" : [ "Miranda" ],
+      "fr" : [ "Miranda" ]
+    },
+    "Nhamundá River" : {
+      "fr" : [ "Nhamundá" ]
+    },
+    "Paranapanema River" : {
+      "de" : [ "Paranapanema" ],
+      "fr" : [ "Paranapanema" ]
+    },
+    "Paranaíba River" : {
+      "de" : [ "Paranaíba" ],
+      "fr" : [ "Paranaíba" ]
+    },
+    "Paraná River" : {
+      "de" : [ "Paraná" ],
+      "fr" : [ "Paraná" ]
+    },
+    "Parnaíba River" : {
+      "de" : [ "Parnaíba" ],
+      "fr" : [ "Parnaíba" ]
+    },
+    "Piauí River" : {
+      "fr" : [ "Piauí" ]
+    },
+    "Purus River" : {
+      "de" : [ "Purus" ],
+      "fr" : [ "Purus" ]
+    },
+    "Putumayo River" : {
+      "de" : [ "Putumayo" ],
+      "fr" : [ "Putumayo" ]
+    },
+    "Ribeira River" : {
+      "fr" : [ "Ribeira" ]
+    },
+    "Rio Amapari" : {
+      "de" : [ "Amapari" ],
+      "fr" : [ "Amapari" ]
+    },
+    "Rio Negro" : {
+      "de" : [ "Negro" ],
+      "fr" : [ "Negro" ]
+    },
+    "Rio Verde" : {
+      "de" : [ "Verde River" ],
+      "fr" : [ "Verde" ]
+    },
+    "Río Negro" : {
+      "de" : [ "Negro" ],
+      "fr" : [ "Negro" ]
+    },
+    "Río Verde" : {
+      "de" : [ "Verde River" ],
+      "fr" : [ "Verde" ]
+    },
+    "Sobradinho Reservoir" : {
+      "de" : [ "Sobradinho-Stausee" ],
+      "fr" : [ "Sobradinho" ]
+    },
+    "São Francisco River" : {
+      "de" : [ "São Francisco" ],
+      "fr" : [ "São Francisco" ]
+    },
+    "Tapajós River" : {
+      "de" : [ "Tapajós" ],
+      "fr" : [ "Tapajós" ]
+    },
+    "Taquari River" : {
+      "de" : [ "Taquari" ],
+      "fr" : [ "Taquari" ]
+    },
+    "Teles Pires River" : {
+      "de" : [ "Teles Pires" ],
+      "fr" : [ "São Manuel" ]
+    },
+    "Tietê River" : {
+      "de" : [ "Tietê" ],
+      "fr" : [ "Tietê" ]
+    },
+    "Tocantins River" : {
+      "de" : [ "Tocantins" ],
+      "fr" : [ "Tocantins" ]
+    },
+    "Trombetas River" : {
+      "de" : [ "Trombetas" ],
+      "fr" : [ "Trombetas" ]
+    },
+    "Três Marias Dam" : {
+      "de" : [ "Três-Marias-Talsperre" ],
+      "fr" : [ "Barrage de Três Marias" ]
+    },
+    "Una River" : {
+      "de" : [ "Una" ],
+      "fr" : [ "Una" ]
+    },
+    "Unini River" : {
+      "de" : [ "Rio Unini" ],
+      "fr" : [ "Inini" ]
+    },
+    "Uruguay River" : {
+      "de" : [ "Uruguay" ],
+      "fr" : [ "Uruguay" ]
+    },
+    "Vaupés River" : {
+      "de" : [ "Vaupés" ],
+      "fr" : [ "Vaupés" ]
+    },
+    "Xingu River" : {
+      "de" : [ "Xingu" ],
+      "fr" : [ "Xingu" ]
+    },
+    "river Pardo" : {
+      "de" : [ "Pardo River" ],
+      "fr" : [ "Pardo" ]
+    },
+    "Água Vermelha Reservoir" : {
+      "de" : [ "Água-Vermelha-Stausee" ],
+      "fr" : [ "Barrage d'Agua Vermetha" ]
+    }
+  }
 }

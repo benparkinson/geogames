@@ -33,5 +33,11 @@
   "longestRiver" : "Great Morava",
   "majorNames" : [ ],
   "minorNames" : [ "Great Morava", "Great Morava" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Great Morava" : {
+      "de" : [ "Morava" ],
+      "fr" : [ "Morava" ]
+    }
+  }
 }

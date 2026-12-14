@@ -21,5 +21,9 @@
     "latitude" : 25.9658,
     "longitude" : -97.1393
   },
-  "countries" : [ "United States of America", "Mexico" ]
+  "countries" : [ "United States of America", "Mexico" ],
+  "translations" : {
+    "de" : [ "Grande" ],
+    "fr" : [ "Grande" ]
+  }
 }

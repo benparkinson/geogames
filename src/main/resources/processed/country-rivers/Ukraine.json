@@ -33,5 +33,56 @@
   "longestRiver" : "Dnieper",
   "majorNames" : [ "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Danube", null ],
   "minorNames" : [ "Seym", "Seym", "Southern Bug", "Southern Bug", "Southern Bug", "Southern Bug", "Southern Bug", "Southern Bug", "Western Bug", "Western Bug", "Western Bug", null, "Pripyat River", "Pripyat River", "Donets", "Donets", "Desna", "Desna", "Prut", "Prut", "Prut", "Dniester", "Dniester", "Dniester", "Dniester", "Dniester", "Dniester", "Dniester", "Tisza", "Tisza", "Tisza", "Tisza", "Tisza" ],
-  "lakeNames" : [ null, "Kakhovka Reservoir", "Kremenchuk Reservoir", "Kyiv Reservoir", null, null, null ]
+  "lakeNames" : [ null, "Kakhovka Reservoir", "Kremenchuk Reservoir", "Kyiv Reservoir", null, null, null ],
+  "nameTranslations" : {
+    "Danube" : {
+      "de" : [ "Donau" ]
+    },
+    "Dnieper" : {
+      "de" : [ "Dnepr" ],
+      "fr" : [ "Dniepr" ]
+    },
+    "Dniester" : {
+      "de" : [ "Dnister" ],
+      "fr" : [ "Dniestr" ]
+    },
+    "Donets" : {
+      "de" : [ "Siwerskyj Donez" ]
+    },
+    "Kakhovka Reservoir" : {
+      "de" : [ "Kachowkaer Stausee" ],
+      "fr" : [ "Kakhovka" ]
+    },
+    "Kremenchuk Reservoir" : {
+      "de" : [ "Krementschuker Stausee" ],
+      "fr" : [ "Krementchouk" ]
+    },
+    "Kyiv Reservoir" : {
+      "de" : [ "Kiewer Meer" ],
+      "fr" : [ "Kiev" ]
+    },
+    "Pripyat River" : {
+      "de" : [ "Prypjat" ],
+      "fr" : [ "Pripiat" ]
+    },
+    "Prut" : {
+      "de" : [ "Pruth" ],
+      "fr" : [ "Prout" ]
+    },
+    "Seym" : {
+      "de" : [ "Seim" ],
+      "fr" : [ "Seïm" ]
+    },
+    "Southern Bug" : {
+      "de" : [ "Südlicher Bug" ],
+      "fr" : [ "Boug méridional" ]
+    },
+    "Tisza" : {
+      "de" : [ "Theiß" ]
+    },
+    "Western Bug" : {
+      "de" : [ "Bug" ],
+      "fr" : [ "Bug" ]
+    }
+  }
 }

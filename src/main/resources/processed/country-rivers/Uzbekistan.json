@@ -33,5 +33,35 @@
   "longestRiver" : "Amu Darya",
   "majorNames" : [ ],
   "minorNames" : [ "Zeravshan", "Syr Darya", "Syr Darya", "Naryn River", "Amu Darya", "Amu Darya", "Amu Darya", "Amu Darya", "Amu Darya", "Amu Darya" ],
-  "lakeNames" : [ "Sarygamysh Lake", "South Aral Sea", "Aydar Lake", null ]
+  "lakeNames" : [ "Sarygamysh Lake", "South Aral Sea", "Aydar Lake", null ],
+  "nameTranslations" : {
+    "Amu Darya" : {
+      "de" : [ "Amudarja" ],
+      "fr" : [ "Amou-Daria" ]
+    },
+    "Aydar Lake" : {
+      "de" : [ "Aydarkoʻl" ],
+      "fr" : [ "Aydar" ]
+    },
+    "Naryn River" : {
+      "de" : [ "Naryn" ],
+      "fr" : [ "Naryn" ]
+    },
+    "Sarygamysh Lake" : {
+      "de" : [ "Sarykamyschsee" ],
+      "fr" : [ "Sary Kamysh" ]
+    },
+    "South Aral Sea" : {
+      "de" : [ "Westlicher Aralsee" ],
+      "fr" : [ "Grande Aral" ]
+    },
+    "Syr Darya" : {
+      "de" : [ "Syrdarja" ],
+      "fr" : [ "Syr-Daria" ]
+    },
+    "Zeravshan" : {
+      "de" : [ "Serafschan" ],
+      "fr" : [ "Zeravchan" ]
+    }
+  }
 }

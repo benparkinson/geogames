@@ -33,5 +33,19 @@
   "longestRiver" : "Ruzizi River",
   "majorNames" : [ "Kagera River", "Kagera River" ],
   "minorNames" : [ "Ruzizi River", "Ruzizi River" ],
-  "lakeNames" : [ "Lake Tanganyika" ]
+  "lakeNames" : [ "Lake Tanganyika" ],
+  "nameTranslations" : {
+    "Kagera River" : {
+      "de" : [ "Kagera-Nil" ],
+      "fr" : [ "Kagera" ]
+    },
+    "Lake Tanganyika" : {
+      "de" : [ "Tanganjikasee" ],
+      "fr" : [ "Tanganyika" ]
+    },
+    "Ruzizi River" : {
+      "de" : [ "Ruzizi" ],
+      "fr" : [ "Rusizi" ]
+    }
+  }
 }

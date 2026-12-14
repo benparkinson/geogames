@@ -33,5 +33,37 @@
   "longestRiver" : "Tigris",
   "majorNames" : [ "Tigris", "Tigris", "Tigris", "Tigris", "Shatt al-Hayy", "Euphrates", "Euphrates", "Euphrates", "Euphrates", "Euphrates", "Euphrates", null ],
   "minorNames" : [ "Karkheh River", null, null, null, null ],
-  "lakeNames" : [ "Lake Tharthar", "Lake Milh", "Lake Hammar", "Lake Habbaniyah" ]
+  "lakeNames" : [ "Lake Tharthar", "Lake Milh", "Lake Hammar", "Lake Habbaniyah" ],
+  "nameTranslations" : {
+    "Euphrates" : {
+      "de" : [ "Euphrat" ],
+      "fr" : [ "Euphrate" ]
+    },
+    "Karkheh River" : {
+      "de" : [ "Karkheh" ],
+      "fr" : [ "Karkheh" ]
+    },
+    "Lake Habbaniyah" : {
+      "de" : [ "Al-Habbaniyya" ],
+      "fr" : [ "Habbaniya" ]
+    },
+    "Lake Hammar" : {
+      "de" : [ "Hammar-See" ],
+      "fr" : [ "Al-hammar" ]
+    },
+    "Lake Milh" : {
+      "de" : [ "Razzaza" ]
+    },
+    "Lake Tharthar" : {
+      "de" : [ "Tharthar" ],
+      "fr" : [ "Lac-réservoir du Thartar" ]
+    },
+    "Shatt al-Hayy" : {
+      "de" : [ "Shatt Al Gharraf" ],
+      "fr" : [ "Shatt Al Gharraf" ]
+    },
+    "Tigris" : {
+      "fr" : [ "Tigre" ]
+    }
+  }
 }

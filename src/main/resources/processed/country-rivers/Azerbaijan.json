@@ -33,5 +33,19 @@
   "longestRiver" : "Kura River",
   "majorNames" : [ ],
   "minorNames" : [ "Kura River", "Kura River", "Kura River", "Aras River", "Aras River", "Aras River", "Aras River" ],
-  "lakeNames" : [ "Mingachevir reservoir" ]
+  "lakeNames" : [ "Mingachevir reservoir" ],
+  "nameTranslations" : {
+    "Aras River" : {
+      "de" : [ "Aras" ],
+      "fr" : [ "Araxe" ]
+    },
+    "Kura River" : {
+      "de" : [ "Kura" ],
+      "fr" : [ "Koura" ]
+    },
+    "Mingachevir reservoir" : {
+      "de" : [ "Mingəçevir-Stausee" ],
+      "fr" : [ "Mingachevir" ]
+    }
+  }
 }

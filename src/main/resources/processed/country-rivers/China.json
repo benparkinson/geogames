@@ -33,5 +33,448 @@
   "longestRiver" : "Yellow River",
   "majorNames" : [ "Xi River", "Xi River", "Xi River", "Xi River", "Xi River", "Derung-Nmai River", "Derung-Nmai River", "Nanpan River", "Nanpan River", "Nanpan River", "Nanpan River", "Nanpan River", "Salween River", "Salween River", "Salween River", "Salween River", "Salween River", "Hongshui River", "Hongshui River", "Hongshui River", null, null, null, "Indus", "Sengge Zangbo", "Sengge Zangbo", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Yellow River", "Amur River", "Amur River", "Amur River", "Argun River", "Argun River", "Argun River", "Argun River", "Argun River", "Argun River", "Amur River", "Amur River", "Yellow River", "Yellow River", "Yellow River", "Irtysh", "Irtysh", "Irtysh", "Matsang Tsangpo", "Matsang Tsangpo", "Matsang Tsangpo", "Matsang Tsangpo", null, null, null, "Mekong", "Mekong", "Mekong", "Mekong", "Mekong", "Yarlung", "Yarlung", "Yarlung", "Brahmaputra River", "Yangtze", "Yangtze", "Yangtze", "Ulan Moron", "Ulan Moron", "Tongtian River", "Tongtian River", "Jinsha River", "Jinsha River", "Jinsha River", "Jinsha River", "Yangtze", "Yangtze", "Yangtze", "Yangtze", "Yangtze" ],
   "minorNames" : [ "Fen River", "Fen River", "Qiemo River", "Huan River", "Tuo River", "Tuo River", "Quan River", "Muling River", "Songhua River", "Songhua River", "Songhua River", "Chumar River", "Chumar River", "Chumar River", "Chumar River", "Chumar River", "Yalu River", "Yalu River", "Yalu River", "Yalu River", "Yalu River", "Taoer River", "Taoer River", "Taoer River", "Taoer River", "Taoer River", null, null, "Black River", "Black River", "Black River", "Daling River", "Daling River", "Daling River", "Zuo River", null, null, null, null, null, null, null, null, null, "Wei River", "Wei River", "Wei River", "Wei River", null, null, null, null, null, null, null, "Yurungkax He", "Yurungkax He", null, null, "Jing River", "Jing River", "Jing River", null, null, "Qin He", "Qin He", "Ou River", "Ou River", "Ou River", "Toxkan He", null, null, "Zhang River", "Zhang River", "Luan River", "Luan River", null, null, "Rong River", "Nen River", "Nen River", null, null, null, null, null, "Songhua River", null, null, null, null, null, null, null, null, null, null, "Ili River", null, null, null, null, null, null, null, null, null, null, null, "Ghaghara River", "Ghaghara River", "Wu River", "Wu River", "Wu River", "Wu River", "Xiang River", "Xiang River", "Xiang River", "Xiang River", "Huai River", "Huai River", "Huai River", "Huai River", "Kunges River", "Kunges River", null, null, null, "Min River", "Min River", "Min River", "Manas River", "Manas River", "Buh He", "Buh He", "Jialing River", "Jialing River", "Jialing River", "Jialing River", "Dong River", "Dong River", "Dong River", "Dong River", "Dong River", "Yalong River", "Yalong River", "Yalong River", "Yalong River", "Yalong River", null, null, null, null, "Bei River", "Bei River", "Bei River", null, null, null, "Yongding River", null, "Ussuri", "Ussuri", "Yu River", null, "Yarkand River", "Yarkand River", "Liao River", "Liao River", "Liao River", "Yuan River", "Yuan River", "Yuan River", "Yuan River", "Yuan River", "Yuan River", "Yuan River", "Yuan River", "Sutlej", "Sutlej", "Sutlej", "Sutlej", "Han River", "Han River", "Han River", "Han River", "Han River", "Han River", "Han River", "Gan River", "Gan River", "Gan River", "Gan River", "Gan River", "Red River", "Red River", "Red River", "Dadu River", "Dadu River", "Dadu River", "Dadu River", "Xar Moron River", "Xar Moron River", "Xar Moron River", "Konqi He", "Tarim River", "Tarim River", "Xiliao River", "Songhua River", "Songhua River", null, null ],
-  "lakeNames" : [ "Qinghai Lake", "Khanka", "Lake Tai", "Hulun Lake", "Hongze Lake", "Poyang Lake", "Namtso", "Siling Lake", null, "Bosten Lake", "Gaoyou Lake", "Tangra Yumco", "Chao Lake", "Danjiangkou Reservoir", "Dongting Lake", "Yamdrok Lake", "Ayakum Lake", "Ngoring Lake", "Buir Lake", "Lake Ebinur", null, "Gyaring Lake", "Ang Laren Lake", "Geren Cuo", null, null, "Liangzi Lake", "Ngangzê Co", "Lake Manasarovar", null, "Longgan Lake", null, "Xinfengjiang Reservoir", "Aqqikkol Hu", null, null, "Nansi Lake", "Shijiu Lake", "Lumaqangdong Co", null, "Hong Lake", "Pangong Tso", null, null, null, null, "Lake Rakshastal", null, null, null, "Huiten Nur", "Lake Puma Yumco", "Guozha Lake", null, "Gas Hure Hu", "Dalai Nur", null, null, null, null, null, "Chagan Lake", "Elsen Nur", null, null, "Ulansuhai Nur", "Ge Lake", null, null, null, null, null, null, null, "Songhua Lake", null, null, null, null, null, "Aksai Chin Lake", null, "Lake Wuchang", null, null, null, null, null, "Dongping Lake", null, null, null, null, null, null, "Luoma Lake", null, null ]
+  "lakeNames" : [ "Qinghai Lake", "Khanka", "Lake Tai", "Hulun Lake", "Hongze Lake", "Poyang Lake", "Namtso", "Siling Lake", null, "Bosten Lake", "Gaoyou Lake", "Tangra Yumco", "Chao Lake", "Danjiangkou Reservoir", "Dongting Lake", "Yamdrok Lake", "Ayakum Lake", "Ngoring Lake", "Buir Lake", "Lake Ebinur", null, "Gyaring Lake", "Ang Laren Lake", "Geren Cuo", null, null, "Liangzi Lake", "Ngangzê Co", "Lake Manasarovar", null, "Longgan Lake", null, "Xinfengjiang Reservoir", "Aqqikkol Hu", null, null, "Nansi Lake", "Shijiu Lake", "Lumaqangdong Co", null, "Hong Lake", "Pangong Tso", null, null, null, null, "Lake Rakshastal", null, null, null, "Huiten Nur", "Lake Puma Yumco", "Guozha Lake", null, "Gas Hure Hu", "Dalai Nur", null, null, null, null, null, "Chagan Lake", "Elsen Nur", null, null, "Ulansuhai Nur", "Ge Lake", null, null, null, null, null, null, null, "Songhua Lake", null, null, null, null, null, "Aksai Chin Lake", null, "Lake Wuchang", null, null, null, null, null, "Dongping Lake", null, null, null, null, null, null, "Luoma Lake", null, null ],
+  "nameTranslations" : {
+    "Aksai Chin Lake" : {
+      "de" : [ "Aksai Chin" ],
+      "fr" : [ "Alesayqin Ha" ]
+    },
+    "Amur River" : {
+      "de" : [ "Amur" ],
+      "fr" : [ "Amour" ]
+    },
+    "Ang Laren Lake" : {
+      "de" : [ "Ngangla Ringeo" ],
+      "fr" : [ "Ngangla Ringeo" ]
+    },
+    "Aqqikkol Hu" : {
+      "fr" : [ "Lake Aqqikkol" ]
+    },
+    "Argun River" : {
+      "de" : [ "Argun" ],
+      "fr" : [ "Argoun" ]
+    },
+    "Ayakum Lake" : {
+      "de" : [ "Ayakkum Hu" ],
+      "fr" : [ "Lake Ayakum" ]
+    },
+    "Bei River" : {
+      "de" : [ "Bei" ],
+      "fr" : [ "Bei" ]
+    },
+    "Black River" : {
+      "de" : [ "Schwarzer Fluss" ],
+      "fr" : [ "Noire" ]
+    },
+    "Bosten Lake" : {
+      "de" : [ "Bosten" ],
+      "fr" : [ "Bosten" ]
+    },
+    "Brahmaputra River" : {
+      "de" : [ "Brahmaputra" ],
+      "fr" : [ "Brahmapoutre" ]
+    },
+    "Buh He" : {
+      "de" : [ "Buhahe" ],
+      "fr" : [ "Bug" ]
+    },
+    "Buir Lake" : {
+      "de" : [ "Buir Nur" ],
+      "fr" : [ "Buir" ]
+    },
+    "Chagan Lake" : {
+      "de" : [ "Qagan Pao" ],
+      "fr" : [ "Chagan" ]
+    },
+    "Chao Lake" : {
+      "de" : [ "Chao Hu" ],
+      "fr" : [ "Chao" ]
+    },
+    "Chumar River" : {
+      "de" : [ "Chumar" ],
+      "fr" : [ "Chumar" ]
+    },
+    "Dadu River" : {
+      "de" : [ "Dadu He" ],
+      "fr" : [ "Dadu" ]
+    },
+    "Dalai Nur" : {
+      "fr" : [ "Dalinur" ]
+    },
+    "Daling River" : {
+      "de" : [ "Daling" ],
+      "fr" : [ "Daling" ]
+    },
+    "Danjiangkou Reservoir" : {
+      "de" : [ "Danjiangkou-Talsperre" ],
+      "fr" : [ "Danjiangkou Shuiku" ]
+    },
+    "Derung-Nmai River" : {
+      "de" : [ "N'Mai Hka" ],
+      "fr" : [ "N'Mai" ]
+    },
+    "Dong River" : {
+      "de" : [ "Dong" ],
+      "fr" : [ "Dong" ]
+    },
+    "Dongping Lake" : {
+      "de" : [ "Dongping Hu" ],
+      "fr" : [ "Lac Dongting" ]
+    },
+    "Dongting Lake" : {
+      "de" : [ "Dongting" ],
+      "fr" : [ "Dongting" ]
+    },
+    "Fen River" : {
+      "de" : [ "Fen He" ],
+      "fr" : [ "Fen" ]
+    },
+    "Gan River" : {
+      "de" : [ "Gan" ],
+      "fr" : [ "Gan" ]
+    },
+    "Gaoyou Lake" : {
+      "de" : [ "Gaoyou Hu" ]
+    },
+    "Gas Hure Hu" : {
+      "de" : [ "Gas Hu" ],
+      "fr" : [ "Gas Hu" ]
+    },
+    "Ge Lake" : {
+      "de" : [ "Ge Hu" ],
+      "fr" : [ "Ge Hu" ]
+    },
+    "Geren Cuo" : {
+      "de" : [ "Gyaring Co" ],
+      "fr" : [ "Gyaring Lake" ]
+    },
+    "Ghaghara River" : {
+      "de" : [ "Ghaghara" ],
+      "fr" : [ "Karnali" ]
+    },
+    "Guozha Lake" : {
+      "de" : [ "Gozha Co" ],
+      "fr" : [ "Gozha Co" ]
+    },
+    "Gyaring Lake" : {
+      "de" : [ "Gyaring Hu" ],
+      "fr" : [ "Gyaring" ]
+    },
+    "Han River" : {
+      "de" : [ "Han" ],
+      "fr" : [ "Han" ]
+    },
+    "Hong Lake" : {
+      "de" : [ "Hong Hu" ],
+      "fr" : [ "Hong" ]
+    },
+    "Hongshui River" : {
+      "de" : [ "Hongshui" ],
+      "fr" : [ "Hongshui" ]
+    },
+    "Hongze Lake" : {
+      "de" : [ "Hongze Hu" ],
+      "fr" : [ "Lac Hongze" ]
+    },
+    "Huai River" : {
+      "de" : [ "Huai He" ],
+      "fr" : [ "Huai He" ]
+    },
+    "Huan River" : {
+      "de" : [ "Gelber Fluss" ],
+      "fr" : [ "Huan" ]
+    },
+    "Huiten Nur" : {
+      "fr" : [ "Zhuonai Lake" ]
+    },
+    "Hulun Lake" : {
+      "de" : [ "Hulun" ],
+      "fr" : [ "Hulun" ]
+    },
+    "Ili River" : {
+      "de" : [ "Ili" ],
+      "fr" : [ "Ili" ]
+    },
+    "Irtysh" : {
+      "de" : [ "Irtysch" ],
+      "fr" : [ "Irtych" ]
+    },
+    "Jialing River" : {
+      "de" : [ "Jialing" ],
+      "fr" : [ "Jialing" ]
+    },
+    "Jing River" : {
+      "de" : [ "Jing He" ],
+      "fr" : [ "Jing" ]
+    },
+    "Jinsha River" : {
+      "de" : [ "Jinsha-Fluss" ],
+      "fr" : [ "Fleuve Jinsha" ]
+    },
+    "Khanka" : {
+      "de" : [ "Chankasee" ]
+    },
+    "Konqi He" : {
+      "de" : [ "Konqi" ]
+    },
+    "Kunges River" : {
+      "de" : [ "Künes" ],
+      "fr" : [ "Rivière Gongnaisi" ]
+    },
+    "Lake Ebinur" : {
+      "de" : [ "Ebinur-See" ],
+      "fr" : [ "Ebinur Hu" ]
+    },
+    "Lake Manasarovar" : {
+      "de" : [ "Manasarovar" ],
+      "fr" : [ "Manasarovar" ]
+    },
+    "Lake Puma Yumco" : {
+      "de" : [ "Puma Yumco" ],
+      "fr" : [ "Puma Yumco" ]
+    },
+    "Lake Rakshastal" : {
+      "de" : [ "Rakshastal" ],
+      "fr" : [ "Rakshastal" ]
+    },
+    "Lake Tai" : {
+      "de" : [ "Tai Hu" ],
+      "fr" : [ "Tai" ]
+    },
+    "Lake Wuchang" : {
+      "de" : [ "Wuchang Lake" ],
+      "fr" : [ "Lac de Wuchang" ]
+    },
+    "Liangzi Lake" : {
+      "de" : [ "Liangzi-See" ],
+      "fr" : [ "Lac Liangzi" ]
+    },
+    "Liao River" : {
+      "de" : [ "Liao He" ],
+      "fr" : [ "Liao" ]
+    },
+    "Longgan Lake" : {
+      "de" : [ "Longhu" ],
+      "fr" : [ "Longhu" ]
+    },
+    "Luan River" : {
+      "de" : [ "Luan He" ],
+      "fr" : [ "Luan He" ]
+    },
+    "Lumaqangdong Co" : {
+      "de" : [ "Lumajangdong Co" ],
+      "fr" : [ "Lumajangdong Co" ]
+    },
+    "Luoma Lake" : {
+      "de" : [ "Luoma Hu" ],
+      "fr" : [ "Lac Lugu" ]
+    },
+    "Manas River" : {
+      "de" : [ "Manas" ],
+      "fr" : [ "Manas" ]
+    },
+    "Matsang Tsangpo" : {
+      "de" : [ "Maquan" ],
+      "fr" : [ "Maquan" ]
+    },
+    "Mekong" : {
+      "fr" : [ "Mékong" ]
+    },
+    "Min River" : {
+      "de" : [ "Min-Fluss" ],
+      "fr" : [ "Min" ]
+    },
+    "Muling River" : {
+      "de" : [ "Muling He" ],
+      "fr" : [ "Muling He" ]
+    },
+    "Namtso" : {
+      "de" : [ "Nam Co" ]
+    },
+    "Nanpan River" : {
+      "de" : [ "Nanpan" ],
+      "fr" : [ "Nanpan" ]
+    },
+    "Nansi Lake" : {
+      "de" : [ "Weishan Lake" ],
+      "fr" : [ "Lac de Weishan" ]
+    },
+    "Nen River" : {
+      "de" : [ "Nen" ],
+      "fr" : [ "Nen" ]
+    },
+    "Ngangzê Co" : {
+      "de" : [ "Ngangzi Co" ],
+      "fr" : [ "Ngangzi Co" ]
+    },
+    "Ngoring Lake" : {
+      "de" : [ "Ngoring Hu" ],
+      "fr" : [ "Lac Ngoring" ]
+    },
+    "Ou River" : {
+      "de" : [ "Ou" ],
+      "fr" : [ "Ou" ]
+    },
+    "Pangong Tso" : {
+      "fr" : [ "Pangong" ]
+    },
+    "Poyang Lake" : {
+      "de" : [ "Poyang" ],
+      "fr" : [ "Poyang" ]
+    },
+    "Qiemo River" : {
+      "de" : [ "Qiemo-Fluss" ],
+      "fr" : [ "Qarqan" ]
+    },
+    "Qin He" : {
+      "fr" : [ "Qin" ]
+    },
+    "Qinghai Lake" : {
+      "de" : [ "Qinghai" ],
+      "fr" : [ "Qinghai" ]
+    },
+    "Quan River" : {
+      "fr" : [ "Quan" ]
+    },
+    "Red River" : {
+      "de" : [ "Red" ],
+      "fr" : [ "Rouge" ]
+    },
+    "Rong River" : {
+      "fr" : [ "Rong" ]
+    },
+    "Salween River" : {
+      "de" : [ "Saluen" ],
+      "fr" : [ "Salouen" ]
+    },
+    "Sengge Zangbo" : {
+      "de" : [ "Sênggê Zangbo" ],
+      "fr" : [ "Shiquan" ]
+    },
+    "Shijiu Lake" : {
+      "de" : [ "Shijiu Hu" ],
+      "fr" : [ "Lac Shijiu" ]
+    },
+    "Siling Lake" : {
+      "de" : [ "Serling Tsho" ],
+      "fr" : [ "Siling" ]
+    },
+    "Songhua Lake" : {
+      "de" : [ "Songhua Hu" ],
+      "fr" : [ "Songhua" ]
+    },
+    "Songhua River" : {
+      "de" : [ "Songhua" ],
+      "fr" : [ "Songhua" ]
+    },
+    "Sutlej" : {
+      "de" : [ "Satluj" ]
+    },
+    "Taoer River" : {
+      "de" : [ "Tao’er" ],
+      "fr" : [ "Tao’er" ]
+    },
+    "Tarim River" : {
+      "de" : [ "Tarim" ],
+      "fr" : [ "Tarim" ]
+    },
+    "Tongtian River" : {
+      "de" : [ "Zhi Qu" ],
+      "fr" : [ "Fleuve Tongtian" ]
+    },
+    "Toxkan He" : {
+      "fr" : [ "Toxkan" ]
+    },
+    "Tuo River" : {
+      "de" : [ "Tuo" ],
+      "fr" : [ "Tuo" ]
+    },
+    "Ulan Moron" : {
+      "de" : [ "Tuotuo He" ],
+      "fr" : [ "Tuotuo" ]
+    },
+    "Ussuri" : {
+      "fr" : [ "Oussouri" ]
+    },
+    "Wei River" : {
+      "de" : [ "Wei He" ],
+      "fr" : [ "Wei He" ]
+    },
+    "Wu River" : {
+      "de" : [ "Wu" ],
+      "fr" : [ "Wu" ]
+    },
+    "Xar Moron River" : {
+      "de" : [ "Xar Moron He" ],
+      "fr" : [ "Shira Mören" ]
+    },
+    "Xi River" : {
+      "de" : [ "Westfluss" ],
+      "fr" : [ "Xi" ]
+    },
+    "Xiang River" : {
+      "de" : [ "Xiang" ],
+      "fr" : [ "Xiang" ]
+    },
+    "Xiliao River" : {
+      "de" : [ "Xiliao He" ],
+      "fr" : [ "Xiliao" ]
+    },
+    "Xinfengjiang Reservoir" : {
+      "de" : [ "Xinfeng-Stausee" ],
+      "fr" : [ "Xinfengjiang Shuiku" ]
+    },
+    "Yalong River" : {
+      "de" : [ "Yalong" ],
+      "fr" : [ "Yalong" ]
+    },
+    "Yalu River" : {
+      "de" : [ "Yalu" ],
+      "fr" : [ "Yalou" ]
+    },
+    "Yamdrok Lake" : {
+      "de" : [ "Yamzhog Yumco" ],
+      "fr" : [ "Yamdrok-Tso" ]
+    },
+    "Yangtze" : {
+      "de" : [ "Jangtsekiang" ],
+      "fr" : [ "Yangzi" ]
+    },
+    "Yarkand River" : {
+      "de" : [ "Yarkant" ],
+      "fr" : [ "Yarkand" ]
+    },
+    "Yarlung" : {
+      "de" : [ "Yarlung-Fluss" ],
+      "fr" : [ "Yarlung Tsanpo" ]
+    },
+    "Yellow River" : {
+      "de" : [ "Ngoring Lake" ],
+      "fr" : [ "Huang" ]
+    },
+    "Yongding River" : {
+      "de" : [ "Yongding He" ],
+      "fr" : [ "Yongding" ]
+    },
+    "Yu River" : {
+      "de" : [ "Yu" ],
+      "fr" : [ "Yu" ]
+    },
+    "Yuan River" : {
+      "de" : [ "Yuan" ],
+      "fr" : [ "Yuan" ]
+    },
+    "Yurungkax He" : {
+      "de" : [ "Yurungkax" ],
+      "fr" : [ "Yurungkash" ]
+    },
+    "Zhang River" : {
+      "de" : [ "Zhang He" ],
+      "fr" : [ "Zhang" ]
+    },
+    "Zuo River" : {
+      "de" : [ "Zuo" ],
+      "fr" : [ "Zuo" ]
+    }
+  }
 }

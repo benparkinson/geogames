@@ -21,5 +21,9 @@
     "latitude" : -35.3769,
     "longitude" : 139.3629
   },
-  "countries" : [ "Australia" ]
+  "countries" : [ "Australia" ],
+  "translations" : {
+    "de" : [ "Murray" ],
+    "fr" : [ "Murray" ]
+  }
 }

@@ -33,5 +33,27 @@
   "longestRiver" : "Black Volta",
   "majorNames" : [ ],
   "minorNames" : [ "Oti River", "Oti River", "Oti River", "White Volta", "White Volta", "White Volta", "Black Volta", "Black Volta", "Volta River", "Volta River" ],
-  "lakeNames" : [ "Lake Volta" ]
+  "lakeNames" : [ "Lake Volta" ],
+  "nameTranslations" : {
+    "Black Volta" : {
+      "de" : [ "Schwarzer Volta" ],
+      "fr" : [ "Volta Noire" ]
+    },
+    "Lake Volta" : {
+      "de" : [ "Volta-Stausee" ],
+      "fr" : [ "Volta" ]
+    },
+    "Oti River" : {
+      "de" : [ "Oti" ],
+      "fr" : [ "Pendjari" ]
+    },
+    "Volta River" : {
+      "de" : [ "Volta" ],
+      "fr" : [ "Volta" ]
+    },
+    "White Volta" : {
+      "de" : [ "Weißer Volta" ],
+      "fr" : [ "Volta Blanche" ]
+    }
+  }
 }

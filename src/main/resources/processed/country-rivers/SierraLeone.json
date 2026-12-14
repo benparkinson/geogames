@@ -33,5 +33,11 @@
   "longestRiver" : "Rokel River",
   "majorNames" : [ ],
   "minorNames" : [ "Rokel River", "Rokel River", "Rokel River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Rokel River" : {
+      "de" : [ "Rokel" ],
+      "fr" : [ "Rokel" ]
+    }
+  }
 }

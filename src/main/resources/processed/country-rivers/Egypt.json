@@ -33,5 +33,19 @@
   "longestRiver" : "Nile",
   "majorNames" : [ "Nile", "Nile", "Nile", "Nile", "Nile", null, null ],
   "minorNames" : [ null, null, null, null, null, null ],
-  "lakeNames" : [ "Lake Nasser", "Great Bitter Lake" ]
+  "lakeNames" : [ "Lake Nasser", "Great Bitter Lake" ],
+  "nameTranslations" : {
+    "Great Bitter Lake" : {
+      "de" : [ "Bitterseen" ],
+      "fr" : [ "lacs Amer" ]
+    },
+    "Lake Nasser" : {
+      "de" : [ "Nassersee" ],
+      "fr" : [ "Nasser" ]
+    },
+    "Nile" : {
+      "de" : [ "Nil" ],
+      "fr" : [ "Nil" ]
+    }
+  }
 }

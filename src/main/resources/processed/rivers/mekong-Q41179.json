@@ -21,5 +21,8 @@
     "latitude" : 10.2376,
     "longitude" : 106.1187
   },
-  "countries" : [ "China", "Laos", "Cambodia", "Thailand", "Vietnam", "Myanmar" ]
+  "countries" : [ "China", "Laos", "Cambodia", "Thailand", "Vietnam", "Myanmar" ],
+  "translations" : {
+    "fr" : [ "Mékong" ]
+  }
 }

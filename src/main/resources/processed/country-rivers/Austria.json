@@ -33,5 +33,28 @@
   "longestRiver" : "Danube",
   "majorNames" : [ "Rhine", "Danube" ],
   "minorNames" : [ "Inn", "Inn", "Inn", "Morava", "Adige", "Mur", "Mur", "Mur", "Drava", "Drava", "Drava", "Drava" ],
-  "lakeNames" : [ "Lake Constance" ]
+  "lakeNames" : [ "Lake Constance" ],
+  "nameTranslations" : {
+    "Adige" : {
+      "de" : [ "Etsch" ]
+    },
+    "Danube" : {
+      "de" : [ "Donau" ]
+    },
+    "Drava" : {
+      "de" : [ "Drau" ],
+      "fr" : [ "Drave" ]
+    },
+    "Lake Constance" : {
+      "de" : [ "Bodensee" ],
+      "fr" : [ "Constance" ]
+    },
+    "Morava" : {
+      "de" : [ "March" ]
+    },
+    "Rhine" : {
+      "de" : [ "Rhein" ],
+      "fr" : [ "Rhin" ]
+    }
+  }
 }

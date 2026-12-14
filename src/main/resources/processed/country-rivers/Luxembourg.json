@@ -33,5 +33,10 @@
   "longestRiver" : null,
   "majorNames" : [ ],
   "minorNames" : [ "Moselle" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Moselle" : {
+      "de" : [ "Mosel" ]
+    }
+  }
 }

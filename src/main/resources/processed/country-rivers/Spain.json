@@ -33,5 +33,21 @@
   "longestRiver" : "Ebro",
   "majorNames" : [ ],
   "minorNames" : [ "Minho River", "Minho River", "Segre", "Segre", "Minho River", "Guadalquivir", "Guadalquivir", "Guadalquivir", "Guadalquivir", null, null, "Guadiana", "Guadiana", "Guadiana", "Guadiana", "Guadiana", "Guadiana", "Guadiana", null, null, "Douro", "Douro", "Douro", "Ebro", "Ebro", "Ebro", "Ebro", "Tagus", "Tagus", "Tagus", "Tagus", "Tagus", "Tagus", "Tagus", "Garonne", "Garonne" ],
-  "lakeNames" : [ null ]
+  "lakeNames" : [ null ],
+  "nameTranslations" : {
+    "Ebro" : {
+      "fr" : [ "Èbre" ]
+    },
+    "Minho River" : {
+      "de" : [ "Miño" ],
+      "fr" : [ "Minho" ]
+    },
+    "Segre" : {
+      "fr" : [ "Sègre" ]
+    },
+    "Tagus" : {
+      "de" : [ "Tajo" ],
+      "fr" : [ "Tage" ]
+    }
+  }
 }

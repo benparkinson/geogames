@@ -33,5 +33,23 @@
   "longestRiver" : "Black Volta",
   "majorNames" : [ ],
   "minorNames" : [ "Oti River", "Oti River", "Oti River", "Komoé River", "Komoé River", "Komoé River", "Komoé River", "White Volta", "White Volta", "Black Volta", "Black Volta", "Black Volta" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Black Volta" : {
+      "de" : [ "Schwarzer Volta" ],
+      "fr" : [ "Volta Noire" ]
+    },
+    "Komoé River" : {
+      "de" : [ "Comoé" ],
+      "fr" : [ "Comoé" ]
+    },
+    "Oti River" : {
+      "de" : [ "Oti" ],
+      "fr" : [ "Pendjari" ]
+    },
+    "White Volta" : {
+      "de" : [ "Weißer Volta" ],
+      "fr" : [ "Volta Blanche" ]
+    }
+  }
 }

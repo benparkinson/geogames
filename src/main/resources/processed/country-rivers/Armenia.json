@@ -33,5 +33,15 @@
   "longestRiver" : "Aras River",
   "majorNames" : [ ],
   "minorNames" : [ "Aras River", "Aras River" ],
-  "lakeNames" : [ "Lake Sevan" ]
+  "lakeNames" : [ "Lake Sevan" ],
+  "nameTranslations" : {
+    "Aras River" : {
+      "de" : [ "Aras" ],
+      "fr" : [ "Araxe" ]
+    },
+    "Lake Sevan" : {
+      "de" : [ "Sewansee" ],
+      "fr" : [ "Sevan" ]
+    }
+  }
 }

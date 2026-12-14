@@ -21,5 +21,9 @@
     "latitude" : 30.1238,
     "longitude" : 31.2369
   },
-  "countries" : [ "Sudan", "Egypt" ]
+  "countries" : [ "Sudan", "Egypt" ],
+  "translations" : {
+    "de" : [ "Nil" ],
+    "fr" : [ "Nil" ]
+  }
 }

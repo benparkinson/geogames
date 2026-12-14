@@ -21,5 +21,9 @@
     "latitude" : 62.7453,
     "longitude" : -164.4817
   },
-  "countries" : [ "United States of America", "Canada" ]
+  "countries" : [ "United States of America", "Canada" ],
+  "translations" : {
+    "de" : [ "Yukon" ],
+    "fr" : [ "Yukon" ]
+  }
 }

@@ -33,5 +33,19 @@
   "longestRiver" : "Kagera River",
   "majorNames" : [ "Kagera River", "Kagera River" ],
   "minorNames" : [ "Ruzizi River" ],
-  "lakeNames" : [ "Lake Kivu" ]
+  "lakeNames" : [ "Lake Kivu" ],
+  "nameTranslations" : {
+    "Kagera River" : {
+      "de" : [ "Kagera-Nil" ],
+      "fr" : [ "Kagera" ]
+    },
+    "Lake Kivu" : {
+      "de" : [ "Kiwusee" ],
+      "fr" : [ "Kivu" ]
+    },
+    "Ruzizi River" : {
+      "de" : [ "Ruzizi" ],
+      "fr" : [ "Rusizi" ]
+    }
+  }
 }

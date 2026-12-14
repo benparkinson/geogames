@@ -33,5 +33,15 @@
   "longestRiver" : "Orange River",
   "majorNames" : [ ],
   "minorNames" : [ "Caledon River", "Caledon River", "Orange River", "Orange River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Caledon River" : {
+      "de" : [ "Caledon" ],
+      "fr" : [ "Caledon" ]
+    },
+    "Orange River" : {
+      "de" : [ "Oranje" ],
+      "fr" : [ "Orange" ]
+    }
+  }
 }

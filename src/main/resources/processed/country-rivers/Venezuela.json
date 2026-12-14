@@ -33,5 +33,59 @@
   "longestRiver" : "Orinoco River",
   "majorNames" : [ "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Orinoco River", "Rio Negro", "Rio Negro", "Rio Negro", "Rio Negro" ],
   "minorNames" : [ null, null, "Cojedes River", "Cojedes River", "Cojedes River", "Cojedes River", null, null, null, null, null, "Guárico River", "Guárico River", "Guárico River", "Guárico River", "Guárico River", "Guárico River", "Guárico River", "Ventuari River", "Ventuari River", "Ventuari River", "Casiquiare canal", "Caroní River", "Caroní River", "Caroní River", "Caroní River", "Apure River", "Apure River", "Apure River", "Apure River", "Cuyuni River", "Cuyuni River", null, "Meta River" ],
-  "lakeNames" : [ "Guri Reservoir", "Lake  Valencia", "Ing. Generoso Campilongo Reservoir", null ]
+  "lakeNames" : [ "Guri Reservoir", "Lake  Valencia", "Ing. Generoso Campilongo Reservoir", null ],
+  "nameTranslations" : {
+    "Apure River" : {
+      "de" : [ "Apure" ],
+      "fr" : [ "Apure" ]
+    },
+    "Caroní River" : {
+      "de" : [ "Caroní" ],
+      "fr" : [ "Caroní" ]
+    },
+    "Casiquiare canal" : {
+      "de" : [ "Brazo Casiquiare" ],
+      "fr" : [ "canal de Casiquiare" ]
+    },
+    "Cojedes River" : {
+      "de" : [ "Rio Cojedes" ],
+      "fr" : [ "Río Cojedes" ]
+    },
+    "Cuyuni River" : {
+      "de" : [ "Cuyuní" ],
+      "fr" : [ "Cuyuni" ]
+    },
+    "Guri Reservoir" : {
+      "de" : [ "Guri-Stausee" ],
+      "fr" : [ "Guri" ]
+    },
+    "Guárico River" : {
+      "de" : [ "Guárico" ],
+      "fr" : [ "Guárico" ]
+    },
+    "Ing. Generoso Campilongo Reservoir" : {
+      "de" : [ "Embalse de Guárico" ],
+      "fr" : [ "Embalse del Guárico" ]
+    },
+    "Lake  Valencia" : {
+      "de" : [ "Valenciasee" ],
+      "fr" : [ "Valencia" ]
+    },
+    "Meta River" : {
+      "de" : [ "Meta" ],
+      "fr" : [ "Meta" ]
+    },
+    "Orinoco River" : {
+      "de" : [ "Orinoco" ],
+      "fr" : [ "Orénoque" ]
+    },
+    "Rio Negro" : {
+      "de" : [ "Negro" ],
+      "fr" : [ "Negro" ]
+    },
+    "Ventuari River" : {
+      "de" : [ "Rio Ventuari" ],
+      "fr" : [ "Ventuari" ]
+    }
+  }
 }

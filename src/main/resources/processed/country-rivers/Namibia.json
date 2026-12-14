@@ -33,5 +33,27 @@
   "longestRiver" : "Orange River",
   "majorNames" : [ "Orange River", "Orange River", "Zambezi" ],
   "minorNames" : [ null, null, "Cunene River", "Cunene River", "Cuando River", "Cuando River", "Cuando River", "Cuando River", "Okavango River", "Okavango River", "Okavango River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Cuando River" : {
+      "de" : [ "Cuando" ],
+      "fr" : [ "Kwando" ]
+    },
+    "Cunene River" : {
+      "de" : [ "Kunene" ],
+      "fr" : [ "Kunene" ]
+    },
+    "Okavango River" : {
+      "de" : [ "Okavango" ],
+      "fr" : [ "Okavango" ]
+    },
+    "Orange River" : {
+      "de" : [ "Oranje" ],
+      "fr" : [ "Orange" ]
+    },
+    "Zambezi" : {
+      "de" : [ "Sambesi" ],
+      "fr" : [ "Zambèze" ]
+    }
+  }
 }

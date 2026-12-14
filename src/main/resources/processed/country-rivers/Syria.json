@@ -33,5 +33,18 @@
   "longestRiver" : "Euphrates",
   "majorNames" : [ "Tigris", "Euphrates", "Euphrates", "Euphrates" ],
   "minorNames" : [ ],
-  "lakeNames" : [ "Euphrates Lake" ]
+  "lakeNames" : [ "Euphrates Lake" ],
+  "nameTranslations" : {
+    "Euphrates" : {
+      "de" : [ "Euphrat" ],
+      "fr" : [ "Euphrate" ]
+    },
+    "Euphrates Lake" : {
+      "de" : [ "Assadsee" ],
+      "fr" : [ "el-Assad" ]
+    },
+    "Tigris" : {
+      "fr" : [ "Tigre" ]
+    }
+  }
 }
