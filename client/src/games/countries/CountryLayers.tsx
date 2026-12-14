@@ -77,8 +77,8 @@ export function AnswerOutline({
       pathOptions={answerPathOptions(gaveUp)}
       data={country.outline}
       key={`${country.name}/outline${gaveUp ? "/gaveUp" : ""}`}
-      // An unlabelled outline is drawn after the round's other layers, so it would otherwise catch the
-      // hover meant for the dots beneath it (the city names).
+      // An unlabelled outline ignores the pointer, so it never catches the hover meant for the layers
+      // beneath or beside it (the city names, the river and lake names).
       interactive={labelled}
     >
       {labelled && <Tooltip sticky>{country.name}</Tooltip>}
