@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
 import ChallengeInvite from "../../challenge/ChallengeInvite";
+import { hasStatus } from "../../api/http";
 import { useChallengeScore } from "../../challenge/challengeStorage";
 import { roundQuery, useRecordGuess, useRecordHint, useRound, useSubmitAnswer } from "../../api/games";
 import { GameRoundView } from "../../api/types";
@@ -12,6 +13,7 @@ import { summariseGame } from "./summaryView";
 import { FINISHED, Round, RoundAnswer, UNANSWERED } from "./Model";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { pageActions } from "../../components/UpdateNotice";
+import { removeInProgress, updateInProgress } from "./inProgressStorage";
 import { findGameModule } from "../registry";
 import { SITE_NAME } from "../../siteName";
 import { Button, Notice } from "../../ui";
@@ -107,6 +109,23 @@ function GameRoundPage({
   // A round that failed to load only costs the invite and the top bar the game's name.
   const game =
     loadedRounds.length > 0 && loadedRounds.length === data?.totalRoundCount ? summariseGame(loadedRounds) : null;
+
+  // The home page's resume card follows the game: its round and score, until it is finished or gone. Only a game
+  // that was started on this browser has an entry, and the daily and the intro never do.
+  const tracked = !daily && !intro;
+  const firstResult = firstRound?.gameResult;
+  const gameFinished = firstResult?.gameState === FINISHED;
+  const resumeScore = firstResult?.score;
+  const hasResult = firstResult !== undefined;
+  useEffect(() => {
+    if (!tracked || !hasResult) return;
+    if (gameFinished) removeInProgress(gameId);
+    else updateInProgress(gameId, { round: resumeRound, score: resumeScore ?? 0 });
+  }, [tracked, hasResult, gameFinished, gameId, resumeRound, resumeScore]);
+  const gone = hasStatus(error, 404);
+  useEffect(() => {
+    if (tracked && gone) removeInProgress(gameId);
+  }, [tracked, gone, gameId]);
 
   // A round answered before this page loaded: its next round is the likely next click. Does nothing when cached.
   const answered = data !== undefined && data.answerState !== UNANSWERED;

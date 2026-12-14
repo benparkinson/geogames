@@ -91,7 +91,10 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
     const { maxScore } = challenge;
     const score = challenge.entryCount === 0 ? null : challenge.score;
     // Remember that the new game is a challenge, and the score to beat, if there is one yet.
-    play.mutate(challengeId, { onSuccess: (game) => saveChallengeScore({ gameId: game.id, score, maxScore }) });
+    play.mutate(
+      { challengeId, gameMode: challenge.gameMode, roundCount: challenge.roundCount },
+      { onSuccess: (game) => saveChallengeScore({ gameId: game.id, score, maxScore }) },
+    );
   }
 
   const nobodyYet = data.entryCount === 0;

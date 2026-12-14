@@ -1,6 +1,7 @@
 import { useRouter } from "next/router";
 import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { RoundAnswer } from "../games/common/Model";
+import { IN_PROGRESS_LIFETIME_MS, startInProgress } from "../games/common/inProgressStorage";
 import { GAME_MODULES, RANDOM_OPTION } from "../games/registry";
 import { fetchJson, postJson } from "./http";
 import { queryKeys } from "./queryKeys";
@@ -191,7 +192,15 @@ export function useCreateGame(): {
         // The backend deploys first, so Mixed names the games this page can show.
         ...(request.gameType === RANDOM_OPTION.type && { gameTypes: GAME_MODULES.map((module) => module.type) }),
       }),
-    onSuccess: (data, { invite }) => {
+    onSuccess: (data, { request, invite }) => {
+      startInProgress({
+        gameId: data.id,
+        gameType: request.gameType,
+        roundCount: request.numberOfRounds,
+        round: 0,
+        score: 0,
+        expiresAt: Date.now() + IN_PROGRESS_LIFETIME_MS,
+      });
       router.push("/games/" + data.id + (invite ? "?invite=1" : ""));
     },
   });

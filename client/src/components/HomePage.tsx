@@ -2,6 +2,7 @@ import { useState } from "react";
 import DailyCard from "./DailyCard";
 import FooterBar from "./FooterBar";
 import GameCardGrid from "./GameCardGrid";
+import ResumeCard from "./ResumeCard";
 import SettingsMenu from "./SettingsMenu";
 import SiteHeader from "./SiteHeader";
 import { SiteHeading } from "./SiteTitle";
@@ -16,6 +17,7 @@ function HomePage(): React.JSX.Element {
       <SiteHeader title={<SiteHeading />} trailing={<SettingsMenu />} />
       <div className="home-layout">
         <section className="home-daily" aria-label="Daily challenge">
+          <ResumeCard />
           <WelcomeCard />
           <DailyCard />
         </section>
