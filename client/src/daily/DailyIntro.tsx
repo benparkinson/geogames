@@ -17,7 +17,7 @@ export default function DailyIntro(): React.JSX.Element {
       <Ticket stripTag="h1" meta={nowSeconds === null ? null : ticketDate(new Date(nowSeconds * 1000))}>
         <h2 className="gg-ticket__heading">Today&apos;s five</h2>
         <p className="gg-daily__text">
-          Five geography puzzles from a variety of game modes. Each hint and each wrong guess costs a point.
+          Five geography puzzles from a variety of game modes. Each hint costs 2 points and each wrong guess costs 1.
         </p>
         <div className="gg-daily__block">
           <DifficultyToggle />

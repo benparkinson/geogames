@@ -51,7 +51,7 @@ describe("DailyPage intro", () => {
     renderWithClient(<DailyPage />);
 
     expect(await screen.findByText(/Five geography puzzles from a variety of game modes/)).toHaveTextContent(
-      "Each hint and each wrong guess costs a point.",
+      "Each hint costs 2 points and each wrong guess costs 1.",
     );
   });
 });
