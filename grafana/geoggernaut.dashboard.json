@@ -397,10 +397,11 @@
         "y": 14
       },
       "id": 10,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (timing) (rate(geogames_challenges_created_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (timing) (increase(geogames_challenges_created_total[$__interval])))",
           "legendFormat": "Shared ({{timing}})",
           "refId": "A",
           "datasource": {
@@ -409,7 +410,7 @@
           }
         },
         {
-          "expr": "sum(rate(geogames_challenges_started_total[$__rate_interval])) * 3600",
+          "expr": "round(sum(increase(geogames_challenges_started_total[$__interval])))",
           "legendFormat": "Started by a friend",
           "refId": "B",
           "datasource": {
@@ -649,10 +650,11 @@
         "y": 31
       },
       "id": 13,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (origin) (rate(geogames_games_started_total{origin=~\"$origin\"}[$__rate_interval])) * 3600",
+          "expr": "round(sum by (origin) (increase(geogames_games_started_total{origin=~\"$origin\"}[$__interval])))",
           "legendFormat": "{{origin}}",
           "refId": "A",
           "datasource": {
@@ -961,10 +963,11 @@
         "y": 59
       },
       "id": 22,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (reason) (rate(geogames_games_rejected_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (reason) (increase(geogames_games_rejected_total[$__interval])))",
           "legendFormat": "{{reason}}",
           "refId": "A",
           "datasource": {
@@ -997,10 +1000,11 @@
         "y": 59
       },
       "id": 23,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (reason) (rate(geogames_stats_dropped_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (reason) (increase(geogames_stats_dropped_total[$__interval])))",
           "legendFormat": "{{reason}}",
           "refId": "A",
           "datasource": {
@@ -1033,10 +1037,11 @@
         "y": 59
       },
       "id": 24,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (kind) (rate(geogames_cleanup_deleted_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (kind) (increase(geogames_cleanup_deleted_total[$__interval])))",
           "legendFormat": "{{kind}}",
           "refId": "A",
           "datasource": {
@@ -1069,10 +1074,11 @@
         "y": 67
       },
       "id": 25,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (method, uri, status) (rate(http_server_requests_seconds_count{status=~\"5..\"}[$__rate_interval])) * 3600 > 0",
+          "expr": "round(sum by (method, uri, status) (increase(http_server_requests_seconds_count{status=~\"5..\"}[$__interval]))) > 0",
           "legendFormat": "{{method}} {{uri}} {{status}}",
           "refId": "A",
           "datasource": {
