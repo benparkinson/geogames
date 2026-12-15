@@ -130,6 +130,16 @@
       <plugin>
         <!-- Runs the *IT classes (Spring Boot context and real-port tests). Version from the Boot parent. -->
         <artifactId>maven-failsafe-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <!-- A failed MockMvc test would otherwise print every request and response of the
+                 test: round bodies hold whole shapes, so the CI log ran to tens of megabytes
+                 and was truncated. The assertion message says what differs. -->
+            <spring.test.mockmvc.print>none</spring.test.mockmvc.print>
+            <!-- Logbook's TRACE line per request and response is for local debugging. -->
+            <logging.level.org.zalando.logbook>INFO</logging.level.org.zalando.logbook>
+          </systemPropertyVariables>
+        </configuration>
         <executions>
           <execution>
             <goals>
