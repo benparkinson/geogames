@@ -31,8 +31,8 @@ describe("detectLanguage", () => {
 });
 
 describe("useLanguage", () => {
-  it("is English while only English has text, whatever the browser asks for", () => {
-    vi.spyOn(navigator, "languages", "get").mockReturnValue(["de-DE"]);
+  it("is English when the browser asks for a language we have no text for", () => {
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["es-ES"]);
     expect(renderHook(() => useLanguage()).result.current[0]).toBe("en");
   });
 
@@ -47,6 +47,13 @@ describe("useLanguage", () => {
     expect(localStorage.getItem("gg-language")).toBe("fr");
   });
 
+  it("reads the one browser language when the browser gives no list", () => {
+    setAvailableLanguagesForTests(["en", "de", "fr"]);
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(undefined as unknown as readonly string[]);
+    vi.spyOn(navigator, "language", "get").mockReturnValue("fr-FR");
+    expect(renderHook(() => useLanguage()).result.current[0]).toBe("fr");
+  });
+
   it("ignores an unknown stored value", () => {
     setAvailableLanguagesForTests(["en", "de", "fr"]);
     localStorage.setItem("gg-language", "klingon");
@@ -55,7 +62,7 @@ describe("useLanguage", () => {
 });
 
 describe("useMessages", () => {
-  it("gives the English messages", () => {
+  it("gives the English messages in a browser that asks for English", () => {
     expect(renderHook(() => useMessages()).result.current).toBe(en);
   });
 

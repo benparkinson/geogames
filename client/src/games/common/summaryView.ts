@@ -1,6 +1,7 @@
 import { en } from "../../i18n/messages/en";
 import type { Messages } from "../../i18n/useMessages";
 import { gameName } from "../names";
+import { placeLabel } from "../../i18n/placeLabels";
 import { AnswerCandidate, matchAnswer } from "./answers";
 import { Difficulty, GameRoundView } from "../../api/types";
 import { findGameModule, RANDOM_OPTION } from "../registry";
@@ -109,8 +110,8 @@ export function summariseGame(rounds: GameRoundView[], m: Messages = en): GameSu
     return {
       type: round.gameType.name,
       label: roundLabel(round, m),
-      answers: answers.map((a) => a.name),
-      missed,
+      answers: answers.map((a) => placeLabel(a.name)),
+      missed: missed.map(placeLabel),
       outcome,
       result,
       hintsUsed: round.hintsUsed,

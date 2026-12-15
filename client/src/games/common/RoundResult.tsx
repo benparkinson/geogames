@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, Notice, Spinner } from "../../ui";
+import { usePlaceLabel } from "../../i18n/placeLabels";
 import { useMessages } from "../../i18n/useMessages";
 import { Round } from "./Model";
 import RoundTokens from "./RoundTokens";
@@ -43,6 +44,7 @@ export default function RoundResult({
   wrongGuesses: string[];
 }): React.JSX.Element {
   const m = useMessages().round;
+  const label = usePlaceLabel();
   const { result, outcome, points } = view;
   const solved = result === "correct";
   const free = freeGuesses(round.difficulty);
@@ -227,7 +229,7 @@ export default function RoundResult({
       </div>
       {!solved && <p className="round-result__lead">{m.result.answerWas}</p>}
       <p className="round-result__answers" role="group" aria-label={m.list.label(view.answersFound, view.answerCount)}>
-        {answers.join(", ")}
+        {answers.map(label).join(", ")}
       </p>
       {wrongGuesses.length > 0 && (
         <div className="round-result__guesses">
@@ -235,7 +237,7 @@ export default function RoundResult({
           <ul aria-label={m.list.wrongGuesses}>
             {wrongGuesses.map((guess, index) => (
               <li key={index}>
-                <WrongIcon aria-hidden="true" /> {guess}
+                <WrongIcon aria-hidden="true" /> {label(guess)}
               </li>
             ))}
           </ul>

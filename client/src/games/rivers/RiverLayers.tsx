@@ -1,6 +1,7 @@
 import { GeoJSON, Marker, Tooltip } from "react-leaflet";
 import { mouthIcon, sourceIcon } from "../../map/markerIcons";
 import { answerPathOptions, clueOutlineOptions } from "../../map/constants";
+import { usePlaceLabel } from "../../i18n/placeLabels";
 import { useMessages } from "../../i18n/useMessages";
 import type { Country } from "../common/country";
 import type { River } from "./model";
@@ -35,11 +36,12 @@ export function CountryOutlines({
   countries: Country[];
   labelled?: boolean;
 }): React.JSX.Element {
+  const label = usePlaceLabel();
   return (
     <>
       {countries.map((country) => (
         <GeoJSON key={country.name} data={country.geoData} pathOptions={clueOutlineOptions()}>
-          {labelled && <Tooltip sticky>{country.name}</Tooltip>}
+          {labelled && <Tooltip sticky>{label(country.name)}</Tooltip>}
         </GeoJSON>
       ))}
     </>
