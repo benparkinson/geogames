@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Französische Süd- und Antarktisgebiete" ],
+    "fr" : [ "Terres australes et antarctiques françaises" ]
   }
 }

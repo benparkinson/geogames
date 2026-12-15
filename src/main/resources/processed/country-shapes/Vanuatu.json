@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Vanuatu" ],
+    "fr" : [ "Vanuatu" ]
   }
 }

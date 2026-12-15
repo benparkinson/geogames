@@ -50,5 +50,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ [ [ -63.107, 18.0621 ], [ -63.0859, 18.0585 ], [ -63.0176, 18.0334 ] ] ]
     }
+  },
+  "translations" : {
+    "de" : [ "Sint Maarten" ],
+    "fr" : [ "Saint-Martin (partie néerlandaise)", "Sint-Maarten" ]
   }
 }

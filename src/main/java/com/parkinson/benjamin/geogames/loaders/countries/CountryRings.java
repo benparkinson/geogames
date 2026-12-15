@@ -5,6 +5,7 @@ import com.parkinson.benjamin.geogames.model.geojson.GeoGeometry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /** A country's geometry as rings of vertices, with a key for each vertex and edge. */
 final class CountryRings {
@@ -25,7 +26,12 @@ final class CountryRings {
     }
   }
 
-  record Source(String name, List<String> additionalNames, boolean polygon, List<Part> parts) {}
+  record Source(
+      String name,
+      List<String> additionalNames,
+      Map<String, List<String>> translations,
+      boolean polygon,
+      List<Part> parts) {}
 
   private CountryRings() {}
 
@@ -42,7 +48,11 @@ final class CountryRings {
       }
     }
     return new Source(
-        country.name(), country.additionalNames(), polygon, Antimeridian.unwrap(parts));
+        country.name(),
+        country.additionalNames(),
+        country.translations(),
+        polygon,
+        Antimeridian.unwrap(parts));
   }
 
   private static void addPart(List<Part> parts, List<?> rings) {

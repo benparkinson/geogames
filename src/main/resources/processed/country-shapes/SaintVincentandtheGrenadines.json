@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "St. Vincent und die Grenadinen", "Sankt Vincent und die Grenadinen" ],
+    "fr" : [ "Saint-Vincent-et-les-Grenadines" ]
   }
 }
