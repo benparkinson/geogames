@@ -33,5 +33,23 @@
   "longestRiver" : "Helmand River",
   "majorNames" : [ ],
   "minorNames" : [ "Hari River", "Hari River", "Hari River", "Helmand River", "Helmand River", "Helmand River", "Helmand River", "Helmand River", null, null, "Panj River", "Panj River", "Panj River", "Amu Darya" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Amu Darya" : {
+      "de" : [ "Amudarja" ],
+      "fr" : [ "Amou-Daria" ]
+    },
+    "Hari River" : {
+      "de" : [ "Hari Rud" ],
+      "fr" : [ "Hari Rûd" ]
+    },
+    "Helmand River" : {
+      "de" : [ "Hilmend" ],
+      "fr" : [ "Helmand" ]
+    },
+    "Panj River" : {
+      "de" : [ "Pandsch" ],
+      "fr" : [ "Piandj" ]
+    }
+  }
 }

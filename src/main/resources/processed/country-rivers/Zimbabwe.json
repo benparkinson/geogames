@@ -33,5 +33,34 @@
   "longestRiver" : "Zambezi",
   "majorNames" : [ "Zambezi", "Zambezi", "Zambezi", "Zambezi" ],
   "minorNames" : [ "Mzingwane River", "Mzingwane River", "Mzingwane River", "Shangani River", "Shangani River", null, "Mazowe River", "Mazowe River", "Save River", "Save River", "Limpopo River" ],
-  "lakeNames" : [ "Lake Kariba" ]
+  "lakeNames" : [ "Lake Kariba" ],
+  "nameTranslations" : {
+    "Lake Kariba" : {
+      "fr" : [ "Kariba" ]
+    },
+    "Limpopo River" : {
+      "de" : [ "Limpopo" ],
+      "fr" : [ "Limpopo" ]
+    },
+    "Mazowe River" : {
+      "de" : [ "Mazowe" ],
+      "fr" : [ "Mazoe" ]
+    },
+    "Mzingwane River" : {
+      "de" : [ "Umzingwani" ],
+      "fr" : [ "Umzingwani" ]
+    },
+    "Save River" : {
+      "de" : [ "Save" ],
+      "fr" : [ "Savé" ]
+    },
+    "Shangani River" : {
+      "de" : [ "Shangani" ],
+      "fr" : [ "Shangani" ]
+    },
+    "Zambezi" : {
+      "de" : [ "Sambesi" ],
+      "fr" : [ "Zambèze" ]
+    }
+  }
 }

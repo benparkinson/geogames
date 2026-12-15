@@ -33,5 +33,15 @@
   "longestRiver" : "Yalu River",
   "majorNames" : [ ],
   "minorNames" : [ "Tumen River", "Tumen River", "Tumen River", "Tumen River", "Yalu River", "Yalu River", "Yalu River", "Yalu River", "Yalu River", "Yalu River" ],
-  "lakeNames" : [ null ]
+  "lakeNames" : [ null ],
+  "nameTranslations" : {
+    "Tumen River" : {
+      "de" : [ "Tumen" ],
+      "fr" : [ "Tumen" ]
+    },
+    "Yalu River" : {
+      "de" : [ "Yalu" ],
+      "fr" : [ "Yalou" ]
+    }
+  }
 }

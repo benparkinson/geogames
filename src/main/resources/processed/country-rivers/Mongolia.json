@@ -33,5 +33,69 @@
   "longestRiver" : "Kherlen River",
   "majorNames" : [ "Shishged", "Shishged", "Shishged", "Shishged", "Ider River", "Ider River", "Selenga", "Selenga", "Selenga" ],
   "minorNames" : [ "Kherlen River", "Kherlen River", "Kherlen River", "Onon River", "Onon River", "Orkhon River", "Orkhon River", "Orkhon River", "Orkhon River" ],
-  "lakeNames" : [ "Uvs Lake", "Khövsgöl Lake", "Khar-Us Lake", "Khyargas Nuur", "Khar Lake", "Buir Lake", "Achit Lake", "Üüreg Lake", "Telmen Lake", "Sangiin Dalai Lake", "Airag Lake" ]
+  "lakeNames" : [ "Uvs Lake", "Khövsgöl Lake", "Khar-Us Lake", "Khyargas Nuur", "Khar Lake", "Buir Lake", "Achit Lake", "Üüreg Lake", "Telmen Lake", "Sangiin Dalai Lake", "Airag Lake" ],
+  "nameTranslations" : {
+    "Achit Lake" : {
+      "de" : [ "Atschit Nuur" ],
+      "fr" : [ "Achit" ]
+    },
+    "Airag Lake" : {
+      "fr" : [ "Airag" ]
+    },
+    "Buir Lake" : {
+      "de" : [ "Buir Nur" ],
+      "fr" : [ "Buir" ]
+    },
+    "Ider River" : {
+      "de" : [ "Ider" ],
+      "fr" : [ "Ider" ]
+    },
+    "Khar Lake" : {
+      "de" : [ "Char Nuur" ],
+      "fr" : [ "Lac de Khar" ]
+    },
+    "Khar-Us Lake" : {
+      "de" : [ "Khar-Us-Nuur" ],
+      "fr" : [ "Khar-Us" ]
+    },
+    "Kherlen River" : {
+      "de" : [ "Cherlen" ],
+      "fr" : [ "Kerülen" ]
+    },
+    "Khyargas Nuur" : {
+      "de" : [ "Chjargas Nuur" ],
+      "fr" : [ "Khyargas" ]
+    },
+    "Khövsgöl Lake" : {
+      "de" : [ "Chöwsgöl Nuur" ],
+      "fr" : [ "Khövsgöl" ]
+    },
+    "Onon River" : {
+      "de" : [ "Onon" ],
+      "fr" : [ "Onon" ]
+    },
+    "Orkhon River" : {
+      "de" : [ "Orchon" ],
+      "fr" : [ "Orkhon" ]
+    },
+    "Sangiin Dalai Lake" : {
+      "de" : [ "Sangiyn Dalay Nuur" ],
+      "fr" : [ "Lac Sangin Dalai" ]
+    },
+    "Shishged" : {
+      "de" : [ "Shishhid Gol" ]
+    },
+    "Telmen Lake" : {
+      "de" : [ "Telmen Nuur" ],
+      "fr" : [ "Telmen Nuur" ]
+    },
+    "Uvs Lake" : {
+      "de" : [ "Uws Nuur" ],
+      "fr" : [ "Uvs nuur" ]
+    },
+    "Üüreg Lake" : {
+      "de" : [ "Reg Nuur" ],
+      "fr" : [ "Üüreg" ]
+    }
+  }
 }

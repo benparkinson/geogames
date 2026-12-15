@@ -33,5 +33,55 @@
   "longestRiver" : "Waikato River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, "Waiau Uwha River", "Waiau Uwha River", null, null, "Clutha River / Mata-Au", "Whanganui River", "Taieri River", null, null, null, null, null, null, null, null, null, null, null, null, "Waiau Uwha River", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "Clutha River / Mata-Au", null, null, "Whanganui River", null, null, null, "Waikato River", "Waikato River", null, null, null, null, null, null, null, null, null, null, "Taieri River", null, null, null, null, null, null, "Waiau Uwha River", null, null, null, null, null, null, null, null, null, null, null, "Whanganui River", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
-  "lakeNames" : [ "Lake Taupō", "Lake Te Anau", "Lake Wakatipu", "Lake Wānaka", "Lake Pukaki", "Lake Hāwea", "Lake Manapouri" ]
+  "lakeNames" : [ "Lake Taupō", "Lake Te Anau", "Lake Wakatipu", "Lake Wānaka", "Lake Pukaki", "Lake Hāwea", "Lake Manapouri" ],
+  "nameTranslations" : {
+    "Clutha River / Mata-Au" : {
+      "de" : [ "Clutha" ],
+      "fr" : [ "Clutha" ]
+    },
+    "Lake Hāwea" : {
+      "de" : [ "Hāwea" ],
+      "fr" : [ "Hawea" ]
+    },
+    "Lake Manapouri" : {
+      "de" : [ "Manapouri" ],
+      "fr" : [ "Manapouri" ]
+    },
+    "Lake Pukaki" : {
+      "de" : [ "Pukaki" ],
+      "fr" : [ "Pukaki" ]
+    },
+    "Lake Taupō" : {
+      "de" : [ "Taupo" ],
+      "fr" : [ "Taupo" ]
+    },
+    "Lake Te Anau" : {
+      "de" : [ "Te Anau" ],
+      "fr" : [ "Te Anau" ]
+    },
+    "Lake Wakatipu" : {
+      "de" : [ "Wakatipu" ],
+      "fr" : [ "Wakatipu" ]
+    },
+    "Lake Wānaka" : {
+      "de" : [ "Wanaka" ],
+      "fr" : [ "Wanaka" ]
+    },
+    "Taieri River" : {
+      "de" : [ "Taieri" ],
+      "fr" : [ "Taieri" ]
+    },
+    "Waiau Uwha River" : {
+      "de" : [ "Waiau" ],
+      "fr" : [ "Waiau" ]
+    },
+    "Waikato River" : {
+      "de" : [ "Waikato" ],
+      "fr" : [ "Waikato" ]
+    },
+    "Whanganui River" : {
+      "de" : [ "Whanganui" ],
+      "fr" : [ "Whanganui" ]
+    }
+  }
 }

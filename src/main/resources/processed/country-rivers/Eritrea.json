@@ -33,5 +33,11 @@
   "longestRiver" : "Tekezé River",
   "majorNames" : [ ],
   "minorNames" : [ "Tekezé River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Tekezé River" : {
+      "de" : [ "Tekeze-Setit" ],
+      "fr" : [ "Tekezé" ]
+    }
+  }
 }

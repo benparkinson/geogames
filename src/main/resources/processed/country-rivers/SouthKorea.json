@@ -33,5 +33,15 @@
   "longestRiver" : "Nakdong River",
   "majorNames" : [ ],
   "minorNames" : [ "Nakdong River", "Nakdong River", "Nakdong River", "Namhan River", "Namhan River", "Namhan River", null ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Nakdong River" : {
+      "de" : [ "Nakdonggang" ],
+      "fr" : [ "Nakdong" ]
+    },
+    "Namhan River" : {
+      "de" : [ "Namhan" ],
+      "fr" : [ "Namhan" ]
+    }
+  }
 }

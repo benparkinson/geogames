@@ -33,5 +33,27 @@
   "longestRiver" : "Napo River",
   "majorNames" : [ ],
   "minorNames" : [ "Santiago River", "Santiago River", "Mira River", "Mira River", "Napo River", "Napo River", "Napo River", "Tumbes River", "Tumbes River", "Putumayo River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Mira River" : {
+      "de" : [ "Mira" ],
+      "fr" : [ "Mira" ]
+    },
+    "Napo River" : {
+      "de" : [ "Napo" ],
+      "fr" : [ "Napo" ]
+    },
+    "Putumayo River" : {
+      "de" : [ "Putumayo" ],
+      "fr" : [ "Putumayo" ]
+    },
+    "Santiago River" : {
+      "de" : [ "Santiago" ],
+      "fr" : [ "Santiago" ]
+    },
+    "Tumbes River" : {
+      "de" : [ "Tumbes" ],
+      "fr" : [ "Tumbes" ]
+    }
+  }
 }

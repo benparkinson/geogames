@@ -33,5 +33,27 @@
   "longestRiver" : "Niger",
   "majorNames" : [ "Bafing River", "Bafing River", "Niger", "Niger" ],
   "minorNames" : [ "Rokel River", "Saint Paul River", "Saint Paul River", "Gambia River", "Gambia River", "Geba River", "Geba River", "Geba River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Bafing River" : {
+      "de" : [ "Bafing" ],
+      "fr" : [ "Bafing" ]
+    },
+    "Gambia River" : {
+      "de" : [ "Gambia" ],
+      "fr" : [ "Gambie" ]
+    },
+    "Geba River" : {
+      "de" : [ "Geba" ],
+      "fr" : [ "Geba" ]
+    },
+    "Rokel River" : {
+      "de" : [ "Rokel" ],
+      "fr" : [ "Rokel" ]
+    },
+    "Saint Paul River" : {
+      "de" : [ "Saint Paul" ],
+      "fr" : [ "Saint Paul" ]
+    }
+  }
 }

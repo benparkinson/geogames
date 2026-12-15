@@ -33,5 +33,26 @@
   "longestRiver" : "Coco River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, "Río Grande de Matagalpa", "Río Grande de Matagalpa", "Río Grande de Matagalpa", "Coco River", "Coco River", "Coco River", "Coco River", "Coco River", "Río San Juan", "Río San Juan", "Río San Juan", "Río San Juan" ],
-  "lakeNames" : [ "Lake Nicaragua", "Lake Managua" ]
+  "lakeNames" : [ "Lake Nicaragua", "Lake Managua" ],
+  "nameTranslations" : {
+    "Coco River" : {
+      "de" : [ "Coco" ],
+      "fr" : [ "Coco" ]
+    },
+    "Lake Managua" : {
+      "de" : [ "Managuasee" ],
+      "fr" : [ "Lac de Managua" ]
+    },
+    "Lake Nicaragua" : {
+      "de" : [ "Nicaraguasee" ],
+      "fr" : [ "Nicaragua" ]
+    },
+    "Río Grande de Matagalpa" : {
+      "fr" : [ "Grande de Matagalpa" ]
+    },
+    "Río San Juan" : {
+      "de" : [ "San Juan" ],
+      "fr" : [ "San Juan" ]
+    }
+  }
 }

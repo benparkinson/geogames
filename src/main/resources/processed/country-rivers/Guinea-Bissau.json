@@ -33,5 +33,11 @@
   "longestRiver" : "Geba River",
   "majorNames" : [ ],
   "minorNames" : [ "Geba River", "Geba River", "Geba River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Geba River" : {
+      "de" : [ "Geba" ],
+      "fr" : [ "Geba" ]
+    }
+  }
 }

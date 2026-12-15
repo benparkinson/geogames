@@ -33,5 +33,45 @@
   "longestRiver" : "Barito River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, "Seruyan River", "Seruyan River", "Seruyan River", null, "Fly River", "Mahakam River", "Mahakam River", "Mahakam River", null, null, null, "Sepik", "Sepik", "Kayan River", "Kayan River", "Barito River", "Barito River", "Barito River", "Indragiri River", "Indragiri River", "Indragiri River", "Kapuas River", "Kapuas River", "Kapuas River", "Taritatu", "Taritatu", "Digul River", "Digul River", "Digul River", "Mamberamo River", "Mamberamo River" ],
-  "lakeNames" : [ "Lake Toba", null, null ]
+  "lakeNames" : [ "Lake Toba", null, null ],
+  "nameTranslations" : {
+    "Barito River" : {
+      "de" : [ "Barito" ],
+      "fr" : [ "Barito" ]
+    },
+    "Digul River" : {
+      "de" : [ "Digul" ],
+      "fr" : [ "Digul" ]
+    },
+    "Fly River" : {
+      "de" : [ "Fly" ],
+      "fr" : [ "Fly" ]
+    },
+    "Indragiri River" : {
+      "fr" : [ "Indaragi" ]
+    },
+    "Kapuas River" : {
+      "de" : [ "Kapuas" ],
+      "fr" : [ "Kapuas" ]
+    },
+    "Kayan River" : {
+      "de" : [ "Kayan" ]
+    },
+    "Lake Toba" : {
+      "de" : [ "Tobasee" ],
+      "fr" : [ "Toba" ]
+    },
+    "Mahakam River" : {
+      "de" : [ "Mahakam" ],
+      "fr" : [ "Mahakam" ]
+    },
+    "Mamberamo River" : {
+      "de" : [ "Mamberamo" ],
+      "fr" : [ "Mamberamo" ]
+    },
+    "Seruyan River" : {
+      "de" : [ "Pembuang" ],
+      "fr" : [ "Pembuang" ]
+    }
+  }
 }

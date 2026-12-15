@@ -33,5 +33,14 @@
   "longestRiver" : null,
   "majorNames" : [ ],
   "minorNames" : [ null, null, null ],
-  "lakeNames" : [ "Lake Enriquillo", "Étang Saumâtre" ]
+  "lakeNames" : [ "Lake Enriquillo", "Étang Saumâtre" ],
+  "nameTranslations" : {
+    "Lake Enriquillo" : {
+      "de" : [ "Enriquillo" ],
+      "fr" : [ "Enriquillo" ]
+    },
+    "Étang Saumâtre" : {
+      "de" : [ "Étang de Saumatre" ]
+    }
+  }
 }

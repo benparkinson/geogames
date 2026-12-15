@@ -21,5 +21,9 @@
     "latitude" : 15.6326,
     "longitude" : 32.4889
   },
-  "countries" : [ "Ethiopia", "Sudan" ]
+  "countries" : [ "Ethiopia", "Sudan" ],
+  "translations" : {
+    "de" : [ "Blauer Nil" ],
+    "fr" : [ "Nil Bleu" ]
+  }
 }

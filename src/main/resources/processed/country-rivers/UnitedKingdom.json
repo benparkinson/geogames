@@ -33,5 +33,15 @@
   "longestRiver" : "Thames",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, null, null, null, null, "Severn", "Severn", "Severn", null, "Thames", "Thames", "Thames", "Thames" ],
-  "lakeNames" : [ "Lough Neagh" ]
+  "lakeNames" : [ "Lough Neagh" ],
+  "nameTranslations" : {
+    "Lough Neagh" : {
+      "de" : [ "Neagh" ],
+      "fr" : [ "Neagh" ]
+    },
+    "Thames" : {
+      "de" : [ "Themse" ],
+      "fr" : [ "Tamise" ]
+    }
+  }
 }

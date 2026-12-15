@@ -33,5 +33,21 @@
   "longestRiver" : "Naryn River",
   "majorNames" : [ ],
   "minorNames" : [ "Toxkan He", "Toxkan He", "Naryn River", "Naryn River", "Naryn River", "Naryn River", "Naryn River" ],
-  "lakeNames" : [ "Issyk-Kul", "Toktogul Reservoir" ]
+  "lakeNames" : [ "Issyk-Kul", "Toktogul Reservoir" ],
+  "nameTranslations" : {
+    "Issyk-Kul" : {
+      "de" : [ "Yssykköl" ],
+      "fr" : [ "Yssyk Koul" ]
+    },
+    "Naryn River" : {
+      "de" : [ "Naryn" ],
+      "fr" : [ "Naryn" ]
+    },
+    "Toktogul Reservoir" : {
+      "fr" : [ "Toktogoul" ]
+    },
+    "Toxkan He" : {
+      "fr" : [ "Toxkan" ]
+    }
+  }
 }

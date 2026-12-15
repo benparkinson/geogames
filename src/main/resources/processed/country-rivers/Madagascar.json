@@ -33,5 +33,31 @@
   "longestRiver" : "Betsiboka River",
   "majorNames" : [ ],
   "minorNames" : [ "Maningory River", "Maningory River", "Maningory River", "Onilahy River", "Onilahy River", "Onilahy River", "Betsiboka River", "Betsiboka River", "Betsiboka River", "Betsiboka River", "Mania River", "Mania River", "Mania River", null, null, null, null, "Mangoky River", "Mangoky River", "Mangoky River" ],
-  "lakeNames" : [ "Lake Alaotra" ]
+  "lakeNames" : [ "Lake Alaotra" ],
+  "nameTranslations" : {
+    "Betsiboka River" : {
+      "de" : [ "Betsiboka" ],
+      "fr" : [ "Betsiboka" ]
+    },
+    "Lake Alaotra" : {
+      "de" : [ "Alaotra" ],
+      "fr" : [ "Alaotra" ]
+    },
+    "Mangoky River" : {
+      "de" : [ "Mangoky" ],
+      "fr" : [ "Mangoky" ]
+    },
+    "Mania River" : {
+      "de" : [ "Mania" ],
+      "fr" : [ "Mania" ]
+    },
+    "Maningory River" : {
+      "de" : [ "Maningory" ],
+      "fr" : [ "Maningory" ]
+    },
+    "Onilahy River" : {
+      "de" : [ "Onilahy" ],
+      "fr" : [ "Onilahy" ]
+    }
+  }
 }

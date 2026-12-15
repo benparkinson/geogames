@@ -33,5 +33,11 @@
   "longestRiver" : "Manas River",
   "majorNames" : [ ],
   "minorNames" : [ "Manas River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Manas River" : {
+      "de" : [ "Manas" ],
+      "fr" : [ "Manas" ]
+    }
+  }
 }

@@ -33,5 +33,22 @@
   "longestRiver" : "Vistula",
   "majorNames" : [ "Oder", "Oder", "Oder", "Oder" ],
   "minorNames" : [ "Warta", "Warta", "Warta", "Warta", "Western Bug", "Western Bug", "Western Bug", "Vistula", "Vistula", "Vistula", "Vistula", "Vistula" ],
-  "lakeNames" : [ "Vistula Lagoon", null ]
+  "lakeNames" : [ "Vistula Lagoon", null ],
+  "nameTranslations" : {
+    "Vistula" : {
+      "de" : [ "Weichsel" ],
+      "fr" : [ "Vistule" ]
+    },
+    "Vistula Lagoon" : {
+      "de" : [ "Frisches Haff" ],
+      "fr" : [ "Lagune de la Vistule" ]
+    },
+    "Warta" : {
+      "de" : [ "Warthe" ]
+    },
+    "Western Bug" : {
+      "de" : [ "Bug" ],
+      "fr" : [ "Bug" ]
+    }
+  }
 }

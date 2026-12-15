@@ -33,5 +33,15 @@
   "longestRiver" : "Jordan River",
   "majorNames" : [ ],
   "minorNames" : [ "Jordan River", "Jordan River", "Jordan River" ],
-  "lakeNames" : [ "Dead Sea" ]
+  "lakeNames" : [ "Dead Sea" ],
+  "nameTranslations" : {
+    "Dead Sea" : {
+      "de" : [ "Totes Meer" ],
+      "fr" : [ "mer Morte" ]
+    },
+    "Jordan River" : {
+      "de" : [ "Jordan" ],
+      "fr" : [ "Jourdain" ]
+    }
+  }
 }

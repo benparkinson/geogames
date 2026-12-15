@@ -33,5 +33,11 @@
   "longestRiver" : "Saint Paul River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, "Saint Paul River", "Saint Paul River", "Saint Paul River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Saint Paul River" : {
+      "de" : [ "Saint Paul" ],
+      "fr" : [ "Saint Paul" ]
+    }
+  }
 }

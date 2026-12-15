@@ -21,5 +21,9 @@
     "latitude" : -18.8075,
     "longitude" : 36.1344
   },
-  "countries" : [ "Zambia", "Mozambique", "Angola", "Zimbabwe", "Namibia" ]
+  "countries" : [ "Zambia", "Mozambique", "Angola", "Zimbabwe", "Namibia" ],
+  "translations" : {
+    "de" : [ "Sambesi" ],
+    "fr" : [ "Zambèze" ]
+  }
 }

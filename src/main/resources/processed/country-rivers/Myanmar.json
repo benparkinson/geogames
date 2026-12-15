@@ -33,5 +33,37 @@
   "longestRiver" : "Irrawaddy River",
   "majorNames" : [ "Derung-Nmai River", "Derung-Nmai River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Salween River", "Salween River", "Salween River", "Salween River", "Salween River", "Mekong", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River", "Irrawaddy River" ],
   "minorNames" : [ "Kaladan River", "Kaladan River", "Kaladan River", "Kaladan River", "Kaladan River", "Myittha River", "Myittha River", null, null, null, "Ping River", "Chindwin River", "Chindwin River", "Chindwin River", "Chindwin River", "Chindwin River", null, null, null ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Chindwin River" : {
+      "de" : [ "Chindwin" ],
+      "fr" : [ "Chindwin" ]
+    },
+    "Derung-Nmai River" : {
+      "de" : [ "N'Mai Hka" ],
+      "fr" : [ "N'Mai" ]
+    },
+    "Irrawaddy River" : {
+      "de" : [ "Irrawaddy" ],
+      "fr" : [ "Irrawaddy" ]
+    },
+    "Kaladan River" : {
+      "fr" : [ "Kaladan" ]
+    },
+    "Mekong" : {
+      "fr" : [ "Mékong" ]
+    },
+    "Myittha River" : {
+      "de" : [ "Mytitha" ],
+      "fr" : [ "Mytitha" ]
+    },
+    "Ping River" : {
+      "de" : [ "Ping" ],
+      "fr" : [ "Ping" ]
+    },
+    "Salween River" : {
+      "de" : [ "Saluen" ],
+      "fr" : [ "Salouen" ]
+    }
+  }
 }

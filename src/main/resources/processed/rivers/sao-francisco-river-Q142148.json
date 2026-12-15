@@ -21,5 +21,9 @@
     "latitude" : -10.4959,
     "longitude" : -36.4081
   },
-  "countries" : [ "Brazil" ]
+  "countries" : [ "Brazil" ],
+  "translations" : {
+    "de" : [ "São Francisco" ],
+    "fr" : [ "São Francisco" ]
+  }
 }

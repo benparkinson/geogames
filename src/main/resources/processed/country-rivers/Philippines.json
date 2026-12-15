@@ -33,5 +33,19 @@
   "longestRiver" : "Cagayan River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, "Cagayan River", "Cagayan River", "Cagayan River" ],
-  "lakeNames" : [ "Laguna de Bay", "Taal Lake" ]
+  "lakeNames" : [ "Laguna de Bay", "Taal Lake" ],
+  "nameTranslations" : {
+    "Cagayan River" : {
+      "de" : [ "Cagayan" ],
+      "fr" : [ "Cagayan" ]
+    },
+    "Laguna de Bay" : {
+      "de" : [ "Bay" ],
+      "fr" : [ "Bay" ]
+    },
+    "Taal Lake" : {
+      "de" : [ "Taalsee" ],
+      "fr" : [ "Taal" ]
+    }
+  }
 }

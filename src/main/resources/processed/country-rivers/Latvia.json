@@ -33,5 +33,10 @@
   "longestRiver" : "Daugava",
   "majorNames" : [ ],
   "minorNames" : [ "Daugava", "Daugava" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Daugava" : {
+      "de" : [ "Düna" ]
+    }
+  }
 }

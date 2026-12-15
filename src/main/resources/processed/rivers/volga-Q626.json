@@ -21,5 +21,8 @@
     "latitude" : 45.7661,
     "longitude" : 47.5558
   },
-  "countries" : [ "Russia" ]
+  "countries" : [ "Russia" ],
+  "translations" : {
+    "de" : [ "Wolga" ]
+  }
 }

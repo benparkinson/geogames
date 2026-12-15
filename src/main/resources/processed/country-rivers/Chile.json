@@ -33,5 +33,43 @@
   "longestRiver" : "Bío Bío River",
   "majorNames" : [ ],
   "minorNames" : [ "Gallegos River", null, null, null, "Copiapó River", "Copiapó River", "Copiapó River", "Bío Bío River", "Bío Bío River", "Bío Bío River" ],
-  "lakeNames" : [ "Lake General Carrera", "Lake Argentino", "O'Higgins/San Martín Lake", "Llanquihue Lake", "Ranco Lake", "Rupanco Lake", null, null ]
+  "lakeNames" : [ "Lake General Carrera", "Lake Argentino", "O'Higgins/San Martín Lake", "Llanquihue Lake", "Ranco Lake", "Rupanco Lake", null, null ],
+  "nameTranslations" : {
+    "Bío Bío River" : {
+      "de" : [ "Bío Bío" ],
+      "fr" : [ "Biobío" ]
+    },
+    "Copiapó River" : {
+      "de" : [ "Copiapó" ],
+      "fr" : [ "Copiapó" ]
+    },
+    "Gallegos River" : {
+      "de" : [ "Gallegos" ],
+      "fr" : [ "Gallegos" ]
+    },
+    "Lake Argentino" : {
+      "de" : [ "Argentino" ],
+      "fr" : [ "Argentino" ]
+    },
+    "Lake General Carrera" : {
+      "de" : [ "Buenos Aires / General Carrera" ],
+      "fr" : [ "Buenos Aires/General Carrera" ]
+    },
+    "Llanquihue Lake" : {
+      "de" : [ "Llanquihue" ],
+      "fr" : [ "Llanquihue" ]
+    },
+    "O'Higgins/San Martín Lake" : {
+      "de" : [ "O’Higgins" ],
+      "fr" : [ "O'Higgins" ]
+    },
+    "Ranco Lake" : {
+      "de" : [ "Ranco" ],
+      "fr" : [ "Ranco" ]
+    },
+    "Rupanco Lake" : {
+      "de" : [ "Rupanco" ],
+      "fr" : [ "Rupanco" ]
+    }
+  }
 }

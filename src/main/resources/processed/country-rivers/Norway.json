@@ -33,5 +33,15 @@
   "longestRiver" : "Vorma",
   "majorNames" : [ ],
   "minorNames" : [ "Indalsälven", "Vorma", "Vorma", "Vorma", "Vorma", "Vorma", "Vorma", "Klarälven", "Klarälven", null, null, null, "Dalälven", "Vorma", "Vorma", "Vorma", "Vorma", "Vorma", "Glomma", "Glomma" ],
-  "lakeNames" : [ "Mjøsa", null, "Røssvatnet", "Femund", null, "Tyrifjorden", null, "Snåsavatnet", null ]
+  "lakeNames" : [ "Mjøsa", null, "Røssvatnet", "Femund", null, "Tyrifjorden", null, "Snåsavatnet", null ],
+  "nameTranslations" : {
+    "Femund" : {
+      "de" : [ "Femundsee" ],
+      "fr" : [ "Femunden" ]
+    },
+    "Tyrifjorden" : {
+      "de" : [ "Tyrifjord" ],
+      "fr" : [ "Tyrifjord" ]
+    }
+  }
 }

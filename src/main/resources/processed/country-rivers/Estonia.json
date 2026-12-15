@@ -33,5 +33,15 @@
   "longestRiver" : "Narva",
   "majorNames" : [ ],
   "minorNames" : [ "Narva", "Narva", "Narva", "Narva" ],
-  "lakeNames" : [ "Lake Peipus", "Lake Pihkva", "Võrtsjärv", null ]
+  "lakeNames" : [ "Lake Peipus", "Lake Pihkva", "Võrtsjärv", null ],
+  "nameTranslations" : {
+    "Lake Peipus" : {
+      "de" : [ "Peipussee" ],
+      "fr" : [ "Peïpous" ]
+    },
+    "Lake Pihkva" : {
+      "de" : [ "Pleskauer" ],
+      "fr" : [ "Pihkva" ]
+    }
+  }
 }

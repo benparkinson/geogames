@@ -33,5 +33,11 @@
   "longestRiver" : "Drin",
   "majorNames" : [ ],
   "minorNames" : [ "Drin", null ],
-  "lakeNames" : [ "Lake Skadar", null, null ]
+  "lakeNames" : [ "Lake Skadar", null, null ],
+  "nameTranslations" : {
+    "Lake Skadar" : {
+      "de" : [ "Skutarisee" ],
+      "fr" : [ "Skadar" ]
+    }
+  }
 }

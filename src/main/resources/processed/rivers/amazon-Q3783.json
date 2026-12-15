@@ -21,5 +21,9 @@
     "latitude" : -1.5838,
     "longitude" : -52.7118
   },
-  "countries" : [ "Brazil", "Peru", "Colombia" ]
+  "countries" : [ "Brazil", "Peru", "Colombia" ],
+  "translations" : {
+    "de" : [ "Amazonas" ],
+    "fr" : [ "Amazone" ]
+  }
 }

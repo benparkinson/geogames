@@ -33,5 +33,70 @@
   "longestRiver" : "Ucayali River",
   "majorNames" : [ "Amazon", "Amazon", "Amazon", "Ucayali River", "Ucayali River", "Ucayali River", "Ucayali River", "Ucayali River" ],
   "minorNames" : [ "Santiago River", "Santiago River", "Javary River", "Javary River", "Javary River", "Javary River", "Tambo River", "Tambo River", null, null, "Ocoña River", "Ocoña River", "Santa River", "Napo River", "Napo River", "Juruá River", "Juruá River", "Tumbes River", "Tumbes River", "Putumayo River", "Putumayo River", "Huallaga River", "Huallaga River", "Huallaga River", null, "Purus River", "Purus River", "Madre de Dios River", "Madre de Dios River", "Marañón River", "Marañón River", "Marañón River", "Marañón River" ],
-  "lakeNames" : [ "Titicaca" ]
+  "lakeNames" : [ "Titicaca" ],
+  "nameTranslations" : {
+    "Amazon" : {
+      "de" : [ "Amazonas" ],
+      "fr" : [ "Amazone" ]
+    },
+    "Huallaga River" : {
+      "de" : [ "Huallaga" ],
+      "fr" : [ "Huallaga" ]
+    },
+    "Javary River" : {
+      "de" : [ "Javari" ],
+      "fr" : [ "Javari" ]
+    },
+    "Juruá River" : {
+      "de" : [ "Juruá" ],
+      "fr" : [ "Juruá" ]
+    },
+    "Madre de Dios River" : {
+      "de" : [ "Madre de Dios" ],
+      "fr" : [ "Madre de Dios" ]
+    },
+    "Marañón River" : {
+      "de" : [ "Marañón" ],
+      "fr" : [ "Marañón" ]
+    },
+    "Napo River" : {
+      "de" : [ "Napo" ],
+      "fr" : [ "Napo" ]
+    },
+    "Ocoña River" : {
+      "de" : [ "Ocoña" ],
+      "fr" : [ "Ocoña" ]
+    },
+    "Purus River" : {
+      "de" : [ "Purus" ],
+      "fr" : [ "Purus" ]
+    },
+    "Putumayo River" : {
+      "de" : [ "Putumayo" ],
+      "fr" : [ "Putumayo" ]
+    },
+    "Santa River" : {
+      "de" : [ "Santa" ],
+      "fr" : [ "Santa" ]
+    },
+    "Santiago River" : {
+      "de" : [ "Santiago" ],
+      "fr" : [ "Santiago" ]
+    },
+    "Tambo River" : {
+      "de" : [ "Tambo" ],
+      "fr" : [ "Tambo" ]
+    },
+    "Titicaca" : {
+      "de" : [ "Titicacasee" ]
+    },
+    "Tumbes River" : {
+      "de" : [ "Tumbes" ],
+      "fr" : [ "Tumbes" ]
+    },
+    "Ucayali River" : {
+      "de" : [ "Ucayali" ],
+      "fr" : [ "Ucayali" ]
+    }
+  }
 }

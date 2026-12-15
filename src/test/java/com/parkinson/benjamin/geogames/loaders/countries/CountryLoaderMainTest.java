@@ -31,6 +31,7 @@ class CountryLoaderMainTest {
         fixtures.resolve("officialNames.json"),
         fixtures.resolve("additionalNames.json"),
         fixtures.resolve("excludedNames.json"),
+        fixtures.resolve("translations.json"),
         outDir);
   }
 
@@ -62,6 +63,20 @@ class CountryLoaderMainTest {
         .filteredOn(c -> c.name().equals("Beta"))
         .singleElement()
         .satisfies(c -> assertThat(c.additionalNames()).isEmpty());
+  }
+
+  @Test
+  void translationsComeFromTheTranslationsFile() throws IOException {
+    run(out);
+
+    assertThat(new ProcessedCountryReader().readCountries(out))
+        .filteredOn(c -> c.name().equals("Alpha Land"))
+        .singleElement()
+        .satisfies(
+            c ->
+                assertThat(c.translations())
+                    .containsEntry("de", List.of("Alphaland"))
+                    .containsEntry("fr", List.of("Terre Alpha")));
   }
 
   @Test
@@ -107,6 +122,7 @@ class CountryLoaderMainTest {
                       fixtures.resolve("officialNames.json").toString(),
                       fixtures.resolve("additionalNames.json").toString(),
                       fixtures.resolve("excludedNames.json").toString(),
+                      fixtures.resolve("translations.json").toString(),
                       out.toString()
                     }));
 

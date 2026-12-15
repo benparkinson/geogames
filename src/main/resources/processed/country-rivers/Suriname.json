@@ -33,5 +33,18 @@
   "longestRiver" : "Courantyne River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, "Courantyne River", "Courantyne River", "Courantyne River", "Litani", "Litani", null, "Courantyne River", "Courantyne River", "Courantyne River", "Courantyne River", "Maroni", "Maroni" ],
-  "lakeNames" : [ "Brokopondo Reservoir" ]
+  "lakeNames" : [ "Brokopondo Reservoir" ],
+  "nameTranslations" : {
+    "Brokopondo Reservoir" : {
+      "de" : [ "Brokopondo-Stausee" ],
+      "fr" : [ "Brokopondo" ]
+    },
+    "Courantyne River" : {
+      "de" : [ "Corantijn" ],
+      "fr" : [ "Corentyne" ]
+    },
+    "Litani" : {
+      "fr" : [ "Itany" ]
+    }
+  }
 }

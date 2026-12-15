@@ -21,5 +21,8 @@
     "latitude" : 45.2307,
     "longitude" : 28.747
   },
-  "countries" : [ "Romania", "Germany", "Serbia", "Austria", "Hungary", "Slovakia", "Bulgaria", "Croatia", "Ukraine" ]
+  "countries" : [ "Romania", "Germany", "Serbia", "Austria", "Hungary", "Slovakia", "Bulgaria", "Croatia", "Ukraine" ],
+  "translations" : {
+    "de" : [ "Donau" ]
+  }
 }

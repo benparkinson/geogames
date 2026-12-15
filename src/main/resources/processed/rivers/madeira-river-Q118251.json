@@ -21,5 +21,9 @@
     "latitude" : -3.342,
     "longitude" : -58.7071
   },
-  "countries" : [ "Brazil", "Bolivia" ]
+  "countries" : [ "Brazil", "Bolivia" ],
+  "translations" : {
+    "de" : [ "Madeira" ],
+    "fr" : [ "Madeira" ]
+  }
 }

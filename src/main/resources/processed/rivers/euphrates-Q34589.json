@@ -21,5 +21,9 @@
     "latitude" : 30.9685,
     "longitude" : 47.4685
   },
-  "countries" : [ "Iraq", "Türkiye", "Syria" ]
+  "countries" : [ "Iraq", "Türkiye", "Syria" ],
+  "translations" : {
+    "de" : [ "Euphrat" ],
+    "fr" : [ "Euphrate" ]
+  }
 }

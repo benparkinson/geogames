@@ -33,5 +33,19 @@
   "longestRiver" : "Moulouya River",
   "majorNames" : [ ],
   "minorNames" : [ null, "Oum Er-Rbia River", "Oum Er-Rbia River", "Oum Er-Rbia River", "Oum Er-Rbia River", "Oum Er-Rbia River", "Moulouya River", "Moulouya River", "Sebou River", "Sebou River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Moulouya River" : {
+      "de" : [ "Moulouya" ],
+      "fr" : [ "Moulouya" ]
+    },
+    "Oum Er-Rbia River" : {
+      "de" : [ "Oum er-Rbia" ],
+      "fr" : [ "Oum Errabiaa" ]
+    },
+    "Sebou River" : {
+      "de" : [ "Oued Sebou" ],
+      "fr" : [ "Sebou" ]
+    }
+  }
 }

@@ -33,5 +33,15 @@
   "longestRiver" : "Dniester",
   "majorNames" : [ ],
   "minorNames" : [ "Prut", "Prut", "Prut", "Dniester", "Dniester", "Dniester" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Dniester" : {
+      "de" : [ "Dnister" ],
+      "fr" : [ "Dniestr" ]
+    },
+    "Prut" : {
+      "de" : [ "Pruth" ],
+      "fr" : [ "Prout" ]
+    }
+  }
 }

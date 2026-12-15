@@ -21,5 +21,9 @@
     "latitude" : 46.6496,
     "longitude" : 32.6455
   },
-  "countries" : [ "Ukraine", "Belarus", "Russia" ]
+  "countries" : [ "Ukraine", "Belarus", "Russia" ],
+  "translations" : {
+    "de" : [ "Dnepr" ],
+    "fr" : [ "Dniepr" ]
+  }
 }

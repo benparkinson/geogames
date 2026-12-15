@@ -33,5 +33,11 @@
   "longestRiver" : "Río San Juan",
   "majorNames" : [ ],
   "minorNames" : [ null, null, "Río San Juan", "Río San Juan" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Río San Juan" : {
+      "de" : [ "San Juan" ],
+      "fr" : [ "San Juan" ]
+    }
+  }
 }

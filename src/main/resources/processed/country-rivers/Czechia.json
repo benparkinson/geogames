@@ -33,5 +33,13 @@
   "longestRiver" : "Vltava",
   "majorNames" : [ "Oder", "Oder" ],
   "minorNames" : [ "Vltava", "Vltava", "Vltava", "Morava", "Morava", "Elbe", "Elbe", "Elbe", "Elbe" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Morava" : {
+      "de" : [ "March" ]
+    },
+    "Vltava" : {
+      "de" : [ "Moldau" ]
+    }
+  }
 }

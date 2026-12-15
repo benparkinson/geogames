@@ -21,5 +21,9 @@
     "latitude" : 43.4675,
     "longitude" : 4.3959
   },
-  "countries" : [ "France", "Switzerland" ]
+  "countries" : [ "France", "Switzerland" ],
+  "translations" : {
+    "de" : [ "Rhône" ],
+    "fr" : [ "Rhône" ]
+  }
 }

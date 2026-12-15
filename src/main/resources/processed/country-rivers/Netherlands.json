@@ -33,5 +33,14 @@
   "longestRiver" : "Meuse",
   "majorNames" : [ null, null, "Rhine", null, null, null ],
   "minorNames" : [ "Meuse", "Meuse", "Meuse", "Meuse", "Meuse", "Meuse" ],
-  "lakeNames" : [ "IJsselmeer" ]
+  "lakeNames" : [ "IJsselmeer" ],
+  "nameTranslations" : {
+    "Meuse" : {
+      "de" : [ "Maas" ]
+    },
+    "Rhine" : {
+      "de" : [ "Rhein" ],
+      "fr" : [ "Rhin" ]
+    }
+  }
 }

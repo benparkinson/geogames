@@ -33,5 +33,401 @@
   "longestRiver" : "Mississippi",
   "majorNames" : [ null, "Snake River", "Snake River", "Snake River", "Snake River", "Snake River", "Snake River", "Snake River", "Snake River", "Snake River", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Arkansas River", "Arkansas River", "Arkansas River", "Arkansas River", "Arkansas River", "Yukon River", "Yukon River", "Yukon River", "Yukon River", "Yukon River", "Yukon River", "Yukon River", "Yukon River", "Yukon River", "Yukon River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Allegheny River", "Allegheny River", "Allegheny River", null, null, "Ohio River", "Ohio River", "Ohio River", "Ohio River", "Ohio River", "Ohio River", null, "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Madison River", "Madison River", "Madison River", "Missouri River", "Missouri River", "Missouri River", "Missouri River", "Missouri River", "Missouri River", "Missouri River", "Missouri River", "Missouri River", "Missouri River", "Missouri River", "Missouri River" ],
   "minorNames" : [ "San Juan", "Canadian River", "James River", "Des Moines River", "Republican River", null, null, null, "Yellowstone River", "Yellowstone River", "Yellowstone River", "Yellowstone River", "Yellowstone River", "Yellowstone River", "Wisconsin River", "Wisconsin River", "Wisconsin River", "Wisconsin River", "Wisconsin River", "Wisconsin River", "North Platte River", "North Platte River", "North Platte River", "North Platte River", "North Platte River", "North Platte River", "North Platte River", "North Platte River", "North Platte River", "North Platte River", "Red River", "Green River", "Green River", "Green River", "Green River", "Green River", "Red River", "Red River", "Red River", "Red River", "Red River", "Red River", "Pecos River", "Pecos River", "Pecos River", "Pecos River", "Pecos River", "Pecos River", "Pecos River", "Pecos River", "Roanoke River", "Roanoke River", "Roanoke River", "Roanoke River", "Roanoke River", "Roanoke River", "Roanoke River", "Roanoke River", "Roanoke River", "Colville River", "Colville River", "Colville River", "Susquehanna River", "Susquehanna River", "Susquehanna River", "Susquehanna River", null, null, null, null, "Connecticut River", "Connecticut River", "Connecticut River", "Connecticut River", "Clark Fork", "Clark Fork", "Clark Fork", "Clark Fork", "Clark Fork", "Pearl River", "Pearl River", "Pearl River", "Pearl River", "Pearl River", "Pearl River", "Oconee River", "Oconee River", "Rogue River", "Rogue River", "Rogue River", "Rogue River", "Eel River", "Eel River", "Eel River", "Eel River", null, null, null, "Minnesota River", "Minnesota River", "Cape Fear River", "Cape Fear River", "Cape Fear River", null, "Platte River", "Platte River", "Alsek River", "Alsek River", "Alsek River", "Alsek River", "Alsek River", "Kuskokwim River", "Kuskokwim River", "Kuskokwim River", "North Fork Kuskokwim River", "North Fork Kuskokwim River", "Copper River", "Copper River", "Copper River", "Copper River", "Susitna River", "Susitna River", "Susitna River", "Tanana River", "Tanana River", "Tanana River", "Tanana River", "Tanana River", "Porcupine River", "Porcupine River", "Koyukuk River", "Koyukuk River", "Koyukuk River", "San Joaquin River", "San Joaquin River", "San Joaquin River", "San Joaquin River", "San Joaquin River", "Chattahoochee", "Chattahoochee", "Chattahoochee", "Chattahoochee", "Chattahoochee", "Chattahoochee", "Chattahoochee", "Chattahoochee", "Alabama River", "Alabama River", "Alabama River", "Alabama River", "Alabama River", "Alabama River", "Alabama River", null, null, null, null, "Savannah River", "Savannah River", "Savannah River", "Savannah River", "Rainy River", "Rainy River", "Winnipeg River", "Pit River", "Pit River", "Pit River", null, null, null, "Potomac River", "Potomac River", "Potomac River", "Hudson River", "Hudson River", "Hudson River", "Hudson River", "Wabash River", "Wabash River", "Wabash River", "Saint John River", "Saint John River", null, null, "Willamette River", "Willamette River", "Willamette River", "Willamette River", "Gila River", "Gila River", "Gila River", "Brazos River", "Brazos River", "Brazos River", "Brazos River", null, null, "Pee Dee River", "Pee Dee River", "Pee Dee River", null, "Potomac River", "Potomac River", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Mississippi", "Stikine River", null, null, null, null, null, "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Sacramento River", "Sacramento River", "Sacramento River", "Sacramento River", "Sacramento River", "Sacramento River", "Tennessee River", "Tennessee River", "Tennessee River", "Tennessee River", "Tennessee River", "Tennessee River", "Klamath River", "Klamath River", "Klamath River", "Klamath River", "Holston River", "Holston River", "Holston River", null, null, "Mississippi", "Mississippi" ],
-  "lakeNames" : [ "Lake Superior", "Lake Huron", "Lake Michigan", "Lake Erie", "Lake Ontario", "Lake of the Woods", "Great Salt Lake", "North Channel", "Saginaw Bay", "Iliamna Lake", "Whitefish Bay", "Lake Oahe", "Lake Sakakawea", "Lake Okeechobee", "Lake Champlain", "Rainy Lake", null, "Lake Saint Clair", "Fort Peck Lake", "Teshekpuk Lake", "Salton Sea", "Lake Powell", "Toledo Bend Reservoir", "Lake Mead", "Red Lake", null, "Lake Winnebago", "Kentucky Lake", "Mille Lacs Lake", "Lake Tahoe", "Red Lake", "Falcon International Reservoir", "Flathead Lake", null, "Malheur Lake", "Pyramid Lake", "Leech Lake", "Goose Lake", null, "Lake Texoma", "Lake Francis Case", "Lake Pend Oreille", null, "Yellowstone Lake", "Lake Clark", "Utah Lake", "Upper Klamath Lake", "Lake Strom Thurmond", null, "Wheeler Lake" ]
+  "lakeNames" : [ "Lake Superior", "Lake Huron", "Lake Michigan", "Lake Erie", "Lake Ontario", "Lake of the Woods", "Great Salt Lake", "North Channel", "Saginaw Bay", "Iliamna Lake", "Whitefish Bay", "Lake Oahe", "Lake Sakakawea", "Lake Okeechobee", "Lake Champlain", "Rainy Lake", null, "Lake Saint Clair", "Fort Peck Lake", "Teshekpuk Lake", "Salton Sea", "Lake Powell", "Toledo Bend Reservoir", "Lake Mead", "Red Lake", null, "Lake Winnebago", "Kentucky Lake", "Mille Lacs Lake", "Lake Tahoe", "Red Lake", "Falcon International Reservoir", "Flathead Lake", null, "Malheur Lake", "Pyramid Lake", "Leech Lake", "Goose Lake", null, "Lake Texoma", "Lake Francis Case", "Lake Pend Oreille", null, "Yellowstone Lake", "Lake Clark", "Utah Lake", "Upper Klamath Lake", "Lake Strom Thurmond", null, "Wheeler Lake" ],
+  "nameTranslations" : {
+    "Alabama River" : {
+      "de" : [ "Alabama" ],
+      "fr" : [ "Alabama" ]
+    },
+    "Allegheny River" : {
+      "de" : [ "Allegheny" ],
+      "fr" : [ "Allegheny" ]
+    },
+    "Alsek River" : {
+      "de" : [ "Alsek" ],
+      "fr" : [ "Alsek" ]
+    },
+    "Arkansas River" : {
+      "de" : [ "Arkansas" ],
+      "fr" : [ "Arkansas" ]
+    },
+    "Brazos River" : {
+      "de" : [ "Brazos" ],
+      "fr" : [ "Brazos" ]
+    },
+    "Canadian River" : {
+      "de" : [ "Canadian" ],
+      "fr" : [ "Canadian" ]
+    },
+    "Cape Fear River" : {
+      "de" : [ "Cape Fear" ],
+      "fr" : [ "Cape Fear" ]
+    },
+    "Colorado River" : {
+      "de" : [ "Colorado" ],
+      "fr" : [ "Colorado" ]
+    },
+    "Columbia River" : {
+      "de" : [ "Columbia" ],
+      "fr" : [ "fleuve Columbia" ]
+    },
+    "Colville River" : {
+      "de" : [ "Colville" ],
+      "fr" : [ "Colville" ]
+    },
+    "Connecticut River" : {
+      "de" : [ "Connecticut" ],
+      "fr" : [ "Connecticut" ]
+    },
+    "Copper River" : {
+      "de" : [ "Copper" ],
+      "fr" : [ "Copper" ]
+    },
+    "Des Moines River" : {
+      "de" : [ "Des Moines" ],
+      "fr" : [ "Des Moines" ]
+    },
+    "Eel River" : {
+      "de" : [ "Eel" ],
+      "fr" : [ "Eel" ]
+    },
+    "Falcon International Reservoir" : {
+      "de" : [ "Falcon Lake" ],
+      "fr" : [ "Falcon International" ]
+    },
+    "Flathead Lake" : {
+      "de" : [ "Flathead" ],
+      "fr" : [ "Flathead" ]
+    },
+    "Fort Peck Lake" : {
+      "de" : [ "Fort Peck" ],
+      "fr" : [ "Fort Peck" ]
+    },
+    "Gila River" : {
+      "de" : [ "Gila" ],
+      "fr" : [ "Gila" ]
+    },
+    "Goose Lake" : {
+      "de" : [ "Goose" ],
+      "fr" : [ "Goose" ]
+    },
+    "Great Salt Lake" : {
+      "de" : [ "Großer Salzsee" ],
+      "fr" : [ "Grand Salé" ]
+    },
+    "Green River" : {
+      "de" : [ "Green" ],
+      "fr" : [ "Green" ]
+    },
+    "Holston River" : {
+      "de" : [ "Holston" ],
+      "fr" : [ "Holston" ]
+    },
+    "Hudson River" : {
+      "de" : [ "Hudson" ],
+      "fr" : [ "Hudson" ]
+    },
+    "Iliamna Lake" : {
+      "de" : [ "Iliamna" ],
+      "fr" : [ "Iliamna" ]
+    },
+    "James River" : {
+      "de" : [ "James" ],
+      "fr" : [ "James" ]
+    },
+    "Kentucky Lake" : {
+      "fr" : [ "Kentucky" ]
+    },
+    "Klamath River" : {
+      "de" : [ "Klamath" ],
+      "fr" : [ "Klamath" ]
+    },
+    "Koyukuk River" : {
+      "de" : [ "Koyukuk" ],
+      "fr" : [ "Koyukuk" ]
+    },
+    "Kuskokwim River" : {
+      "de" : [ "Kuskokwim" ],
+      "fr" : [ "Kuskokwim" ]
+    },
+    "Lake Champlain" : {
+      "de" : [ "Champlain" ],
+      "fr" : [ "Champlain" ]
+    },
+    "Lake Clark" : {
+      "de" : [ "Clark" ],
+      "fr" : [ "Clark" ]
+    },
+    "Lake Erie" : {
+      "de" : [ "Eriesee" ],
+      "fr" : [ "Érié" ]
+    },
+    "Lake Francis Case" : {
+      "fr" : [ "Francis Case" ]
+    },
+    "Lake Huron" : {
+      "de" : [ "Huronsee" ],
+      "fr" : [ "Huron" ]
+    },
+    "Lake Mead" : {
+      "de" : [ "Mead" ],
+      "fr" : [ "Mead" ]
+    },
+    "Lake Michigan" : {
+      "de" : [ "Michigansee" ],
+      "fr" : [ "Michigan" ]
+    },
+    "Lake Oahe" : {
+      "de" : [ "Oahe" ],
+      "fr" : [ "Oahe" ]
+    },
+    "Lake Okeechobee" : {
+      "de" : [ "Okeechobeesee" ],
+      "fr" : [ "Okeechobee" ]
+    },
+    "Lake Ontario" : {
+      "de" : [ "Ontariosee" ],
+      "fr" : [ "Ontario" ]
+    },
+    "Lake Pend Oreille" : {
+      "de" : [ "Pend Oreille" ],
+      "fr" : [ "Pend Oreille" ]
+    },
+    "Lake Powell" : {
+      "de" : [ "Powell" ],
+      "fr" : [ "Powell" ]
+    },
+    "Lake Saint Clair" : {
+      "de" : [ "St. Clair" ],
+      "fr" : [ "Sainte-Claire" ]
+    },
+    "Lake Sakakawea" : {
+      "de" : [ "Sakakawea" ],
+      "fr" : [ "Sakakawea" ]
+    },
+    "Lake Strom Thurmond" : {
+      "de" : [ "J. Strom Thurmond Lake" ],
+      "fr" : [ "Clarks Hill Lake" ]
+    },
+    "Lake Superior" : {
+      "de" : [ "Oberer" ],
+      "fr" : [ "Supérieur" ]
+    },
+    "Lake Tahoe" : {
+      "de" : [ "Tahoe" ],
+      "fr" : [ "Tahoe" ]
+    },
+    "Lake Texoma" : {
+      "fr" : [ "Texoma" ]
+    },
+    "Lake Winnebago" : {
+      "de" : [ "Winnebago" ],
+      "fr" : [ "Winnebago" ]
+    },
+    "Lake of the Woods" : {
+      "de" : [ "Woods" ],
+      "fr" : [ "Bois" ]
+    },
+    "Leech Lake" : {
+      "de" : [ "Leech" ],
+      "fr" : [ "Leech" ]
+    },
+    "Madison River" : {
+      "de" : [ "Madison" ],
+      "fr" : [ "Madison" ]
+    },
+    "Malheur Lake" : {
+      "de" : [ "Malheur" ],
+      "fr" : [ "Malheur" ]
+    },
+    "Mille Lacs Lake" : {
+      "de" : [ "Mille Lacs" ],
+      "fr" : [ "Mille Lacs" ]
+    },
+    "Minnesota River" : {
+      "de" : [ "Minnesota" ],
+      "fr" : [ "Minnesota" ]
+    },
+    "Missouri River" : {
+      "de" : [ "Missouri" ],
+      "fr" : [ "Missouri" ]
+    },
+    "North Channel" : {
+      "fr" : [ "Chenal nord" ]
+    },
+    "North Fork Kuskokwim River" : {
+      "fr" : [ "North Fork Kuskokwim" ]
+    },
+    "North Platte River" : {
+      "de" : [ "North Platte" ],
+      "fr" : [ "North Platte" ]
+    },
+    "Oconee River" : {
+      "de" : [ "Oconee" ],
+      "fr" : [ "Oconee" ]
+    },
+    "Ohio River" : {
+      "de" : [ "Ohio" ],
+      "fr" : [ "Ohio" ]
+    },
+    "Pearl River" : {
+      "de" : [ "Pearl" ],
+      "fr" : [ "Perles" ]
+    },
+    "Pecos River" : {
+      "de" : [ "Pecos" ],
+      "fr" : [ "Pecos" ]
+    },
+    "Pee Dee River" : {
+      "de" : [ "Pee Dee" ],
+      "fr" : [ "Pee Dee" ]
+    },
+    "Pit River" : {
+      "de" : [ "Pit" ],
+      "fr" : [ "Pit" ]
+    },
+    "Platte River" : {
+      "de" : [ "Platte" ],
+      "fr" : [ "Platte" ]
+    },
+    "Porcupine River" : {
+      "de" : [ "Porcupine" ],
+      "fr" : [ "Porcupine" ]
+    },
+    "Potomac River" : {
+      "de" : [ "Potomac" ],
+      "fr" : [ "Potomac" ]
+    },
+    "Pyramid Lake" : {
+      "de" : [ "Pyramid" ],
+      "fr" : [ "Pyramid" ]
+    },
+    "Rainy Lake" : {
+      "de" : [ "Rainy" ],
+      "fr" : [ "Pluie" ]
+    },
+    "Rainy River" : {
+      "de" : [ "Rainy" ],
+      "fr" : [ "Pluie" ]
+    },
+    "Red Lake" : {
+      "de" : [ "Red" ],
+      "fr" : [ "Red" ]
+    },
+    "Red River" : {
+      "de" : [ "Red" ],
+      "fr" : [ "Rouge" ]
+    },
+    "Republican River" : {
+      "de" : [ "Republican" ],
+      "fr" : [ "Republican" ]
+    },
+    "Rio Grande" : {
+      "de" : [ "Grande" ],
+      "fr" : [ "Grande" ]
+    },
+    "Roanoke River" : {
+      "de" : [ "Roanoke" ],
+      "fr" : [ "Roanoke" ]
+    },
+    "Rogue River" : {
+      "de" : [ "Rogue" ],
+      "fr" : [ "Rogue" ]
+    },
+    "Sacramento River" : {
+      "de" : [ "Sacramento" ],
+      "fr" : [ "Sacramento" ]
+    },
+    "Saginaw Bay" : {
+      "fr" : [ "Saginaw" ]
+    },
+    "Saint John River" : {
+      "de" : [ "Saint John" ],
+      "fr" : [ "fleuve Saint-Jean" ]
+    },
+    "Salton Sea" : {
+      "de" : [ "Saltonsee" ]
+    },
+    "San Joaquin River" : {
+      "de" : [ "San Joaquin" ],
+      "fr" : [ "San Joaquin" ]
+    },
+    "Savannah River" : {
+      "de" : [ "Savannah" ],
+      "fr" : [ "Savannah" ]
+    },
+    "Snake River" : {
+      "de" : [ "Snake" ],
+      "fr" : [ "Snake" ]
+    },
+    "Stikine River" : {
+      "de" : [ "Stikine" ],
+      "fr" : [ "Stikine" ]
+    },
+    "Susitna River" : {
+      "de" : [ "Susitna" ],
+      "fr" : [ "Susitna" ]
+    },
+    "Susquehanna River" : {
+      "de" : [ "Susquehanna" ],
+      "fr" : [ "Susquehanna" ]
+    },
+    "Tanana River" : {
+      "de" : [ "Tanana" ],
+      "fr" : [ "Tanana" ]
+    },
+    "Tennessee River" : {
+      "de" : [ "Tennessee" ],
+      "fr" : [ "Tennessee" ]
+    },
+    "Teshekpuk Lake" : {
+      "fr" : [ "Teshekpuk" ]
+    },
+    "Toledo Bend Reservoir" : {
+      "de" : [ "Toledo Bend" ],
+      "fr" : [ "Toledo Bend" ]
+    },
+    "Upper Klamath Lake" : {
+      "de" : [ "Upper Klamath" ],
+      "fr" : [ "Klamath supérieur" ]
+    },
+    "Utah Lake" : {
+      "de" : [ "Utahsee" ],
+      "fr" : [ "Utah" ]
+    },
+    "Wabash River" : {
+      "de" : [ "Wabash" ],
+      "fr" : [ "Wabash" ]
+    },
+    "Wheeler Lake" : {
+      "fr" : [ "Wheeler" ]
+    },
+    "Whitefish Bay" : {
+      "fr" : [ "Baie Whitefish" ]
+    },
+    "Willamette River" : {
+      "de" : [ "Willamette" ],
+      "fr" : [ "Willamette" ]
+    },
+    "Winnipeg River" : {
+      "de" : [ "Winnipeg" ],
+      "fr" : [ "Winnipeg" ]
+    },
+    "Wisconsin River" : {
+      "de" : [ "Wisconsin" ],
+      "fr" : [ "Wisconsin" ]
+    },
+    "Yellowstone Lake" : {
+      "de" : [ "Yellowstone" ],
+      "fr" : [ "Yellowstone" ]
+    },
+    "Yellowstone River" : {
+      "de" : [ "Yellowstone" ],
+      "fr" : [ "Yellowstone" ]
+    },
+    "Yukon River" : {
+      "de" : [ "Yukon" ],
+      "fr" : [ "Yukon" ]
+    }
+  }
 }

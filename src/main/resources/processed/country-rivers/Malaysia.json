@@ -33,5 +33,15 @@
   "longestRiver" : "Baram River",
   "majorNames" : [ ],
   "minorNames" : [ "Baram River", "Baram River", "Baram River", null, null, null, null, null, null, null, "Pahang River", "Pahang River", "Pahang River", null ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Baram River" : {
+      "de" : [ "Baram" ],
+      "fr" : [ "Baram" ]
+    },
+    "Pahang River" : {
+      "de" : [ "Pahang" ],
+      "fr" : [ "Pahang" ]
+    }
+  }
 }

@@ -33,5 +33,34 @@
   "longestRiver" : "Rhine",
   "majorNames" : [ "Rhine", "Rhine", "Rhine", "Rhine", "Rhine", "Rhine" ],
   "minorNames" : [ "Ticino", "Ticino", "Ticino", "Inn", "Inn", "Doubs", "Rhone", "Rhone", "Rhone", "Rhone" ],
-  "lakeNames" : [ "Lake Geneva", "Lake Constance", "Lake Como" ]
+  "lakeNames" : [ "Lake Geneva", "Lake Constance", "Lake Como" ],
+  "nameTranslations" : {
+    "Doubs" : {
+      "de" : [ "Dub" ]
+    },
+    "Lake Como" : {
+      "de" : [ "Comer" ],
+      "fr" : [ "Côme" ]
+    },
+    "Lake Constance" : {
+      "de" : [ "Bodensee" ],
+      "fr" : [ "Constance" ]
+    },
+    "Lake Geneva" : {
+      "de" : [ "Genfersee" ],
+      "fr" : [ "Léman" ]
+    },
+    "Rhine" : {
+      "de" : [ "Rhein" ],
+      "fr" : [ "Rhin" ]
+    },
+    "Rhone" : {
+      "de" : [ "Rhône" ],
+      "fr" : [ "Rhône" ]
+    },
+    "Ticino" : {
+      "de" : [ "Tessin" ],
+      "fr" : [ "Tessin" ]
+    }
+  }
 }

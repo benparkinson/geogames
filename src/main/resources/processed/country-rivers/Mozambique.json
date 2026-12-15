@@ -33,5 +33,51 @@
   "longestRiver" : "Zambezi",
   "majorNames" : [ "Zambezi", "Zambezi", "Zambezi", "Zambezi", "Zambezi", "Zambezi", "Zambezi", "Shire River", "Shire River" ],
   "minorNames" : [ null, null, null, "Pungwe River", "Pungwe River", "Pungwe River", null, null, null, "Luangwa River", null, null, "Lúrio River", "Lúrio River", "Lúrio River", "Lúrio River", "Mazowe River", "Mazowe River", "Save River", "Save River", "Save River", "Ruvuma River", "Ruvuma River", "Ruvuma River", "Limpopo River", "Limpopo River" ],
-  "lakeNames" : [ "Lake Malawi", "Cahora Bassa Reservoir" ]
+  "lakeNames" : [ "Lake Malawi", "Cahora Bassa Reservoir" ],
+  "nameTranslations" : {
+    "Cahora Bassa Reservoir" : {
+      "de" : [ "Cahora-Bassa-Stausee" ],
+      "fr" : [ "Cahora Bassa" ]
+    },
+    "Lake Malawi" : {
+      "de" : [ "Malawisee" ],
+      "fr" : [ "Malawi" ]
+    },
+    "Limpopo River" : {
+      "de" : [ "Limpopo" ],
+      "fr" : [ "Limpopo" ]
+    },
+    "Luangwa River" : {
+      "de" : [ "Luangwa" ],
+      "fr" : [ "Luangwa" ]
+    },
+    "Lúrio River" : {
+      "de" : [ "Lurio" ],
+      "fr" : [ "Rivière Lurio" ]
+    },
+    "Mazowe River" : {
+      "de" : [ "Mazowe" ],
+      "fr" : [ "Mazoe" ]
+    },
+    "Pungwe River" : {
+      "de" : [ "Pungwe" ],
+      "fr" : [ "Pungue" ]
+    },
+    "Ruvuma River" : {
+      "de" : [ "Rovuma" ],
+      "fr" : [ "Ruvuma" ]
+    },
+    "Save River" : {
+      "de" : [ "Save" ],
+      "fr" : [ "Savé" ]
+    },
+    "Shire River" : {
+      "de" : [ "Shire" ],
+      "fr" : [ "Shire" ]
+    },
+    "Zambezi" : {
+      "de" : [ "Sambesi" ],
+      "fr" : [ "Zambèze" ]
+    }
+  }
 }
