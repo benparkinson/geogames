@@ -491,12 +491,11 @@ class GameControllerTest {
     mockMvc
         .perform(
             options("/api/games")
-                .header("Origin", "https://geogauntlet.onrender.com")
+                .header("Origin", "https://geoggernaut.com")
                 .header("Access-Control-Request-Method", "POST")
                 .header("Access-Control-Request-Headers", "content-type"))
         .andExpect(status().isOk())
-        .andExpect(
-            header().string("Access-Control-Allow-Origin", "https://geogauntlet.onrender.com"));
+        .andExpect(header().string("Access-Control-Allow-Origin", "https://geoggernaut.com"));
   }
 
   @Test

@@ -726,14 +726,9 @@ class GameApiIT {
   }
 
   @ParameterizedTest
-  @ValueSource(
-      strings = {
-        "https://geogauntlet.onrender.com",
-        "https://geoggernaut.com",
-        "https://www.geoggernaut.com"
-      })
+  @ValueSource(strings = {"https://geoggernaut.com", "https://www.geoggernaut.com"})
   void theProductionFrontendOriginsAreAllowed(String production) throws Exception {
-    // The production frontend is served from Render's own address and from the custom domain
+    // The production frontend is served from the custom domain
     // (with and without www). Removing one from geogames.cors.allowed-origins breaks the site
     // on that address while every other test still passes.
     mockMvc
