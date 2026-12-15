@@ -4,6 +4,7 @@ import { compassPoint, formatDistance } from "./distance";
 import { GuessClue, GuessState, foundAnswers } from "./guessReducer";
 import { GuessRow, finishedRows, guessListRows } from "./guessRows";
 import { BearingIcon, FoundIcon } from "../../ui/icons";
+import { useMessages } from "../../i18n/useMessages";
 
 /**
  * The round's guesses as a ruled list: found answers, and wrong guesses (struck through) with their clue and what they
@@ -25,6 +26,7 @@ export default function GuessList({
   /** Easy's free wrong guesses: the first this many are marked "free" instead of "−1". */
   freeGuesses?: number;
 }): React.JSX.Element {
+  const m = useMessages().round.list;
   const rows = guessListRows(state, allAnswers, freeGuesses);
   // Answers already found on mount (a reload, a finished round) must not play the found animation.
   const [foundAtMount] = useState(() => foundAnswers(state));
@@ -80,13 +82,13 @@ export default function GuessList({
       className="guess-list"
       data-over={state.over ? "" : undefined}
       role="group"
-      aria-label={`Answers: ${found} of ${answerCount} found`}
+      aria-label={m.label(found, answerCount)}
     >
       {groups ? (
         <>
-          {renderGroup("Answers", answerCount === 1 ? "Answer" : "Answers", groups.answers)}
+          {renderGroup(m.answers, answerCount === 1 ? m.answer : m.answers, groups.answers)}
           {groups.wrong.length > 0 &&
-            renderGroup("Wrong guesses", `Wrong guesses ${groups.wrong.length}`, groups.wrong)}
+            renderGroup(m.wrongGuesses, m.wrongGuessesCount(groups.wrong.length), groups.wrong)}
         </>
       ) : (
         rows.length > 0 && (
@@ -100,13 +102,14 @@ export default function GuessList({
 }
 
 function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): React.JSX.Element {
+  const m = useMessages().round.list;
   switch (row.kind) {
     case "found":
       return (
         <>
           <span className="guess-list__name">{row.text}</span>
           <span className="guess-list__note gg-mono">
-            <FoundIcon aria-hidden="true" /> found
+            <FoundIcon aria-hidden="true" /> {m.found}
           </span>
         </>
       );
@@ -117,10 +120,10 @@ function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): Rea
           {showClues && row.clue && <ClueBadge clue={row.clue} />}
           <span className="guess-list__cost gg-mono" data-cost={row.free ? "free" : "scored"}>
             {row.free ? (
-              "free"
+              m.free
             ) : (
               <>
-                −1<span className="gg-visually-hidden"> point</span>
+                −1<span className="gg-visually-hidden">{` ${m.point}`}</span>
               </>
             )}
           </span>
@@ -131,7 +134,8 @@ function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): Rea
         <>
           <span className="guess-list__name">{row.text}</span>
           <span className="guess-list__note gg-mono">
-            missed<span className="gg-visually-hidden"> (revealed)</span>
+            {m.missed}
+            <span className="gg-visually-hidden">{` ${m.revealed}`}</span>
           </span>
         </>
       );
@@ -140,12 +144,13 @@ function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): Rea
 
 /** The distance and an arrow towards the answer. */
 function ClueBadge({ clue }: { clue: GuessClue }): React.JSX.Element {
+  const m = useMessages();
   const [unit] = useDistanceUnit();
-  const distance = formatDistance(clue.km, unit);
+  const distance = formatDistance(clue.km, unit, m.common.locale);
   return (
     <span className="guess-list__clue">
       {distance} <BearingIcon aria-hidden="true" style={{ transform: `rotate(${clue.bearing}deg)` }} />
-      <span className="gg-visually-hidden">{` ${distance} ${compassPoint(clue.bearing)}`}</span>
+      <span className="gg-visually-hidden">{` ${distance} ${m.round.compass[compassPoint(clue.bearing)]}`}</span>
     </span>
   );
 }

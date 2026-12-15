@@ -8,20 +8,19 @@ import { MergedCountriesTrioIcon } from "../../ui/icons";
 
 export default defineGame<CountryTrioRound>({
   type: "MERGED_COUNTRIES_TRIO",
-  description: "Name the three neighbouring countries merged into one shape.",
   Icon: MergedCountriesTrioIcon,
   hasClues: true,
   extraDifficult: true,
   Component: makePairGame<CountryTrioRound>({
     MapComponent: MergedCountriesTrioMapWrapper,
-    prompt: "Which three neighbouring countries make this shape?",
+    prompt: (m) => m.games.prompts.MERGED_COUNTRIES_TRIO,
     // The first two hints change the map and say so, or say why there is nothing to draw.
-    hints: (round) =>
+    hints: (round, m) =>
       hintsFrom(
-        "Shows the countries around them, then the hidden borders, then their first letters",
+        m.games.hintDescriptions.MERGED_COUNTRIES_TRIO,
         round,
-        surroundingsHint("The surrounding countries are on the map", "None of them has any other land border"),
-        mapHint("The borders between them are on the map"),
+        surroundingsHint(m.hints.surroundingsOnMap, m.hints.trioNoOtherBorder),
+        mapHint(m.hints.trioBordersOnMap),
         firstLettersHint,
       ),
   }),

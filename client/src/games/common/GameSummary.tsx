@@ -5,9 +5,10 @@ import LoadingSpinner from "../../components/LoadingSpinner";
 import { useQueries } from "@tanstack/react-query";
 import { roundQuery, useCreateGame } from "../../api/games";
 import { creationErrorMessage } from "../../api/http";
-import { GAME_NAMES } from "../names";
+import { gameName } from "../names";
+import { useMessages, type Messages } from "../../i18n/useMessages";
 import { summariseGame } from "./summaryView";
-import { DIFFICULTY_LABEL } from "./difficultyLabel";
+import { difficultyLabel } from "./difficultyLabel";
 import DailyResults from "../../daily/DailyResults";
 import { entryFor, useDailyEntry, type DailyInfo } from "../../daily/dailyStorage";
 import { useDailyShareText } from "../../daily/useDailyShareText";
@@ -16,7 +17,6 @@ import PageShell from "../../components/PageShell";
 import IntroResults from "../../intro/IntroResults";
 import RoundTable from "./RoundTable";
 import ScoreHead from "./ScoreHead";
-import { ordinal } from "../../challenge/shareText";
 import type { ChallengeTableResponse } from "../../api/types";
 import ChallengeShare from "../../challenge/ChallengeShare";
 import { recordChallengePlayed, useChallengeScore } from "../../challenge/challengeStorage";
@@ -29,14 +29,15 @@ import { FINISHED } from "./Model";
 function leaderboardTag(
   table: ChallengeTableResponse | undefined,
   perfect: boolean,
+  m: Messages,
 ): { highlight: string; rest?: string } | null {
   const own = table && (table.entries.find((e) => e.you) ?? table.yours);
   if (table && own) {
     return table.entryCount <= 1
-      ? { highlight: "First to finish", rest: "these rounds" }
-      : { highlight: `${ordinal(own.rank)} of ${table.entryCount}`, rest: "on this game" };
+      ? { highlight: m.summary.firstToFinish, rest: m.summary.theseRounds }
+      : { highlight: m.summary.rankOf(own.rank, table.entryCount), rest: m.summary.onThisGame };
   }
-  return perfect ? { highlight: "Perfect game" } : null;
+  return perfect ? { highlight: m.summary.perfect } : null;
 }
 
 export default function GameSummary({
@@ -54,6 +55,7 @@ export default function GameSummary({
   /** Set for the intro round, which can't be made into a challenge. */
   intro?: boolean;
 }): React.JSX.Element {
+  const messages = useMessages();
   const results = useQueries({
     queries: Array.from({ length: totalRoundCount }, (_v, i) => roundQuery(gameId, i)),
   });
@@ -81,15 +83,15 @@ export default function GameSummary({
     return <LoadingSpinner fullPage className="page-bg" />;
   }
 
-  const summary = summariseGame(all);
+  const summary = summariseGame(all, messages);
   const { score, maxScore, heading, gameTitle } = summary;
   const gameType = summary.playAgainType;
-  const difficultyNote = DIFFICULTY_LABEL[summary.difficulty];
+  const difficultyNote = difficultyLabel(summary.difficulty, messages);
   // A daily that was started but not finished still counts as not done.
   const offerDaily = freePlayFinished && today !== null && !todaysDaily?.result;
   const createErrorNotice = !!createError && (
     <div className="gg-summary__error gg-text-danger" role="alert">
-      {creationErrorMessage(createError, "Couldn't start a new game. Try again.")}
+      {creationErrorMessage(createError, messages.summary.createFailed)}
     </div>
   );
 
@@ -105,10 +107,10 @@ export default function GameSummary({
         <div className="gg-results">
           <div className="gg-results__side">
             <ScoreHead
-              title={gameTitle ?? GAME_NAMES.RANDOM}
+              title={gameTitle ?? gameName(messages, "RANDOM")}
               score={score}
               maxScore={maxScore}
-              tag={leaderboardTag(table, heading === "perfect")}
+              tag={leaderboardTag(table, heading === "perfect", messages)}
             />
             {difficultyNote.length > 0 && (
               <p className="gg-results__difficulty gg-text-muted">{difficultyNote.join(" · ")}</p>
@@ -122,11 +124,11 @@ export default function GameSummary({
                 onClick={() => createGame(gameType, totalRoundCount, all[0].difficulty)}
                 disabled={creating}
               >
-                {creating ? <Spinner size="sm" /> : "Play another"}
+                {creating ? <Spinner size="sm" /> : messages.summary.playAnother}
               </Button>
               {offerDaily && (
                 <Link href="/daily" className={buttonClass({ variant: "secondary", className: "gg-results__daily" })}>
-                  Play today&apos;s daily
+                  {messages.summary.playDaily}
                 </Link>
               )}
             </div>

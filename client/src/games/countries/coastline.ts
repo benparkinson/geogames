@@ -8,18 +8,17 @@ import { CoastlineIcon } from "../../ui/icons";
 
 export default defineGame({
   type: "COUNTRIES_BY_COASTLINE",
-  description: "Name a country from its coastline alone.",
   Icon: CoastlineIcon,
   hasClues: true,
   Component: makeCountryGame<CountryShapeRound>({
     MapComponent: CoastlineMapWrapper,
-    prompt: "Which country has this coastline?",
-    hints: (round) =>
+    prompt: (m) => m.games.prompts.COUNTRIES_BY_COASTLINE,
+    hints: (round, m) =>
       hintsFrom(
-        "Shows its land borders, then names its longest border, then its first letter",
+        m.games.hintDescriptions.COUNTRIES_BY_COASTLINE,
         round,
         // The first hint changes the map; it only says so.
-        mapHint("Its land borders are on the map"),
+        mapHint((m) => m.hints.landBordersOnMap),
         longestBorderHint,
         firstLetterHint,
       ),

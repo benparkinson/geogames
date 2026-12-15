@@ -1,3 +1,5 @@
+import { en } from "../../i18n/messages/en";
+import type { Messages } from "../../i18n/useMessages";
 import type { Coordinate, Country } from "../common/country";
 
 export interface TripointModel {
@@ -16,14 +18,17 @@ export interface TripointRoundData extends TripointModel {
  * What the panel says about the country hint `hintIndex` (0-based) outlines: a missing one, or, when the
  * player had already found every other country, one they have already found.
  */
-export function tripointHintText(hintOrder: string[], hintIndex: number, foundAtHint: string[][]): string | null {
+export function tripointHintText(
+  hintOrder: string[],
+  hintIndex: number,
+  foundAtHint: string[][],
+  m: Messages = en,
+): string | null {
   const name = hintedCountries(hintOrder, hintIndex + 1, foundAtHint)[hintIndex];
   if (name === undefined) {
     return null;
   }
-  return (foundAtHint[hintIndex] ?? []).includes(name)
-    ? `Outlined on the map: ${name}, which you've already found`
-    : "A missing country is outlined on the map";
+  return (foundAtHint[hintIndex] ?? []).includes(name) ? m.hints.tripointFound(name) : m.hints.tripointMissing;
 }
 
 /** The countries the hints outline, in the order they were taken. */

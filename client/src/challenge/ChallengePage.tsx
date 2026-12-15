@@ -5,10 +5,10 @@ import { creationErrorMessage, hasStatus } from "../api/http";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageShell from "../components/PageShell";
 import Ticket from "../components/Ticket";
-import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
+import { difficultyLabel } from "../games/common/difficultyLabel";
 import ScoreHead from "../games/common/ScoreHead";
 import { LANDING, landingPath, type LandingType } from "../games/landing";
-import { GAME_NAMES, type GameTypeName } from "../games/names";
+import { gameName } from "../games/names";
 import { Button, buttonClass, Notice, Spinner, StatusLine } from "../ui";
 import ChallengeAside from "./ChallengeAside";
 import { saveChallengeScore, useChallengePlayed } from "./challengeStorage";
@@ -53,7 +53,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
   const challenge = data;
   const challengeId = id;
   const mixed = data.gameMode === "RANDOM";
-  const name = GAME_NAMES[data.gameMode as GameTypeName] ?? data.gameMode;
+  const name = gameName(messages, data.gameMode);
   const gameType = mixed ? null : data.gameMode;
   const meta = challengeMeta(m, mixed ? null : name, data.roundCount);
 
@@ -70,7 +70,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
       <PageShell bare>
         <Ticket variant="friend" stripTag="h1" meta={meta}>
           <h2 className="gg-ticket__heading">{m.playedHeading}</h2>
-          {DIFFICULTY_LABEL[data.difficulty].map((label) => (
+          {difficultyLabel(data.difficulty, messages).map((label) => (
             <p key={label} className="gg-daily__text gg-mono">
               {label}
             </p>

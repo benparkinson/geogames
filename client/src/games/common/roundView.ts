@@ -1,3 +1,5 @@
+import { en } from "../../i18n/messages/en";
+import type { Messages } from "../../i18n/useMessages";
 import { foundAnswers, GuessState, wrongGuessCount } from "./guessReducer";
 import type { HintConfig } from "./hints";
 import { AnswerState, CORRECT_ANSWER, finalAnswerState, OUT_OF_GUESSES, Round, UNANSWERED } from "./Model";
@@ -35,12 +37,18 @@ export interface RoundView {
 }
 
 /** "Continent: Europe", or "Continents: Europe / Asia" for a country that spans two. */
-export function continentText(continents: string[]): string | null {
+export function continentText(continents: string[], m: Messages = en): string | null {
   if (continents.length === 0) return null;
-  return `${continents.length === 1 ? "Continent" : "Continents"}: ${continents.join(" / ")}`;
+  return m.round.continent(continents);
 }
 
-export function roundView(round: Round, state: GuessState, answerCount: number, hints: HintConfig): RoundView {
+export function roundView(
+  round: Round,
+  state: GuessState,
+  answerCount: number,
+  hints: HintConfig,
+  m: Messages = en,
+): RoundView {
   const { hintsUsed } = state;
   const answersFound = foundAnswers(state).length;
   const wrongGuesses = wrongGuessCount(state);
@@ -49,7 +57,7 @@ export function roundView(round: Round, state: GuessState, answerCount: number, 
   const points = roundPoints(scored, hintsUsed, wrongGuesses, freeGuesses(round.difficulty));
   const outcome = state.over ? roundOutcome(answerState, points) : null;
   const result = state.over ? roundResultKind(answerState) : null;
-  const hintTexts = Array.from({ length: hintsUsed }, (_, i) => hints.text?.(i, state.foundAtHint)).filter(
+  const hintTexts = Array.from({ length: hintsUsed }, (_, i) => hints.text?.(i, state.foundAtHint, m)).filter(
     (text): text is string => !!text,
   );
   return {
@@ -62,7 +70,7 @@ export function roundView(round: Round, state: GuessState, answerCount: number, 
     answerCount,
     wrongGuesses,
     hintTexts,
-    continentText: continentText(round.continents),
+    continentText: continentText(round.continents, m),
   };
 }
 

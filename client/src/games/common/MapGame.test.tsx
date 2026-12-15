@@ -383,11 +383,11 @@ describe("MapGame hints", () => {
     renderGame({ hints, round: makeRoundProps({ hintCount: 2 }) });
 
     await takeHint(user);
-    expect(text).toHaveBeenLastCalledWith(0, [[]]);
+    expect(text).toHaveBeenLastCalledWith(0, [[]], expect.anything());
     expect(screen.getByText("Continent: Europe")).toBeInTheDocument();
 
     await takeHint(user);
-    expect(text).toHaveBeenLastCalledWith(1, [[], []]);
+    expect(text).toHaveBeenLastCalledWith(1, [[], []], expect.anything());
   });
 
   it("uses up a hint even when it has no text, and stops when none are left", async () => {

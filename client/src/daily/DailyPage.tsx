@@ -1,3 +1,4 @@
+import { useMessages } from "../i18n/useMessages";
 import { useEffect } from "react";
 import { hasStatus } from "../api/http";
 import { useRound } from "../api/games";
@@ -18,6 +19,7 @@ import { useToday } from "./useToday";
  * server has deleted still shows the stored result, with no round table.
  */
 function Game({ entry }: { entry: DailyEntry }): React.JSX.Element {
+  const messages = useMessages();
   const first = useRound(entry.gameId, 0);
   const game = first.data;
   const gone = hasStatus(first.error, 404);
@@ -43,7 +45,7 @@ function Game({ entry }: { entry: DailyEntry }): React.JSX.Element {
         difficulty={entry.difficulty}
         score={entry.result.score}
         maxScore={entry.result.maxScore}
-        share={shareText({ date: entry.date, difficulty: entry.difficulty, result: entry.result })}
+        share={shareText({ date: entry.date, difficulty: entry.difficulty, result: entry.result }, messages)}
       />
     );
   }

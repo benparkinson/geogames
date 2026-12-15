@@ -55,7 +55,7 @@ export function compassPoint(bearing: number): CompassPoint {
 const KM_PER_MILE = 1.609344;
 
 /** A distance in km shown in the chosen unit, rounded to the nearest 10 of that unit: `1,240 km` or `770 mi`. */
-export function formatDistance(km: number, unit: DistanceUnit): string {
+export function formatDistance(km: number, unit: DistanceUnit, locale = "en-GB"): string {
   const value = unit === "mi" ? km / KM_PER_MILE : km;
-  return `${(Math.round(value / 10) * 10).toLocaleString("en-GB")} ${unit}`;
+  return `${(Math.round(value / 10) * 10).toLocaleString(locale)} ${unit}`;
 }
