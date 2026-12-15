@@ -1,5 +1,6 @@
 import { useRound } from "../api/games";
 import { hasStatus } from "../api/http";
+import { useMessages } from "../i18n/useMessages";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageShell from "../components/PageShell";
 import GameRoundPage from "../games/common/GameRoundPage";
@@ -8,21 +9,22 @@ import { useIntroEntry } from "./introStorage";
 import { useStartIntro } from "./useStartIntro";
 
 function IntroStart(): React.JSX.Element {
+  const m = useMessages().intro;
   const { start, isPending, errorMessage } = useStartIntro();
 
   return (
     <PageShell>
       <div className="gg-welcome">
-        <h1 className="gg-welcome__heading">Intro round</h1>
-        <p className="gg-welcome__text">Five &apos;easy&apos; rounds to learn how it works.</p>
+        <h1 className="gg-welcome__heading">{m.heading}</h1>
+        <p className="gg-welcome__text">{m.text}</p>
         {errorMessage !== null && !isPending && <Notice>{errorMessage}</Notice>}
         <Button variant="primary" block arrow onClick={start} disabled={isPending}>
           {isPending ? (
             <>
-              <Spinner size="sm" decorative /> Starting…
+              <Spinner size="sm" decorative /> {m.starting}
             </>
           ) : (
-            "Start"
+            m.start
           )}
         </Button>
       </div>

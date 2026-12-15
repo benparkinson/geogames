@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useChallenge, useCreateChallengeGame } from "../api/challenges";
+import { useMessages } from "../i18n/useMessages";
 import { creationErrorMessage, hasStatus } from "../api/http";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageShell from "../components/PageShell";
@@ -11,12 +12,8 @@ import { GAME_NAMES, type GameTypeName } from "../games/names";
 import { Button, buttonClass, Notice, Spinner, StatusLine } from "../ui";
 import ChallengeAside from "./ChallengeAside";
 import { saveChallengeScore, useChallengePlayed } from "./challengeStorage";
-import { challengeMeta, difficultyName, sameRounds } from "./challengeText";
+import { challengeMeta, sameRounds } from "./challengeText";
 import Leaderboard from "./Leaderboard";
-
-function capitalise(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
 
 /**
  * A friend's challenge: what they played and what to beat, and a button to start. A game is only made on the click,
@@ -24,6 +21,8 @@ function capitalise(text: string): string {
  * shown its result instead.
  */
 export default function ChallengePage({ id }: { id: string | null }): React.JSX.Element {
+  const messages = useMessages();
+  const m = messages.challenge;
   const { data, error, isPending } = useChallenge(id);
   const play = useCreateChallengeGame();
   const played = useChallengePlayed(id);
@@ -36,28 +35,27 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
     return (
       <PageShell bare>
         <Ticket variant="friend" stripTag="h1">
-          <h2 className="gg-ticket__heading">
-            {expired ? "This challenge has expired" : "Couldn't load the challenge"}
-          </h2>
-          <p className="gg-daily__text">
-            {expired
-              ? "Challenges are kept for a week. Ask your friend for a new one, or play a game of your own."
-              : "The server may be down. Try again in a moment."}
-          </p>
+          <h2 className="gg-ticket__heading">{expired ? m.expired : m.loadFailed}</h2>
+          <p className="gg-daily__text">{expired ? m.expiredText : m.loadFailedText}</p>
           <Link href="/" className={buttonClass({ variant: "secondary", className: "gg-ticket__action" })}>
-            Home
+            {m.home}
           </Link>
         </Ticket>
       </PageShell>
     );
   }
 
+  const difficultyNames = {
+    EASY: messages.difficulty.easy,
+    NORMAL: messages.difficulty.normal,
+    HARD: messages.difficulty.hard,
+  };
   const challenge = data;
   const challengeId = id;
   const mixed = data.gameMode === "RANDOM";
   const name = GAME_NAMES[data.gameMode as GameTypeName] ?? data.gameMode;
   const gameType = mixed ? null : data.gameMode;
-  const meta = challengeMeta(mixed ? null : name, data.roundCount);
+  const meta = challengeMeta(m, mixed ? null : name, data.roundCount);
 
   if (played) {
     // The leaderboard includes this player, so a second entry on the top score is a tie.
@@ -65,22 +63,24 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
     const standing =
       played.score >= data.score
         ? tied
-          ? "You're tied for the lead!"
-          : "You're in the lead!"
-        : `The top score is ${data.score === data.maxScore ? "full marks, " : ""}${data.score} / ${data.maxScore}.`;
+          ? m.tied
+          : m.lead
+        : m.topScore(data.score === data.maxScore, data.score, data.maxScore);
     return (
       <PageShell bare>
         <Ticket variant="friend" stripTag="h1" meta={meta}>
-          <h2 className="gg-ticket__heading">You&apos;ve played this challenge</h2>
+          <h2 className="gg-ticket__heading">{m.playedHeading}</h2>
           {DIFFICULTY_LABEL[data.difficulty].map((label) => (
             <p key={label} className="gg-daily__text gg-mono">
               {label}
             </p>
           ))}
-          <p className="gg-daily__text">{`You scored ${played.score} / ${played.maxScore}. ${standing}`}</p>
-          {!!data.entries?.length && <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel="Top" />}
+          <p className="gg-daily__text">{m.youScored(played.score, played.maxScore, standing)}</p>
+          {!!data.entries?.length && (
+            <Leaderboard entries={data.entries} entryCount={data.entryCount} topLabel={m.top} />
+          )}
           <Link href="/" className={buttonClass({ variant: "secondary" })}>
-            Home
+            {m.home}
           </Link>
         </Ticket>
       </PageShell>
@@ -106,15 +106,15 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
   return (
     <PageShell layout="challenge" aside={<ChallengeAside gameType={gameType} />}>
       <Ticket variant="friend" stripTag="h1" meta={meta}>
-        <h2 className="gg-ticket__heading">{initials ? `${initials} challenged you` : "A friend challenged you"}</h2>
+        <h2 className="gg-ticket__heading">{initials ? m.challengedYou(initials) : m.aFriendChallengedYou}</h2>
         <p className="gg-ticket__text gg-text-muted gg-challenge__summary">
-          {`${capitalise(sameRounds(gameType, data.roundCount))} on ${difficultyName(data.difficulty)}.`}
-          {!nobodyYet && ` Can you ${verb} their score?`}
+          {m.summary(sameRounds(m, gameType, data.roundCount), difficultyNames[data.difficulty])}
+          {!nobodyYet && ` ${verb === "match" ? m.canYouMatch : m.canYouBeat}`}
         </p>
         {nobodyYet ? (
-          <StatusLine>Your friend hasn&apos;t played yet</StatusLine>
+          <StatusLine>{m.notPlayedYet}</StatusLine>
         ) : (
-          <ScoreHead score={data.score} maxScore={data.maxScore} tag={{ rest: "Score to beat" }} />
+          <ScoreHead score={data.score} maxScore={data.maxScore} tag={{ rest: m.scoreToBeat }} />
         )}
         {data.entries && (
           <div className="gg-challenge__board">
@@ -122,17 +122,15 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
           </div>
         )}
         <div aria-live="polite" className="gg-daily__status">
-          {!!play.error && !play.isPending && (
-            <Notice>{creationErrorMessage(play.error, "Couldn't start. The server may be down. Try again.")}</Notice>
-          )}
+          {!!play.error && !play.isPending && <Notice>{creationErrorMessage(play.error, m.startError)}</Notice>}
         </div>
         <Button variant="primary" block arrow className="gg-ticket__action" onClick={start} disabled={play.isPending}>
           {play.isPending ? (
             <>
-              <Spinner size="sm" decorative /> Starting…
+              <Spinner size="sm" decorative /> {m.starting}
             </>
           ) : (
-            "Start round 1"
+            m.startRound
           )}
         </Button>
         {gameType !== null && gameType in LANDING && (
@@ -140,7 +138,7 @@ export default function ChallengePage({ id }: { id: string | null }): React.JSX.
             href={landingPath(gameType as LandingType)}
             className={buttonClass({ variant: "quiet", className: "gg-challenge__text-link gg-challenge__how" })}
           >
-            How {name} works
+            {m.howWorks(name)}
           </Link>
         )}
       </Ticket>

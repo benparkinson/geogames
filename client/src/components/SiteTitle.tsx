@@ -1,3 +1,4 @@
+import { useMessages } from "../i18n/useMessages";
 import { SITE_NAME } from "../siteName";
 import Link from "next/link";
 
@@ -28,9 +29,10 @@ export function SiteHeading(): React.JSX.Element {
  * type, as a link home. In a game's top bar, `collapsible` keeps only the icon on a phone.
  */
 export default function SiteTitle({ collapsible = false }: { collapsible?: boolean }): React.JSX.Element {
+  const m = useMessages().header;
   return (
     <div className="gg-site-header__title">
-      <Link href="/" aria-label="Home" className="gg-text-default gg-site-header__home gg-site-title">
+      <Link href="/" aria-label={m.home} className="gg-text-default gg-site-header__home gg-site-title">
         <SiteName collapsible={collapsible} />
       </Link>
     </div>
