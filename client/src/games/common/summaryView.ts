@@ -1,3 +1,6 @@
+import { en } from "../../i18n/messages/en";
+import type { Messages } from "../../i18n/useMessages";
+import { gameName } from "../names";
 import { AnswerCandidate, matchAnswer } from "./answers";
 import { Difficulty, GameRoundView } from "../../api/types";
 import { findGameModule, RANDOM_OPTION } from "../registry";
@@ -12,8 +15,8 @@ export function playAgainType(rounds: GameRoundView[]): string {
   return types.size === 1 ? rounds[0].gameType.name : RANDOM_OPTION.type;
 }
 
-function roundLabel(round: GameRoundView): string {
-  return findGameModule(round.gameType.name)?.title ?? round.gameType.name;
+function roundLabel(round: GameRoundView, m: Messages): string {
+  return gameName(m, round.gameType.name);
 }
 
 /** The answers of a round, for the summary. */
@@ -31,25 +34,22 @@ function missedAnswers(round: GameRoundView, answers: AnswerCandidate[]): string
   return answers.map((a) => a.name).filter((name) => !found.has(name));
 }
 
-function plural(count: number, one: string, many: string): string {
-  return `${count} ${count === 1 ? one : many}`;
-}
-
 /** The note under a round's answers: "2 hints · 3 wrong guesses", "Out of lives", "Gave up"; null for a perfect round. */
 function roundNote(
   hintsUsed: number,
   outOfGuesses: boolean,
   result: RoundResultKind,
   wrongGuesses: number,
+  m: Messages,
 ): string | null {
   const parts = [
-    hintsUsed > 0 ? plural(hintsUsed, "hint", "hints") : null,
+    hintsUsed > 0 ? m.summary.hintsNote(hintsUsed) : null,
     outOfGuesses
-      ? "Out of lives"
+      ? m.summary.outOfLives
       : result === "revealed"
-        ? "Gave up"
+        ? m.summary.gaveUp
         : wrongGuesses > 0
-          ? plural(wrongGuesses, "wrong guess", "wrong guesses")
+          ? m.summary.wrongNote(wrongGuesses)
           : null,
   ].filter((part) => part !== null);
   return parts.length > 0 ? parts.join(" · ") : null;
@@ -92,7 +92,7 @@ export interface GameSummaryView {
 }
 
 /** Everything the results page shows, worked out from the game's rounds. `rounds` is not empty. */
-export function summariseGame(rounds: GameRoundView[]): GameSummaryView {
+export function summariseGame(rounds: GameRoundView[], m: Messages = en): GameSummaryView {
   // Every round carries the whole game's result.
   const { score, maxScore, roundPoints } = rounds[0].gameResult;
   const perfectRounds = roundPoints.filter((points) => points >= MAX_ROUND_POINTS).length;
@@ -108,7 +108,7 @@ export function summariseGame(rounds: GameRoundView[]): GameSummaryView {
     const outOfGuesses = round.answerState === OUT_OF_GUESSES;
     return {
       type: round.gameType.name,
-      label: roundLabel(round),
+      label: roundLabel(round, m),
       answers: answers.map((a) => a.name),
       missed,
       outcome,
@@ -117,7 +117,7 @@ export function summariseGame(rounds: GameRoundView[]): GameSummaryView {
       outOfGuesses,
       points: round.points,
       wrongGuesses,
-      note: roundNote(round.hintsUsed, outOfGuesses, result, wrongGuesses),
+      note: roundNote(round.hintsUsed, outOfGuesses, result, wrongGuesses, m),
     };
   });
   return {
@@ -127,7 +127,7 @@ export function summariseGame(rounds: GameRoundView[]): GameSummaryView {
     perfectRounds,
     playAgainType: type,
     mixed,
-    gameTitle: mixed ? null : (findGameModule(type)?.title ?? type),
+    gameTitle: mixed ? null : gameName(m, type),
     difficulty: rounds[0].difficulty,
     hintsUsed: rows.reduce((sum, row) => sum + row.hintsUsed, 0),
     rows,

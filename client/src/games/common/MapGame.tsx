@@ -1,4 +1,5 @@
 import { MapProps } from "../../map/MapProps";
+import { useMessages } from "../../i18n/useMessages";
 import { AnswerCandidate } from "./answers";
 import GameLayout from "./GameLayout";
 import GameTopBar from "./GameTopBar";
@@ -37,7 +38,7 @@ function MapGame<Type>({
     submitAnswer,
   });
   const { gaveUp, over: gameOver, hintsUsed } = state;
-  const view = roundView(round, state, answerCount, hints);
+  const view = roundView(round, state, answerCount, hints, useMessages());
 
   const map = (
     <MapComponent

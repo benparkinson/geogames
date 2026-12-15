@@ -2,7 +2,7 @@ import Link from "next/link";
 import { fill } from "../i18n/fill";
 import { useMessages } from "../i18n/useMessages";
 import { EASY_FREE_GUESSES } from "../games/common/scoring";
-import { LANDING, type LandingType } from "../games/landing";
+import type { LandingType } from "../games/landing";
 import { MENU_OPTIONS } from "../games/registry";
 import GameLinks from "./GameLinks";
 import HowItWorks from "./HowItWorks";
@@ -16,8 +16,9 @@ import StartPanel from "./StartPanel";
  * On a wide screen the guide is a second column, beside the game and its Start panel.
  */
 export default function LandingPage({ type }: { type: LandingType }): React.JSX.Element {
-  const m = useMessages().landing;
-  const { heading, intro, howToPlay } = LANDING[type];
+  const messages = useMessages();
+  const m = messages.landing;
+  const { heading, intro, howToPlay } = messages.landingPages[type];
   // Every landing type is a registered game, which the landing tests check.
   const option = MENU_OPTIONS.find((candidate) => candidate.type === type)!;
 

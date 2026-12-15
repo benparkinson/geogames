@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../ui";
+import { useMessages } from "../../i18n/useMessages";
 import { GuessBox } from "./GuessBox";
 import { feedbackText } from "./guessFeedback";
 import { GuessResult } from "./guessReducer";
@@ -32,6 +33,7 @@ export default function GuessForm({
   answerNoun: string;
   suggestions?: Suggestion[];
 }): React.JSX.Element {
+  const m = useMessages();
   const [guess, setGuess] = useState("");
   const [result, setResult] = useState<GuessResult | null>(null);
   const [shakeCount, setShakeCount] = useState(0);
@@ -77,7 +79,7 @@ export default function GuessForm({
   }
 
   // Worked out from the result on every render.
-  const feedback = result ? feedbackText(result, answerNoun) : null;
+  const feedback = result ? feedbackText(result, answerNoun, m) : null;
 
   return (
     <>
@@ -108,7 +110,7 @@ export default function GuessForm({
         </div>
         {/* Pressing the button would take the focus from the box and close a phone's keyboard. */}
         <Button type="submit" variant="primary" onMouseDown={(e) => e.preventDefault()}>
-          Guess
+          {m.round.guess}
         </Button>
       </form>
 

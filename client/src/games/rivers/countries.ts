@@ -7,19 +7,17 @@ import { FollowTheRiverIcon } from "../../ui/icons";
 
 export default defineGame({
   type: "RIVERS_BY_COUNTRIES",
-  description: "Name a river from the countries it flows through.",
   Icon: FollowTheRiverIcon,
   hasClues: true,
   Component: makeRiverGame({
     MapComponent: RiverCountriesMapWrapper,
-    prompt: ({ countries }) =>
-      `Which river flows through ${countries.length === 2 ? "both" : "all"} of these countries?`,
+    prompt: (m, { countries }) => m.games.prompts.RIVERS_BY_COUNTRIES(countries.length),
     blankMap: true,
-    hints: (river) =>
+    hints: (river, _continentShown, m) =>
       hintsFrom(
-        "Shows where the river starts and ends, then the country with its longest stretch, then its first letter",
+        m.games.hintDescriptions.RIVERS_BY_COUNTRIES,
         river,
-        mapHint("The start and end are marked on the map"),
+        mapHint(m.hints.riverEndsOnMap),
         mainCountryHint,
         firstLetterHint,
       ),

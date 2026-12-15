@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../ui";
+import { useMessages } from "../../i18n/useMessages";
 import { HintConfig } from "./hints";
 import { HINT_COST } from "./scoring";
 
@@ -56,11 +57,12 @@ export default function RoundActions({
   onHint: () => void;
   onGiveUp: () => void;
 }): React.JSX.Element {
+  const m = useMessages().round;
   const [confirmHint, tapHint] = useSecondTap(onHint);
   const [confirmReveal, tapReveal] = useSecondTap(onGiveUp);
 
   const hintsLeft = hintCount - hintsUsed;
-  const hintTitle = hintsLeft > 0 ? hints.description : "No hints left";
+  const hintTitle = hintsLeft > 0 ? hints.description : m.noHints;
 
   return (
     <div className="round-actions">
@@ -71,18 +73,18 @@ export default function RoundActions({
               armed={confirmHint}
               idle={
                 <>
-                  Use a hint <span className="round-actions__cost">(−{HINT_COST})</span>
+                  {m.useHint} <span className="round-actions__cost">(−{HINT_COST})</span>
                 </>
               }
-              confirm="Tap again to spend a hint"
+              confirm={m.tapHint}
             />
           ) : (
-            "No hints left"
+            m.noHints
           )}
         </Button>
       </span>
       <Button variant="quiet" onClick={tapReveal}>
-        <TapAgainLabel armed={confirmReveal} idle="Give up" confirm="Tap again to give up" />
+        <TapAgainLabel armed={confirmReveal} idle={m.giveUp} confirm={m.tapGiveUp} />
       </Button>
     </div>
   );

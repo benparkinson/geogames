@@ -13,6 +13,7 @@ import { freeGuesses } from "./scoring";
 import type { Suggestion } from "./suggestions";
 import { ContinentIcon, HintIcon } from "../../ui/icons";
 import IntroTip from "../../intro/IntroTip";
+import { useMessages } from "../../i18n/useMessages";
 
 export interface RoundPanelProps {
   round: Round;
@@ -45,6 +46,7 @@ export default function RoundPanel({
   giveUp,
   takeHint,
 }: RoundPanelProps): React.JSX.Element {
+  const m = useMessages();
   const guessList = (
     <GuessList
       state={state}
@@ -61,7 +63,7 @@ export default function RoundPanel({
     <>
       <RoundBrief question={prompt} found={foundAnswers(state).length} answerCount={view.answerCount} />
       {(view.continentText !== null || view.hintTexts.length > 0) && (
-        <ul className="round-hints" aria-label="Hints">
+        <ul className="round-hints" aria-label={m.round.hints}>
           {view.continentText !== null && (
             <li>
               <ContinentIcon aria-hidden="true" /> {view.continentText}

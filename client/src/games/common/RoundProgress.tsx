@@ -1,6 +1,7 @@
 import { AnswerState, UNANSWERED } from "./Model";
 import { RoundOutcome } from "./outcome";
-import { RESULT_ICONS, RESULT_WORDS } from "./resultIcons";
+import { useMessages } from "../../i18n/useMessages";
+import { RESULT_ICONS } from "./resultIcons";
 import { roundResultKind } from "./roundView";
 
 export default function RoundProgress({
@@ -18,6 +19,7 @@ export default function RoundProgress({
   currentRound: number;
   goToRound: (round: number) => void;
 }): React.JSX.Element {
+  const m = useMessages().round.progress;
   const firstUnanswered = states.findIndex((s) => s === UNANSWERED);
 
   function canVisit(i: number): boolean {
@@ -26,14 +28,13 @@ export default function RoundProgress({
 
   function describe(i: number): string {
     const n = i + 1;
-    if (i === currentRound) return `Round ${n}: current`;
-    if (outcomes[i] == null) return `Round ${n}: not played`;
-    const ending = RESULT_WORDS[roundResultKind(states[i])];
-    return `Round ${n}: ${ending}, ${points[i]} ${points[i] === 1 ? "point" : "points"}`;
+    if (i === currentRound) return m.current(n);
+    if (outcomes[i] == null) return m.notPlayed(n);
+    return m.played(n, m[roundResultKind(states[i])], points[i]);
   }
 
   return (
-    <nav aria-label="Rounds" className="round-progress">
+    <nav aria-label={m.label} className="round-progress">
       {states.map((state, i) => {
         const label = describe(i);
         const visitable = canVisit(i);
@@ -42,7 +43,7 @@ export default function RoundProgress({
         const result = outcome == null ? null : roundResultKind(state);
         const ResultIcon = result && RESULT_ICONS[result];
         return (
-          <span key={i} title={visitable ? undefined : `Finish round ${i} first`}>
+          <span key={i} title={visitable ? undefined : m.finishFirst(i)}>
             <button
               type="button"
               className="round-dot"

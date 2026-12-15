@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMessages } from "../i18n/useMessages";
 import { useCreateGame } from "../api/games";
 import { creationErrorMessage } from "../api/http";
+import { gameEasyDescription, gameName } from "../games/names";
 import { LANDING, landingPath, type LandingType } from "../games/landing";
 import { useDifficulty } from "../settings/difficulty";
 import { MenuOption, ROUND_OPTIONS } from "../games/registry";
@@ -21,7 +22,8 @@ export default function StartPanel({
   option: MenuOption;
   howToPlayLink?: boolean;
 }): React.JSX.Element {
-  const m = useMessages().start;
+  const messages = useMessages();
+  const m = messages.start;
   const { createGame, isLoading, error } = useCreateGame();
   const [difficulty] = useDifficulty();
   const [rounds, setRounds] = useState(5);
@@ -33,7 +35,7 @@ export default function StartPanel({
       <div className="home-start__row">
         <div className="home-start__title">
           <option.Icon size={20} aria-hidden="true" />
-          <span>{option.title}</span>
+          <span>{gameName(messages, option.type)}</span>
           {howToPlayLink && option.type in LANDING && (
             <Link className="home-start__help" href={landingPath(option.type as LandingType)}>
               {m.howToPlay}
@@ -54,7 +56,10 @@ export default function StartPanel({
           />
         </div>
         <div className="home-start__difficulty">
-          <DifficultyToggle hasClues={option.hasClues ?? false} easyDescription={option.easyDescription} />
+          <DifficultyToggle
+            hasClues={option.hasClues ?? false}
+            easyDescription={gameEasyDescription(messages, option.type)}
+          />
         </div>
         <div className="home-start__invite">
           <Checkbox label={m.challenge} checked={invite} onChange={setInvite} />

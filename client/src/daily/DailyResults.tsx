@@ -3,7 +3,7 @@ import type { Difficulty } from "../api/types";
 import { useMessages } from "../i18n/useMessages";
 import PageShell from "../components/PageShell";
 import { ticketDate } from "../components/Ticket";
-import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
+import { difficultyLabel } from "../games/common/difficultyLabel";
 import RoundTable from "../games/common/RoundTable";
 import ScoreHead from "../games/common/ScoreHead";
 import type { GameSummaryView } from "../games/common/summaryView";
@@ -38,7 +38,7 @@ export default function DailyResults({
   const standing = useDailyStanding(date, difficulty, score);
   // The date of the finished game, from its stored `YYYY-MM-DD`.
   const [year, month, day] = date.split("-").map(Number);
-  const difficultyNote = DIFFICULTY_LABEL[difficulty];
+  const difficultyNote = difficultyLabel(difficulty, messages);
   return (
     <PageShell kofi layout="results">
       <div className="gg-results gg-daily-results">

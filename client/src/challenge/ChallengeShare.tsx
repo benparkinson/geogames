@@ -24,7 +24,8 @@ export default function ChallengeShare({
   /** The type of the game's rounds, named in the copied text; null for a Mixed game. */
   gameTitle: string | null;
 }): React.JSX.Element {
-  const m = useMessages().challenge;
+  const messages = useMessages();
+  const m = messages.challenge;
   const [open, setOpen] = useState(false);
   const { data, isError } = useCreateChallenge(gameId);
   // The leaderboard says whether the player made the challenge or took it.
@@ -47,7 +48,7 @@ export default function ChallengeShare({
   const own = table.data?.entries.find((e) => e.you) ?? table.data?.yours;
   // Without a table, the plain invitation still shares the right link.
   if (!table.data || table.data.creator || !own) {
-    return <ShareButton text={challengeShareText(result, gameTitle, data.id)} label={m.heading} />;
+    return <ShareButton text={challengeShareText(result, gameTitle, data.id, messages)} label={m.heading} />;
   }
   const { entries, entryCount } = table.data;
   // The entries are in rank order, so the first that isn't this game's is the best of the others.
@@ -62,14 +63,22 @@ export default function ChallengeShare({
           <div className="gg-share__choice">
             <p className="gg-text-muted">{m.replyText}</p>
             <ShareButton
-              text={challengeReplyText(result, gameTitle, friend?.score ?? bestOther, own.rank, entryCount, data.id)}
+              text={challengeReplyText(
+                result,
+                gameTitle,
+                friend?.score ?? bestOther,
+                own.rank,
+                entryCount,
+                data.id,
+                messages,
+              )}
               label={m.reply}
             />
           </div>
           <div className="gg-share__choice">
             <p className="gg-text-muted">{m.passOnText}</p>
             <ShareButton
-              text={challengePassOnText(result, gameTitle, own.rank, entryCount, bestOther, data.id)}
+              text={challengePassOnText(result, gameTitle, own.rank, entryCount, bestOther, data.id, messages)}
               label={m.passOn}
               variant="secondary"
             />
