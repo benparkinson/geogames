@@ -3,7 +3,7 @@ import type { Messages } from "../useMessages";
 const CLUES =
   "Une mauvaise réponse vous indique à quelle distance et dans quelle direction vous êtes, sauf en mode difficile.";
 const HINTS =
-  "Bloqué ? Utilisez un indice. N'oubliez pas que les indices et les vies que vous n'utilisez pas rapportent des points en plus.";
+  "Bloqué\u00a0? Utilisez un indice. N'oubliez pas que les indices et les vies que vous n'utilisez pas rapportent des points en plus.";
 
 const capital = (text: string): string => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
 
@@ -13,11 +13,11 @@ export const fr: Messages = {
     nextIn: "Prochain défi dans",
     endsIn: "Se termine dans",
     heading: "Les cinq du jour",
-    text: "Cinq énigmes de géographie bien costaudes. Quel sera votre score ?",
+    text: "Cinq énigmes de géographie bien costaudes. Quel sera votre score\u00a0?",
     continue: "Continuer le défi du jour",
     play: "Jouer le défi du jour",
     seeAnswers: "Voir vos réponses",
-    topPercent: (percent: number) => `Top ${percent} %`,
+    topPercent: (percent: number) => `Top ${percent}\u00a0%`,
     today: "aujourd'hui",
     pointsPerPuzzle: "Points par énigme",
     todaysGames: "Les jeux du jour",
@@ -59,7 +59,7 @@ export const fr: Messages = {
       `Le mode facile vous donne ${count} vies en plus. Elles sont utilisées en premier et ne changent pas votre score.`,
     free: "Geoggernaut est gratuit, sans compte, et se joue dans votre navigateur.",
     moreGames: "Plus de jeux",
-    daily: "Ou essayez le {link} : cinq énigmes, puis comparez-vous à vos amis.",
+    daily: "Ou essayez le {link}\u00a0: cinq énigmes, puis comparez-vous à vos amis.",
     dailyLink: "défi du jour",
   },
   resume: {
@@ -145,12 +145,12 @@ export const fr: Messages = {
     hardPlayers: " (joueurs en mode difficile)",
     perfect: (maxScore: number) => `${maxScore} (parfait)`,
     chartAlt: (leaderboard: string, bands: string, yours: string) =>
-      `Scores du jour${leaderboard} : ${bands}. Votre tranche : ${yours}.`,
-    band: (range: string, percent: number) => `${range} : ${percent} %`,
+      `Scores du jour${leaderboard}\u00a0: ${bands}. Votre tranche\u00a0: ${yours}.`,
+    band: (range: string, percent: number) => `${range}\u00a0: ${percent}\u00a0%`,
     you: "vous",
   },
   challenge: {
-    mixed: "Mixed",
+    mixed: "Mixte",
     meta: (title: string, count: number) => `${title} · ${count} ${count === 1 ? "manche" : "manches"}`,
     sameRounds: (kind: "tripoint" | "round" | "map", count: number) => {
       const words: Record<number, string> = { 2: "deux", 3: "trois", 5: "cinq", 10: "dix" };
@@ -178,8 +178,8 @@ export const fr: Messages = {
     loadFailedText: "Le serveur est peut-être en panne. Réessayez dans un instant.",
     home: "Accueil",
     playedHeading: "Vous avez joué ce défi",
-    tied: "Vous êtes à égalité en tête !",
-    lead: "Vous êtes en tête !",
+    tied: "Vous êtes à égalité en tête\u00a0!",
+    lead: "Vous êtes en tête\u00a0!",
     topScore: (fullMarks: boolean, score: number, maxScore: number) =>
       `Le meilleur score est ${fullMarks ? "le maximum, " : ""}${score} / ${maxScore}.`,
     youScored: (score: number, maxScore: number, standing: string) =>
@@ -188,8 +188,8 @@ export const fr: Messages = {
     challengedYou: (initials: string) => `${initials} vous a défié`,
     aFriendChallengedYou: "Un ami vous a défié",
     summary: (rounds: string, difficulty: string) => `${capital(rounds)} (${difficulty}).`,
-    canYouBeat: "Saurez-vous battre son score ?",
-    canYouMatch: "Saurez-vous égaler son score ?",
+    canYouBeat: "Saurez-vous battre son score\u00a0?",
+    canYouMatch: "Saurez-vous égaler son score\u00a0?",
     notPlayedYet: "Votre ami n'a pas encore joué",
     scoreToBeat: "Score à battre",
     shareFailed: "Impossible de créer un lien de défi",
@@ -213,11 +213,11 @@ export const fr: Messages = {
   },
   intro: {
     heading: "Manche d'introduction",
-    text: "Cinq manches « faciles » pour apprendre comment ça marche.",
+    text: "Cinq manches «\u00a0faciles\u00a0» pour apprendre comment ça marche.",
     start: "Démarrer",
     starting: "Démarrage…",
     startError: "Impossible de démarrer. Le serveur est peut-être en panne. Réessayez.",
-    newHere: "Nouveau ici ?",
+    newHere: "Nouveau ici\u00a0?",
     tryIntro: "Essayez l'introduction",
     noThanks: "Non merci",
     perfect: "Partie parfaite",
@@ -227,10 +227,10 @@ export const fr: Messages = {
     gotIt: "Compris",
     tips: [
       "Tapez un pays et choisissez-le dans la liste. Une mauvaise réponse vous dit à quelle distance se trouve la réponse, et dans quelle direction.",
-      "Bloqué ? Prenez un indice. Chacun coûte 2 points.",
-      "Chaque manche commence à 20 points : −2 par indice, −1 par mauvaise réponse. Abandonner rapporte 0.",
+      "Bloqué\u00a0? Prenez un indice. Chacun coûte 2 points.",
+      "Chaque manche commence à 20 points\u00a0: −2 par indice, −1 par mauvaise réponse. Abandonner rapporte 0.",
       "Certaines questions ont plus d'une réponse. Nommez les trois pays.",
-      "Dernière manche ! Ensuite, découvrez votre score ou essayez le défi du jour.",
+      "Dernière manche\u00a0! Ensuite, découvrez votre score ou essayez le défi du jour.",
     ],
   },
   games: {
@@ -247,7 +247,7 @@ export const fr: Messages = {
       COUNTRIES_BY_CITIES: "City Map",
       COUNTRIES_BY_RIVERS: "Waterways",
       MERGED_COUNTRIES_TRIO: "Merged Countries Trio",
-      RANDOM: "Mixed",
+      RANDOM: "Mixte",
     },
     descriptions: {
       TRIPOINT: "Nommez les trois pays qui se rejoignent en un point.",
@@ -268,19 +268,19 @@ export const fr: Messages = {
       TRIPOINT: "Chaque pays que vous nommez est entouré sur la carte, et 3 mauvaises réponses ne coûtent rien.",
     },
     prompts: {
-      TRIPOINT: (count: number) => `Quels ${count} pays se rejoignent en ce point ?`,
-      RIVERS_BY_SHAPE: "Quel est ce fleuve ?",
+      TRIPOINT: (count: number) => `Quels ${count} pays se rejoignent en ce point\u00a0?`,
+      RIVERS_BY_SHAPE: "Quel est ce fleuve\u00a0?",
       RIVERS_BY_COUNTRIES: (countryCount: number) =>
-        `Quel fleuve traverse ${countryCount === 2 ? "les deux" : "tous ces"} pays ?`,
-      COUNTRIES_BY_NEIGHBOURS: "Quel pays manque ?",
-      COUNTRIES_BY_COASTLINE: "Quel pays a ce littoral ?",
-      COUNTRIES_BY_LAND_BORDERS: "Quel pays a ces frontières terrestres ?",
-      LAKES_BY_SHAPE: "Quel est ce lac ?",
-      BORDERS_BY_SHAPE: "Quels deux pays cette frontière sépare-t-elle ?",
-      MERGED_COUNTRIES: "Quels deux pays voisins forment cette forme ?",
-      COUNTRIES_BY_CITIES: "Quel pays a ces villes ?",
-      COUNTRIES_BY_RIVERS: "Quel pays a ces cours d'eau ?",
-      MERGED_COUNTRIES_TRIO: "Quels trois pays voisins forment cette forme ?",
+        `Quel fleuve traverse ${countryCount === 2 ? "les deux" : "tous ces"} pays\u00a0?`,
+      COUNTRIES_BY_NEIGHBOURS: "Quel pays manque\u00a0?",
+      COUNTRIES_BY_COASTLINE: "Quel pays a ce littoral\u00a0?",
+      COUNTRIES_BY_LAND_BORDERS: "Quel pays a ces frontières terrestres\u00a0?",
+      LAKES_BY_SHAPE: "Quel est ce lac\u00a0?",
+      BORDERS_BY_SHAPE: "Quels deux pays cette frontière sépare-t-elle\u00a0?",
+      MERGED_COUNTRIES: "Quels deux pays voisins forment cette forme\u00a0?",
+      COUNTRIES_BY_CITIES: "Quel pays a ces villes\u00a0?",
+      COUNTRIES_BY_RIVERS: "Quel pays a ces cours d'eau\u00a0?",
+      MERGED_COUNTRIES_TRIO: "Quels trois pays voisins forment cette forme\u00a0?",
     },
     hintDescriptions: {
       TRIPOINT: "Montre le contour d'un pays que vous n'avez pas encore nommé",
@@ -311,31 +311,31 @@ export const fr: Messages = {
   },
   hints: {
     clues: (count: number) => (count === 1 ? "Montre un indice" : `Montre ${count} indices, un à la fois`),
-    startsWith: (letter: string) => `Commence par « ${letter} »`,
+    startsWith: (letter: string) => `Commence par «\u00a0${letter}\u00a0»`,
     startsWithSkipping: (letter: string) =>
-      `Commence par « ${letter} », sans compter les mots comme « Lac » ou « Rivière »`,
+      `Commence par «\u00a0${letter}\u00a0», sans compter les mots comme «\u00a0Lac\u00a0» ou «\u00a0Rivière\u00a0»`,
     nameOneWord: (letters: number) => `Son nom compte ${letters} ${letters === 1 ? "lettre" : "lettres"}`,
-    nameWords: (words: number, lengths: string) => `Son nom compte ${words} mots : ${lengths} lettres`,
-    continent: (name: string) => `Continent : ${name}`,
-    longestBorder: (name: string) => `Plus longue frontière : ${name}`,
+    nameWords: (words: number, lengths: string) => `Son nom compte ${words} mots\u00a0: ${lengths} lettres`,
+    continent: (name: string) => `Continent\u00a0: ${name}`,
+    longestBorder: (name: string) => `Plus longue frontière\u00a0: ${name}`,
     coastOnMap: "Son littoral est sur la carte",
     noCoast: "Il n'a pas de littoral",
     landBordersOnMap: "Ses frontières terrestres sont sur la carte",
     neighboursOnMap: "Ses voisins sont sur la carte",
-    longestRiver: (name: string) => `Son plus long cours d'eau est : ${name}`,
+    longestRiver: (name: string) => `Son plus long cours d'eau est\u00a0: ${name}`,
     largeCity: (name: string) => `L'une de ses plus grandes villes est ${name}`,
     lakeOneCountry: "Se trouve dans un seul pays",
     lakeCountries: (count: number) => `Ses rives touchent ${count} pays`,
-    lakeEntirely: (country: string) => `Se trouve entièrement dans ce pays : ${country}`,
-    lakeLongestShore: (country: string) => `Sa plus longue rive est dans ce pays : ${country}`,
+    lakeEntirely: (country: string) => `Se trouve entièrement dans ce pays\u00a0: ${country}`,
+    lakeLongestShore: (country: string) => `Sa plus longue rive est dans ce pays\u00a0: ${country}`,
     riverOneCountry: "Traverse un seul pays",
     riverCountries: (count: number) => `Traverse ${count} pays`,
-    riverOnly: (country: string) => `Ne traverse que ce pays : ${country}`,
-    riverLongestStretch: (country: string) => `Son plus long tronçon est dans ce pays : ${country}`,
+    riverOnly: (country: string) => `Ne traverse que ce pays\u00a0: ${country}`,
+    riverLongestStretch: (country: string) => `Son plus long tronçon est dans ce pays\u00a0: ${country}`,
     riverEndsOnMap: "La source et l'embouchure sont marquées sur la carte",
     pairLetters: (letters: string) => `Leurs noms commencent par ${letters}`,
     pairNoCoast: "Aucun des deux pays n'a de littoral",
-    pairOneCoast: "Un seul des deux a un littoral : il est sur la carte",
+    pairOneCoast: "Un seul des deux a un littoral\u00a0: il est sur la carte",
     pairBothCoasts: "Les deux littoraux sont sur la carte",
     pairOtherBorders: "Le reste des frontières terrestres des deux pays est sur la carte",
     pairNoOtherBorder: "Aucun des deux pays n'a d'autre frontière terrestre",
@@ -343,7 +343,7 @@ export const fr: Messages = {
     surroundingsOnMap: "Les pays alentour sont sur la carte",
     pairBorderOnMap: "La frontière entre eux est sur la carte",
     trioBordersOnMap: "Les frontières entre eux sont sur la carte",
-    tripointFound: (name: string) => `Entouré sur la carte : ${name}, que vous avez déjà trouvé`,
+    tripointFound: (name: string) => `Entouré sur la carte\u00a0: ${name}, que vous avez déjà trouvé`,
     tripointMissing: "Un pays manquant est entouré sur la carte",
   },
   round: {
@@ -355,15 +355,16 @@ export const fr: Messages = {
     tapGiveUp: "Touchez à nouveau pour abandonner",
     guess: "Deviner",
     found: (found: number, count: number) => `${found}/${count} trouvé${count === 1 ? "" : "s"}`,
-    continent: (names: string[]) => `${names.length === 1 ? "Continent" : "Continents"} : ${names.join(" / ")}`,
+    continent: (names: string[]) => `${names.length === 1 ? "Continent" : "Continents"}\u00a0: ${names.join(" / ")}`,
     feedback: {
       empty: "Tapez d'abord une réponse.",
       duplicate: (guess: string) => `Vous avez déjà proposé ${guess}.`,
-      unknown: (guess: string, noun: string) => `« ${guess} » n'est pas reconnu comme ${noun}. Vérifiez l'orthographe.`,
+      unknown: (guess: string, noun: string) =>
+        `«\u00a0${guess}\u00a0» n'est pas reconnu comme ${noun}. Vérifiez l'orthographe.`,
       loading: "Les noms se chargent encore. Réessayez dans un instant.",
     },
     list: {
-      label: (found: number, count: number) => `Réponses : ${found} sur ${count} trouvée${found === 1 ? "" : "s"}`,
+      label: (found: number, count: number) => `Réponses\u00a0: ${found} sur ${count} trouvée${found === 1 ? "" : "s"}`,
       answer: "Réponse",
       answers: "Réponses",
       wrongGuesses: "Mauvaises réponses",
@@ -376,10 +377,10 @@ export const fr: Messages = {
     },
     progress: {
       label: "Manches",
-      current: (round: number) => `Manche ${round} : en cours`,
-      notPlayed: (round: number) => `Manche ${round} : pas jouée`,
+      current: (round: number) => `Manche ${round}\u00a0: en cours`,
+      notPlayed: (round: number) => `Manche ${round}\u00a0: pas jouée`,
       played: (round: number, ending: string, points: number) =>
-        `Manche ${round} : ${ending}, ${points} ${points === 1 ? "point" : "points"}`,
+        `Manche ${round}\u00a0: ${ending}, ${points} ${points === 1 ? "point" : "points"}`,
       finishFirst: (round: number) => `Terminez d'abord la manche ${round}`,
       correct: "correct",
       revealed: "abandonné",
@@ -403,11 +404,11 @@ export const fr: Messages = {
         `${left} sur ${count} ${count === 1 ? "vie gratuite restante" : "vies gratuites restantes"}`,
     },
     result: {
-      correct: "Correct !",
+      correct: "Correct\u00a0!",
       outOfGuesses: "Plus de tentatives",
       revealed: "Réponse révélée",
       answerWas: "La réponse était",
-      yourGuesses: "Vos réponses :",
+      yourGuesses: "Vos réponses\u00a0:",
       score: "Score de la manche",
       saveFailed: "Impossible d'enregistrer votre réponse.",
       tryAgain: "Réessayer",
@@ -428,7 +429,7 @@ export const fr: Messages = {
       refresh: "Actualiser",
       loadFailed: "Impossible de charger cette manche. Veuillez actualiser.",
       loading: "Chargement…",
-      unknown: "Jeu inconnu !",
+      unknown: "Jeu inconnu\u00a0!",
       daily: (date: string) => `Défi du ${date}`,
     },
     compass: {
@@ -475,31 +476,31 @@ export const fr: Messages = {
     rounds: (count: number) => `${count} ${count === 1 ? "manche" : "manches"}`,
     on: (label: string) => ` (${label})`,
     invite: (name: string, rounds: string, on: string) =>
-      `Je vous ai lancé un ${name} : ${rounds}${on}. Saurez-vous me battre ?`,
+      `Je vous ai lancé un ${name}\u00a0: ${rounds}${on}. Saurez-vous me battre\u00a0?`,
     aGame: (game: string | null) => (game ? `une partie de ${game}` : "une partie"),
     sharedFull: (game: string, site: string) =>
-      `J'ai fait le maximum de points à ${game} de ${site}, saurez-vous l'égaler ?`,
+      `J'ai fait le maximum de points à ${game} de ${site}, saurez-vous l'égaler\u00a0?`,
     sharedPlayed: (game: string, site: string) =>
-      `Je viens de jouer à ${game} de ${site}, saurez-vous battre mon score ?`,
-    replyTook: (name: string) => `J'ai relevé votre ${name} !`,
-    replyBeat: (name: string) => `Je vous ai battu ! J'ai relevé votre ${name}.`,
-    replyMatchedFull: (name: string) => `Je vous ai égalé avec le maximum de points à votre ${name} !`,
-    replyMatched: (name: string) => `J'ai égalé votre score à votre ${name} !`,
-    replyLost: (name: string) => `Vous m'avez battu ! J'ai relevé votre ${name}.`,
+      `Je viens de jouer à ${game} de ${site}, saurez-vous battre mon score\u00a0?`,
+    replyTook: (name: string) => `J'ai relevé votre ${name}\u00a0!`,
+    replyBeat: (name: string) => `Je vous ai battu\u00a0! J'ai relevé votre ${name}.`,
+    replyMatchedFull: (name: string) => `Je vous ai égalé avec le maximum de points à votre ${name}\u00a0!`,
+    replyMatched: (name: string) => `J'ai égalé votre score à votre ${name}\u00a0!`,
+    replyLost: (name: string) => `Vous m'avez battu\u00a0! J'ai relevé votre ${name}.`,
     place: (score: string, rank: number, count: number) => `${score}, ${rank}${rank === 1 ? "er" : "e"} sur ${count}`,
     fullMarks: "le maximum de points",
     passOnTop: (name: string, mine: string, full: boolean) =>
-      `Je suis en tête du classement de ce ${name} avec ${mine}, ${full ? "saurez-vous m'égaler ?" : "saurez-vous me battre ?"}`,
+      `Je suis en tête du classement de ce ${name} avec ${mine}, ${full ? "saurez-vous m'égaler\u00a0?" : "saurez-vous me battre\u00a0?"}`,
     passOnJoint: (name: string, mine: string, full: boolean) =>
-      `Je suis à égalité en tête du classement de ce ${name} avec ${mine}, ${full ? "saurez-vous nous égaler ?" : "saurez-vous nous battre ?"}`,
+      `Je suis à égalité en tête du classement de ce ${name} avec ${mine}, ${full ? "saurez-vous nous égaler\u00a0?" : "saurez-vous nous battre\u00a0?"}`,
     passOnPlace: (rank: number, count: number, name: string, mine: string, top: string) =>
-      `Je suis ${rank}${rank === 1 ? "er" : "e"} sur ${count} à ce ${name} avec ${mine}, saurez-vous me battre ? ${top}`,
-    someoneFull: "Quelqu'un a fait le maximum de points !",
+      `Je suis ${rank}${rank === 1 ? "er" : "e"} sur ${count} à ce ${name} avec ${mine}, saurez-vous me battre\u00a0? ${top}`,
+    someoneFull: "Quelqu'un a fait le maximum de points\u00a0!",
     topScore: (best: number, maxScore: number) => `Le meilleur score est ${best} / ${maxScore}.`,
   },
   landingPages: {
     TRIPOINT: {
-      heading: "Tripoints : nommez les trois pays qui se rejoignent en un point",
+      heading: "Tripoints\u00a0: nommez les trois pays qui se rejoignent en un point",
       intro: [
         "Un tripoint est un endroit où se rejoignent les frontières de trois pays. Dans ce mode de jeu, vous voyez une carte en relief avec une seule épingle.",
         "Montagnes, fleuves et littoraux sont vos repères, car les frontières elles-mêmes sont cachées, sauf si vous dépensez un indice pour les voir.",
@@ -511,7 +512,7 @@ export const fr: Messages = {
       ],
     },
     COUNTRIES_BY_CITIES: {
-      heading: "City Map : devinez le pays d'après ses villes",
+      heading: "City Map\u00a0: devinez le pays d'après ses villes",
       intro: [
         "Il n'y a ni contour ni nom, seulement un semis de points. Chacun est une ville, et les gros points représentent les plus fortes populations.",
         "Vallées fluviales très peuplées, déserts vides et côtes animées laissent un motif que l'on apprend à lire.",
@@ -519,7 +520,7 @@ export const fr: Messages = {
       howToPlay: ["Étudiez la répartition des villes.", "Tapez le pays auquel elles appartiennent.", CLUES, HINTS],
     },
     MERGED_COUNTRIES: {
-      heading: "Merged Countries : nommez les deux pays d'une même forme",
+      heading: "Merged Countries\u00a0: nommez les deux pays d'une même forme",
       intro: [
         "Prenez deux pays voisins, effacez la frontière entre eux et remplissez le résultat d'une seule couleur.",
         "À vous de repérer quels contours familiers se cachent dans cette forme inconnue.",
@@ -532,9 +533,9 @@ export const fr: Messages = {
       ],
     },
     COUNTRIES_BY_NEIGHBOURS: {
-      heading: "Missing Country : nommez le pays entre ses voisins",
+      heading: "Missing Country\u00a0: nommez le pays entre ses voisins",
       intro: [
-        "Au lieu du pays lui-même, vous voyez tout ce qui l'entoure : les contours de ses voisins et un vide.",
+        "Au lieu du pays lui-même, vous voyez tout ce qui l'entoure\u00a0: les contours de ses voisins et un vide.",
         "C'est un bon test pour savoir qui touche qui, et pas seulement à quoi ressemble chaque pays.",
       ],
       howToPlay: [
@@ -545,7 +546,7 @@ export const fr: Messages = {
       ],
     },
     RIVERS_BY_COUNTRIES: {
-      heading: "Follow the River : nommez le fleuve qui traverse ces pays",
+      heading: "Follow the River\u00a0: nommez le fleuve qui traverse ces pays",
       intro: [
         "Vous voyez quelques contours de pays et rien d'autre. Un seul fleuve les traverse tous.",
         "Trouvez où vous êtes sur Terre, puis cherchez quel cours d'eau pourrait tous les relier.",
@@ -553,18 +554,18 @@ export const fr: Messages = {
       howToPlay: [
         "Trouvez quels pays sont affichés.",
         "Tapez le fleuve qui les traverse tous.",
-        "Bloqué ? Les indices marquent où le fleuve commence et finit, nomment le pays où se trouve son plus long tronçon, puis donnent sa première lettre. Les indices et les vies que vous n'utilisez pas rapportent des points en plus.",
+        "Bloqué\u00a0? Les indices marquent où le fleuve commence et finit, nomment le pays où se trouve son plus long tronçon, puis donnent sa première lettre. Les indices et les vies que vous n'utilisez pas rapportent des points en plus.",
       ],
     },
     COUNTRIES_BY_LAND_BORDERS: {
-      heading: "Land Borders : devinez le pays d'après ses seules frontières",
+      heading: "Land Borders\u00a0: devinez le pays d'après ses seules frontières",
       intro: ["Le littoral a disparu. Il ne reste que les lignes où un pays s'arrête et où un autre commence."],
       howToPlay: ["Imaginez le littoral qui compléterait les lignes.", "Tapez le pays.", CLUES, HINTS],
     },
     COUNTRIES_BY_RIVERS: {
-      heading: "Waterways : devinez le pays d'après ses fleuves et ses lacs",
+      heading: "Waterways\u00a0: devinez le pays d'après ses fleuves et ses lacs",
       intro: [
-        "Seule l'eau est dessinée : les fleuves et les lacs d'un pays, flottant sur une carte vide.",
+        "Seule l'eau est dessinée\u00a0: les fleuves et les lacs d'un pays, flottant sur une carte vide.",
         "Deltas, grands lacs et ramifications des cours d'eau peuvent trahir tout un paysage... en théorie.",
       ],
       howToPlay: [
@@ -575,9 +576,9 @@ export const fr: Messages = {
       ],
     },
     COUNTRIES_BY_COASTLINE: {
-      heading: "Coastlines : devinez le pays d'après son littoral",
+      heading: "Coastlines\u00a0: devinez le pays d'après son littoral",
       intro: [
-        "Ici, les frontières terrestres sont supprimées : il ne reste que la limite où un pays rencontre la mer.",
+        "Ici, les frontières terrestres sont supprimées\u00a0: il ne reste que la limite où un pays rencontre la mer.",
         "Certaines côtes sont reconnaissables entre mille. La plupart non.",
       ],
       howToPlay: [
@@ -588,20 +589,20 @@ export const fr: Messages = {
       ],
     },
     RIVERS_BY_SHAPE: {
-      heading: "River Shapes : nommez un fleuve d'après sa forme",
+      heading: "River Shapes\u00a0: nommez un fleuve d'après sa forme",
       intro: [
-        "Une seule ligne sinueuse sur une carte vide : ni frontières, ni villes, ni mer pour vous aider.",
+        "Une seule ligne sinueuse sur une carte vide\u00a0: ni frontières, ni villes, ni mer pour vous aider.",
         "C'est l'un des jeux très difficiles, pour ceux qui connaissent les méandres des fleuves du monde.",
       ],
       howToPlay: ["Étudiez les méandres du cours du fleuve.", "Tapez le nom du fleuve.", HINTS],
     },
     LAKES_BY_SHAPE: {
-      heading: "Lake Shapes : nommez un lac d'après sa forme",
+      heading: "Lake Shapes\u00a0: nommez un lac d'après sa forme",
       intro: ["Une étendue d'eau, découpée de son environnement et montrée seule."],
       howToPlay: ["Observez bien le contour du lac.", "Tapez le nom du lac.", HINTS],
     },
     BORDERS_BY_SHAPE: {
-      heading: "Border Shapes : nommez les deux pays qu'une frontière sépare",
+      heading: "Border Shapes\u00a0: nommez les deux pays qu'une frontière sépare",
       intro: [
         "On vous donne une seule frontière internationale et rien d'autre, juste la ligne que deux pays partagent.",
         "Elle peut suivre un fleuve, une crête ou une règle, et seule sa forme peut vous dire quelle paire elle sépare.",
@@ -609,7 +610,7 @@ export const fr: Messages = {
       howToPlay: ["Examinez les détours de la ligne.", "Tapez les deux pays de part et d'autre.", CLUES, HINTS],
     },
     MERGED_COUNTRIES_TRIO: {
-      heading: "Merged Countries Trio : nommez les trois pays d'une même forme",
+      heading: "Merged Countries Trio\u00a0: nommez les trois pays d'une même forme",
       intro: [
         "Trois pays voisins perdent les frontières qui les séparent et ne forment plus qu'une seule forme pleine.",
         "Repérez les contours que vous connaissez, puis cherchez quel pays remplit le reste.",
