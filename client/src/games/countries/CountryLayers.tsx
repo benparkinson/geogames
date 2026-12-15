@@ -1,4 +1,6 @@
 import { GeoJSON, Marker, Tooltip } from "react-leaflet";
+import type { PlaceTranslations } from "../../api/placeNames";
+import { translatedName, usePlaceLabel } from "../../i18n/placeLabels";
 import { targetIcon } from "../../map/markerIcons";
 import { FitBounds } from "../../map/FitBounds";
 import { boundsToLatLng } from "../../map/boundsToLatLng";
@@ -41,11 +43,12 @@ export function NeighbourOutlines({
   /** Show each neighbour's name on hover (once the round is over). */
   labelled?: boolean;
 }): React.JSX.Element {
+  const label = usePlaceLabel();
   return (
     <>
       {neighbours.map((neighbour) => (
         <GeoJSON key={`${id}/${neighbour.name}`} data={neighbour.outline} pathOptions={clueOutlineOptions()}>
-          {labelled && <Tooltip sticky>{neighbour.name}</Tooltip>}
+          {labelled && <Tooltip sticky>{label(neighbour.name)}</Tooltip>}
         </GeoJSON>
       ))}
     </>
@@ -72,6 +75,7 @@ export function AnswerOutline({
   gaveUp: boolean;
   labelled?: boolean;
 }): React.JSX.Element {
+  const label = usePlaceLabel();
   return (
     <GeoJSON
       pathOptions={answerPathOptions(gaveUp)}
@@ -81,7 +85,7 @@ export function AnswerOutline({
       // beneath or beside it (the city names, the river and lake names).
       interactive={labelled}
     >
-      {labelled && <Tooltip sticky>{country.name}</Tooltip>}
+      {labelled && <Tooltip sticky>{label(country.name)}</Tooltip>}
     </GeoJSON>
   );
 }
@@ -121,14 +125,18 @@ function parts(data: { geometry: { coordinates: unknown } }): unknown[] {
 export function NamedRiverLines({
   data,
   names,
+  translations,
   id,
   pathOptions,
 }: {
   data: LineGeoData;
   names: (string | null)[] | undefined;
+  /** What other languages call the named rivers. */
+  translations?: Record<string, PlaceTranslations>;
   id: string;
   pathOptions: PathOptions;
 }): React.JSX.Element {
+  usePlaceLabel();
   const lines = parts(data);
   const named: number[] = [];
   const unnamed: unknown[] = [];
@@ -155,7 +163,7 @@ export function NamedRiverLines({
           data={{ type: "LineString", coordinates: lines[index] } as Geometry}
           pathOptions={riverHitLineOptions()}
         >
-          <Tooltip sticky>{names?.[index]}</Tooltip>
+          <Tooltip sticky>{translatedName(names?.[index] ?? "", translations)}</Tooltip>
         </GeoJSON>
       ))}
     </>
@@ -166,12 +174,16 @@ export function NamedRiverLines({
 export function NamedLakeFills({
   data,
   names,
+  translations,
   id,
 }: {
   data: CountryGeoData;
   names: (string | null)[] | undefined;
+  /** What other languages call the named lakes. */
+  translations?: Record<string, PlaceTranslations>;
   id: string;
 }): React.JSX.Element {
+  usePlaceLabel();
   const polygons = parts(data);
   const unnamed: unknown[] = [];
   const named: number[] = [];
@@ -194,7 +206,7 @@ export function NamedLakeFills({
           data={{ type: "Polygon", coordinates: polygons[index] } as Geometry}
           pathOptions={lakeFillOptions()}
         >
-          <Tooltip sticky>{names?.[index]}</Tooltip>
+          <Tooltip sticky>{translatedName(names?.[index] ?? "", translations)}</Tooltip>
         </GeoJSON>
       ))}
     </>

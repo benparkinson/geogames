@@ -1,4 +1,5 @@
 import { en } from "../../i18n/messages/en";
+import { placeLabel, placeTranslations } from "../../i18n/placeLabels";
 import type { Messages } from "../../i18n/useMessages";
 import {
   cluesDescription,
@@ -30,10 +31,12 @@ export const mainCountryHint = (lake: Lake, m: Messages = en): string | null => 
   if (!main) {
     return null;
   }
-  if (revealsName(main, [lake.name, ...lake.additionalNames])) {
+  if (revealsName(placeLabel(main), [lake.name, ...lake.additionalNames, ...placeTranslations(lake.name)])) {
     return nameLength(lake.name, m);
   }
-  return lake.countries.length === 1 ? m.hints.lakeEntirely(main) : m.hints.lakeLongestShore(main);
+  return lake.countries.length === 1
+    ? m.hints.lakeEntirely(placeLabel(main))
+    : m.hints.lakeLongestShore(placeLabel(main));
 };
 
 export const firstLetterHint = (lake: Lake, m: Messages = en): string | null => firstLetter(lake.name, m);

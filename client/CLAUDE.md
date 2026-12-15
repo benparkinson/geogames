@@ -50,6 +50,7 @@ The credits live on the credits and privacy page (`components/PrivacyPage`, `/pr
 - Head tags (title, description, canonical, robots, link preview, JSON-LD) come only from `siteMeta.ts`, rendered by `components/PageMeta`, and are static because crawlers run no JavaScript. A new indexable page goes in `public/sitemap.xml` and `public/llms.txt` too. Each game has a landing page at `/play/<slug>` (`games/landing.ts`). Regenerate `public/og-image.png` with `scripts/og-image/render.mjs` (repo root).
 - `useGuessList(kind)` (in `games/common/`) gives the autocomplete (`{name, aliases}` suggestions) and spell check for countries, rivers and lakes. `GuessBox` draws its own suggestion list (portalled to the body, ranked by `games/common/suggestions.ts`) instead of a native `<datalist>`, because Opera and Firefox on Android show no datalist dropdown. A game whose answers come from a fixed list gets it through `PlaceGame`, and game components don't call it themselves.
 - The `QueryClientProvider` lives in `pages/_app.tsx`.
+- Languages (`en`, `de`, `fr`): `i18n/messages/{de,fr}.ts` are typed from `en.ts`. Place names are canonical English everywhere in state and on the wire; show one with `usePlaceLabel()` (or `placeLabel`/`translatedName` in pure code), and a guess in the active language matches through `useTranslatedAnswers` and `useGuessList`. `usePlaceTranslationLoader` (in `_app`) fetches the three name lists when the language isn't English and fills the table.
 
 ## Answers
 

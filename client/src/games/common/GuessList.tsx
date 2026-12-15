@@ -4,6 +4,7 @@ import { compassPoint, formatDistance } from "./distance";
 import { GuessClue, GuessState, foundAnswers } from "./guessReducer";
 import { GuessRow, finishedRows, guessListRows } from "./guessRows";
 import { BearingIcon, FoundIcon } from "../../ui/icons";
+import { usePlaceLabel } from "../../i18n/placeLabels";
 import { useMessages } from "../../i18n/useMessages";
 
 /**
@@ -103,11 +104,12 @@ export default function GuessList({
 
 function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): React.JSX.Element {
   const m = useMessages().round.list;
+  const label = usePlaceLabel();
   switch (row.kind) {
     case "found":
       return (
         <>
-          <span className="guess-list__name">{row.text}</span>
+          <span className="guess-list__name">{label(row.text)}</span>
           <span className="guess-list__note gg-mono">
             <FoundIcon aria-hidden="true" /> {m.found}
           </span>
@@ -116,7 +118,7 @@ function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): Rea
     case "wrong":
       return (
         <>
-          <span className="guess-list__name">{row.text}</span>
+          <span className="guess-list__name">{label(row.text)}</span>
           {showClues && row.clue && <ClueBadge clue={row.clue} />}
           <span className="guess-list__cost gg-mono" data-cost={row.free ? "free" : "scored"}>
             {row.free ? (
@@ -132,7 +134,7 @@ function RowBody({ row, showClues }: { row: GuessRow; showClues: boolean }): Rea
     case "missed":
       return (
         <>
-          <span className="guess-list__name">{row.text}</span>
+          <span className="guess-list__name">{label(row.text)}</span>
           <span className="guess-list__note gg-mono">
             {m.missed}
             <span className="gg-visually-hidden">{` ${m.revealed}`}</span>

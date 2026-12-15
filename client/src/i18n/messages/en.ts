@@ -74,6 +74,17 @@ export const en = {
   settings: {
     title: "Settings",
   },
+  /** The Language control: each language is named in its own language. */
+  language: {
+    label: "Language",
+    en: "English",
+    de: "Deutsch",
+    fr: "Français",
+  },
+  privacy: {
+    /** The note at the top of the (English-only) privacy page, in the languages that have one. */
+    englishOnly: "",
+  },
   date: {
     days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],

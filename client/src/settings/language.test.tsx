@@ -31,8 +31,8 @@ describe("detectLanguage", () => {
 });
 
 describe("useLanguage", () => {
-  it("is English while only English has text, whatever the browser asks for", () => {
-    vi.spyOn(navigator, "languages", "get").mockReturnValue(["de-DE"]);
+  it("is English when the browser asks for a language we have no text for", () => {
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["es-ES"]);
     expect(renderHook(() => useLanguage()).result.current[0]).toBe("en");
   });
 
@@ -55,7 +55,7 @@ describe("useLanguage", () => {
 });
 
 describe("useMessages", () => {
-  it("gives the English messages", () => {
+  it("gives the English messages in a browser that asks for English", () => {
     expect(renderHook(() => useMessages()).result.current).toBe(en);
   });
 

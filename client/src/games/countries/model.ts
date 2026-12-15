@@ -1,3 +1,4 @@
+import type { PlaceTranslations } from "../../api/placeNames";
 import type { CountryGeoData, LineGeoData } from "../common/country";
 
 export interface Bounds {
@@ -94,4 +95,6 @@ export interface CountryRiversRound extends HasCountry {
   majorNames?: (string | null)[];
   minorNames?: (string | null)[];
   lakeNames?: (string | null)[];
+  /** The other languages' names of the named rivers and lakes, by English name. Absent when none have any. */
+  nameTranslations?: Record<string, PlaceTranslations>;
 }

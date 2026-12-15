@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useMessages } from "../i18n/useMessages";
 import DistanceUnitSelector from "./DistanceUnitSelector";
+import LanguageSelector from "./LanguageSelector";
 import ThemeSelector from "./ThemeSelector";
 import { SettingsIcon } from "../ui/icons";
 
@@ -52,6 +53,7 @@ export default function SettingsMenu(): React.JSX.Element {
           </h2>
           <ThemeSelector />
           <DistanceUnitSelector />
+          <LanguageSelector />
         </div>
       )}
     </span>
