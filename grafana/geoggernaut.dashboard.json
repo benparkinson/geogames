@@ -1149,12 +1149,84 @@
       "type": "timeseries"
     },
     {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 75
+      },
+      "id": 37,
+      "interval": "2m",
+      "targets": [
+        {
+          "expr": "sum by (client) (rate(geogames_games_create_requests_total[$__rate_interval])) * 3600",
+          "legendFormat": "{{client}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Game create requests by client per hour",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 75
+      },
+      "id": 38,
+      "interval": "2m",
+      "targets": [
+        {
+          "expr": "sum(geogames_rate_limit_active_clients)",
+          "legendFormat": "clients",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Clients creating games (last 10 min)",
+      "type": "timeseries"
+    },
+    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 75
+        "y": 83
       },
       "id": 31,
       "panels": [],
@@ -1178,7 +1250,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 76
+        "y": 84
       },
       "id": 32,
       "interval": "2m",
@@ -1222,7 +1294,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 76
+        "y": 84
       },
       "id": 33,
       "interval": "2m",
@@ -1269,7 +1341,7 @@
         "h": 4,
         "w": 6,
         "x": 0,
-        "y": 84
+        "y": 92
       },
       "id": 34,
       "options": {
@@ -1310,7 +1382,7 @@
         "h": 4,
         "w": 6,
         "x": 0,
-        "y": 88
+        "y": 96
       },
       "id": 35,
       "options": {
@@ -1356,7 +1428,7 @@
         "h": 8,
         "w": 18,
         "x": 6,
-        "y": 84
+        "y": 92
       },
       "id": 36,
       "interval": "2m",

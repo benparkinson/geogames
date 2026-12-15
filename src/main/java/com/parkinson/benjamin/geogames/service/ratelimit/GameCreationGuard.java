@@ -44,11 +44,15 @@ public class GameCreationGuard {
     this.forwardedHops = forwardedHops;
     this.metrics = metrics;
     this.activity = activity;
+    if (limiter != null) {
+      metrics.trackActiveClients(limiter::activeClients);
+    }
   }
 
   public void check(HttpServletRequest request) {
     // Refused requests count too, so that a full cap brings on the cleanup that empties it.
     activity.touch();
+    metrics.createRequested(ClientKind.of(request));
     if (limiter != null) {
       OptionalLong wait = limiter.tryAcquire(ClientAddress.key(request, forwardedHops));
       if (wait.isPresent()) {

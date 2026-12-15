@@ -44,8 +44,10 @@ function PrivacyPage(): React.JSX.Element {
           started from a challenge also stores the score to beat, and a game that made a challenge or was started from
           one records which, and its score there. It is deleted after a day, or two at most. To stop abuse, the server
           keeps a scrambled form of your network address in memory temporarily after each request. It is never stored on
-          disk or logged. Simply put, we do not store any personal information and cannot identify you from what is
-          stored.
+          disk or logged. When a game is started, the server also notes whether the request came from a browser, a
+          program that says it is automated, or a script, and adds one to a count for that kind. The request&apos;s
+          details are not kept. Simply put, we do not store any personal information and cannot identify you from what
+          is stored.
         </p>
 
         <h2 className="gg-page__section">Anonymous statistics</h2>
@@ -117,11 +119,12 @@ function PrivacyPage(): React.JSX.Element {
         </p>
         <p>
           <a href="https://grafana.com/legal/privacy-policy/">Grafana Labs</a> (grafana.com) receives counts and timings
-          that the server adds up: how many games are started, and how many answers, hints and wrong guesses there are
-          by game type, how many challenges are shared, opened, played and won, how big their leaderboards get, how
-          often a score reaches the top five and initials are saved or refused (never the initials themselves), and how
-          many games are finished with what score band, plus request counts and response times per API path. Nothing
-          about a single game, player, address or browser is included.
+          that the server adds up: how many games are started and by which kind of client (browser, automated or
+          script), how many different addresses started games in the last ten minutes (a number only), and how many
+          answers, hints and wrong guesses there are by game type, how many challenges are shared, opened, played and
+          won, how big their leaderboards get, how often a score reaches the top five and initials are saved or refused
+          (never the initials themselves), and how many games are finished with what score band, plus request counts and
+          response times per API path. Nothing about a single game, player, address or browser is included.
         </p>
         <p>The &quot;Buy me a coffee&quot; link opens Ko-fi. Nothing is sent to Ko-fi unless you click it.</p>
 

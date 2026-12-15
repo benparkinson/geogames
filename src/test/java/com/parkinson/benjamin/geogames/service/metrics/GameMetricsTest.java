@@ -11,6 +11,7 @@ import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.DeletedKind;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.DropReason;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.InitialsResult;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.RejectReason;
+import com.parkinson.benjamin.geogames.service.ratelimit.ClientKind;
 import com.parkinson.benjamin.geogames.service.stats.GameFinished;
 import com.parkinson.benjamin.geogames.service.stats.RoundAnswered;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
@@ -146,6 +147,31 @@ class GameMetricsTest {
     assertThat(value("geogames.stats.dropped", "reason", "QUEUE_FULL")).isEqualTo(1);
     assertThat(value("geogames.cleanup.deleted", "kind", "GAME")).isEqualTo(3);
     assertThat(value("geogames.cleanup.deleted", "kind", "CHALLENGE")).isZero();
+  }
+
+  @Test
+  void createRequestsExistAtZeroForEveryClientKindAndCountOnlyTheirOwn() {
+    for (ClientKind kind : ClientKind.values()) {
+      assertThat(value("geogames.games.create_requests", "client", kind.name())).isZero();
+    }
+
+    metrics.createRequested(ClientKind.DECLARED_BOT);
+    metrics.createRequested(ClientKind.DECLARED_BOT);
+    metrics.createRequested(ClientKind.BROWSER);
+
+    assertThat(value("geogames.games.create_requests", "client", "DECLARED_BOT")).isEqualTo(2);
+    assertThat(value("geogames.games.create_requests", "client", "BROWSER")).isEqualTo(1);
+    assertThat(value("geogames.games.create_requests", "client", "SCRIPT")).isZero();
+    assertThat(value("geogames.games.create_requests", "client", "OTHER")).isZero();
+  }
+
+  @Test
+  void theActiveClientsGaugeReadsZeroUntilASourceIsTracked() {
+    assertThat(registry.get("geogames.rate_limit.active_clients").gauge().value()).isZero();
+
+    metrics.trackActiveClients(() -> 7);
+
+    assertThat(registry.get("geogames.rate_limit.active_clients").gauge().value()).isEqualTo(7);
   }
 
   @Test
