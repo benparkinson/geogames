@@ -23,7 +23,7 @@ concurrency:
 
 env:
   API: https://geogames-web-service.onrender.com
-  FRONTEND: https://geogauntlet.onrender.com
+  FRONTEND: https://geoggernaut.com
 
 jobs:
   smoke:

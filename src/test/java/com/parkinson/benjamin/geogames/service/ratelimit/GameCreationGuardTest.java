@@ -2,9 +2,11 @@ package com.parkinson.benjamin.geogames.service.ratelimit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
@@ -14,7 +16,9 @@ import com.parkinson.benjamin.geogames.service.metrics.GameMetrics;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics.RejectReason;
 import java.time.Clock;
 import java.time.Duration;
+import java.util.function.IntSupplier;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.mock.web.MockHttpServletRequest;
 
 class GameCreationGuardTest {
@@ -56,6 +60,7 @@ class GameCreationGuardTest {
         .satisfies(s -> assertThat((Long) s).isBetween(1L, 60L));
 
     verify(metrics).gameRejected(RejectReason.GLOBAL_RATE);
+    verify(metrics, times(2)).createRequested(any());
     verifyNoMoreInteractions(metrics);
   }
 
@@ -77,10 +82,40 @@ class GameCreationGuardTest {
   }
 
   @Test
-  void anAllowedGameIsNotCounted() {
+  void anAllowedGameIsNotRejected() {
     guard(1, 0, 100).check(new MockHttpServletRequest());
 
-    verifyNoInteractions(metrics);
+    verify(metrics, never()).gameRejected(any());
+  }
+
+  @Test
+  void everyRequestCountsForItsClientKindEvenWhenRefused() {
+    GameCreationGuard guard = guard(1, 0, 100);
+    guard.check(new MockHttpServletRequest());
+
+    assertThatThrownBy(() -> guard.check(new MockHttpServletRequest()))
+        .isInstanceOf(TooManyGamesException.class);
+
+    verify(metrics, times(2)).createRequested(ClientKind.SCRIPT);
+  }
+
+  @Test
+  void theActiveClientsGaugeFollowsTheLimiterWhenItIsOn() {
+    GameCreationGuard guard = guard(5, 0, 100);
+    ArgumentCaptor<IntSupplier> source = ArgumentCaptor.forClass(IntSupplier.class);
+    verify(metrics).trackActiveClients(source.capture());
+    assertThat(source.getValue().getAsInt()).isZero();
+
+    guard.check(from("203.0.113.1"));
+
+    assertThat(source.getValue().getAsInt()).isEqualTo(1);
+  }
+
+  @Test
+  void theActiveClientsGaugeIsNotTrackedWhenTheLimiterIsOff() {
+    guard(0, 0, 100);
+
+    verify(metrics, never()).trackActiveClients(any());
   }
 
   @Test
@@ -92,6 +127,8 @@ class GameCreationGuardTest {
         .isInstanceOf(TooManyGamesException.class);
 
     verify(metrics).gameRejected(RejectReason.RATE_LIMITED);
+    verify(metrics, times(2)).createRequested(any());
+    verify(metrics).trackActiveClients(any());
     verifyNoMoreInteractions(metrics);
   }
 
@@ -103,6 +140,7 @@ class GameCreationGuardTest {
         .isInstanceOf(GameCapacityException.class);
 
     verify(metrics).gameRejected(RejectReason.CAPACITY);
+    verify(metrics).createRequested(any());
     verifyNoMoreInteractions(metrics);
     // A full cap still brings on the cleanup that empties it.
     verify(activity).touch();

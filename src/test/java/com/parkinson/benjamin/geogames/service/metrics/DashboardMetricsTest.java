@@ -72,6 +72,29 @@ class DashboardMetricsTest {
   }
 
   /** Every panel's query, however deeply the panel is nested. */
+  @Test
+  void hourlyPanelsCountWholeHours() {
+    int checked = 0;
+    for (JsonNode panel : dashboard.get("panels")) {
+      String title = panel.path("title").asString("");
+      if (!title.endsWith("per hour") || !panel.has("targets")) {
+        continue;
+      }
+      checked++;
+      assertThat(panel.path("interval").asString("")).as(title).isEqualTo("1h");
+      assertThat(panel.path("maxDataPoints").asInt(0)).as(title).isGreaterThanOrEqualTo(1000);
+      for (JsonNode target : panel.get("targets")) {
+        assertThat(target.path("expr").asString(""))
+            .as(title)
+            .contains("increase(")
+            .contains("[$__interval]")
+            .doesNotContain("rate(")
+            .doesNotContain("3600");
+      }
+    }
+    assertThat(checked).isEqualTo(7);
+  }
+
   private List<String> expressions() {
     return dashboard.findValuesAsString("expr");
   }

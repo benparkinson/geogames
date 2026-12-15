@@ -71,6 +71,14 @@ public class ClientRateLimiter {
     }
   }
 
+  /** The clients whose window has not yet expired. Doesn't sweep. */
+  public int activeClients() {
+    long now = clock.millis();
+    synchronized (windows) {
+      return (int) windows.values().stream().filter(w -> w.endMillis() > now).count();
+    }
+  }
+
   /** For tests: the keys held. */
   Set<String> keys() {
     return windows.keySet();

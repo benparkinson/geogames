@@ -397,10 +397,11 @@
         "y": 14
       },
       "id": 10,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (timing) (rate(geogames_challenges_created_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (timing) (increase(geogames_challenges_created_total[$__interval])))",
           "legendFormat": "Shared ({{timing}})",
           "refId": "A",
           "datasource": {
@@ -409,7 +410,7 @@
           }
         },
         {
-          "expr": "sum(rate(geogames_challenges_started_total[$__rate_interval])) * 3600",
+          "expr": "round(sum(increase(geogames_challenges_started_total[$__interval])))",
           "legendFormat": "Started by a friend",
           "refId": "B",
           "datasource": {
@@ -649,10 +650,11 @@
         "y": 31
       },
       "id": 13,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (origin) (rate(geogames_games_started_total{origin=~\"$origin\"}[$__rate_interval])) * 3600",
+          "expr": "round(sum by (origin) (increase(geogames_games_started_total{origin=~\"$origin\"}[$__interval])))",
           "legendFormat": "{{origin}}",
           "refId": "A",
           "datasource": {
@@ -961,10 +963,11 @@
         "y": 59
       },
       "id": 22,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (reason) (rate(geogames_games_rejected_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (reason) (increase(geogames_games_rejected_total[$__interval])))",
           "legendFormat": "{{reason}}",
           "refId": "A",
           "datasource": {
@@ -997,10 +1000,11 @@
         "y": 59
       },
       "id": 23,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (reason) (rate(geogames_stats_dropped_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (reason) (increase(geogames_stats_dropped_total[$__interval])))",
           "legendFormat": "{{reason}}",
           "refId": "A",
           "datasource": {
@@ -1033,10 +1037,11 @@
         "y": 59
       },
       "id": 24,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (kind) (rate(geogames_cleanup_deleted_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (kind) (increase(geogames_cleanup_deleted_total[$__interval])))",
           "legendFormat": "{{kind}}",
           "refId": "A",
           "datasource": {
@@ -1069,10 +1074,11 @@
         "y": 67
       },
       "id": 25,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (method, uri, status) (rate(http_server_requests_seconds_count{status=~\"5..\"}[$__rate_interval])) * 3600 > 0",
+          "expr": "round(sum by (method, uri, status) (increase(http_server_requests_seconds_count{status=~\"5..\"}[$__interval]))) > 0",
           "legendFormat": "{{method}} {{uri}} {{status}}",
           "refId": "A",
           "datasource": {
@@ -1149,12 +1155,85 @@
       "type": "timeseries"
     },
     {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 75
+      },
+      "id": 37,
+      "interval": "1h",
+      "maxDataPoints": 10000,
+      "targets": [
+        {
+          "expr": "round(sum by (client) (increase(geogames_games_create_requests_total[$__interval])))",
+          "legendFormat": "{{client}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Game create requests by client per hour",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 75
+      },
+      "id": 38,
+      "interval": "2m",
+      "targets": [
+        {
+          "expr": "sum(geogames_rate_limit_active_clients)",
+          "legendFormat": "clients",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        }
+      ],
+      "title": "Clients creating games (last 10 min)",
+      "type": "timeseries"
+    },
+    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 75
+        "y": 83
       },
       "id": 31,
       "panels": [],
@@ -1178,7 +1257,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 76
+        "y": 84
       },
       "id": 32,
       "interval": "2m",
@@ -1222,7 +1301,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 76
+        "y": 84
       },
       "id": 33,
       "interval": "2m",
@@ -1269,7 +1348,7 @@
         "h": 4,
         "w": 6,
         "x": 0,
-        "y": 84
+        "y": 92
       },
       "id": 34,
       "options": {
@@ -1310,7 +1389,7 @@
         "h": 4,
         "w": 6,
         "x": 0,
-        "y": 88
+        "y": 96
       },
       "id": 35,
       "options": {
@@ -1356,7 +1435,7 @@
         "h": 8,
         "w": 18,
         "x": 6,
-        "y": 84
+        "y": 92
       },
       "id": 36,
       "interval": "2m",

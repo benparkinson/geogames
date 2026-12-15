@@ -31,8 +31,8 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 @EnabledIf("staticSiteIsBuilt")
 class HttpServerIT {
 
-  /** https://geogauntlet.onrender.com is the production frontend. */
-  private static final String PRODUCTION_ORIGIN = "https://geogauntlet.onrender.com";
+  /** https://geoggernaut.com is the production frontend. */
+  private static final String PRODUCTION_ORIGIN = "https://geoggernaut.com";
 
   private static final Pattern STATIC_ASSET =
       Pattern.compile("src=\"(/_next/static/[^\"]+\\.js)\"");

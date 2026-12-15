@@ -11,6 +11,6 @@
 
 Grafana Cloud puts an OTLP metric's unit in its Prometheus name, so timers are exported in seconds (`management.otlp.metrics.export.base-time-unit`) and the request timer is `http_server_requests_seconds`, a native histogram: query it with `histogram_count`/`histogram_quantile`.
 
-The time series show per-hour rates; the totals use `increase` over the chosen range.
+The "per hour" time series show the count in each hour: `round(increase(...[$__interval]))` with a 1 h minimum interval and `maxDataPoints` 10000, so the windows don't overlap. Don't use `rate(...) * 3600` for rare events: one event in a 3-minute window reads as 20 per hour. The per-minute traffic panels are rates; the totals use `increase` over the chosen range.
 
 A PR that changes a metric or tag in `GameMetrics` updates the panels here in the same PR.

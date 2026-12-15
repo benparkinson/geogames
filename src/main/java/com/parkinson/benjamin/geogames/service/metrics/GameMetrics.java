@@ -4,13 +4,16 @@ import com.parkinson.benjamin.geogames.model.AnswerState;
 import com.parkinson.benjamin.geogames.model.Difficulty;
 import com.parkinson.benjamin.geogames.model.GameOrigin;
 import com.parkinson.benjamin.geogames.model.GameType;
+import com.parkinson.benjamin.geogames.service.ratelimit.ClientKind;
 import com.parkinson.benjamin.geogames.service.stats.GameFinished;
 import com.parkinson.benjamin.geogames.service.stats.RoundAnswered;
 import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.MeterRegistry;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.IntSupplier;
 import java.util.stream.Stream;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
@@ -81,6 +84,8 @@ public class GameMetrics {
 
   private static final String GAMES_STARTED = "geogames.games.started";
   private static final String GAMES_FINISHED = "geogames.games.finished";
+  private static final String GAMES_CREATE_REQUESTS = "geogames.games.create_requests";
+  private static final String ACTIVE_CLIENTS = "geogames.rate_limit.active_clients";
   private static final String GAMES_REJECTED = "geogames.games.rejected";
   private static final String ROUNDS_ANSWERED = "geogames.rounds.answered";
   private static final String ROUNDS_HINTS = "geogames.rounds.hints";
@@ -96,9 +101,11 @@ public class GameMetrics {
   private static final String CLEANUP_DELETED = "geogames.cleanup.deleted";
 
   private final MeterRegistry registry;
+  private volatile IntSupplier activeClients = () -> 0;
 
   public GameMetrics(MeterRegistry registry) {
     this.registry = registry;
+    Gauge.builder(ACTIVE_CLIENTS, this, m -> m.activeClients.getAsInt()).register(registry);
     registerAtZero();
   }
 
@@ -202,6 +209,16 @@ public class GameMetrics {
         .increment();
   }
 
+  /** Every game-create request, refused or not, by the kind of client that sent it. */
+  public void createRequested(ClientKind kind) {
+    counter(GAMES_CREATE_REQUESTS, "client", kind.name()).increment();
+  }
+
+  /** The source of the number of distinct clients that created a game in the rate-limit window. */
+  public void trackActiveClients(IntSupplier source) {
+    this.activeClients = source;
+  }
+
   public void gameRejected(RejectReason reason) {
     counter(GAMES_REJECTED, "reason", reason.name()).increment();
   }
@@ -241,6 +258,7 @@ public class GameMetrics {
         new Tag("origin", origins),
         new Tag("difficulty", difficulties),
         new Tag("score_band", bands));
+    register(GAMES_CREATE_REQUESTS, new Tag("client", names(ClientKind.values())));
     register(GAMES_REJECTED, new Tag("reason", names(RejectReason.values())));
     register(
         ROUNDS_ANSWERED,

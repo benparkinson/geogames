@@ -110,4 +110,19 @@ class ClientRateLimiterTest {
 
     assertThat(limiter.keys()).hasSize(1).noneMatch(key -> key.contains("203.0.113.7"));
   }
+
+  @Test
+  void activeClientsCountsDistinctClientsAndDropsExpiredWindows() {
+    ClientRateLimiter limiter = limiter(5, 100);
+    assertThat(limiter.activeClients()).isZero();
+
+    limiter.tryAcquire("1.2.3.4");
+    limiter.tryAcquire("1.2.3.4");
+    clock.advance(Duration.ofMinutes(6));
+    limiter.tryAcquire("5.6.7.8");
+    assertThat(limiter.activeClients()).isEqualTo(2);
+
+    clock.advance(Duration.ofMinutes(5));
+    assertThat(limiter.activeClients()).isEqualTo(1);
+  }
 }
