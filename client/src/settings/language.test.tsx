@@ -47,6 +47,13 @@ describe("useLanguage", () => {
     expect(localStorage.getItem("gg-language")).toBe("fr");
   });
 
+  it("reads the one browser language when the browser gives no list", () => {
+    setAvailableLanguagesForTests(["en", "de", "fr"]);
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(undefined as unknown as readonly string[]);
+    vi.spyOn(navigator, "language", "get").mockReturnValue("fr-FR");
+    expect(renderHook(() => useLanguage()).result.current[0]).toBe("fr");
+  });
+
   it("ignores an unknown stored value", () => {
     setAvailableLanguagesForTests(["en", "de", "fr"]);
     localStorage.setItem("gg-language", "klingon");

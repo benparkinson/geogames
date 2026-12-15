@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { matchAnswer } from "../games/common/answers";
 import { useGuessList } from "../games/common/useGuessList";
@@ -11,6 +12,7 @@ import {
   resetPlaceTranslationsForTests,
   setPlaceTranslations,
   translatedName,
+  usePlaceLabel,
   useTranslatedAnswers,
   usePlaceTranslationLoader,
 } from "./placeLabels";
@@ -53,6 +55,15 @@ describe("place labels", () => {
     setPlaceTranslations(buildPlaceTable([[germany]], "fr"));
     const { result } = renderHook(() => useTranslatedAnswers([{ name: "Germany", additionalNames: [] }]));
     expect(matchAnswer("allemagne", result.current)).toBe("Germany");
+  });
+  it("renders the English names on the server, before any translation is loaded", () => {
+    setPlaceTranslations(buildPlaceTable([[germany]], "de"));
+    function Probe() {
+      const label = usePlaceLabel();
+      const [answer] = useTranslatedAnswers([{ name: "Germany", additionalNames: [] }]);
+      return `${label("Atlantis")} ${answer.additionalNames.length}`;
+    }
+    expect(renderToString(<Probe />)).toBe("Atlantis 0");
   });
 });
 
