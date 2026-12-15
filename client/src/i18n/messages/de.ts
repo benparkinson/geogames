@@ -627,4 +627,12 @@ export const de: Messages = {
     dismiss: "Verwerfen",
     close: "Schließen",
   },
+  continents: {
+    Africa: "Afrika",
+    Asia: "Asien",
+    Europe: "Europa",
+    "North America": "Nordamerika",
+    "South America": "Südamerika",
+    Oceania: "Ozeanien",
+  },
 };

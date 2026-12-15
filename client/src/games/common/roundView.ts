@@ -1,4 +1,5 @@
 import { en } from "../../i18n/messages/en";
+import { continentName } from "../../i18n/continents";
 import type { Messages } from "../../i18n/useMessages";
 import { foundAnswers, GuessState, wrongGuessCount } from "./guessReducer";
 import type { HintConfig } from "./hints";
@@ -39,7 +40,7 @@ export interface RoundView {
 /** "Continent: Europe", or "Continents: Europe / Asia" for a country that spans two. */
 export function continentText(continents: string[], m: Messages = en): string | null {
   if (continents.length === 0) return null;
-  return m.round.continent(continents);
+  return m.round.continent(continents.map((name) => continentName(name, m)));
 }
 
 export function roundView(

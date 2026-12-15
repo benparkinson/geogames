@@ -1,5 +1,6 @@
 import { en } from "../../i18n/messages/en";
 import { placeLabel, placeTranslations } from "../../i18n/placeLabels";
+import { continentName } from "../../i18n/continents";
 import type { Messages } from "../../i18n/useMessages";
 import {
   cluesDescription,
@@ -11,7 +12,8 @@ import {
 } from "../common/hints";
 import type { Lake } from "./model";
 
-export const continentHint = (lake: Lake, m: Messages = en): string => m.hints.continent(lake.continent);
+export const continentHint = (lake: Lake, m: Messages = en): string =>
+  m.hints.continent(continentName(lake.continent, m));
 
 /** How many countries the lake's shore touches. */
 export const countryCountHint = (lake: Lake, m: Messages = en): string | null => {

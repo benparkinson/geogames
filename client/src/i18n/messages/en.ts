@@ -618,4 +618,13 @@ export const en = {
     dismiss: "Dismiss",
     close: "Close",
   },
+  /** The six continents, keyed by the name the server sends. */
+  continents: {
+    Africa: "Africa",
+    Asia: "Asia",
+    Europe: "Europe",
+    "North America": "North America",
+    "South America": "South America",
+    Oceania: "Oceania",
+  },
 } as const;

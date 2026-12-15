@@ -632,4 +632,12 @@ export const fr: Messages = {
     dismiss: "Ignorer",
     close: "Fermer",
   },
+  continents: {
+    Africa: "Afrique",
+    Asia: "Asie",
+    Europe: "Europe",
+    "North America": "Amérique du Nord",
+    "South America": "Amérique du Sud",
+    Oceania: "Océanie",
+  },
 };

@@ -1,5 +1,6 @@
 import { en } from "../../i18n/messages/en";
 import { placeLabel, placeTranslations } from "../../i18n/placeLabels";
+import { continentName } from "../../i18n/continents";
 import type { Messages } from "../../i18n/useMessages";
 import {
   cluesDescription,
@@ -12,7 +13,8 @@ import {
 } from "../common/hints";
 import type { River } from "./model";
 
-export const continentHint: HintBuilder<River> = (river, m = en) => m.hints.continent(river.continent);
+export const continentHint: HintBuilder<River> = (river, m = en) =>
+  m.hints.continent(continentName(river.continent, m));
 
 /** How many countries the river flows through. */
 export const countryCountHint: HintBuilder<River> = (river, m = en) => {
