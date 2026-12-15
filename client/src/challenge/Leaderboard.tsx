@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useMessages } from "../i18n/useMessages";
 import type { ChallengeEntry } from "../api/types";
 
 /**
@@ -19,6 +20,7 @@ export default function Leaderboard({
   entryCount?: number;
   pendingYou?: boolean;
 }): React.JSX.Element {
+  const m = useMessages().challenge;
   const headingId = useId();
   const count = entryCount ?? entries.length + (yours ? 1 : 0);
   const rows = yours ? [...entries, yours] : entries;
@@ -26,11 +28,11 @@ export default function Leaderboard({
     <section className="gg-leaderboard">
       <div className="gg-leaderboard__head">
         <h2 id={headingId} className="gg-leaderboard__heading">
-          Leaderboard
+          {m.leaderboard}
         </h2>
         {count > 0 && (
           <span className="gg-leaderboard__count gg-mono">
-            {count} {count === 1 ? "player" : "players"}
+            {count} {count === 1 ? m.player : m.players}
           </span>
         )}
       </div>
@@ -44,8 +46,8 @@ export default function Leaderboard({
           >
             <span className="gg-leaderboard__rank gg-mono">{entry.rank}</span>{" "}
             <span className="gg-leaderboard__initials" data-anonymous={!entry.initials || undefined}>
-              {entry.initials ?? "Anonymous"}
-              {entry.you && <span className="gg-leaderboard__you"> (you)</span>}
+              {entry.initials ?? m.anonymous}
+              {entry.you && <span className="gg-leaderboard__you"> {m.youTag}</span>}
             </span>{" "}
             {i === 0 && topLabel && <span className="gg-leaderboard__note">{topLabel}</span>}{" "}
             <span className="gg-leaderboard__score gg-mono">{entry.score}</span>
@@ -54,7 +56,7 @@ export default function Leaderboard({
         {pendingYou && (
           <li className="gg-leaderboard__row" data-pending>
             <span className="gg-leaderboard__rank gg-mono">–</span>{" "}
-            <span className="gg-leaderboard__initials">You</span>{" "}
+            <span className="gg-leaderboard__initials">{m.you}</span>{" "}
             <span className="gg-leaderboard__score gg-mono">–</span>
           </li>
         )}

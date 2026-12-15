@@ -7,6 +7,7 @@ import { useHasPlayedDaily } from "../daily/dailyPlayed";
 import { entryFor, useDailyEntry } from "../daily/dailyStorage";
 import type { DailyResult } from "../daily/dailyStorage";
 import { useNowSeconds } from "../daily/useNowSeconds";
+import { useMessages } from "../i18n/useMessages";
 import ScoreHead from "../games/common/ScoreHead";
 import { buttonClass, StatusLine } from "../ui";
 import { NextIcon } from "../ui/icons";
@@ -19,6 +20,8 @@ import Ticket, { ticketDate } from "./Ticket";
  * card rolls over at midnight.
  */
 export default function DailyCard(): React.JSX.Element {
+  const messages = useMessages();
+  const m = messages.dailyCard;
   const nowSeconds = useNowSeconds();
   const now = nowSeconds === null ? null : new Date(nowSeconds * 1000);
   const today = now === null ? null : localDateString(now);
@@ -33,31 +36,31 @@ export default function DailyCard(): React.JSX.Element {
     );
 
   return (
-    <Ticket meta={now === null ? null : ticketDate(now)}>
+    <Ticket meta={now === null ? null : ticketDate(now, messages.date)}>
       {todaysDaily && result ? (
         <>
           <PlayedScore date={todaysDaily.date} difficulty={todaysDaily.difficulty} result={result} />
           {challenge.data && <DailyPreview gameTypes={challenge.data.gameTypes} points={result.points} />}
           <div className="gg-ticket__footer">
-            {countdown("Next daily in")}
+            {countdown(m.nextIn)}
             <Link href="/daily" className={buttonClass({ variant: "secondary" })}>
-              See your answers
+              {m.seeAnswers}
             </Link>
           </div>
         </>
       ) : (
         <>
-          <h2 className="gg-ticket__heading">Today&apos;s five</h2>
-          <p className="gg-ticket__text">Five tricky geography puzzles. How will you score?</p>
+          <h2 className="gg-ticket__heading">{m.heading}</h2>
+          <p className="gg-ticket__text">{m.text}</p>
           {challenge.data && <DailyPreview gameTypes={challenge.data.gameTypes} />}
           <Link
             href="/daily"
             className={buttonClass({ variant: "primary", block: true, arrow: true, className: "gg-ticket__action" })}
           >
-            <span className="gg-btn__label">{todaysDaily ? "Continue the daily" : "Play the daily"}</span>
+            <span className="gg-btn__label">{todaysDaily ? m.continue : m.play}</span>
             <NextIcon aria-hidden="true" />
           </Link>
-          {countdown("Ends in")}
+          {countdown(m.endsIn)}
         </>
       )}
     </Ticket>
@@ -74,12 +77,13 @@ function PlayedScore({
   difficulty: Difficulty;
   result: DailyResult;
 }): React.JSX.Element {
+  const m = useMessages().dailyCard;
   const standing = useDailyStanding(date, difficulty, result.score);
   return (
     <ScoreHead
       score={result.score}
       maxScore={result.maxScore}
-      tag={standing && { highlight: `Top ${standing.topPercent}%`, rest: "today" }}
+      tag={standing && { highlight: m.topPercent(standing.topPercent), rest: m.today }}
     />
   );
 }

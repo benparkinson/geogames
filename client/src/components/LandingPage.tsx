@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { fill } from "../i18n/fill";
+import { useMessages } from "../i18n/useMessages";
 import { EASY_FREE_GUESSES } from "../games/common/scoring";
 import { LANDING, type LandingType } from "../games/landing";
 import { MENU_OPTIONS } from "../games/registry";
@@ -14,6 +16,7 @@ import StartPanel from "./StartPanel";
  * On a wide screen the guide is a second column, beside the game and its Start panel.
  */
 export default function LandingPage({ type }: { type: LandingType }): React.JSX.Element {
+  const m = useMessages().landing;
   const { heading, intro, howToPlay } = LANDING[type];
   // Every landing type is a registered game, which the landing tests check.
   const option = MENU_OPTIONS.find((candidate) => candidate.type === type)!;
@@ -34,22 +37,20 @@ export default function LandingPage({ type }: { type: LandingType }): React.JSX.
           </div>
 
           <div className="gg-landing__guide">
-            <h2 className="gg-page__section">How to play</h2>
+            <h2 className="gg-page__section">{m.howToPlay}</h2>
             <ol className="gg-landing__steps">
               {howToPlay.map((step) => (
                 <li key={step}>{step}</li>
               ))}
             </ol>
 
-            <HowItWorks heading="Scoring" />
-            <p>Easy gives you {EASY_FREE_GUESSES} extra lives. They are used first and don&apos;t change your score.</p>
-            <p>Geoggernaut is free, needs no account and is played in your browser.</p>
+            <HowItWorks heading={m.scoring} />
+            <p>{m.easyLives(EASY_FREE_GUESSES)}</p>
+            <p>{m.free}</p>
 
-            <h2 className="gg-page__section">More games</h2>
+            <h2 className="gg-page__section">{m.moreGames}</h2>
             <GameLinks className="gg-landing__games" except={type} />
-            <p className="gg-page__last">
-              Or take the <Link href="/daily">daily challenge</Link>: five puzzles, and then compare with friends.
-            </p>
+            <p className="gg-page__last">{fill(m.daily, { link: <Link href="/daily">{m.dailyLink}</Link> })}</p>
           </div>
         </div>
       </main>

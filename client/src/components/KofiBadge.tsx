@@ -1,3 +1,4 @@
+import { useMessages } from "../i18n/useMessages";
 import { buttonClass } from "../ui";
 import { SupportIcon } from "../ui/icons";
 
@@ -8,6 +9,7 @@ import { SupportIcon } from "../ui/icons";
  * third-party script on every page.
  */
 export default function KofiBadge(): React.JSX.Element {
+  const m = useMessages().footer;
   return (
     <a
       href="https://ko-fi.com/O3J02ABGOW"
@@ -15,7 +17,7 @@ export default function KofiBadge(): React.JSX.Element {
       rel="noopener noreferrer"
       className={buttonClass({ variant: "quiet", size: "sm", pill: true })}
     >
-      <SupportIcon aria-hidden="true" className="gg-text-correct" /> Buy me a coffee
+      <SupportIcon aria-hidden="true" className="gg-text-correct" /> {m.coffee}
     </a>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useMessages } from "../i18n/useMessages";
 import { MENU_OPTIONS, MenuOption, RANDOM_OPTION } from "../games/registry";
 import { ExtraDifficultIcon } from "../ui/icons";
 
@@ -21,6 +22,7 @@ export default function GameCardGrid({
   onSelect: (type: string | null) => void;
   renderPanel: (option: MenuOption) => React.ReactNode;
 }): React.JSX.Element {
+  const m = useMessages().picker;
   const rowRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // A panel that opens below the screen's edge (a phone, or the sticky bottom bar in the way) is scrolled into view.
@@ -79,15 +81,13 @@ export default function GameCardGrid({
   }
 
   return (
-    <div role="group" aria-label="Choose a game" className="game-picker">
-      <h2 className="game-picker__heading">Free play</h2>
-      <p className="game-picker__intro gg-text-muted">
-        Choose from any of the game modes, and challenge a friend if you&apos;re feeling competitive.
-      </p>
+    <div role="group" aria-label={m.choose} className="game-picker">
+      <h2 className="game-picker__heading">{m.freePlay}</h2>
+      <p className="game-picker__intro gg-text-muted">{m.intro}</p>
       <div className="game-picker__list">{STANDARD_OPTIONS.map(renderRow)}</div>
       <div role="group" aria-labelledby="extra-difficult-label" className="game-picker__extra">
         <h3 id="extra-difficult-label" className="game-picker__heading game-picker__heading--sub">
-          <ExtraDifficultIcon aria-hidden="true" /> Extra difficult
+          <ExtraDifficultIcon aria-hidden="true" /> {m.extraDifficult}
         </h3>
         <div className="game-picker__list">{EXTRA_DIFFICULT_OPTIONS.map(renderRow)}</div>
       </div>
