@@ -1175,10 +1175,11 @@
         "y": 75
       },
       "id": 37,
-      "interval": "2m",
+      "interval": "1h",
+      "maxDataPoints": 10000,
       "targets": [
         {
-          "expr": "sum by (client) (rate(geogames_games_create_requests_total[$__rate_interval])) * 3600",
+          "expr": "round(sum by (client) (increase(geogames_games_create_requests_total[$__interval])))",
           "legendFormat": "{{client}}",
           "refId": "A",
           "datasource": {
