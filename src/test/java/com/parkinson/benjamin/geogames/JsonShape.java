@@ -2,6 +2,7 @@ package com.parkinson.benjamin.geogames;
 
 import java.util.ArrayList;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import tools.jackson.databind.JsonNode;
@@ -19,6 +20,8 @@ import tools.jackson.databind.JsonNode;
  *       {@code "null"}.
  *   <li>The value of any key named {@code coordinates} becomes {@code "coordinates"}, because
  *       GeoJSON nesting depth varies between geometry types.
+ *   <li>Likewise the value of any key named {@code nameTranslations}, a map keyed by place name
+ *       whose keys differ from round to round, becomes {@code "nameTranslations"}.
  *   <li>Merging two object shapes takes the union of their keys. {@code "empty"} and {@code
  *       "null"} give way to the other shape, so a field that is sometimes null is described by its
  *       real type. Two different primitives join with {@code |}, sorted ({@code "number|string"}).
@@ -29,6 +32,7 @@ import tools.jackson.databind.JsonNode;
  */
 final class JsonShape {
 
+  private static final Set<String> OPAQUE_KEYS = Set.of("coordinates", "nameTranslations");
   private static final String EMPTY = "empty";
   private static final String NULL = "null";
 
@@ -40,7 +44,7 @@ final class JsonShape {
       for (Map.Entry<String, JsonNode> entry : node.properties()) {
         shape.put(
             entry.getKey(),
-            entry.getKey().equals("coordinates") ? "coordinates" : of(entry.getValue()));
+            OPAQUE_KEYS.contains(entry.getKey()) ? entry.getKey() : of(entry.getValue()));
       }
       return shape;
     }

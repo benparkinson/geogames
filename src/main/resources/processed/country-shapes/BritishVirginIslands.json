@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Britische Jungferninseln" ],
+    "fr" : [ "Îles Vierges britanniques" ]
   }
 }

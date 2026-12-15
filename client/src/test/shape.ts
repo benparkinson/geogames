@@ -8,11 +8,14 @@
  * - Primitives become "string", "number" or "boolean"; null becomes "null".
  * - The value of any key named `coordinates` becomes "coordinates", because GeoJSON nesting depth
  *   varies between geometry types.
+ * - Likewise the value of any key named `nameTranslations`, a map keyed by place name whose keys differ
+ *   from round to round, becomes "nameTranslations".
  * - Merging two object shapes takes the union of their keys. "empty" and "null" give way to the
  *   other shape. Two different primitives join with "|", sorted ("number|string").
  */
 export type Shape = string | { [key: string]: Shape };
 
+const OPAQUE_KEYS = new Set(["coordinates", "nameTranslations"]);
 const EMPTY = "empty";
 const NULL = "null";
 
@@ -26,7 +29,7 @@ export function shapeOf(value: unknown): Shape {
   if (typeof value === "object") {
     const shape: { [key: string]: Shape } = {};
     for (const key of Object.keys(value).sort()) {
-      shape[key] = key === "coordinates" ? "coordinates" : shapeOf((value as Record<string, unknown>)[key]);
+      shape[key] = OPAQUE_KEYS.has(key) ? key : shapeOf((value as Record<string, unknown>)[key]);
     }
     return shape;
   }

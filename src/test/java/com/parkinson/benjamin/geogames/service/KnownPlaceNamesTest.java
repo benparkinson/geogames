@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 import com.parkinson.benjamin.geogames.model.LocatedPlaceName;
 import com.parkinson.benjamin.geogames.model.PlaceKind;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class KnownPlaceNamesTest {
@@ -22,10 +23,22 @@ class KnownPlaceNamesTest {
                 new LocatedPlaceName("Côte d'Ivoire", List.of("Ivory Coast"), 0, 0),
                 // An alias that is another place's name must not win over that name.
                 new LocatedPlaceName("Guinea", List.of("Congo"), 0, 0),
-                new LocatedPlaceName("Chad", null, 0, 0)));
+                new LocatedPlaceName("Chad", null, 0, 0),
+                new LocatedPlaceName(
+                    "Germany",
+                    List.of(),
+                    0,
+                    0,
+                    Map.of("de", List.of("Deutschland"), "fr", List.of("Allemagne"))),
+                // A translation that is another place's name must not win over that name.
+                new LocatedPlaceName("Tschad", List.of(), 0, 0, Map.of("fr", List.of("Chad")))));
     RiverLoaderService rivers = mock(RiverLoaderService.class);
     when(rivers.loadRiverNames())
-        .thenReturn(List.of(new LocatedPlaceName("Nile", List.of(), 1.5, 2.5)));
+        .thenReturn(
+            List.of(
+                new LocatedPlaceName("Nile", List.of(), 1.5, 2.5),
+                new LocatedPlaceName(
+                    "Rhine", List.of(), 1.5, 2.5, Map.of("fr", List.of("Rhin", "Le Rhin")))));
     LakeLoaderService lakes = mock(LakeLoaderService.class);
     when(lakes.loadLakeNames())
         .thenReturn(List.of(new LocatedPlaceName("Victoria", List.of(), 1.5, 2.5)));
@@ -49,6 +62,19 @@ class KnownPlaceNamesTest {
     assertThat(names.currentRoundKey("country:Ivory Coast")).isEqualTo("country:Côte d'Ivoire");
     assertThat(names.currentRoundKey("country:Atlantis")).isEqualTo("country:Atlantis");
     assertThat(names.currentRoundKey("river:Q1")).isEqualTo("river:Q1");
+  }
+
+  @Test
+  void resolvesATranslationToTheEnglishName() {
+    assertThat(names.resolve(PlaceKind.COUNTRIES, "Deutschland")).contains("Germany");
+    assertThat(names.resolve(PlaceKind.COUNTRIES, "allemagne")).contains("Germany");
+    assertThat(names.resolve(PlaceKind.RIVERS, "Rhin")).contains("Rhine");
+    assertThat(names.resolve(PlaceKind.RIVERS, "Le Rhin")).contains("Rhine");
+  }
+
+  @Test
+  void anEnglishNameWinsOverATranslation() {
+    assertThat(names.resolve(PlaceKind.COUNTRIES, "Chad")).contains("Chad");
   }
 
   @Test

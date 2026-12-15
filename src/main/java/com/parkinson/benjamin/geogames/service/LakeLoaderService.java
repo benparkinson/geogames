@@ -32,7 +32,11 @@ public class LakeLoaderService {
             lake -> {
               double[] position = PolygonCentroid.of(lake.geoData());
               return LocatedPlaceName.of(
-                  lake.name(), lake.additionalNames(), position[0], position[1]);
+                  lake.name(),
+                  lake.additionalNames(),
+                  position[0],
+                  position[1],
+                  lake.translations());
             })
         .sorted(Comparator.comparing(LocatedPlaceName::name))
         .toList();

@@ -13,6 +13,12 @@ describe("shapeOf", () => {
     expect(shapeOf([{ a: 1 }, { b: "x" }, { a: 2 }])).toEqual({ array: { a: "number", b: "string" } });
   });
 
+  it("treats the value of nameTranslations as opaque", () => {
+    expect(shapeOf({ nameTranslations: { Rhine: { de: ["Rhein"] } } })).toEqual({
+      nameTranslations: "nameTranslations",
+    });
+  });
+
   it("treats the value of coordinates as opaque", () => {
     expect(shapeOf({ coordinates: [[[1, 2]]] })).toEqual({ coordinates: "coordinates" });
   });

@@ -90,6 +90,7 @@ export function makeRiverData(): River {
     id: "Q1653",
     name: "Danube",
     additionalNames: ["Donau"],
+    translations: { de: ["Donau"], fr: ["Danube"] },
     continent: "Europe",
     source: { latitude: 48.0, longitude: 8.1 },
     mouth: { latitude: 45.2, longitude: 29.7 },
@@ -121,6 +122,7 @@ export function makeLakeData(): Lake {
     id: "Q5513",
     name: "Lake Baikal",
     additionalNames: ["Baikal"],
+    translations: { de: ["Baikalsee"], fr: ["Lac Baïkal"] },
     continent: "Asia",
     countries: ["Russia"],
     geoData: {
@@ -168,6 +170,7 @@ export function makeCountryShapeData(overrides: Partial<CountryShape> = {}): Cou
   return {
     name: "Netherlands",
     additionalNames: ["Holland"],
+    translations: { de: ["Niederlande"], fr: ["Pays-Bas"] },
     continents: ["Europe"],
     coastKm: 451,
     landBorderKm: 1027,
@@ -229,6 +232,7 @@ export function makeCountryRiversRoundData(overrides: Partial<CountryRiversRound
     majorNames: ["Rhine"],
     minorNames: [null],
     lakeNames: ["IJsselmeer"],
+    nameTranslations: { Rhine: { de: ["Rhein"], fr: ["Rhin"] } },
     ...overrides,
   } as unknown as CountryRiversRound;
 }
@@ -407,19 +411,31 @@ export function makeGameRounds(specs: RoundSpec[]): GameRoundResponse[] {
 export const countryNames = [
   { name: "Belgium", additionalNames: [] as string[], lat: 50.64, lon: 4.67 },
   { name: "France", additionalNames: [] as string[], lat: 46.6, lon: 2.45 },
-  { name: "Germany", additionalNames: ["Deutschland"], lat: 51.1, lon: 10.4 },
+  {
+    name: "Germany",
+    additionalNames: ["Deutschland"],
+    lat: 51.1,
+    lon: 10.4,
+    translations: { de: ["Deutschland"], fr: ["Allemagne"] },
+  },
   { name: "Netherlands", additionalNames: ["Holland"], lat: 52.2, lon: 5.6 },
 ];
 
 /** What GET /api/rivers returns; matches makeRiverData() plus one other river. */
 export const riverNames = [
-  { name: "Danube", additionalNames: ["Donau"], lat: 45.2, lon: 19.9 },
+  { name: "Danube", additionalNames: ["Donau"], lat: 45.2, lon: 19.9, translations: { de: ["Donau"], fr: ["Danube"] } },
   { name: "Thames", additionalNames: [] as string[], lat: 51.6, lon: -1.2 },
 ];
 
 /** What GET /api/lakes returns; matches makeLakeData() plus one other lake. */
 export const lakeNames = [
-  { name: "Lake Baikal", additionalNames: ["Baikal"], lat: 53.5, lon: 108.2 },
+  {
+    name: "Lake Baikal",
+    additionalNames: ["Baikal"],
+    lat: 53.5,
+    lon: 108.2,
+    translations: { de: ["Baikalsee"], fr: ["Lac Baïkal"] },
+  },
   { name: "Lake Victoria", additionalNames: [] as string[], lat: -1.0, lon: 33.0 },
 ];
 

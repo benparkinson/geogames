@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "São Tomé und Príncipe" ],
+    "fr" : [ "Sao Tomé-et-Principe" ]
   }
 }

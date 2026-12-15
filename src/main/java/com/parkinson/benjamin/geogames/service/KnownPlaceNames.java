@@ -77,22 +77,22 @@ public class KnownPlaceNames {
     return switch (kind) {
       case COUNTRIES ->
           countries.loadCountryNames().stream()
-              .map(c -> new PlaceName(c.name(), c.additionalNames()))
+              .map(c -> new PlaceName(c.name(), c.additionalNames(), c.translations()))
               .toList();
       case RIVERS ->
           rivers.loadRiverNames().stream()
-              .map(c -> new PlaceName(c.name(), c.additionalNames()))
+              .map(c -> new PlaceName(c.name(), c.additionalNames(), c.translations()))
               .toList();
       case LAKES ->
           lakes.loadLakeNames().stream()
-              .map(c -> new PlaceName(c.name(), c.additionalNames()))
+              .map(c -> new PlaceName(c.name(), c.additionalNames(), c.translations()))
               .toList();
     };
   }
 
   /**
-   * Names go in before aliases, so a name wins over another place's alias. Each maps to its own
-   * spelling.
+   * Names go in before aliases, so a name wins over another place's alias; translations go in last.
+   * A name or alias maps to its own spelling, a translation to the English name.
    */
   private static Map<String, String> build(List<PlaceName> names) {
     Map<String, String> map = new HashMap<>();
@@ -105,6 +105,17 @@ public class KnownPlaceNames {
       }
       for (String alias : place.additionalNames()) {
         map.putIfAbsent(PlaceNames.normalise(alias), alias);
+      }
+    }
+    // Names in other languages resolve to the English name, which is what is stored.
+    for (PlaceName place : names) {
+      if (place.translations() == null) {
+        continue;
+      }
+      for (List<String> inLanguage : place.translations().values()) {
+        for (String translated : inLanguage) {
+          map.putIfAbsent(PlaceNames.normalise(translated), place.name());
+        }
       }
     }
     return map;

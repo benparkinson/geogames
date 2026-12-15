@@ -50,5 +50,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ [ [ -5.3584, 36.1411 ], [ -5.3388, 36.1411 ] ] ]
     }
+  },
+  "translations" : {
+    "de" : [ "Gibraltar" ],
+    "fr" : [ "Gibraltar" ]
   }
 }

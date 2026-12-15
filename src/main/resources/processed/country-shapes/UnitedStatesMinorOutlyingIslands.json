@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Amerikanische Überseeinseln" ],
+    "fr" : [ "Îles mineures éloignées des États-Unis" ]
   }
 }

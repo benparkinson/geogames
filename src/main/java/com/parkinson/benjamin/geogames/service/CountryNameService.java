@@ -38,7 +38,8 @@ public class CountryNameService {
                     shape.name(),
                     shape.additionalNames() == null ? List.of() : shape.additionalNames(),
                     shape.centre().latitude(),
-                    shape.centre().longitude()))
+                    shape.centre().longitude(),
+                    shape.translations()))
         .sorted(Comparator.comparing(LocatedPlaceName::name))
         .toList();
   }

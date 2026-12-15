@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Trinidad und Tobago" ],
+    "fr" : [ "Trinité-et-Tobago" ]
   }
 }

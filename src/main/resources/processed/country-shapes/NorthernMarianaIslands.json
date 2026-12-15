@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Nördliche Marianen" ],
+    "fr" : [ "Îles Mariannes du Nord" ]
   }
 }
