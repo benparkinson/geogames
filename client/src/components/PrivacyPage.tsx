@@ -42,12 +42,12 @@ function PrivacyPage(): React.JSX.Element {
           game is a random id plus the questions asked, the guesses made (only names from our lists), the hints taken,
           the difficulty (Easy, Normal or Hard), how each round ended and how many of its answers you found. A game
           started from a challenge also stores the score to beat, and a game that made a challenge or was started from
-          one records which, and its score there. It is deleted after a day, or two at most. To stop abuse, the server
-          keeps a scrambled form of your network address in memory temporarily after each request. It is never stored on
-          disk or logged. When a game is started, the server also notes whether the request came from a browser, a
-          program that says it is automated, or a script, and adds one to a count for that kind. The request&apos;s
-          details are not kept. Simply put, we do not store any personal information and cannot identify you from what
-          is stored.
+          one records which, and its score there. It is deleted after a day, or two at most. To stop abuse, and to count
+          how many different networks start a game each day, the server keeps a scrambled form of your network address
+          in memory for at most a day. It is never stored on disk or logged. When a game is started, the server also
+          notes whether the request came from a browser, a program that says it is automated, or a script, and adds one
+          to a count for that kind. The request&apos;s details are not kept. Simply put, we do not store any personal
+          information and cannot identify you from what is stored.
         </p>
 
         <h2 className="gg-page__section">Anonymous statistics</h2>
@@ -125,6 +125,13 @@ function PrivacyPage(): React.JSX.Element {
           won, how big their leaderboards get, how often a score reaches the top five and initials are saved or refused
           (never the initials themselves), and how many games are finished with what score band, plus request counts and
           response times per API path. Nothing about a single game, player, address or browser is included.
+        </p>
+        <p>
+          Once a day the server emails us a summary of the day before through{" "}
+          <a href="https://policies.google.com/privacy">Google Workspace</a>: how many games were started, played and
+          finished, by game type, difficulty and kind of game, how the daily challenge went, how many challenges were
+          shared, and how many different networks started a game. Nothing about a single game, player, address or
+          browser is included.
         </p>
         <p>The &quot;Buy me a coffee&quot; link opens Ko-fi. Nothing is sent to Ko-fi unless you click it.</p>
 
