@@ -49,6 +49,7 @@ import com.parkinson.benjamin.geogames.service.daily.PinnedRound;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics;
 import com.parkinson.benjamin.geogames.service.stats.GameFinished;
 import com.parkinson.benjamin.geogames.service.stats.RoundAnswered;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
@@ -159,7 +160,8 @@ class GameServiceTest {
         dailyScores,
         challengeEntries,
         roundContinents,
-        mock(GameMetrics.class));
+        mock(GameMetrics.class),
+        Clock.systemUTC());
   }
 
   private List<GameData> roundsOf(GameType type, int count) {
@@ -178,7 +180,8 @@ class GameServiceTest {
         dailyScores,
         challengeEntries,
         roundContinents,
-        mock(GameMetrics.class));
+        mock(GameMetrics.class),
+        Clock.systemUTC());
   }
 
   private static GameRoundEntity round(int index, AnswerState state) {
@@ -585,7 +588,8 @@ class GameServiceTest {
               dailyScores,
               challengeEntries,
               mock(RoundContinents.class),
-              mock(GameMetrics.class))
+              mock(GameMetrics.class),
+              Clock.systemUTC())
           .createGame("RANDOM", null, 10, Difficulty.NORMAL);
       ArgumentCaptor<GameEntity> captor = ArgumentCaptor.forClass(GameEntity.class);
       verify(repository).save(captor.capture());

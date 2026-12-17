@@ -24,7 +24,9 @@ import com.parkinson.benjamin.geogames.service.daily.DailyScoreStore;
 import com.parkinson.benjamin.geogames.service.daily.PinnedRound;
 import com.parkinson.benjamin.geogames.service.metrics.GameMetrics;
 import com.parkinson.benjamin.geogames.service.stats.GameFinished;
+import com.parkinson.benjamin.geogames.service.stats.GameStarted;
 import com.parkinson.benjamin.geogames.service.stats.RoundAnswered;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
@@ -57,6 +59,7 @@ public class GameService {
   private final ChallengeEntryStore challengeEntries;
   private final RoundContinents roundContinents;
   private final GameMetrics metrics;
+  private final Clock clock;
 
   public GameService(
       GameRepository gameRepository,
@@ -69,7 +72,8 @@ public class GameService {
       DailyScoreStore dailyScores,
       ChallengeEntryStore challengeEntries,
       RoundContinents roundContinents,
-      GameMetrics metrics) {
+      GameMetrics metrics,
+      Clock clock) {
     this.gameRepository = gameRepository;
     this.generators = generators;
     this.objectMapper = objectMapper;
@@ -81,6 +85,7 @@ public class GameService {
     this.challengeEntries = challengeEntries;
     this.roundContinents = roundContinents;
     this.metrics = metrics;
+    this.clock = clock;
   }
 
   @Transactional
@@ -147,6 +152,7 @@ public class GameService {
     GameCreationResponse response =
         new GameCreationResponse(gameRepository.save(game).getPublicId());
     metrics.gameStarted(gameMode, difficulty, game.origin());
+    events.publishEvent(new GameStarted(LocalDate.now(clock), game.origin(), difficulty));
     return response;
   }
 

@@ -55,7 +55,7 @@ function PrivacyPage(): React.JSX.Element {
           For each answered round we keep the date, the game type, the question, the result, and the hints and wrong
           guesses used, and the difficulty. Nothing in it identifies a person or a device, so it is kept indefinitely.
           To prevent being able to reverse engineer personal information from these statistics, only the date is kept,
-          not the time.
+          not the time. We also count how many games are started each day, by kind of game and difficulty.
         </p>
 
         <h2 className="gg-page__section">On your device</h2>
