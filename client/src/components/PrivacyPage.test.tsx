@@ -33,6 +33,14 @@ describe("PrivacyPage", () => {
     expect(screen.queryByText(/EOX/)).not.toBeInTheDocument();
   });
 
+  it("says that games started are counted each day", () => {
+    render(<PrivacyPage />);
+
+    expect(
+      screen.getByText(/We also count how many games are started each day, by kind of game and difficulty\./),
+    ).toBeInTheDocument();
+  });
+
   it("says what is kept on the device", () => {
     render(<PrivacyPage />);
 
