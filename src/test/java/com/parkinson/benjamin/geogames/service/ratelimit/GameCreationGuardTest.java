@@ -29,12 +29,15 @@ class GameCreationGuardTest {
 
   private final DatabaseActivity activity = mock(DatabaseActivity.class);
 
+  private final DailyNetworks networks = mock(DailyNetworks.class);
+
   private GameCreationGuard guard(int perClient, int global, long maxLive) {
     return new GameCreationGuard(
         repository,
         Clock.systemUTC(),
         metrics,
         activity,
+        networks,
         perClient,
         Duration.ofMinutes(10),
         100,
@@ -144,5 +147,23 @@ class GameCreationGuardTest {
     verifyNoMoreInteractions(metrics);
     // A full cap still brings on the cleanup that empties it.
     verify(activity).touch();
+  }
+
+  @Test
+  void aRequestThatPassesEveryCheckIsCountedAsANetwork() {
+    guard(0, 0, 1000).check(from("203.0.113.1"));
+
+    verify(networks).record("203.0.113.1");
+  }
+
+  @Test
+  void aRefusedRequestIsNotCounted() {
+    GameCreationGuard guard = guard(0, 1, 1000);
+    guard.check(from("203.0.113.1"));
+
+    assertThatThrownBy(() -> guard.check(from("203.0.113.2")))
+        .isInstanceOf(GameCapacityException.class);
+
+    verify(networks, never()).record("203.0.113.2");
   }
 }

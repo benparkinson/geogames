@@ -23,12 +23,14 @@ public class GameCreationGuard {
   private final int forwardedHops;
   private final GameMetrics metrics;
   private final DatabaseActivity activity;
+  private final DailyNetworks networks;
 
   public GameCreationGuard(
       GameRepository repository,
       Clock clock,
       GameMetrics metrics,
       DatabaseActivity activity,
+      DailyNetworks networks,
       @Value("${geogames.rate-limit.games-per-window:0}") int gamesPerWindow,
       @Value("${geogames.rate-limit.window:PT10M}") Duration window,
       @Value("${geogames.rate-limit.max-clients:10000}") int maxClients,
@@ -44,6 +46,7 @@ public class GameCreationGuard {
     this.forwardedHops = forwardedHops;
     this.metrics = metrics;
     this.activity = activity;
+    this.networks = networks;
     if (limiter != null) {
       metrics.trackActiveClients(limiter::activeClients);
     }
@@ -53,8 +56,9 @@ public class GameCreationGuard {
     // Refused requests count too, so that a full cap brings on the cleanup that empties it.
     activity.touch();
     metrics.createRequested(ClientKind.of(request));
+    String key = ClientAddress.key(request, forwardedHops);
     if (limiter != null) {
-      OptionalLong wait = limiter.tryAcquire(ClientAddress.key(request, forwardedHops));
+      OptionalLong wait = limiter.tryAcquire(key);
       if (wait.isPresent()) {
         metrics.gameRejected(RejectReason.RATE_LIMITED);
         throw new TooManyGamesException(wait.getAsLong());
@@ -71,5 +75,6 @@ public class GameCreationGuard {
       metrics.gameRejected(RejectReason.CAPACITY);
       throw new GameCapacityException(CAPACITY_RETRY_SECONDS);
     }
+    networks.record(key);
   }
 }

@@ -12,6 +12,7 @@ The default profile needs no database or secrets (H2 in memory). The `prod` prof
 **Privacy:** a game stores no user data, `created_at` is rounded down to the hour, and the `prod` profile turns Logbook request logging off (it logs each client address), so a game can't be matched to a person. Keep it that way: don't add exact timestamps, client addresses or request logging to production.
 
 To try it locally against a Postgres: `DATABASE_URL=... DATABASE_USERNAME=... DATABASE_PASSWORD=... java -jar target/geogames-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod`.
+The daily usage email (`service/report`) is off unless `USAGE_REPORT_ENABLED=true`; it then needs `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME` and `SMTP_PASSWORD` (Google Workspace: `smtp.gmail.com`, 587, an app password) and fails at start-up naming any that is missing (`UsageReportCheck`).
 Metrics (Micrometer, pushed over OTLP) are exported only when `GEOGAMES_METRICS_ENABLED=true` in `prod`, to `OTLP_METRICS_URL` with the `OTLP_METRICS_AUTHORIZATION` header; otherwise nothing is sent.
 
 The web service is on Render's paid plan, so it never sleeps. Production uses Neon's free plan (1 GB, 100 compute-hours a month, sleeps after 5 minutes idle; reaching the compute limit suspends the database until next month). Move to Render Postgres Basic when Neon's compute use is on course for about 70 of the 100 hours, or storage passes 0.5 GB. Moving needs no data migration: games are disposable, so change the three variables and Flyway creates the schema.

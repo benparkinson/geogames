@@ -33,6 +33,32 @@ describe("PrivacyPage", () => {
     expect(screen.queryByText(/EOX/)).not.toBeInTheDocument();
   });
 
+  it("says that games started are counted each day", () => {
+    render(<PrivacyPage />);
+
+    expect(
+      screen.getByText(/We also count how many games are started each day, by kind of game and difficulty\./),
+    ).toBeInTheDocument();
+  });
+
+  it("says addresses are counted per day in memory and a summary is emailed through Google Workspace", () => {
+    render(<PrivacyPage />);
+
+    expect(
+      screen.getByText(
+        /to count how many different networks start a game each day, the server keeps a scrambled form of your network address in memory for at most a day\./,
+      ),
+    ).toBeInTheDocument();
+    const email = screen.getByText(/Once a day the server emails us a summary of the day before through/);
+    expect(email).toHaveTextContent(
+      /how many games were started, played and finished, by game type, difficulty and kind of game, how the daily challenge went, how many challenges were shared, and how many different networks started a game\. Nothing about a single game, player, address or browser is included\./,
+    );
+    expect(screen.getByRole("link", { name: "Google Workspace" })).toHaveAttribute(
+      "href",
+      "https://policies.google.com/privacy",
+    );
+  });
+
   it("says what is kept on the device", () => {
     render(<PrivacyPage />);
 
