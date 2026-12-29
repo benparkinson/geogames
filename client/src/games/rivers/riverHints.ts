@@ -1,3 +1,5 @@
+import { en } from "../../i18n/messages/en";
+import type { Messages } from "../../i18n/useMessages";
 import {
   cluesDescription,
   firstLetterHint as firstLetter,
@@ -9,35 +11,40 @@ import {
 } from "../common/hints";
 import type { River } from "./model";
 
-export const continentHint: HintBuilder<River> = (river) => `Continent: ${river.continent}`;
+export const continentHint: HintBuilder<River> = (river, m = en) => m.hints.continent(river.continent);
 
 /** How many countries the river flows through. */
-export const countryCountHint: HintBuilder<River> = (river) => {
+export const countryCountHint: HintBuilder<River> = (river, m = en) => {
   const count = river.countries.length;
   if (count === 0) {
     return null;
   }
-  return count === 1 ? "Flows through one country" : `Flows through ${count} countries`;
+  return count === 1 ? m.hints.riverOneCountry : m.hints.riverCountries(count);
 };
 
 /**
  * The country with the longest stretch of the river (`countries` is sorted longest first), or that it has only one.
  * Says how long the name is instead when the country's name is part of the river's (the Congo).
  */
-export const mainCountryHint: HintBuilder<River> = (river) => {
+export const mainCountryHint: HintBuilder<River> = (river, m = en) => {
   const [main] = river.countries;
   if (!main) {
     return null;
   }
   if (revealsName(main, [river.name, ...river.additionalNames])) {
-    return nameLength(river.name);
+    return nameLength(river.name, m);
   }
-  return river.countries.length === 1 ? `Flows only through ${main}` : `Its longest stretch is in ${main}`;
+  return river.countries.length === 1 ? m.hints.riverOnly(main) : m.hints.riverLongestStretch(main);
 };
 
-export const firstLetterHint: HintBuilder<River> = (river) => firstLetter(river.name);
+export const firstLetterHint: HintBuilder<River> = (river, m = en) => firstLetter(river.name, m);
 
 /** One hint per builder, revealed in order. */
+export function textHintsIn(messages: Messages, river: River, ...builders: HintBuilder<River>[]): HintConfig {
+  return hintsFrom(cluesDescription(builders.length, messages), river, ...builders);
+}
+
+/** `textHintsIn` in English. */
 export function textHints(river: River, ...builders: HintBuilder<River>[]): HintConfig {
-  return hintsFrom(cluesDescription(builders.length), river, ...builders);
+  return textHintsIn(en, river, ...builders);
 }

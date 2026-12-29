@@ -1,3 +1,4 @@
+import { useMessages } from "../../i18n/useMessages";
 import type { SummaryRowView } from "./summaryView";
 
 /** A count for the wide table; a zero is a muted dash. */
@@ -18,6 +19,7 @@ export default function SummaryRow({
   mixed: boolean;
   onOpen: () => void;
 }): React.JSX.Element {
+  const m = useMessages().summary;
   return (
     <button type="button" className="gg-summary__row" onClick={onOpen} data-outcome={row.outcome ?? "missed"}>
       <span className="gg-summary__no gg-mono">{String(index + 1).padStart(2, "0")}</span>
@@ -30,7 +32,7 @@ export default function SummaryRow({
               {row.missed.includes(name) ? (
                 <span data-outcome="missed">
                   {name}
-                  <span className="gg-visually-hidden"> (not found)</span>
+                  <span className="gg-visually-hidden">{` ${m.notFound}`}</span>
                 </span>
               ) : (
                 name

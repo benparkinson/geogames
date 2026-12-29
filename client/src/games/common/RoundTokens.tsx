@@ -1,5 +1,7 @@
 import type { Difficulty } from "../../api/types";
 import { HintIcon, LifeIcon } from "../../ui/icons";
+import { useMessages } from "../../i18n/useMessages";
+import type { Messages } from "../../i18n/useMessages";
 import { freeGuesses, HINT_COST, WRONG_GUESS_COST } from "./scoring";
 
 type TokenKind = "hint" | "life" | "free";
@@ -47,14 +49,19 @@ function TokenGroup({
   );
 }
 
-function points(cost: number): string {
-  return cost === 1 ? "1 point" : `${cost} points`;
-}
-
 /** A group's name on a finished round: what the tokens left earned, or only how many were left. */
-function finishedLabel(left: number, count: number, one: string, many: string, cost: number, earned: boolean): string {
-  if (earned && left > 0) return `${left} ${left === 1 ? one : many} left, ${points(left * cost)}`;
-  return `${left} of ${count} ${count === 1 ? one : many} left`;
+function finishedLabel(
+  m: Messages["round"]["tokens"],
+  kind: "hint" | "life",
+  left: number,
+  count: number,
+  cost: number,
+  earned: boolean,
+): string {
+  if (earned && left > 0) {
+    return (kind === "hint" ? m.hintsLeftEarned : m.livesLeftEarned)(left, m.points(left * cost));
+  }
+  return (kind === "hint" ? m.hintsLeftOf : m.livesLeftOf)(left, count);
 }
 
 /**
@@ -89,6 +96,7 @@ export default function RoundTokens({
   hintsTag?: number;
   livesTag?: number;
 }): React.JSX.Element {
+  const m = useMessages().round.tokens;
   const free = Math.min(freeGuesses(difficulty), guessLimit);
   const lives = guessLimit - free;
   const freeLeft = Math.max(0, free - wrongGuesses);
@@ -111,17 +119,15 @@ export default function RoundTokens({
             left={hintsLeft}
             label={
               finished
-                ? finishedLabel(hintsLeft, hintCount, "hint", "hints", HINT_COST, earned)
-                : `${hintsLeft} of ${hintCount} ${hintCount === 1 ? "hint" : "hints"} left, ${points(HINT_COST)} each`
+                ? finishedLabel(m, "hint", hintsLeft, hintCount, HINT_COST, earned)
+                : m.hintsLeftEach(hintsLeft, hintCount, m.points(HINT_COST))
             }
             banked={hintsBanked}
             tag={hintsTag}
           />
         )}
         <span className="round-tokens__lives">
-          {free > 0 && (
-            <TokenGroup kind="free" count={free} left={freeLeft} label={`${freeLeft} of ${free} free lives left`} />
-          )}
+          {free > 0 && <TokenGroup kind="free" count={free} left={freeLeft} label={m.freeLeft(freeLeft, free)} />}
           <TokenGroup
             kind="life"
             count={lives}
@@ -129,8 +135,8 @@ export default function RoundTokens({
             lastLeft={lastLife}
             label={
               finished
-                ? finishedLabel(livesLeft, lives, "life", "lives", WRONG_GUESS_COST, earned)
-                : `${livesLeft} of ${lives} ${lives === 1 ? "life" : "lives"} left, ${points(WRONG_GUESS_COST)} each`
+                ? finishedLabel(m, "life", livesLeft, lives, WRONG_GUESS_COST, earned)
+                : m.livesLeftEach(livesLeft, lives, m.points(WRONG_GUESS_COST))
             }
             banked={livesBanked}
             tag={livesTag}

@@ -8,19 +8,18 @@ import { LandBordersIcon } from "../../ui/icons";
 
 export default defineGame({
   type: "COUNTRIES_BY_LAND_BORDERS",
-  description: "Name a country from its land borders alone.",
   Icon: LandBordersIcon,
   hasClues: true,
   Component: makeCountryGame<CountryShapeRound>({
     MapComponent: LandBordersMapWrapper,
-    prompt: "Which country has these land borders?",
+    prompt: (m) => m.games.prompts.COUNTRIES_BY_LAND_BORDERS,
     // The first two hints change the map; they only say so.
-    hints: (round) =>
+    hints: (round, m) =>
       hintsFrom(
-        "Shows its coastline, then its neighbours, then its first letter",
+        m.games.hintDescriptions.COUNTRIES_BY_LAND_BORDERS,
         round,
-        mapHint("Its coastline is on the map"),
-        mapHint("Its neighbours are on the map"),
+        mapHint((m) => m.hints.coastOnMap),
+        mapHint((m) => m.hints.neighboursOnMap),
         firstLetterHint,
       ),
   }),

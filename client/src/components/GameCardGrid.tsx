@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useMessages } from "../i18n/useMessages";
+import { gameDescription, gameName } from "../games/names";
 import { MENU_OPTIONS, MenuOption, RANDOM_OPTION } from "../games/registry";
 import { ExtraDifficultIcon } from "../ui/icons";
 
@@ -22,7 +23,8 @@ export default function GameCardGrid({
   onSelect: (type: string | null) => void;
   renderPanel: (option: MenuOption) => React.ReactNode;
 }): React.JSX.Element {
-  const m = useMessages().picker;
+  const messages = useMessages();
+  const m = messages.picker;
   const rowRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // A panel that opens below the screen's edge (a phone, or the sticky bottom bar in the way) is scrolled into view.
@@ -67,8 +69,8 @@ export default function GameCardGrid({
           </span>
           <option.Icon size={24} aria-hidden="true" />
           <span className="game-row__text">
-            <span className="game-row__title">{option.title}</span>
-            <span className="game-row__description gg-text-muted">{option.description}</span>
+            <span className="game-row__title">{gameName(messages, option.type)}</span>
+            <span className="game-row__description gg-text-muted">{gameDescription(messages, option.type)}</span>
           </span>
         </button>
         {isSelected && (

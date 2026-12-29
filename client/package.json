@@ -21,7 +21,7 @@
     "build": "node scripts/write-build-info.mjs && node scripts/third-party-licenses.mjs && next build",
     "licenses": "node scripts/third-party-licenses.mjs",
     "format": "prettier --write .",
-    "lint": "eslint . --max-warnings 0 && prettier --check . && node scripts/check-theme.mjs",
+    "lint": "eslint . --max-warnings 0 && prettier --check . && node scripts/check-theme.mjs && node scripts/check-i18n.mjs",
     "lint:rules": "node scripts/check-lint-rules.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

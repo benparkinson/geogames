@@ -8,20 +8,19 @@ import { NeighboursIcon } from "../../ui/icons";
 
 export default defineGame({
   type: "COUNTRIES_BY_NEIGHBOURS",
-  description: "Name the country hidden between its neighbours.",
   Icon: NeighboursIcon,
   hasClues: true,
   Component: makeCountryGame<CountryShapeRound>({
     MapComponent: NeighboursMapWrapper,
-    prompt: "Which country is missing?",
-    hints: (round) =>
+    prompt: (m) => m.games.prompts.COUNTRIES_BY_NEIGHBOURS,
+    hints: (round, m) =>
       hintsFrom(
         round.country.coastKm === 0
-          ? "Shows how long its name is, then its longest border, then its first letter"
-          : "Shows its coastline, then its longest border, then its first letter",
+          ? m.games.hintDescriptions.COUNTRIES_BY_NEIGHBOURS_LANDLOCKED
+          : m.games.hintDescriptions.COUNTRIES_BY_NEIGHBOURS,
         round,
         // With a coast, the first hint changes the map; it only says so.
-        round.country.coastKm === 0 ? nameLengthHint : mapHint("Its coastline is on the map"),
+        round.country.coastKm === 0 ? nameLengthHint : mapHint((m) => m.hints.coastOnMap),
         longestBorderHint,
         firstLetterHint,
       ),

@@ -16,6 +16,8 @@ import { pageActions } from "../../components/UpdateNotice";
 import { removeInProgress, updateInProgress } from "./inProgressStorage";
 import { findGameModule } from "../registry";
 import { SITE_NAME } from "../../siteName";
+import { useMessages } from "../../i18n/useMessages";
+import { gameName } from "../names";
 import { Button, Notice } from "../../ui";
 
 /** The callbacks of the page that a `Round` hands to the game. */
@@ -96,6 +98,8 @@ function GameRoundPage({
   const queryClient = useQueryClient();
   const fromChallenge = useChallengeScore(gameId) !== null;
   const router = useRouter();
+  const messages = useMessages();
+  const m = messages.round.page;
   // A game started with "Challenge a friend" opens on the invite, until the player starts or answers round 1.
   const inviting = !daily && !!router.query.invite && currentRound === 0 && data?.answerState === UNANSWERED;
   // The invite and a challenge's top bar name the game's type, or none for a mixed game, which only all the rounds
@@ -108,7 +112,9 @@ function GameRoundPage({
   const loadedRounds = gameRounds.flatMap((r) => (r.data ? [r.data] : []));
   // A round that failed to load only costs the invite and the top bar the game's name.
   const game =
-    loadedRounds.length > 0 && loadedRounds.length === data?.totalRoundCount ? summariseGame(loadedRounds) : null;
+    loadedRounds.length > 0 && loadedRounds.length === data?.totalRoundCount
+      ? summariseGame(loadedRounds, messages)
+      : null;
 
   // The home page's resume card follows the game: its round and score, until it is finished or gone. Only a game
   // that was started on this browser has an entry, and the daily and the intro never do.
@@ -181,15 +187,15 @@ function GameRoundPage({
       return (
         <div className="gg-game-error">
           <Notice>
-            <p>{SITE_NAME} has been updated. Refresh to play this round.</p>
+            <p>{`${SITE_NAME} ${m.updated}`}</p>
             <Button variant="primary" onClick={pageActions.reload}>
-              Refresh
+              {m.refresh}
             </Button>
           </Notice>
         </div>
       );
     }
-    const kind = { title: gameModule.title, Icon: gameModule.Icon };
+    const kind = { title: gameName(messages, gameModule.type), Icon: gameModule.Icon };
     const round = buildRound(
       data,
       currentRound,
@@ -240,15 +246,15 @@ function GameRoundPage({
 
   function renderTitle() {
     if (!data) {
-      return <title>{`Loading... | ${SITE_NAME}`}</title>;
+      return <title>{`${m.loading} | ${SITE_NAME}`}</title>;
     }
     if (!gameModule) {
-      return <title>{`Unknown game! | ${SITE_NAME}`}</title>;
+      return <title>{`${m.unknown} | ${SITE_NAME}`}</title>;
     }
     if (daily) {
-      return <title>{`Daily ${daily.date} | ${SITE_NAME}`}</title>;
+      return <title>{`${m.daily(daily.date)} | ${SITE_NAME}`}</title>;
     }
-    return <title>{`${intro ? "Intro round" : gameModule.title} | ${SITE_NAME}`}</title>;
+    return <title>{`${intro ? messages.intro.heading : gameName(messages, gameModule.type)} | ${SITE_NAME}`}</title>;
   }
 
   return (
@@ -256,7 +262,7 @@ function GameRoundPage({
       <Head>{renderTitle()}</Head>
       {error ? (
         <div className="gg-game-error gg-text-danger" role="alert">
-          Couldn&apos;t load this round. Please refresh.
+          {m.loadFailed}
         </div>
       ) : isLoading || !data ? (
         <LoadingSpinner fullPage className="gg-text-correct" />

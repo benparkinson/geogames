@@ -1,23 +1,30 @@
+import { en } from "../i18n/messages/en";
+import type { Messages } from "../i18n/useMessages";
+
 /**
- * The name of every game, keyed by the backend GameType name: the only place a game's name is written.
- * The home page cards, the browser tab, the game's top bar and the results screen all show these.
+ * The English name of every game, keyed by the backend GameType name (they come from the messages, where each
+ * language has its own). This is the name behind the landing page slugs and the test; what a player sees comes from
+ * `useMessages().games.names`.
  */
-export const GAME_NAMES = {
-  TRIPOINT: "Tripoints",
-  RIVERS_BY_SHAPE: "River Shapes",
-  RIVERS_BY_COUNTRIES: "Follow the River",
-  COUNTRIES_BY_NEIGHBOURS: "Missing Country",
-  COUNTRIES_BY_COASTLINE: "Coastlines",
-  COUNTRIES_BY_LAND_BORDERS: "Land Borders",
-  LAKES_BY_SHAPE: "Lake Shapes",
-  BORDERS_BY_SHAPE: "Border Shapes",
-  MERGED_COUNTRIES: "Merged Countries",
-  COUNTRIES_BY_CITIES: "City Map",
-  COUNTRIES_BY_RIVERS: "Waterways",
-  MERGED_COUNTRIES_TRIO: "Merged Countries Trio",
-  /** The request-only type that mixes every game. */
-  RANDOM: "Mixed",
-} as const;
+export const GAME_NAMES = en.games.names;
 
 /** A backend GameType name, or the request-only RANDOM. */
 export type GameTypeName = keyof typeof GAME_NAMES;
+
+/** A game's name in the language of `m`; an unknown type (a game newer than this build) names itself. */
+export function gameName(m: Messages, type: string): string {
+  const names: Record<string, string> = m.games.names;
+  return names[type] ?? type;
+}
+
+/** A game's home page card text in the language of `m`. */
+export function gameDescription(m: Messages, type: string): string {
+  const descriptions: Record<string, string> = m.games.descriptions;
+  return descriptions[type] ?? "";
+}
+
+/** What Easy does in a game whose Easy differs from the usual text, in the language of `m`; else undefined. */
+export function gameEasyDescription(m: Messages, type: string): string | undefined {
+  const descriptions: Record<string, string | undefined> = m.games.easyDescriptions;
+  return descriptions[type];
+}

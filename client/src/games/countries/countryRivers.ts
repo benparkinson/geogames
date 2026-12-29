@@ -8,18 +8,17 @@ import { WaterwaysIcon } from "../../ui/icons";
 
 export default defineGame({
   type: "COUNTRIES_BY_RIVERS",
-  description: "Name a country from its rivers and lakes.",
   Icon: WaterwaysIcon,
   hasClues: true,
   Component: makeCountryGame<CountryRiversRound>({
     MapComponent: CountryRiversMapWrapper,
-    prompt: "Which country has these rivers?",
+    prompt: (m) => m.games.prompts.COUNTRIES_BY_RIVERS,
     // The second hint changes the map; it only says so.
-    hints: (round) =>
+    hints: (round, m) =>
       hintsFrom(
         namedLongestRiver(round)
-          ? "Names its longest river, then shows its coastline, then its first letter"
-          : "Shows how long its name is, then its coastline, then its first letter",
+          ? m.games.hintDescriptions.COUNTRIES_BY_RIVERS
+          : m.games.hintDescriptions.COUNTRIES_BY_RIVERS_UNNAMED,
         round,
         longestRiverHint,
         coastHint,

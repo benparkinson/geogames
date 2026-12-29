@@ -31,7 +31,8 @@ export default function ChallengeInvite({
   difficulty: Difficulty;
   onStart: () => void;
 }): React.JSX.Element {
-  const m = useMessages().challenge;
+  const messages = useMessages();
+  const m = messages.challenge;
   const { data, isError } = useCreateChallenge(gameId);
 
   return (
@@ -48,14 +49,14 @@ export default function ChallengeInvite({
         <h2 className="gg-ticket__heading">{m.heading}</h2>
         <p className="gg-ticket__text gg-text-muted">{m.inviteText(sameRounds(m, gameType, roundCount))}</p>
         <p className="gg-ticket__text gg-challenge__preview">
-          {challengeInviteLine(gameTitle, roundCount, difficulty)}
+          {challengeInviteLine(gameTitle, roundCount, difficulty, messages)}
         </p>
         <div className="gg-challenge__copy">
           {isError ? (
             <Notice>{m.linkFailed}</Notice>
           ) : data ? (
             <ShareButton
-              text={challengeInviteText(gameTitle, roundCount, difficulty, data.id)}
+              text={challengeInviteText(gameTitle, roundCount, difficulty, data.id, messages)}
               label={m.copyLink}
               copiedLabel={m.linkCopied}
               variant="secondary"

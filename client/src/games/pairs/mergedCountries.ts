@@ -8,19 +8,18 @@ import { MergedCountriesIcon } from "../../ui/icons";
 
 export default defineGame<CountryPairRound>({
   type: "MERGED_COUNTRIES",
-  description: "Name the two neighbouring countries merged into one shape.",
   Icon: MergedCountriesIcon,
   hasClues: true,
   Component: makePairGame<CountryPairRound>({
     MapComponent: MergedCountriesMapWrapper,
-    prompt: "Which two neighbouring countries make this shape?",
+    prompt: (m) => m.games.prompts.MERGED_COUNTRIES,
     // The first two hints change the map and say so, or say why there is nothing to draw.
-    hints: (round) =>
+    hints: (round, m) =>
       hintsFrom(
-        "Shows the countries around them, then the hidden border, then their first letters",
+        m.games.hintDescriptions.MERGED_COUNTRIES,
         round,
-        surroundingsHint("The surrounding countries are on the map", "Neither country has any other land border"),
-        mapHint("The border between them is on the map"),
+        surroundingsHint(m.hints.surroundingsOnMap, m.hints.pairNoOtherBorder),
+        mapHint(m.hints.pairBorderOnMap),
         firstLettersHint,
       ),
   }),

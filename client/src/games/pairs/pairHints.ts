@@ -1,32 +1,34 @@
+import { en } from "../../i18n/messages/en";
+import type { Messages } from "../../i18n/useMessages";
 import { type HintBuilder, firstLetter } from "../common/hints";
 import type { CountryOutline, CountryShape } from "../countries/model";
 
 /** Every country's first letter, in name order: "“B” and “N”", or "“B”, “L” and “N”". */
-export const firstLettersHint: HintBuilder<{ countries: CountryShape[] }> = ({ countries }) => {
+export const firstLettersHint: HintBuilder<{ countries: CountryShape[] }> = ({ countries }, m = en) => {
   const letters = countries.map((country) => firstLetter(country.name)?.letter);
   if (letters.length < 2 || letters.some((letter) => !letter)) return null;
-  const quoted = letters.map((letter) => `“${letter}”`);
-  return `Their names start with ${quoted.slice(0, -1).join(", ")} and ${quoted[quoted.length - 1]}`;
+  return m.hints.pairLetters(m.common.list(letters.map((letter) => `“${letter}”`)));
 };
 
 /** The coastlines drawn on the map. Says how many there are, as a landlocked country has none to draw. */
-export const coastlinesHint: HintBuilder<{ countries: CountryShape[] }> = ({ countries }) => {
+export const coastlinesHint: HintBuilder<{ countries: CountryShape[] }> = ({ countries }, m = en) => {
   const coasts = countries.filter((country) => country.coastKm > 0).length;
-  if (coasts === 0) return "Neither country has a coastline";
-  if (coasts === 1) return "Only one of them has a coastline: it is on the map";
-  return "Both coastlines are on the map";
+  if (coasts === 0) return m.hints.pairNoCoast;
+  if (coasts === 1) return m.hints.pairOneCoast;
+  return m.hints.pairBothCoasts;
 };
 
 /** The pair's other land borders on the map, or that there are none: then there is nothing to draw. */
-export const otherBordersHint: HintBuilder<{ countries: CountryShape[] }> = ({ countries }) => {
+export const otherBordersHint: HintBuilder<{ countries: CountryShape[] }> = ({ countries }, m = en) => {
   const pair = new Set(countries.map((country) => country.name));
   const others = countries.some((country) => country.neighbours.some((neighbour) => !pair.has(neighbour.name)));
-  return others
-    ? "The rest of both countries' land borders are on the map"
-    : "Neither country has any other land border";
+  return others ? m.hints.pairOtherBorders : m.hints.pairNoOtherBorder;
 };
 
+type Text = string | ((messages: Messages) => string);
+const resolve = (text: Text, m: Messages) => (typeof text === "string" ? text : text(m));
+
 /** `mapText` when there are surrounding countries to draw, else `emptyText`, which says why none appear. */
-export function surroundingsHint(mapText: string, emptyText: string): HintBuilder<{ neighbours: CountryOutline[] }> {
-  return ({ neighbours }) => (neighbours.length > 0 ? mapText : emptyText);
+export function surroundingsHint(mapText: Text, emptyText: Text): HintBuilder<{ neighbours: CountryOutline[] }> {
+  return ({ neighbours }, m = en) => resolve(neighbours.length > 0 ? mapText : emptyText, m);
 }

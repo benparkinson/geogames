@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, Notice, Spinner } from "../../ui";
+import { useMessages } from "../../i18n/useMessages";
 import { Round } from "./Model";
 import RoundTokens from "./RoundTokens";
 import type { RoundView } from "./roundView";
@@ -41,6 +42,7 @@ export default function RoundResult({
   /** The text of each wrong guess, in the order made. */
   wrongGuesses: string[];
 }): React.JSX.Element {
+  const m = useMessages().round;
   const { result, outcome, points } = view;
   const solved = result === "correct";
   const free = freeGuesses(round.difficulty);
@@ -208,7 +210,7 @@ export default function RoundResult({
             <span ref={check} aria-hidden="true">
               ✓
             </span>{" "}
-            <span>Correct!</span>
+            <span>{m.result.correct}</span>
             {answerTagged && answerGain > 0 && (
               <>
                 {" "}
@@ -219,22 +221,18 @@ export default function RoundResult({
         ) : (
           <>
             <span aria-hidden="true">× </span>
-            {result === "outOfGuesses" ? "Out of guesses" : "Answer revealed"}
+            {result === "outOfGuesses" ? m.result.outOfGuesses : m.result.revealed}
           </>
         )}
       </div>
-      {!solved && <p className="round-result__lead">The answer was</p>}
-      <p
-        className="round-result__answers"
-        role="group"
-        aria-label={`Answers: ${view.answersFound} of ${view.answerCount} found`}
-      >
+      {!solved && <p className="round-result__lead">{m.result.answerWas}</p>}
+      <p className="round-result__answers" role="group" aria-label={m.list.label(view.answersFound, view.answerCount)}>
         {answers.join(", ")}
       </p>
       {wrongGuesses.length > 0 && (
         <div className="round-result__guesses">
-          {!solved && <span>Your guesses:</span>}
-          <ul aria-label="Wrong guesses">
+          {!solved && <span>{m.result.yourGuesses}</span>}
+          <ul aria-label={m.list.wrongGuesses}>
             {wrongGuesses.map((guess, index) => (
               <li key={index}>
                 <WrongIcon aria-hidden="true" /> {guess}
@@ -258,7 +256,7 @@ export default function RoundResult({
           livesTag={tagged.life > 0 ? tagged.life : undefined}
         />
         <div ref={box} className="round-result__score" data-outcome={outcomeAttr} role="status" aria-live="polite">
-          <span>Round score</span>
+          <span>{m.result.score}</span>
           <span key={shown} className="round-result__count gg-mono" data-testid="round-score">
             {shown}
           </span>
@@ -266,9 +264,9 @@ export default function RoundResult({
       </div>
       {round.answerSave === "failed" ? (
         <>
-          <Notice className="round-result__notice">Couldn&apos;t save your answer.</Notice>
+          <Notice className="round-result__notice">{m.result.saveFailed}</Notice>
           <Button variant="primary" size="lg" block autoFocus onClick={round.retryAnswer}>
-            Try again
+            {m.result.tryAgain}
           </Button>
         </>
       ) : (
@@ -279,10 +277,10 @@ export default function RoundResult({
         >
           {round.hasNextRound ? (
             <>
-              Next round <NextIcon aria-hidden="true" />
+              {m.result.next} <NextIcon aria-hidden="true" />
             </>
           ) : (
-            "See results"
+            m.result.seeResults
           )}
         </ContinueButton>
       )}

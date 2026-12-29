@@ -2,11 +2,13 @@ import Link from "next/link";
 import { useNowSeconds } from "../daily/useNowSeconds";
 import { InProgressGame, removeInProgress, useInProgressGames } from "../games/common/inProgressStorage";
 import { useMessages, type Messages } from "../i18n/useMessages";
-import { findGameModule, RANDOM_OPTION } from "../games/registry";
+import { findGameModule } from "../games/registry";
+import { gameName } from "../games/names";
 import { Button, buttonClass } from "../ui";
 
-function titleOf(type: string): string | undefined {
-  return type === RANDOM_OPTION.type ? RANDOM_OPTION.title : findGameModule(type)?.title;
+/** The game's name, or undefined for a type this build doesn't have. */
+function titleOf(m: Messages, type: string): string | undefined {
+  return type === "RANDOM" || findGameModule(type) ? gameName(m, type) : undefined;
 }
 
 function pointsText(m: Messages["resume"], score: number): string {
@@ -15,14 +17,15 @@ function pointsText(m: Messages["resume"], score: number): string {
 
 /** Offers to go back to the unfinished games this browser started. Shows nothing on the server. */
 export default function ResumeCard(): React.JSX.Element | null {
-  const m = useMessages().resume;
+  const messages = useMessages();
+  const m = messages.resume;
   const entries = useInProgressGames();
   const nowSeconds = useNowSeconds();
   if (nowSeconds === null) return null;
 
   const shown = entries
-    .filter((e) => e.expiresAt > nowSeconds * 1000 && titleOf(e.gameType) !== undefined)
-    .map((e) => ({ game: e, title: titleOf(e.gameType) as string }))
+    .filter((e) => e.expiresAt > nowSeconds * 1000 && titleOf(messages, e.gameType) !== undefined)
+    .map((e) => ({ game: e, title: titleOf(messages, e.gameType) as string }))
     .reverse();
   if (shown.length === 0) return null;
 

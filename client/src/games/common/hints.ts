@@ -1,4 +1,6 @@
 import { normaliseString } from "../../helper/stringHelper";
+import { en } from "../../i18n/messages/en";
+import type { Messages } from "../../i18n/useMessages";
 
 /** What a game's hints say. How many there are comes from the backend: `round.hintCount`. */
 export interface HintConfig {
@@ -7,7 +9,7 @@ export interface HintConfig {
    * Text to show for the hint at this index. Leave it out for hints that only change the map.
    * `foundAtHint[i]` is what the player had found when hint `i` was taken, for a hint that depends on it.
    */
-  text?: (hintIndex: number, foundAtHint: string[][]) => string | null;
+  text?: (hintIndex: number, foundAtHint: string[][], messages?: Messages) => string | null;
 }
 
 /**
@@ -35,14 +37,12 @@ const GENERIC_WORDS = new Set([
  * The text of a hint that gives the first letter of a name, or null for a blank name. Leading
  * generic words ("Lake", "Rio") are skipped but never named: "Rio Negro" could give the answer away.
  */
-export function firstLetterHint(name: string): string | null {
+export function firstLetterHint(name: string, m: Messages = en): string | null {
   const first = firstLetter(name);
   if (!first) {
     return null;
   }
-  return first.prefix
-    ? `Starts with “${first.letter}”, not counting words like “Lake” or “River”`
-    : `Starts with “${first.letter}”`;
+  return first.prefix ? m.hints.startsWithSkipping(first.letter) : m.hints.startsWith(first.letter);
 }
 
 function significantWords(text: string): string[] {
@@ -88,7 +88,7 @@ export function firstLetter(name: string): { letter: string; prefix: string } | 
  * letters". Counts letters only and splits words on whitespace and hyphens, so "Guinea-Bissau" is two words. Null for
  * a name with no letters.
  */
-export function nameLengthHint(name: string): string | null {
+export function nameLengthHint(name: string, m: Messages = en): string | null {
   const lengths = name
     .split(/[\s-]+/)
     .map((word) => word.match(/\p{L}/gu)?.length ?? 0)
@@ -97,25 +97,24 @@ export function nameLengthHint(name: string): string | null {
     return null;
   }
   if (lengths.length === 1) {
-    return `Its name has ${lengths[0]} ${lengths[0] === 1 ? "letter" : "letters"}`;
+    return m.hints.nameOneWord(lengths[0]);
   }
-  const list = `${lengths.slice(0, -1).join(", ")} and ${lengths[lengths.length - 1]}`;
-  return `Its name has ${lengths.length} words: ${list} letters`;
+  return m.hints.nameWords(lengths.length, m.common.list(lengths.map(String)));
 }
 
 /** Builds the text of one hint. Returns null when there is nothing to say. */
-export type HintBuilder<T> = (round: T) => string | null;
+export type HintBuilder<T> = (round: T, messages?: Messages) => string | null;
 
 /** One hint per builder, revealed in order. */
 export function hintsFrom<T>(description: string, round: T, ...builders: HintBuilder<T>[]): HintConfig {
-  return { description, text: (index) => builders[index]?.(round) ?? null };
+  return { description, text: (index, _found, m = en) => builders[index]?.(round, m) ?? null };
 }
 
 /** A hint whose text is always the same, for hints that change the map. */
-export function mapHint<T>(text: string): HintBuilder<T> {
-  return () => text;
+export function mapHint<T>(text: string | ((messages: Messages) => string)): HintBuilder<T> {
+  return (_round, m = en) => (typeof text === "string" ? text : text(m));
 }
 
-export function cluesDescription(count: number): string {
-  return "Shows " + (count === 1 ? "a clue" : `${count} clues, one at a time`);
+export function cluesDescription(count: number, m: Messages = en): string {
+  return m.hints.clues(count);
 }

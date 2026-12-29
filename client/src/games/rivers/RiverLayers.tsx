@@ -1,6 +1,7 @@
 import { GeoJSON, Marker, Tooltip } from "react-leaflet";
 import { mouthIcon, sourceIcon } from "../../map/markerIcons";
 import { answerPathOptions, clueOutlineOptions } from "../../map/constants";
+import { useMessages } from "../../i18n/useMessages";
 import type { Country } from "../common/country";
 import type { River } from "./model";
 
@@ -13,13 +14,14 @@ export function RiverLine({ river, gaveUp }: { river: River; gaveUp: boolean }):
 
 /** A green pin where the river starts and a red one where it ends. */
 export function EndPins({ river }: { river: River }): React.JSX.Element {
+  const m = useMessages().games;
   return (
     <>
       <Marker icon={sourceIcon} position={[river.source.latitude, river.source.longitude]}>
-        <Tooltip>Start</Tooltip>
+        <Tooltip>{m.start}</Tooltip>
       </Marker>
       <Marker icon={mouthIcon} position={[river.mouth.latitude, river.mouth.longitude]}>
-        <Tooltip>End</Tooltip>
+        <Tooltip>{m.end}</Tooltip>
       </Marker>
     </>
   );

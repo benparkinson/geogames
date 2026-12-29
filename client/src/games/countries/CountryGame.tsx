@@ -2,14 +2,16 @@ import type { ComponentType } from "react";
 import PlaceGame from "../common/PlaceGame";
 import type { HintConfig } from "../common/hints";
 import type { MapProps } from "../../map/MapProps";
+import type { Messages } from "../../i18n/useMessages";
+import { useMessages } from "../../i18n/useMessages";
 import type { GameComponentProps } from "../types";
 import type { HasCountry } from "./model";
 
 /** What differs between the games that ask for one country; everything else is shared. */
 export interface CountryVariant<T extends HasCountry> {
   MapComponent: ComponentType<MapProps<T>>;
-  prompt: string;
-  hints: (round: T) => HintConfig;
+  prompt: (messages: Messages) => string;
+  hints: (round: T, messages: Messages) => HintConfig;
 }
 
 /**
@@ -19,6 +21,7 @@ export interface CountryVariant<T extends HasCountry> {
 export function makeCountryGame<T extends HasCountry>(variant: CountryVariant<T>) {
   function CountryGame(game: GameComponentProps<T>): React.JSX.Element {
     const { country } = game.data;
+    const m = useMessages();
     return (
       <PlaceGame
         kind="countries"
@@ -26,8 +29,8 @@ export function makeCountryGame<T extends HasCountry>(variant: CountryVariant<T>
         MapComponent={variant.MapComponent}
         answers={[{ name: country.name, additionalNames: country.additionalNames }]}
         blankMap
-        prompt={variant.prompt}
-        hints={variant.hints(game.data)}
+        prompt={variant.prompt(m)}
+        hints={variant.hints(game.data, m)}
       />
     );
   }
