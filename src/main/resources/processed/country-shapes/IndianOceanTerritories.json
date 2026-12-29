@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Territorien im Indischen Ozean" ],
+    "fr" : [ "Territoires de l'océan Indien" ]
   }
 }

@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Niue" ],
+    "fr" : [ "Niue" ]
   }
 }

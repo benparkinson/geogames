@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Britisches Territorium im Indischen Ozean" ],
+    "fr" : [ "Territoire britannique de l'océan Indien" ]
   }
 }

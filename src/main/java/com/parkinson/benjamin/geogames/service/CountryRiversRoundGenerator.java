@@ -65,6 +65,7 @@ public class CountryRiversRoundGenerator extends SubjectRoundGenerator<CountryRi
         file.longestRiver(),
         file.majorNames(),
         file.minorNames(),
-        file.lakeNames());
+        file.lakeNames(),
+        file.nameTranslations());
   }
 }

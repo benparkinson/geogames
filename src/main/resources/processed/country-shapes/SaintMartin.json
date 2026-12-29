@@ -50,5 +50,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ [ [ -63.0176, 18.0334 ], [ -63.0859, 18.0585 ], [ -63.107, 18.0621 ] ] ]
     }
+  },
+  "translations" : {
+    "de" : [ "Saint-Martin" ],
+    "fr" : [ "Saint-Martin" ]
   }
 }

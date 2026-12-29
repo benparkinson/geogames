@@ -22,7 +22,15 @@
         },
         "lat" : "number",
         "lon" : "number",
-        "name" : "string"
+        "name" : "string",
+        "translations" : {
+          "de" : {
+            "array" : "string"
+          },
+          "fr" : {
+            "array" : "string"
+          }
+        }
       }
     },
     "GET /api/daily-challenges/{date}" : {
@@ -70,7 +78,15 @@
         },
         "lat" : "number",
         "lon" : "number",
-        "name" : "string"
+        "name" : "string",
+        "translations" : {
+          "de" : {
+            "array" : "string"
+          },
+          "fr" : {
+            "array" : "string"
+          }
+        }
       }
     },
     "GET /api/rivers" : {
@@ -80,7 +96,15 @@
         },
         "lat" : "number",
         "lon" : "number",
-        "name" : "string"
+        "name" : "string",
+        "translations" : {
+          "de" : {
+            "array" : "string"
+          },
+          "fr" : {
+            "array" : "string"
+          }
+        }
       }
     },
     "POST /api/daily-games" : {
@@ -248,6 +272,14 @@
                 "name" : "string"
               },
               "type" : "string"
+            },
+            "translations" : {
+              "de" : {
+                "array" : "string"
+              },
+              "fr" : {
+                "array" : "string"
+              }
             }
           }
         },
@@ -387,6 +419,14 @@
               "name" : "string"
             },
             "type" : "string"
+          },
+          "translations" : {
+            "de" : {
+              "array" : "string"
+            },
+            "fr" : {
+              "array" : "string"
+            }
           }
         },
         "gameType" : "string"
@@ -497,6 +537,14 @@
               "name" : "string"
             },
             "type" : "string"
+          },
+          "translations" : {
+            "de" : {
+              "array" : "string"
+            },
+            "fr" : {
+              "array" : "string"
+            }
           }
         },
         "gameType" : "string",
@@ -610,6 +658,14 @@
               "name" : "string"
             },
             "type" : "string"
+          },
+          "translations" : {
+            "de" : {
+              "array" : "string"
+            },
+            "fr" : {
+              "array" : "string"
+            }
           }
         },
         "gameType" : "string",
@@ -735,6 +791,14 @@
               "name" : "string"
             },
             "type" : "string"
+          },
+          "translations" : {
+            "de" : {
+              "array" : "string"
+            },
+            "fr" : {
+              "array" : "string"
+            }
           }
         },
         "gameType" : "string",
@@ -860,6 +924,14 @@
               "name" : "string"
             },
             "type" : "string"
+          },
+          "translations" : {
+            "de" : {
+              "array" : "string"
+            },
+            "fr" : {
+              "array" : "string"
+            }
           }
         },
         "gameType" : "string",
@@ -902,7 +974,8 @@
         },
         "minorNames" : {
           "array" : "string"
-        }
+        },
+        "nameTranslations" : "nameTranslations"
       },
       "points" : "number",
       "totalRoundCount" : "number"
@@ -1095,6 +1168,14 @@
                 "name" : "string"
               },
               "type" : "string"
+            },
+            "translations" : {
+              "de" : {
+                "array" : "string"
+              },
+              "fr" : {
+                "array" : "string"
+              }
             }
           }
         },
@@ -1238,6 +1319,14 @@
                 "name" : "string"
               },
               "type" : "string"
+            },
+            "translations" : {
+              "de" : {
+                "array" : "string"
+              },
+              "fr" : {
+                "array" : "string"
+              }
             }
           }
         },

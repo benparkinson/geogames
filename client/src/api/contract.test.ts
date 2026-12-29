@@ -45,8 +45,6 @@ import type { GameRoundResponse } from "./types";
  */
 const IGNORED_BACKEND_FIELDS: Record<string, string> = {
   "jsonBlob.gameType": "Repeats the response's own gameType; the games read the outer one",
-  "jsonBlob.river.translations": "German and French names, not shown until the games are translated",
-  "jsonBlob.lake.translations": "German and French names, not shown until the games are translated",
 };
 
 const rounds = contract.rounds as unknown as Record<string, Shape>;

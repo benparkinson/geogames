@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Neuseeland" ],
+    "fr" : [ "Nouvelle-Zélande" ]
   }
 }

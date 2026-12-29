@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Saint-Pierre und Miquelon" ],
+    "fr" : [ "Saint-Pierre-et-Miquelon" ]
   }
 }

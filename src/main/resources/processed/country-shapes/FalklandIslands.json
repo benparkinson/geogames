@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Falklandinseln" ],
+    "fr" : [ "Îles Malouines", "Îles Falkland" ]
   }
 }

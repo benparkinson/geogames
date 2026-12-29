@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Isle of Man", "Insel Man" ],
+    "fr" : [ "Île de Man" ]
   }
 }

@@ -35,6 +35,12 @@ class JsonShapeTest {
   }
 
   @Test
+  void treatsNameTranslationsAsOpaque() {
+    assertThat(shape("{\"nameTranslations\":{\"Rhine\":{\"de\":[\"Rhein\"]}}}"))
+        .isEqualTo(Map.of("nameTranslations", "nameTranslations"));
+  }
+
+  @Test
   void mergesNullAndEmptyAwayAndJoinsDifferentPrimitives() {
     assertThat(JsonShape.merge("empty", "string")).isEqualTo("string");
     assertThat(JsonShape.merge("number", "null")).isEqualTo("number");

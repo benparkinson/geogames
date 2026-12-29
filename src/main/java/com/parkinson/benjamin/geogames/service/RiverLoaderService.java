@@ -32,7 +32,11 @@ public class RiverLoaderService {
             river -> {
               double[] position = RiverPosition.of(river.geoData());
               return LocatedPlaceName.of(
-                  river.name(), river.additionalNames(), position[0], position[1]);
+                  river.name(),
+                  river.additionalNames(),
+                  position[0],
+                  position[1],
+                  river.translations());
             })
         .sorted(Comparator.comparing(LocatedPlaceName::name))
         .toList();

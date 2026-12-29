@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "Südgeorgien und die Südlichen Sandwichinseln" ],
+    "fr" : [ "Géorgie du Sud et îles Sandwich du Sud" ]
   }
 }

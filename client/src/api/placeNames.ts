@@ -8,6 +8,8 @@ export type PlaceKind = "countries" | "rivers" | "lakes";
 export interface PlaceName {
   name: string;
   additionalNames: string[];
+  /** The name in other languages (`{ de: ["Rhein"] }`): the first is the display name, the rest aliases. */
+  translations?: Record<string, string[]>;
 }
 
 /**

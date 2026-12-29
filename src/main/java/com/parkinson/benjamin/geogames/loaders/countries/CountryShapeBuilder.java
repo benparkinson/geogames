@@ -210,17 +210,18 @@ public final class CountryShapeBuilder {
     GeoData outline = GeoData.feature(source.name(), drawn.outline());
     double[] centre = PolygonCentroid.inner(outline);
     return new CountryShape(
-        source.name(),
-        source.additionalNames(),
-        Math.round(borders.coastKm()),
-        Math.round(borders.landKm()),
-        info.areaKm2(),
-        neighbours(borders, drawn),
-        info.focus(),
-        new Coordinate(centre[0], centre[1]),
-        outline,
-        GeoData.feature(source.name(), new GeoGeometry("MultiLineString", drawn.coastLines())),
-        GeoData.feature(source.name(), new GeoGeometry("MultiLineString", drawn.borderLines())));
+            source.name(),
+            source.additionalNames(),
+            Math.round(borders.coastKm()),
+            Math.round(borders.landKm()),
+            info.areaKm2(),
+            neighbours(borders, drawn),
+            info.focus(),
+            new Coordinate(centre[0], centre[1]),
+            outline,
+            GeoData.feature(source.name(), new GeoGeometry("MultiLineString", drawn.coastLines())),
+            GeoData.feature(source.name(), new GeoGeometry("MultiLineString", drawn.borderLines())))
+        .withTranslations(source.translations());
   }
 
   /** Labels every edge, and adds up the coast and each neighbour's border. */

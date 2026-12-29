@@ -45,5 +45,9 @@
       "type" : "MultiLineString",
       "coordinates" : [ ]
     }
+  },
+  "translations" : {
+    "de" : [ "St. Kitts und Nevis", "Sankt Kitts und Nevis" ],
+    "fr" : [ "Saint-Christophe-et-Niévès" ]
   }
 }
