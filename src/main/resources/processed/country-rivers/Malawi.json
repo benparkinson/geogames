@@ -33,5 +33,15 @@
   "longestRiver" : "Shire River",
   "majorNames" : [ "Shire River", "Shire River", "Shire River", "Shire River", "Shire River" ],
   "minorNames" : [ ],
-  "lakeNames" : [ "Lake Malawi", null ]
+  "lakeNames" : [ "Lake Malawi", null ],
+  "nameTranslations" : {
+    "Lake Malawi" : {
+      "de" : [ "Malawisee" ],
+      "fr" : [ "Malawi" ]
+    },
+    "Shire River" : {
+      "de" : [ "Shire" ],
+      "fr" : [ "Shire" ]
+    }
+  }
 }

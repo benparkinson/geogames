@@ -33,5 +33,13 @@
   "longestRiver" : "Danube",
   "majorNames" : [ "Danube", "Danube" ],
   "minorNames" : [ "Morava" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Danube" : {
+      "de" : [ "Donau" ]
+    },
+    "Morava" : {
+      "de" : [ "March" ]
+    }
+  }
 }

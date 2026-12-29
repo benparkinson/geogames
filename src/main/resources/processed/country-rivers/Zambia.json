@@ -33,5 +33,62 @@
   "longestRiver" : "Zambezi",
   "majorNames" : [ "Zambezi", "Zambezi", "Zambezi", "Zambezi", "Zambezi", "Zambezi", "Zambezi", "Zambezi" ],
   "minorNames" : [ null, null, "Luvua River", "Luvua River", "Lungwebungu River", "Lungwebungu River", "Luangwa River", "Luangwa River", "Luangwa River", "Luangwa River", "Chambeshi River", "Chambeshi River", "Chambeshi River", null, "Luapula River", "Cuando River", "Kabompo River", "Kabompo River", "Kabompo River", "Cuando River", "Kafue River", "Kafue River", "Kafue River", "Kafue River" ],
-  "lakeNames" : [ "Lake Tanganyika", "Lake Mweru", "Lake Kariba", "Lake Bangweulu", "Lake Mweru Wantipa" ]
+  "lakeNames" : [ "Lake Tanganyika", "Lake Mweru", "Lake Kariba", "Lake Bangweulu", "Lake Mweru Wantipa" ],
+  "nameTranslations" : {
+    "Chambeshi River" : {
+      "de" : [ "Chambeshi" ],
+      "fr" : [ "Chambeshi" ]
+    },
+    "Cuando River" : {
+      "de" : [ "Cuando" ],
+      "fr" : [ "Kwando" ]
+    },
+    "Kabompo River" : {
+      "de" : [ "Kabompo" ],
+      "fr" : [ "Kabompo" ]
+    },
+    "Kafue River" : {
+      "de" : [ "Kafue" ],
+      "fr" : [ "Kafue" ]
+    },
+    "Lake Bangweulu" : {
+      "de" : [ "Bangweulusee" ],
+      "fr" : [ "Bangwelo" ]
+    },
+    "Lake Kariba" : {
+      "fr" : [ "Kariba" ]
+    },
+    "Lake Mweru" : {
+      "de" : [ "Mwerusee" ],
+      "fr" : [ "Moero" ]
+    },
+    "Lake Mweru Wantipa" : {
+      "de" : [ "Mweru-Wantipa" ],
+      "fr" : [ "Mweru Wantipa" ]
+    },
+    "Lake Tanganyika" : {
+      "de" : [ "Tanganjikasee" ],
+      "fr" : [ "Tanganyika" ]
+    },
+    "Luangwa River" : {
+      "de" : [ "Luangwa" ],
+      "fr" : [ "Luangwa" ]
+    },
+    "Luapula River" : {
+      "de" : [ "Luapula" ],
+      "fr" : [ "Lwapula" ]
+    },
+    "Lungwebungu River" : {
+      "de" : [ "Lungwebungu" ],
+      "fr" : [ "Lungwebungu" ]
+    },
+    "Luvua River" : {
+      "de" : [ "Luvua" ],
+      "fr" : [ "Luvwa" ]
+    },
+    "Zambezi" : {
+      "de" : [ "Sambesi" ],
+      "fr" : [ "Zambèze" ]
+    }
+  }
 }

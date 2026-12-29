@@ -21,5 +21,9 @@
     "latitude" : 23.462,
     "longitude" : 90.2501
   },
-  "countries" : [ "India", "Bangladesh", "China" ]
+  "countries" : [ "India", "Bangladesh", "China" ],
+  "translations" : {
+    "de" : [ "Brahmaputra" ],
+    "fr" : [ "Brahmapoutre" ]
+  }
 }

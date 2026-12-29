@@ -33,5 +33,39 @@
   "longestRiver" : "Karkheh River",
   "majorNames" : [ null ],
   "minorNames" : [ "Hari River", "Atrek River", "Atrek River", "Atrek River", "Atrek River", "Helmand River", "Qezel Uzan", "Qezel Uzan", "Qezel Uzan", null, "Karkheh River", "Karkheh River", "Karkheh River", "Karkheh River", "Talkheh River", "Talkheh River", "Talkheh River", "Aras River", "Aras River" ],
-  "lakeNames" : [ "Urmia Lake" ]
+  "lakeNames" : [ "Urmia Lake" ],
+  "nameTranslations" : {
+    "Aras River" : {
+      "de" : [ "Aras" ],
+      "fr" : [ "Araxe" ]
+    },
+    "Atrek River" : {
+      "de" : [ "Atrak" ],
+      "fr" : [ "Atrak" ]
+    },
+    "Hari River" : {
+      "de" : [ "Hari Rud" ],
+      "fr" : [ "Hari Rûd" ]
+    },
+    "Helmand River" : {
+      "de" : [ "Hilmend" ],
+      "fr" : [ "Helmand" ]
+    },
+    "Karkheh River" : {
+      "de" : [ "Karkheh" ],
+      "fr" : [ "Karkheh" ]
+    },
+    "Qezel Uzan" : {
+      "de" : [ "Qizil Üzan" ],
+      "fr" : [ "Qezel Ozan" ]
+    },
+    "Talkheh River" : {
+      "de" : [ "Talkeh" ],
+      "fr" : [ "Talkeh" ]
+    },
+    "Urmia Lake" : {
+      "de" : [ "Urmiasee" ],
+      "fr" : [ "Ourmia" ]
+    }
+  }
 }

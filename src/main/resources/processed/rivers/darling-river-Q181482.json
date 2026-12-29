@@ -21,5 +21,9 @@
     "latitude" : -34.1169,
     "longitude" : 141.9262
   },
-  "countries" : [ "Australia" ]
+  "countries" : [ "Australia" ],
+  "translations" : {
+    "de" : [ "Darling" ],
+    "fr" : [ "Darling" ]
+  }
 }

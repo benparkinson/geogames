@@ -33,5 +33,22 @@
   "longestRiver" : "Ganges",
   "majorNames" : [ "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Brahmaputra River", "Brahmaputra River", "Brahmaputra River", "Brahmaputra River" ],
   "minorNames" : [ null, null, null, null, null, "Teesta River", null, null, null, null, null ],
-  "lakeNames" : [ "Kaptai Lake", null ]
+  "lakeNames" : [ "Kaptai Lake", null ],
+  "nameTranslations" : {
+    "Brahmaputra River" : {
+      "de" : [ "Brahmaputra" ],
+      "fr" : [ "Brahmapoutre" ]
+    },
+    "Ganges" : {
+      "fr" : [ "Gange" ]
+    },
+    "Kaptai Lake" : {
+      "de" : [ "Karnaphuli-Stausee" ],
+      "fr" : [ "Kaptai" ]
+    },
+    "Teesta River" : {
+      "de" : [ "Tista" ],
+      "fr" : [ "Teesta" ]
+    }
+  }
 }

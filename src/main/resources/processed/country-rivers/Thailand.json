@@ -33,5 +33,41 @@
   "longestRiver" : "Mekong",
   "majorNames" : [ "Salween River", "Salween River", "Mekong", "Mekong", "Mekong", "Mekong", "Mekong" ],
   "minorNames" : [ null, "Mun River", "Mun River", "Mun River", "Mun River", "Chi River", "Chi River", "Chi River", null, null, "Mae Klong", "Mae Klong", "Mae Klong", "Mae Klong", "Mae Klong", "Yom River", "Yom River", "Yom River", "Yom River", "Yom River", "Yom River", "Ping River", "Ping River", "Ping River", "Ping River", "Ping River", "Ping River", "Chao Phraya River", "Chao Phraya River" ],
-  "lakeNames" : [ null, null, "Ubol Ratana Reservoir", null ]
+  "lakeNames" : [ null, null, "Ubol Ratana Reservoir", null ],
+  "nameTranslations" : {
+    "Chao Phraya River" : {
+      "de" : [ "Mae Nam Chao Phraya" ],
+      "fr" : [ "Chao Phraya" ]
+    },
+    "Chi River" : {
+      "de" : [ "Mae Nam Chi" ],
+      "fr" : [ "Chi" ]
+    },
+    "Mae Klong" : {
+      "de" : [ "Mae Nam Mae Klong" ]
+    },
+    "Mekong" : {
+      "fr" : [ "Mékong" ]
+    },
+    "Mun River" : {
+      "de" : [ "Mun" ],
+      "fr" : [ "Mun" ]
+    },
+    "Ping River" : {
+      "de" : [ "Ping" ],
+      "fr" : [ "Ping" ]
+    },
+    "Salween River" : {
+      "de" : [ "Saluen" ],
+      "fr" : [ "Salouen" ]
+    },
+    "Ubol Ratana Reservoir" : {
+      "de" : [ "Ubolratna Reservoir" ],
+      "fr" : [ "Barrage d'Ubol Ratna" ]
+    },
+    "Yom River" : {
+      "de" : [ "Yom" ],
+      "fr" : [ "Yom" ]
+    }
+  }
 }

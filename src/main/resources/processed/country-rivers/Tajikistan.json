@@ -33,5 +33,31 @@
   "longestRiver" : "Panj River",
   "majorNames" : [ ],
   "minorNames" : [ "Zeravshan", "Zeravshan", "Zeravshan", "Syr Darya", "Syr Darya", "Naryn River", null, null, "Panj River", "Panj River", "Amu Darya" ],
-  "lakeNames" : [ "Kayrakkum Reservoir" ]
+  "lakeNames" : [ "Kayrakkum Reservoir" ],
+  "nameTranslations" : {
+    "Amu Darya" : {
+      "de" : [ "Amudarja" ],
+      "fr" : [ "Amou-Daria" ]
+    },
+    "Kayrakkum Reservoir" : {
+      "de" : [ "Kairakkum-Stausee" ],
+      "fr" : [ "Kaïrakkoum" ]
+    },
+    "Naryn River" : {
+      "de" : [ "Naryn" ],
+      "fr" : [ "Naryn" ]
+    },
+    "Panj River" : {
+      "de" : [ "Pandsch" ],
+      "fr" : [ "Piandj" ]
+    },
+    "Syr Darya" : {
+      "de" : [ "Syrdarja" ],
+      "fr" : [ "Syr-Daria" ]
+    },
+    "Zeravshan" : {
+      "de" : [ "Serafschan" ],
+      "fr" : [ "Zeravchan" ]
+    }
+  }
 }

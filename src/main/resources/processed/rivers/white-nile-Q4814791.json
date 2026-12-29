@@ -21,5 +21,9 @@
     "latitude" : 15.6345,
     "longitude" : 32.4901
   },
-  "countries" : [ "South Sudan", "Uganda", "Sudan" ]
+  "countries" : [ "South Sudan", "Uganda", "Sudan" ],
+  "translations" : {
+    "de" : [ "Weißer Nil" ],
+    "fr" : [ "Nil Blanc" ]
+  }
 }

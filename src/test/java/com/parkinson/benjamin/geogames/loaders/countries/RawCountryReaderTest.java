@@ -150,4 +150,46 @@ class RawCountryReaderTest {
         .hasMessageContaining("Typo")
         .hasMessageNotContaining("Alpha,");
   }
+
+  private List<Country> readWithTranslations(String translations) throws IOException {
+    Path countries = writeTwoCountries();
+    Path official = write("officialNames.json", "{}");
+    Path aliases = write("additionalNames.json", "{}");
+    Path excluded = write("excludedNames.json", "[]");
+    Path file = write("translations.json", translations);
+    return new RawCountryReader().readCountries(countries, official, aliases, excluded, file);
+  }
+
+  @Test
+  void translationsAreAttachedByTheCountryName() throws IOException {
+    List<Country> result =
+        readWithTranslations(
+            "{\"Alpha\":{\"de\":[\"Alfa\"],\"fr\":[\"Alpha\"]},"
+                + "\"Bravo\":{\"de\":[\"Bravo\",\"B\"],\"fr\":[\"Bravo\"]}}");
+
+    assertThat(result.get(0).translations()).containsEntry("de", List.of("Alfa"));
+    assertThat(result.get(1).translations()).containsEntry("de", List.of("Bravo", "B"));
+  }
+
+  @Test
+  void translationsForAnUnknownCountryThrow() {
+    assertThatThrownBy(
+            () ->
+                readWithTranslations(
+                    "{\"Alpha\":{\"de\":[\"A\"],\"fr\":[\"A\"]},"
+                        + "\"Bravo\":{\"de\":[\"B\"],\"fr\":[\"B\"]},"
+                        + "\"Typo\":{\"de\":[\"T\"],\"fr\":[\"T\"]}}"))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("Typo");
+  }
+
+  @Test
+  void aCountryMissingALanguageThrows() {
+    assertThatThrownBy(
+            () ->
+                readWithTranslations(
+                    "{\"Alpha\":{\"de\":[\"A\"],\"fr\":[\"A\"]}," + "\"Bravo\":{\"de\":[\"B\"]}}"))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("Bravo (fr)");
+  }
 }

@@ -33,5 +33,78 @@
   "longestRiver" : "Ruvuma River",
   "majorNames" : [ "Kagera River", "Kagera River" ],
   "minorNames" : [ "Rungwa River", "Rungwa River", "Wami River", "Wami River", "Wami River", "Wami River", null, null, null, null, "Lukuga River", "Lukuga River", "Great Ruaha River", "Great Ruaha River", "Great Ruaha River", null, null, "Malagarasi River", "Malagarasi River", null, "Malagarasi River", "Ruzizi River", "Pangani River", "Pangani River", "Pangani River", "Pangani River", "Luwegu River", "Luwegu River", "Rufiji River", "Rufiji River", "Ruvuma River", "Ruvuma River", "Ruvuma River", "Ruvuma River" ],
-  "lakeNames" : [ "Lake Victoria", "Lake Tanganyika", "Lake Malawi", "Lake Rukwa", "Lake Eyasi", "Lake Natron", "Lake Manyara", null ]
+  "lakeNames" : [ "Lake Victoria", "Lake Tanganyika", "Lake Malawi", "Lake Rukwa", "Lake Eyasi", "Lake Natron", "Lake Manyara", null ],
+  "nameTranslations" : {
+    "Great Ruaha River" : {
+      "de" : [ "Ruaha" ],
+      "fr" : [ "Ruaha" ]
+    },
+    "Kagera River" : {
+      "de" : [ "Kagera-Nil" ],
+      "fr" : [ "Kagera" ]
+    },
+    "Lake Eyasi" : {
+      "de" : [ "Eyasisee" ],
+      "fr" : [ "Eyasi" ]
+    },
+    "Lake Malawi" : {
+      "de" : [ "Malawisee" ],
+      "fr" : [ "Malawi" ]
+    },
+    "Lake Manyara" : {
+      "de" : [ "Manyara" ],
+      "fr" : [ "Manyara" ]
+    },
+    "Lake Natron" : {
+      "de" : [ "Natronsee" ],
+      "fr" : [ "Natron" ]
+    },
+    "Lake Rukwa" : {
+      "de" : [ "Rukwasee" ],
+      "fr" : [ "Rukwa" ]
+    },
+    "Lake Tanganyika" : {
+      "de" : [ "Tanganjikasee" ],
+      "fr" : [ "Tanganyika" ]
+    },
+    "Lake Victoria" : {
+      "de" : [ "Victoriasee" ],
+      "fr" : [ "Victoria" ]
+    },
+    "Lukuga River" : {
+      "de" : [ "Lukuga" ],
+      "fr" : [ "Lukuga" ]
+    },
+    "Luwegu River" : {
+      "de" : [ "Luwegu" ],
+      "fr" : [ "Rivière Luwegu" ]
+    },
+    "Malagarasi River" : {
+      "de" : [ "Malagarasi" ],
+      "fr" : [ "Malagarasi" ]
+    },
+    "Pangani River" : {
+      "de" : [ "Pangani" ],
+      "fr" : [ "Pangani" ]
+    },
+    "Rufiji River" : {
+      "de" : [ "Rufiji" ],
+      "fr" : [ "Rufiji" ]
+    },
+    "Rungwa River" : {
+      "fr" : [ "Rungwa" ]
+    },
+    "Ruvuma River" : {
+      "de" : [ "Rovuma" ],
+      "fr" : [ "Ruvuma" ]
+    },
+    "Ruzizi River" : {
+      "de" : [ "Ruzizi" ],
+      "fr" : [ "Rusizi" ]
+    },
+    "Wami River" : {
+      "de" : [ "Wami" ],
+      "fr" : [ "Wami" ]
+    }
+  }
 }

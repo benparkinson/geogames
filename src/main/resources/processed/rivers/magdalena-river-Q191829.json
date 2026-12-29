@@ -21,5 +21,9 @@
     "latitude" : 11.132,
     "longitude" : -74.8591
   },
-  "countries" : [ "Colombia" ]
+  "countries" : [ "Colombia" ],
+  "translations" : {
+    "de" : [ "Magdalena" ],
+    "fr" : [ "Magdalena" ]
+  }
 }

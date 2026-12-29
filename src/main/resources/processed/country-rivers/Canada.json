@@ -33,5 +33,316 @@
   "longestRiver" : "Mackenzie River",
   "majorNames" : [ "Nelson River", "Nelson River", "Nelson River", "Nelson River", "Nelson River", "Nelson River", "Nelson River", "Nelson River", "Nelson River", "Nelson River", "La Grande River", "La Grande River", "La Grande River", "La Grande River", "La Grande River", "La Grande River", "La Grande River", "Saskatchewan River", "Saskatchewan River", "Saskatchewan River", "Saskatchewan River", "Saskatchewan River", "Saskatchewan River", "Saskatchewan River", "North Saskatchewan River", "North Saskatchewan River", "North Saskatchewan River", "North Saskatchewan River", "Yukon River", "Yukon River", "Teslin River", "Teslin River", "Teslin River", "Teslin River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", "Columbia River", null, null, null, "Peace River", "Peace River", "Peace River", "Peace River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Mackenzie River", "Slave River", "Slave River" ],
   "minorNames" : [ "South Nahanni River", "South Nahanni River", "Keele River", "Keele River", "Miramichi River", "Miramichi River", "Miramichi River", "Harricana River", "Harricana River", "Missinaibi River", "Missinaibi River", null, null, null, null, null, "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", "English River", null, null, null, null, null, null, null, null, null, "Thlewiaza River", "Thlewiaza River", "Thlewiaza River", "Thlewiaza River", "Thlewiaza River", "Thlewiaza River", "Thlewiaza River", null, null, null, null, "Flathead River", "Flathead River", "Anderson River", "Anderson River", "Anderson River", "Saguenay River", "Saguenay River", "Saguenay River", "Saguenay River", "Assiniboine River", "Assiniboine River", "Assiniboine River", "Assiniboine River", "Pelly River", "Pelly River", "Pelly River", null, null, "Thompson River", "Thompson River", "Thompson River", "Ekwan River", "Ekwan River", "Ekwan River", null, null, null, "Grand River", "Grand River", "Grand River", null, null, "Burnside River", "Burnside River", null, "Rivière Arnaud", "Rivière Arnaud", null, "Gods River", "Gods River", null, null, null, null, null, null, null, "Severn River", "Severn River", "Severn River", "Severn River", "Severn River", "Severn River", "Severn River", "Severn River", "Caniapiscau River", "Caniapiscau River", "Caniapiscau River", "Caniapiscau River", "Caniapiscau River", "Rivière Péribonka", "Rivière Péribonka", "Rivière Péribonka", "Rivière Péribonka", "Rivière Péribonka", "Rivière Péribonka", "Rivière Péribonka", "Rivière Bell", "Rivière Bell", "Rivière Bell", "Rivière Bell", "Rivière Bell", "Rivière Bell", "Rivière Bell", "Rivière Bell", "Rivière Bell", "Rivière Nottaway", "Rivière Nottaway", "Rivière Nottaway", "Red River", "Red River", "Red River", "Rivière Manicouagan", "Rivière Manicouagan", "Rivière Manicouagan", "Rivière Manicouagan", "Rivière Manicouagan", "Rivière Manicouagan", null, null, null, null, null, "Arctic Red River", "Arctic Red River", "Arctic Red River", "Connecticut River", "Winisk River", "Winisk River", "Winisk River", "Rivière Natashquan", "Rivière Natashquan", "Rivière Natashquan", "Rivière George", "Rivière George", "Rivière George", "Stewart River", "Stewart River", "Stewart River", null, null, null, null, null, "Nechako River", "Nechako River", "Nechako River", null, "Great Whale River", "Great Whale River", "Rivière Eastmain", "Rivière Eastmain", null, "Donjek River", "Donjek River", null, null, null, "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", null, null, null, null, null, null, null, null, null, "Ottawa River", "Ottawa River", "Ottawa River", "Ottawa River", "Ottawa River", null, null, null, null, null, null, null, "Alsek River", "Alsek River", "Alsek River", "Porcupine River", "Porcupine River", "Porcupine River", "Porcupine River", "Albany River", "Albany River", "Albany River", "Albany River", "Albany River", "Albany River", "Albany River", "Albany River", "Albany River", "Albany River", "Albany River", "Albany River", "Churchill River", "Churchill River", "Churchill River", "Churchill River", "Rivière Rupert", "Rivière Rupert", "Rivière Rupert", "Rivière Rupert", "Rivière Rupert", "Coppermine River", "Coppermine River", "Coppermine River", "Coppermine River", "Coppermine River", "Coppermine River", null, null, null, "Rainy River", "Rainy River", "Rainy River", "Rainy River", "Rainy River", "Rainy River", "Winnipeg River", "Winnipeg River", "Winnipeg River", "Winnipeg River", "Winnipeg River", "Winnipeg River", "Back River", "Back River", "Back River", "Back River", "Back River", "Back River", "Back River", "Back River", "Back River", "Back River", "South Saskatchewan River", "South Saskatchewan River", "South Saskatchewan River", "South Saskatchewan River", "South Saskatchewan River", "Red River", "Skeena River", "Skeena River", "Skeena River", "Liard River", "Liard River", "Liard River", "Beaver River", "Beaver River", "Finlay River", "Finlay River", "Saint John River", "Saint John River", "Saint John River", "Saint John River", "Saint John River", null, null, null, "Stikine River", "Stikine River", "Stikine River", "Thelon River", "Thelon River", "Thelon River", "Thelon River", "Thelon River", "Thelon River", "Thelon River", "Thelon River", "Thelon River", "Thelon River", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "Athabasca River", "Athabasca River", "Athabasca River", "Athabasca River", "Athabasca River", "Athabasca River", "Fraser River", "Fraser River", "Fraser River", "Fraser River", null, null, null ],
-  "lakeNames" : [ "Lake Superior", "Lake Huron", "Great Bear Lake", "Great Slave Lake", "Lake Erie", "Lake Winnipeg", "Lake Ontario", "Georgian Bay", "Lake Athabasca", "Smallwood Reservoir", "Reindeer Lake", "Nettilling Lake", "Lake Winnipegosis" ]
+  "lakeNames" : [ "Lake Superior", "Lake Huron", "Great Bear Lake", "Great Slave Lake", "Lake Erie", "Lake Winnipeg", "Lake Ontario", "Georgian Bay", "Lake Athabasca", "Smallwood Reservoir", "Reindeer Lake", "Nettilling Lake", "Lake Winnipegosis" ],
+  "nameTranslations" : {
+    "Albany River" : {
+      "de" : [ "Albany" ],
+      "fr" : [ "Albany" ]
+    },
+    "Alsek River" : {
+      "de" : [ "Alsek" ],
+      "fr" : [ "Alsek" ]
+    },
+    "Anderson River" : {
+      "de" : [ "Anderson" ],
+      "fr" : [ "Anderson" ]
+    },
+    "Arctic Red River" : {
+      "de" : [ "Arctic Red" ],
+      "fr" : [ "Arctic Red" ]
+    },
+    "Assiniboine River" : {
+      "de" : [ "Assiniboine Fluss" ],
+      "fr" : [ "Assiniboine" ]
+    },
+    "Athabasca River" : {
+      "de" : [ "Athabasca" ],
+      "fr" : [ "Athabasca" ]
+    },
+    "Back River" : {
+      "de" : [ "Back" ],
+      "fr" : [ "Back" ]
+    },
+    "Beaver River" : {
+      "de" : [ "Beaver" ],
+      "fr" : [ "Castor" ]
+    },
+    "Burnside River" : {
+      "de" : [ "Burnside" ]
+    },
+    "Caniapiscau River" : {
+      "de" : [ "Caniapiscau" ],
+      "fr" : [ "Caniapiscau" ]
+    },
+    "Churchill River" : {
+      "de" : [ "Churchill" ],
+      "fr" : [ "Churchill" ]
+    },
+    "Columbia River" : {
+      "de" : [ "Columbia" ],
+      "fr" : [ "fleuve Columbia" ]
+    },
+    "Connecticut River" : {
+      "de" : [ "Connecticut" ],
+      "fr" : [ "Connecticut" ]
+    },
+    "Coppermine River" : {
+      "de" : [ "Coppermine" ],
+      "fr" : [ "Coppermine" ]
+    },
+    "Donjek River" : {
+      "de" : [ "Donjek" ]
+    },
+    "Ekwan River" : {
+      "de" : [ "Ekwan" ]
+    },
+    "English River" : {
+      "de" : [ "English Fluss" ],
+      "fr" : [ "English" ]
+    },
+    "Finlay River" : {
+      "de" : [ "Finlay" ],
+      "fr" : [ "Finlay" ]
+    },
+    "Flathead River" : {
+      "de" : [ "Flathead" ],
+      "fr" : [ "Flathead" ]
+    },
+    "Fraser River" : {
+      "de" : [ "Fraser" ],
+      "fr" : [ "fleuve Fraser" ]
+    },
+    "Georgian Bay" : {
+      "de" : [ "Georgian Bucht" ],
+      "fr" : [ "baie Georgienne" ]
+    },
+    "Gods River" : {
+      "de" : [ "God's Fluss" ],
+      "fr" : [ "God's" ]
+    },
+    "Grand River" : {
+      "de" : [ "Grand" ],
+      "fr" : [ "Grand" ]
+    },
+    "Great Bear Lake" : {
+      "de" : [ "Großer Bärensee" ],
+      "fr" : [ "grand l'Ours" ]
+    },
+    "Great Slave Lake" : {
+      "de" : [ "Großer Sklavensee" ],
+      "fr" : [ "Grand Esclaves" ]
+    },
+    "Great Whale River" : {
+      "de" : [ "Grande Baleine" ],
+      "fr" : [ "Grande Baleine" ]
+    },
+    "Harricana River" : {
+      "de" : [ "Harricana" ],
+      "fr" : [ "Harricana" ]
+    },
+    "Keele River" : {
+      "de" : [ "Keele" ],
+      "fr" : [ "Keele" ]
+    },
+    "La Grande River" : {
+      "de" : [ "La Grande" ],
+      "fr" : [ "la Grande" ]
+    },
+    "Lake Athabasca" : {
+      "de" : [ "Athabascasee" ],
+      "fr" : [ "Athabasca" ]
+    },
+    "Lake Erie" : {
+      "de" : [ "Eriesee" ],
+      "fr" : [ "Érié" ]
+    },
+    "Lake Huron" : {
+      "de" : [ "Huronsee" ],
+      "fr" : [ "Huron" ]
+    },
+    "Lake Ontario" : {
+      "de" : [ "Ontariosee" ],
+      "fr" : [ "Ontario" ]
+    },
+    "Lake Superior" : {
+      "de" : [ "Oberer" ],
+      "fr" : [ "Supérieur" ]
+    },
+    "Lake Winnipeg" : {
+      "de" : [ "Winnipegsee" ],
+      "fr" : [ "Winnipeg" ]
+    },
+    "Lake Winnipegosis" : {
+      "de" : [ "Winnipegosissee" ],
+      "fr" : [ "Winnipegosis" ]
+    },
+    "Liard River" : {
+      "de" : [ "Liard" ],
+      "fr" : [ "Liard" ]
+    },
+    "Mackenzie River" : {
+      "de" : [ "Mackenzie" ],
+      "fr" : [ "fleuve Mackenzie" ]
+    },
+    "Miramichi River" : {
+      "de" : [ "Miramichi" ],
+      "fr" : [ "Miramichi" ]
+    },
+    "Missinaibi River" : {
+      "de" : [ "Missinaibi Fluss" ],
+      "fr" : [ "Missinaibi" ]
+    },
+    "Nechako River" : {
+      "de" : [ "Nechako" ],
+      "fr" : [ "Nechako" ]
+    },
+    "Nelson River" : {
+      "de" : [ "Nelson" ],
+      "fr" : [ "fleuve Nelson" ]
+    },
+    "Nettilling Lake" : {
+      "de" : [ "Nettilling" ],
+      "fr" : [ "Nettilling" ]
+    },
+    "North Saskatchewan River" : {
+      "de" : [ "North Saskatchewan" ],
+      "fr" : [ "Saskatchewan Nord" ]
+    },
+    "Ottawa River" : {
+      "de" : [ "Ottawa Fluss" ],
+      "fr" : [ "Outaouais" ]
+    },
+    "Peace River" : {
+      "de" : [ "Peace" ],
+      "fr" : [ "Paix" ]
+    },
+    "Pelly River" : {
+      "de" : [ "Pelly" ],
+      "fr" : [ "Pelly" ]
+    },
+    "Porcupine River" : {
+      "de" : [ "Porcupine" ],
+      "fr" : [ "Porcupine" ]
+    },
+    "Rainy River" : {
+      "de" : [ "Rainy" ],
+      "fr" : [ "Pluie" ]
+    },
+    "Red River" : {
+      "de" : [ "Red" ],
+      "fr" : [ "Rouge" ]
+    },
+    "Reindeer Lake" : {
+      "de" : [ "Reindeer" ],
+      "fr" : [ "Reindeer" ]
+    },
+    "Rivière Arnaud" : {
+      "de" : [ "Arnaud" ],
+      "fr" : [ "Arnaud" ]
+    },
+    "Rivière Bell" : {
+      "de" : [ "Bell" ],
+      "fr" : [ "Bell" ]
+    },
+    "Rivière Eastmain" : {
+      "de" : [ "Eastmain" ],
+      "fr" : [ "Eastmain" ]
+    },
+    "Rivière George" : {
+      "de" : [ "George" ],
+      "fr" : [ "George" ]
+    },
+    "Rivière Manicouagan" : {
+      "de" : [ "Manicouagan" ],
+      "fr" : [ "Manicouagan" ]
+    },
+    "Rivière Natashquan" : {
+      "de" : [ "Natashquan" ],
+      "fr" : [ "Natashquan" ]
+    },
+    "Rivière Nottaway" : {
+      "de" : [ "Nottaway" ],
+      "fr" : [ "Nottaway" ]
+    },
+    "Rivière Péribonka" : {
+      "de" : [ "Péribonka" ],
+      "fr" : [ "Péribonka" ]
+    },
+    "Rivière Rupert" : {
+      "de" : [ "Rupert" ],
+      "fr" : [ "Rupert" ]
+    },
+    "Saguenay River" : {
+      "de" : [ "Saguenay" ],
+      "fr" : [ "Saguenay" ]
+    },
+    "Saint John River" : {
+      "de" : [ "Saint John" ],
+      "fr" : [ "fleuve Saint-Jean" ]
+    },
+    "Saskatchewan River" : {
+      "de" : [ "Saskatchewan" ],
+      "fr" : [ "Saskatchewan" ]
+    },
+    "Severn River" : {
+      "de" : [ "Severn Fluss" ],
+      "fr" : [ "Severn" ]
+    },
+    "Skeena River" : {
+      "de" : [ "Skeena" ],
+      "fr" : [ "Skeena" ]
+    },
+    "Slave River" : {
+      "de" : [ "Slave" ],
+      "fr" : [ "Esclaves" ]
+    },
+    "Smallwood Reservoir" : {
+      "de" : [ "Smallwood" ],
+      "fr" : [ "Smallwood" ]
+    },
+    "South Nahanni River" : {
+      "de" : [ "South Nahanni" ],
+      "fr" : [ "Nahanni Sud" ]
+    },
+    "South Saskatchewan River" : {
+      "de" : [ "South Saskatchewan" ],
+      "fr" : [ "Saskatchewan Sud" ]
+    },
+    "Stewart River" : {
+      "de" : [ "Stewart" ],
+      "fr" : [ "Stewart" ]
+    },
+    "Stikine River" : {
+      "de" : [ "Stikine" ],
+      "fr" : [ "Stikine" ]
+    },
+    "Teslin River" : {
+      "de" : [ "Teslin" ],
+      "fr" : [ "Teslin" ]
+    },
+    "Thelon River" : {
+      "de" : [ "Thelon" ],
+      "fr" : [ "Thelon" ]
+    },
+    "Thlewiaza River" : {
+      "de" : [ "Thlewiaza" ],
+      "fr" : [ "Thlewiaza" ]
+    },
+    "Thompson River" : {
+      "de" : [ "Thompson" ],
+      "fr" : [ "Thompson" ]
+    },
+    "Winisk River" : {
+      "de" : [ "Winisk Fluss" ],
+      "fr" : [ "Winisk" ]
+    },
+    "Winnipeg River" : {
+      "de" : [ "Winnipeg" ],
+      "fr" : [ "Winnipeg" ]
+    },
+    "Yukon River" : {
+      "de" : [ "Yukon" ],
+      "fr" : [ "Yukon" ]
+    }
+  }
 }

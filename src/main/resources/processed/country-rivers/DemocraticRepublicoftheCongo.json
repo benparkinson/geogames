@@ -33,5 +33,141 @@
   "longestRiver" : "Lomami River",
   "majorNames" : [ "Ubangi River", "Ubangi River", "Zambezi", "Kibali", "Kibali", "Kasai River", "Kasai River", "Kasai River", "Kasai River", "Kasai River", "Kasai River", "Kasai River", "Kasai River", "Uele River", "Uele River", "Uele River", "Uele River", "Uele River", "Uele River", "Lualaba River", "Lualaba River", "Lualaba River", "Congo", "Lualaba River", "Lualaba River", "Lualaba River", "Lualaba River", "Lualaba River", "Congo", "Congo", "Congo", "Congo", "Congo", "Congo", "Congo" ],
   "minorNames" : [ "Lufira River", "Lufira River", "Lufira River", "Lufira River", "Lokoro River", "Lokoro River", "Lokoro River", "Lukuga River", "Lukuga River", "Luvua River", "Luvua River", "Lukeni", "Lukeni", "Lukeni", "Ebola River", "Ebola River", "Lua Tributary", "Lua Tributary", "Lua Tributary", "Sankuru River", "Sankuru River", "Sankuru River", "Sankuru River", "Kwilu River", "Kwilu River", null, null, "Mongala River", "Mongala River", null, "Luapula River", "Ruzizi River", "Ruzizi River", "Ruzizi River", "Ruzizi River", "Mbomou River", "Mbomou River", "Mbomou River", "Ituri", "Ituri", "Ituri", "Lomami River", "Lomami River", "Lomami River", "Lomami River", "Kabompo River", "Aruwimi River", "Semliki River", "Semliki River", "Semliki River", "Semliki River", "Kwango River", "Kwango River", "Tshuapa River", "Tshuapa River", "Tshuapa River", "Tshuapa River", "Tshuapa River" ],
-  "lakeNames" : [ "Lake Tanganyika", "Lake Albert", "Lake Mweru", "Lake Kivu", "Lake Edward", "Lake Mai-Ndombe", "Lake Tumba", "Lake Upemba", null ]
+  "lakeNames" : [ "Lake Tanganyika", "Lake Albert", "Lake Mweru", "Lake Kivu", "Lake Edward", "Lake Mai-Ndombe", "Lake Tumba", "Lake Upemba", null ],
+  "nameTranslations" : {
+    "Aruwimi River" : {
+      "de" : [ "Aruwimi" ],
+      "fr" : [ "Aruwimi" ]
+    },
+    "Congo" : {
+      "de" : [ "Kongo" ]
+    },
+    "Ebola River" : {
+      "de" : [ "Ebola" ],
+      "fr" : [ "Ebola" ]
+    },
+    "Ituri" : {
+      "fr" : [ "Rio Ituxi" ]
+    },
+    "Kabompo River" : {
+      "de" : [ "Kabompo" ],
+      "fr" : [ "Kabompo" ]
+    },
+    "Kasai River" : {
+      "de" : [ "Kasai" ],
+      "fr" : [ "Kasaï" ]
+    },
+    "Kwango River" : {
+      "de" : [ "Kwango" ],
+      "fr" : [ "Kwango" ]
+    },
+    "Kwilu River" : {
+      "de" : [ "Kwilu" ],
+      "fr" : [ "Kwilu" ]
+    },
+    "Lake Albert" : {
+      "de" : [ "Albertsee" ],
+      "fr" : [ "Albert" ]
+    },
+    "Lake Edward" : {
+      "de" : [ "Eduardsee" ],
+      "fr" : [ "Édouard" ]
+    },
+    "Lake Kivu" : {
+      "de" : [ "Kiwusee" ],
+      "fr" : [ "Kivu" ]
+    },
+    "Lake Mai-Ndombe" : {
+      "de" : [ "Mai-Ndombe" ],
+      "fr" : [ "Mai-Ndombe" ]
+    },
+    "Lake Mweru" : {
+      "de" : [ "Mwerusee" ],
+      "fr" : [ "Moero" ]
+    },
+    "Lake Tanganyika" : {
+      "de" : [ "Tanganjikasee" ],
+      "fr" : [ "Tanganyika" ]
+    },
+    "Lake Tumba" : {
+      "de" : [ "Tumbasee" ],
+      "fr" : [ "Tumba" ]
+    },
+    "Lake Upemba" : {
+      "de" : [ "Upembasee" ],
+      "fr" : [ "Upemba" ]
+    },
+    "Lokoro River" : {
+      "de" : [ "Lokoro" ],
+      "fr" : [ "Lokoro" ]
+    },
+    "Lomami River" : {
+      "de" : [ "Lomami" ],
+      "fr" : [ "Lomami" ]
+    },
+    "Lua Tributary" : {
+      "de" : [ "Lua" ],
+      "fr" : [ "Lua" ]
+    },
+    "Lualaba River" : {
+      "de" : [ "Lualaba" ],
+      "fr" : [ "Lualaba" ]
+    },
+    "Luapula River" : {
+      "de" : [ "Luapula" ],
+      "fr" : [ "Lwapula" ]
+    },
+    "Lufira River" : {
+      "de" : [ "Lufira" ],
+      "fr" : [ "Lufira" ]
+    },
+    "Lukeni" : {
+      "de" : [ "Lukenie" ],
+      "fr" : [ "Lukenye" ]
+    },
+    "Lukuga River" : {
+      "de" : [ "Lukuga" ],
+      "fr" : [ "Lukuga" ]
+    },
+    "Luvua River" : {
+      "de" : [ "Luvua" ],
+      "fr" : [ "Luvwa" ]
+    },
+    "Mbomou River" : {
+      "de" : [ "Mbomou" ],
+      "fr" : [ "Mbomou" ]
+    },
+    "Mongala River" : {
+      "de" : [ "Mongala-Fluss" ],
+      "fr" : [ "Mongala" ]
+    },
+    "Ruzizi River" : {
+      "de" : [ "Ruzizi" ],
+      "fr" : [ "Rusizi" ]
+    },
+    "Sankuru River" : {
+      "de" : [ "Sankuru" ],
+      "fr" : [ "Sankuru" ]
+    },
+    "Semliki River" : {
+      "de" : [ "Semliki" ],
+      "fr" : [ "Semliki" ]
+    },
+    "Tshuapa River" : {
+      "de" : [ "Tshuapa (Fluss)" ],
+      "fr" : [ "Tshwapa" ]
+    },
+    "Ubangi River" : {
+      "de" : [ "Ubangi" ],
+      "fr" : [ "Oubangui" ]
+    },
+    "Uele River" : {
+      "de" : [ "Uelle" ],
+      "fr" : [ "Uele" ]
+    },
+    "Zambezi" : {
+      "de" : [ "Sambesi" ],
+      "fr" : [ "Zambèze" ]
+    }
+  }
 }

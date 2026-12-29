@@ -33,5 +33,47 @@
   "longestRiver" : "Mbomou River",
   "majorNames" : [ "Ubangi River", "Uele River", "Uele River", "Uele River", "Uele River", "Uele River" ],
   "minorNames" : [ null, null, "Chinko River", "Chinko River", "Lobaye River", "Lobaye River", "Lobaye River", "Bahr Aouk River", "Mbomou River", "Mbomou River", "Mbomou River", "Kotto River", "Kotto River", "Kotto River", null, null, "Chari River", "Chari River", "Lom", "Ouham River", "Ouham River", "Kadeï", "Kadeï", "Kadeï", "Kadeï" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Bahr Aouk River" : {
+      "de" : [ "Bahr Aouk" ],
+      "fr" : [ "Bahr Aouk" ]
+    },
+    "Chari River" : {
+      "de" : [ "Schari" ],
+      "fr" : [ "Chari" ]
+    },
+    "Chinko River" : {
+      "de" : [ "Chinko" ],
+      "fr" : [ "Chinko" ]
+    },
+    "Kadeï" : {
+      "de" : [ "Kadéï" ],
+      "fr" : [ "Kadéï" ]
+    },
+    "Kotto River" : {
+      "de" : [ "Kotto" ],
+      "fr" : [ "Kotto" ]
+    },
+    "Lobaye River" : {
+      "de" : [ "Lobaye" ],
+      "fr" : [ "Lobaye" ]
+    },
+    "Mbomou River" : {
+      "de" : [ "Mbomou" ],
+      "fr" : [ "Mbomou" ]
+    },
+    "Ouham River" : {
+      "de" : [ "Ouham" ],
+      "fr" : [ "Bahr Sara" ]
+    },
+    "Ubangi River" : {
+      "de" : [ "Ubangi" ],
+      "fr" : [ "Oubangui" ]
+    },
+    "Uele River" : {
+      "de" : [ "Uelle" ],
+      "fr" : [ "Uele" ]
+    }
+  }
 }

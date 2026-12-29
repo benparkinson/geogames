@@ -33,5 +33,11 @@
   "longestRiver" : null,
   "majorNames" : [ ],
   "minorNames" : [ "Jordan River", "Jordan River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Jordan River" : {
+      "de" : [ "Jordan" ],
+      "fr" : [ "Jourdain" ]
+    }
+  }
 }

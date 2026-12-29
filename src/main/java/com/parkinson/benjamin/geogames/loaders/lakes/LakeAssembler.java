@@ -3,6 +3,7 @@ package com.parkinson.benjamin.geogames.loaders.lakes;
 import com.parkinson.benjamin.geogames.loaders.features.AliasBuilder;
 import com.parkinson.benjamin.geogames.loaders.features.ContinentResolver;
 import com.parkinson.benjamin.geogames.loaders.features.NaturalEarthFeature;
+import com.parkinson.benjamin.geogames.loaders.features.Translations;
 import com.parkinson.benjamin.geogames.loaders.features.WikidataEntry;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -98,7 +99,11 @@ public class LakeAssembler {
               entry == null ? 0 : entry.sitelinks(),
               fromOverride,
               polygons,
-              area));
+              area,
+              Translations.choose(
+                  name,
+                  override == null ? null : override.translations(),
+                  group == null ? null : group.translations())));
     }
     return new Assembly(candidates, dropped);
   }

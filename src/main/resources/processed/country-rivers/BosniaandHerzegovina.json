@@ -33,5 +33,11 @@
   "longestRiver" : "Drina",
   "majorNames" : [ ],
   "minorNames" : [ "Drina", "Drina", "Sava", "Sava" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Sava" : {
+      "de" : [ "Save" ],
+      "fr" : [ "Save" ]
+    }
+  }
 }

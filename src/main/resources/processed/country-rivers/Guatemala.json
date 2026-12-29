@@ -33,5 +33,23 @@
   "longestRiver" : "Chixoy River",
   "majorNames" : [ ],
   "minorNames" : [ "Motagua River", "Motagua River", "Motagua River", null, null, "Usumacinta River", "Usumacinta River", "Chixoy River", "Chixoy River", "Chixoy River", "Chixoy River", "Chixoy River" ],
-  "lakeNames" : [ "Lake Izabal" ]
+  "lakeNames" : [ "Lake Izabal" ],
+  "nameTranslations" : {
+    "Chixoy River" : {
+      "de" : [ "Chixoy" ],
+      "fr" : [ "Chixoy" ]
+    },
+    "Lake Izabal" : {
+      "de" : [ "Izabal" ],
+      "fr" : [ "Izabal" ]
+    },
+    "Motagua River" : {
+      "de" : [ "Motagua" ],
+      "fr" : [ "Motagua" ]
+    },
+    "Usumacinta River" : {
+      "de" : [ "Usumacinta" ],
+      "fr" : [ "Usumacinta" ]
+    }
+  }
 }

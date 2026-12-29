@@ -33,5 +33,31 @@
   "longestRiver" : "Okavango River",
   "majorNames" : [ "Zambezi" ],
   "minorNames" : [ null, "Notwane River", "Notwane River", "Molopo River", "Molopo River", null, null, "Cuando River", null, "Cuando River", "Cuando River", "Cuando River", "Okavango River", "Okavango River", "Okavango River", "Okavango River", "Okavango River", "Limpopo River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Cuando River" : {
+      "de" : [ "Cuando" ],
+      "fr" : [ "Kwando" ]
+    },
+    "Limpopo River" : {
+      "de" : [ "Limpopo" ],
+      "fr" : [ "Limpopo" ]
+    },
+    "Molopo River" : {
+      "de" : [ "Molopo" ],
+      "fr" : [ "Molopo" ]
+    },
+    "Notwane River" : {
+      "de" : [ "Notwane" ],
+      "fr" : [ "Notwani" ]
+    },
+    "Okavango River" : {
+      "de" : [ "Okavango" ],
+      "fr" : [ "Okavango" ]
+    },
+    "Zambezi" : {
+      "de" : [ "Sambesi" ],
+      "fr" : [ "Zambèze" ]
+    }
+  }
 }

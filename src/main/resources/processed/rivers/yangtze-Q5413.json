@@ -21,5 +21,9 @@
     "latitude" : 32.1969,
     "longitude" : 119.6063
   },
-  "countries" : [ "China" ]
+  "countries" : [ "China" ],
+  "translations" : {
+    "de" : [ "Jangtsekiang" ],
+    "fr" : [ "Yangzi" ]
+  }
 }

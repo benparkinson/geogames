@@ -21,5 +21,9 @@
     "latitude" : -3.127,
     "longitude" : -59.9054
   },
-  "countries" : [ "Brazil", "Colombia", "Venezuela" ]
+  "countries" : [ "Brazil", "Colombia", "Venezuela" ],
+  "translations" : {
+    "de" : [ "Negro" ],
+    "fr" : [ "Negro" ]
+  }
 }

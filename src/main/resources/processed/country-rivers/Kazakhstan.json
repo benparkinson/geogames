@@ -33,5 +33,81 @@
   "longestRiver" : "Irtysh",
   "majorNames" : [ "Irtysh", "Irtysh", "Irtysh", "Irtysh", "Irtysh", "Ural", "Ural", "Ural", "Ural" ],
   "minorNames" : [ "Ili River", "Ili River", "Ili River", "Ili River", "Ishim", "Ishim", "Ishim", "Ishim", "Syr Darya", "Syr Darya", "Syr Darya", "Syr Darya", "Syr Darya", "Syr Darya", "Syr Darya", "Tobol", "Tobol", "Tobol", "Tobol" ],
-  "lakeNames" : [ "Lake Balkhash", "Lake Zaysan", "North Aral Sea", "South Aral Sea", "Lake Alakol", "Lake Tengiz", "Kapchagay Reservoir", "Lake Sasykkol", "Siletiteniz", null, "Lake Marqaköl", "Kushmurun", "Barsakelmes Lake", null, null, null, null, "Teke", null, null, "Sarykopa", null, null, null, null, null, null, null ]
+  "lakeNames" : [ "Lake Balkhash", "Lake Zaysan", "North Aral Sea", "South Aral Sea", "Lake Alakol", "Lake Tengiz", "Kapchagay Reservoir", "Lake Sasykkol", "Siletiteniz", null, "Lake Marqaköl", "Kushmurun", "Barsakelmes Lake", null, null, null, null, "Teke", null, null, "Sarykopa", null, null, null, null, null, null, null ],
+  "nameTranslations" : {
+    "Barsakelmes Lake" : {
+      "de" : [ "Barsakelmes-See" ]
+    },
+    "Ili River" : {
+      "de" : [ "Ili" ],
+      "fr" : [ "Ili" ]
+    },
+    "Irtysh" : {
+      "de" : [ "Irtysch" ],
+      "fr" : [ "Irtych" ]
+    },
+    "Ishim" : {
+      "de" : [ "Ischim" ],
+      "fr" : [ "Ichim" ]
+    },
+    "Kapchagay Reservoir" : {
+      "de" : [ "Kaptschagai-Stausee" ],
+      "fr" : [ "Kapchagaï" ]
+    },
+    "Kushmurun" : {
+      "de" : [ "Qusmuryn Köli" ],
+      "fr" : [ "Qusmuryn Koli" ]
+    },
+    "Lake Alakol" : {
+      "de" : [ "Alakölsee" ],
+      "fr" : [ "Alakol" ]
+    },
+    "Lake Balkhash" : {
+      "de" : [ "Balchaschsee" ],
+      "fr" : [ "Balkhach" ]
+    },
+    "Lake Marqaköl" : {
+      "de" : [ "Markakol" ],
+      "fr" : [ "Markakol" ]
+    },
+    "Lake Sasykkol" : {
+      "de" : [ "Sassykkölsee" ],
+      "fr" : [ "Sasykkol" ]
+    },
+    "Lake Tengiz" : {
+      "de" : [ "Tengizsee" ],
+      "fr" : [ "Tengiz" ]
+    },
+    "Lake Zaysan" : {
+      "de" : [ "Saissansee" ],
+      "fr" : [ "Zaïssan" ]
+    },
+    "North Aral Sea" : {
+      "de" : [ "Nördlicher Aralsee" ],
+      "fr" : [ "Petite mer d'Aral" ]
+    },
+    "Sarykopa" : {
+      "de" : [ "Saryqopa Köli" ],
+      "fr" : [ "Saryqopa Koli" ]
+    },
+    "Siletiteniz" : {
+      "de" : [ "Siletitengiz Köli" ],
+      "fr" : [ "Siletitengiz Koli" ]
+    },
+    "South Aral Sea" : {
+      "de" : [ "Westlicher Aralsee" ],
+      "fr" : [ "Grande Aral" ]
+    },
+    "Syr Darya" : {
+      "de" : [ "Syrdarja" ],
+      "fr" : [ "Syr-Daria" ]
+    },
+    "Teke" : {
+      "de" : [ "Ozero Teke" ],
+      "fr" : [ "Ozero Teke" ]
+    },
+    "Ural" : {
+      "fr" : [ "Oural" ]
+    }
+  }
 }

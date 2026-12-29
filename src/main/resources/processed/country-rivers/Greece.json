@@ -33,5 +33,17 @@
   "longestRiver" : "Haliacmon",
   "majorNames" : [ ],
   "minorNames" : [ "Struma", "Struma", "Haliacmon", "Haliacmon", "Maritsa", "Maritsa", "Maritsa" ],
-  "lakeNames" : [ null ]
+  "lakeNames" : [ null ],
+  "nameTranslations" : {
+    "Haliacmon" : {
+      "de" : [ "Aliakmonas" ],
+      "fr" : [ "Aliakmon" ]
+    },
+    "Maritsa" : {
+      "de" : [ "Mariza" ]
+    },
+    "Struma" : {
+      "fr" : [ "Strymna" ]
+    }
+  }
 }

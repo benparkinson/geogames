@@ -33,5 +33,19 @@
   "longestRiver" : "Sepik",
   "majorNames" : [ ],
   "minorNames" : [ "Ramu", "Ramu", "Ramu", null, "Fly River", "Fly River", "Fly River", "Fly River", "Sepik", "Sepik", "Sepik", "Sepik", "Purari River", "Purari River", "Purari River" ],
-  "lakeNames" : [ "Lake Murray" ]
+  "lakeNames" : [ "Lake Murray" ],
+  "nameTranslations" : {
+    "Fly River" : {
+      "de" : [ "Fly" ],
+      "fr" : [ "Fly" ]
+    },
+    "Lake Murray" : {
+      "de" : [ "Murray" ],
+      "fr" : [ "Murray" ]
+    },
+    "Purari River" : {
+      "de" : [ "Purari" ],
+      "fr" : [ "Purari" ]
+    }
+  }
 }

@@ -33,5 +33,67 @@
   "longestRiver" : "Shebelle River",
   "majorNames" : [ null, "Blue Nile", "Blue Nile", "Blue Nile", "Blue Nile", "Blue Nile", "Blue Nile" ],
   "minorNames" : [ "Awash River", "Awash River", "Awash River", "Awash River", "Awash River", "Awash River", "Awash River", "Awash River", null, "Tekezé River", "Tekezé River", "Akobo River", "Akobo River", "Shebelle River", "Shebelle River", "Sobat River", null, null, null, "Omo River", "Omo River", "Omo River", "Tekezé River", "Tekezé River", "Jubba River" ],
-  "lakeNames" : [ "Lake Turkana", "Lake Tana", "Lake Abaya", "Lake Chew Bahir", "Lake Abbe", "Lake Chamo", "Koka Reservoir" ]
+  "lakeNames" : [ "Lake Turkana", "Lake Tana", "Lake Abaya", "Lake Chew Bahir", "Lake Abbe", "Lake Chamo", "Koka Reservoir" ],
+  "nameTranslations" : {
+    "Akobo River" : {
+      "de" : [ "Akobo" ],
+      "fr" : [ "Akobo" ]
+    },
+    "Awash River" : {
+      "de" : [ "Awash" ],
+      "fr" : [ "Awash" ]
+    },
+    "Blue Nile" : {
+      "de" : [ "Blauer Nil" ],
+      "fr" : [ "Nil Bleu" ]
+    },
+    "Jubba River" : {
+      "de" : [ "Juba" ],
+      "fr" : [ "Jubba" ]
+    },
+    "Koka Reservoir" : {
+      "de" : [ "Koka-Stausee" ],
+      "fr" : [ "Koka" ]
+    },
+    "Lake Abaya" : {
+      "de" : [ "Abajasee" ],
+      "fr" : [ "Abaya" ]
+    },
+    "Lake Abbe" : {
+      "de" : [ "Abbe" ],
+      "fr" : [ "Abbe" ]
+    },
+    "Lake Chamo" : {
+      "de" : [ "Chamosee" ],
+      "fr" : [ "Chamo" ]
+    },
+    "Lake Chew Bahir" : {
+      "de" : [ "Chew Bahir" ],
+      "fr" : [ "Chew Bahir" ]
+    },
+    "Lake Tana" : {
+      "de" : [ "Tanasee" ],
+      "fr" : [ "Tana" ]
+    },
+    "Lake Turkana" : {
+      "de" : [ "Turkana" ],
+      "fr" : [ "Turkana" ]
+    },
+    "Omo River" : {
+      "de" : [ "Omo" ],
+      "fr" : [ "Omo" ]
+    },
+    "Shebelle River" : {
+      "de" : [ "Shabelle" ],
+      "fr" : [ "Chébéli" ]
+    },
+    "Sobat River" : {
+      "de" : [ "Sobat" ],
+      "fr" : [ "Sobat" ]
+    },
+    "Tekezé River" : {
+      "de" : [ "Tekeze-Setit" ],
+      "fr" : [ "Tekezé" ]
+    }
+  }
 }

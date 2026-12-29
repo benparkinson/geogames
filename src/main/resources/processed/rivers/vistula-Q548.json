@@ -21,5 +21,9 @@
     "latitude" : 54.3586,
     "longitude" : 18.9543
   },
-  "countries" : [ "Poland" ]
+  "countries" : [ "Poland" ],
+  "translations" : {
+    "de" : [ "Weichsel" ],
+    "fr" : [ "Vistule" ]
+  }
 }

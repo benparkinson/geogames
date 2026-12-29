@@ -3,6 +3,7 @@ package com.parkinson.benjamin.geogames.loaders.rivers;
 import com.parkinson.benjamin.geogames.loaders.features.AliasBuilder;
 import com.parkinson.benjamin.geogames.loaders.features.ContinentResolver;
 import com.parkinson.benjamin.geogames.loaders.features.NaturalEarthFeature;
+import com.parkinson.benjamin.geogames.loaders.features.Translations;
 import com.parkinson.benjamin.geogames.loaders.features.WikidataEntry;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -109,7 +110,9 @@ public class RiverAssembler {
               entry == null ? 0 : entry.sitelinks(),
               fromOverride,
               lines,
-              km));
+              km,
+              Translations.choose(
+                  name, override == null ? null : override.translations(), group.translations())));
     }
     return new Assembly(candidates, dropped);
   }

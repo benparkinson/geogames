@@ -33,5 +33,21 @@
   "longestRiver" : "Mekong",
   "majorNames" : [ "Mekong", "Mekong", "Mekong", "Mekong" ],
   "minorNames" : [ "Tonle Sap River", "Tonle Sap River", "Tonle Sap River", "Tonle Sap River", null, null, null, null, null, null, null, "Sekong River", "Sekong River", "Sekong River", "Sekong River", null, null ],
-  "lakeNames" : [ "Tonle Sap" ]
+  "lakeNames" : [ "Tonle Sap" ],
+  "nameTranslations" : {
+    "Mekong" : {
+      "fr" : [ "Mékong" ]
+    },
+    "Sekong River" : {
+      "de" : [ "Kong" ],
+      "fr" : [ "Kong" ]
+    },
+    "Tonle Sap" : {
+      "fr" : [ "Tonlé Sap" ]
+    },
+    "Tonle Sap River" : {
+      "de" : [ "Tonle Sap" ],
+      "fr" : [ "Tonlé Sap" ]
+    }
+  }
 }

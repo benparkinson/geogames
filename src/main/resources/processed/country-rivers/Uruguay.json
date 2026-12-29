@@ -33,5 +33,22 @@
   "longestRiver" : "Río Negro",
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, null, null, "Río Negro", "Río Negro", "Río Negro", "Uruguay River", "Uruguay River" ],
-  "lakeNames" : [ "Lagoa Mirim", "Rincón del Bonete Lake" ]
+  "lakeNames" : [ "Lagoa Mirim", "Rincón del Bonete Lake" ],
+  "nameTranslations" : {
+    "Lagoa Mirim" : {
+      "de" : [ "Merín" ]
+    },
+    "Rincón del Bonete Lake" : {
+      "de" : [ "Rincón-del-Bonete-Stausee" ],
+      "fr" : [ "Lago Rincón del Bonete" ]
+    },
+    "Río Negro" : {
+      "de" : [ "Negro" ],
+      "fr" : [ "Negro" ]
+    },
+    "Uruguay River" : {
+      "de" : [ "Uruguay" ],
+      "fr" : [ "Uruguay" ]
+    }
+  }
 }

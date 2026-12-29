@@ -56,7 +56,8 @@ public class LakeWriter {
         candidate.aliases(),
         candidate.continent(),
         geoData,
-        countries);
+        countries,
+        candidate.translations());
   }
 
   static String fileName(LakeCandidate lake) {

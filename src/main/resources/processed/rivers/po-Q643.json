@@ -21,5 +21,8 @@
     "latitude" : 44.97,
     "longitude" : 12.5338
   },
-  "countries" : [ "Italy" ]
+  "countries" : [ "Italy" ],
+  "translations" : {
+    "fr" : [ "Pô" ]
+  }
 }

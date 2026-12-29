@@ -33,5 +33,170 @@
   "longestRiver" : "Lena River",
   "majorNames" : [ "Aldan", "Aldan", "Aldan", "Aldan", "Aldan", "Aldan", "Shishged", "Yenisei", "Yenisei", "Yenisei", "Yenisei", "Yenisei", "Yenisei", "Yenisei", "Ob", "Ob", "Ob", "Ob", "Ob", "Ob", "Ob", "Ob", "Ob", "Ob", "Ob", "Kolyma", "Kolyma", "Kolyma", "Kolyma", "Kolyma", "Kolyma", "Little Yenisey", "Little Yenisey", "Little Yenisey", "Little Yenisey", "Yenisei", "Yenisei", "Yenisei", "Yenisei", "Amur River", "Amur River", "Amur River", "Amur River", "Amur River", "Amur River", "Amur River", "Amur River", "Amur River", "Argun River", "Argun River", "Amur River", "Amur River", "Ob", "Ob", "Ob", "Ob", "Ob", "Selenga", "Selenga", "Selenga", "Irtysh", "Angara", "Irtysh", "Irtysh", "Irtysh", "Irtysh", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", "Lena River", null, null, "Sukhona", "Sukhona", "Sukhona", "Sukhona", "Sukhona", "Ural", "Ural", "Ural", "Ural", "Dnieper", "Dnieper", "Dnieper", "Dnieper", "Pechora", "Pechora", "Pechora", "Pechora", "Pechora", "Pechora", "Pechora", "Northern Dvina", "Northern Dvina", "Northern Dvina", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga", "Volga" ],
   "minorNames" : [ "Taz", "Taz", "Biya", "Vilyuy", "Vilyuy", "Vilyuy", "Vilyuy", "Anadyr", "Olenyok", "Olenyok", "Olenyok", "Olenyok", "Tom", "Tom", "Kamchatka River", "Kheta", "Tobol", "Tobol", "Tobol", "Tobol", "Nizhnyaya Tunguska", "Nizhnyaya Tunguska", "Nizhnyaya Tunguska", "Nizhnyaya Tunguska", "Nizhnyaya Tunguska", "Indigirka", "Indigirka", "Indigirka", "Indigirka", "Indigirka", "Indigirka", null, null, "Angara", "Angara", "Kama", "Kama", "Don", "Don", "Don", "Don", null, null, "Svir", "Svir", "Svir", "Daugava", "Daugava", "Daugava", "Vychegda", "Vychegda", "Vychegda", "Vychegda", "Svir" ],
-  "lakeNames" : [ "Lake Baikal", "Lake Ladoga", "Lake Onega", "Kuybyshev Reservoir", "Rybinsk Reservoir", "Taymyr", "Vilyuy Reservoir", "Bratsk Reservoir", "Khanka", "Zeya Reservoir", "Tsimlyansk Reservoir", "Lake Peipus", "Kama Reservoir", "Lake Chany", "Volgograd Reservoir", "Krasnoyarsk Reservoir", "Khantayskoye Lake", "Beloye Lake", "Lake Labaz" ]
+  "lakeNames" : [ "Lake Baikal", "Lake Ladoga", "Lake Onega", "Kuybyshev Reservoir", "Rybinsk Reservoir", "Taymyr", "Vilyuy Reservoir", "Bratsk Reservoir", "Khanka", "Zeya Reservoir", "Tsimlyansk Reservoir", "Lake Peipus", "Kama Reservoir", "Lake Chany", "Volgograd Reservoir", "Krasnoyarsk Reservoir", "Khantayskoye Lake", "Beloye Lake", "Lake Labaz" ],
+  "nameTranslations" : {
+    "Amur River" : {
+      "de" : [ "Amur" ],
+      "fr" : [ "Amour" ]
+    },
+    "Argun River" : {
+      "de" : [ "Argun" ],
+      "fr" : [ "Argoun" ]
+    },
+    "Beloye Lake" : {
+      "de" : [ "Weißer" ],
+      "fr" : [ "Beloïe" ]
+    },
+    "Biya" : {
+      "de" : [ "Bija" ],
+      "fr" : [ "Biia" ]
+    },
+    "Bratsk Reservoir" : {
+      "de" : [ "Bratsker Stausee" ],
+      "fr" : [ "Bratsk" ]
+    },
+    "Daugava" : {
+      "de" : [ "Düna" ]
+    },
+    "Dnieper" : {
+      "de" : [ "Dnepr" ],
+      "fr" : [ "Dniepr" ]
+    },
+    "Indigirka" : {
+      "fr" : [ "Indiguirka" ]
+    },
+    "Irtysh" : {
+      "de" : [ "Irtysch" ],
+      "fr" : [ "Irtych" ]
+    },
+    "Kama Reservoir" : {
+      "de" : [ "Kamastausee" ],
+      "fr" : [ "Kama" ]
+    },
+    "Kamchatka River" : {
+      "de" : [ "Kamtschatka" ],
+      "fr" : [ "Kamtchatka" ]
+    },
+    "Khanka" : {
+      "de" : [ "Chankasee" ]
+    },
+    "Khantayskoye Lake" : {
+      "de" : [ "Chantaisee" ],
+      "fr" : [ "Khantaï" ]
+    },
+    "Kheta" : {
+      "de" : [ "Cheta" ],
+      "fr" : [ "Cheta" ]
+    },
+    "Krasnoyarsk Reservoir" : {
+      "de" : [ "Krasnojarsker Stausee" ]
+    },
+    "Kuybyshev Reservoir" : {
+      "de" : [ "Kuibyschewer Stausee" ],
+      "fr" : [ "Kouïbychev" ]
+    },
+    "Lake Baikal" : {
+      "de" : [ "Baikalsee" ],
+      "fr" : [ "Baïkal" ]
+    },
+    "Lake Chany" : {
+      "de" : [ "Tschanysee" ],
+      "fr" : [ "Tchany" ]
+    },
+    "Lake Labaz" : {
+      "de" : [ "Labassee" ],
+      "fr" : [ "Labaz" ]
+    },
+    "Lake Ladoga" : {
+      "de" : [ "Ladogasee" ],
+      "fr" : [ "Ladoga" ]
+    },
+    "Lake Onega" : {
+      "de" : [ "Onegasee" ],
+      "fr" : [ "Onega" ]
+    },
+    "Lake Peipus" : {
+      "de" : [ "Peipussee" ],
+      "fr" : [ "Peïpous" ]
+    },
+    "Lena River" : {
+      "de" : [ "Lena" ],
+      "fr" : [ "Léna" ]
+    },
+    "Little Yenisey" : {
+      "de" : [ "Kleiner Jenissei" ],
+      "fr" : [ "Petit Ienisseï" ]
+    },
+    "Nizhnyaya Tunguska" : {
+      "de" : [ "Untere Tunguska" ],
+      "fr" : [ "Toungouska Inférieure" ]
+    },
+    "Northern Dvina" : {
+      "de" : [ "Nördliche Dwina" ],
+      "fr" : [ "Dvina septentrionale" ]
+    },
+    "Olenyok" : {
+      "de" : [ "Olenjok" ],
+      "fr" : [ "Oleniok" ]
+    },
+    "Pechora" : {
+      "de" : [ "Petschora" ],
+      "fr" : [ "Petchora" ]
+    },
+    "Rybinsk Reservoir" : {
+      "de" : [ "Rybinsker Stausee" ],
+      "fr" : [ "Rybinsk" ]
+    },
+    "Shishged" : {
+      "de" : [ "Shishhid Gol" ]
+    },
+    "Sukhona" : {
+      "de" : [ "Suchona" ],
+      "fr" : [ "Soukhona" ]
+    },
+    "Svir" : {
+      "de" : [ "Swir" ]
+    },
+    "Taymyr" : {
+      "de" : [ "Taimyrsee" ],
+      "fr" : [ "Taïmyr" ]
+    },
+    "Taz" : {
+      "de" : [ "Tas" ]
+    },
+    "Tsimlyansk Reservoir" : {
+      "de" : [ "Zimljansker Stausee" ],
+      "fr" : [ "Tsimliansk" ]
+    },
+    "Ural" : {
+      "fr" : [ "Oural" ]
+    },
+    "Vilyuy" : {
+      "de" : [ "Wiljui" ],
+      "fr" : [ "Viliouï" ]
+    },
+    "Vilyuy Reservoir" : {
+      "de" : [ "Wiljui-Stausee" ],
+      "fr" : [ "Barrage de Viliouï" ]
+    },
+    "Volga" : {
+      "de" : [ "Wolga" ]
+    },
+    "Volgograd Reservoir" : {
+      "de" : [ "Wolgograder Stausee" ],
+      "fr" : [ "Volgograd" ]
+    },
+    "Vychegda" : {
+      "de" : [ "Wytschegda" ],
+      "fr" : [ "Vytchegda" ]
+    },
+    "Yenisei" : {
+      "de" : [ "Jenissei" ],
+      "fr" : [ "Ienisseï" ]
+    },
+    "Zeya Reservoir" : {
+      "de" : [ "Seja-Talsperre" ],
+      "fr" : [ "Barrage de la Zeïa" ]
+    }
+  }
 }

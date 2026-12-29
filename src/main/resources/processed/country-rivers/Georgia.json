@@ -33,5 +33,11 @@
   "longestRiver" : "Kura River",
   "majorNames" : [ ],
   "minorNames" : [ "Kura River", "Kura River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Kura River" : {
+      "de" : [ "Kura" ],
+      "fr" : [ "Koura" ]
+    }
+  }
 }

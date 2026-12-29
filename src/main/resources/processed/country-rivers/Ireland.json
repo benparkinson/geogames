@@ -33,5 +33,15 @@
   "longestRiver" : "Shannon",
   "majorNames" : [ ],
   "minorNames" : [ "Shannon", "Shannon", "Shannon", "Shannon", "Shannon", "Shannon", "Shannon" ],
-  "lakeNames" : [ "Lough Derg", "Lough Ree" ]
+  "lakeNames" : [ "Lough Derg", "Lough Ree" ],
+  "nameTranslations" : {
+    "Lough Derg" : {
+      "de" : [ "Derg" ],
+      "fr" : [ "Derg" ]
+    },
+    "Lough Ree" : {
+      "de" : [ "Ree" ],
+      "fr" : [ "Ree" ]
+    }
+  }
 }

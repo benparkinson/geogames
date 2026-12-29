@@ -33,5 +33,74 @@
   "longestRiver" : "Rio Grande",
   "majorNames" : [ "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande", "Rio Grande" ],
   "minorNames" : [ null, null, null, null, "Yaqui River", "Yaqui River", "Yaqui River", "Yaqui River", "Yaqui River", "Yaqui River", "Yaqui River", "Fuerte River", "Fuerte River", "Fuerte River", "Lerma River", "Lerma River", "Lerma River", "Lerma River", "Lerma River", "Lerma River", "Lerma River", null, null, null, null, "San Juan", "San Juan", "San Juan", "San Juan", "Moctezuma River", "Moctezuma River", null, null, null, null, "Río Verde", "Río Verde", null, null, "Balsas River", "Balsas River", null, null, null, null, null, null, null, "Río Verde", "Grijalva River", "Grijalva River", "Grijalva River", "Grijalva River", "Grijalva River", "Rio Conchos", "Rio Conchos", "Rio Conchos", "Rio Conchos", "Rio Conchos", "Balsas River", "Balsas River", "Balsas River", "Balsas River", "Balsas River", "Balsas River", "Balsas River", "Balsas River", null, null, null, null, "Río Grande de Santiago", "Río Grande de Santiago", "Río Grande de Santiago", "Río Grande de Santiago", "Río Grande de Santiago", "Río Grande de Santiago", "Río Grande de Santiago", "Río Verde", "Río Verde", "Río Verde", null, null, "Usumacinta River", "Usumacinta River", "Usumacinta River", "Colorado River", null, "Chixoy River" ],
-  "lakeNames" : [ null, "Lake Chapala", null, null, "Falcon International Reservoir", "Lake Novillo", "Miguel Alemán Lake", null, null, "Amistad Reservoir", null, null ]
+  "lakeNames" : [ null, "Lake Chapala", null, null, "Falcon International Reservoir", "Lake Novillo", "Miguel Alemán Lake", null, null, "Amistad Reservoir", null, null ],
+  "nameTranslations" : {
+    "Amistad Reservoir" : {
+      "de" : [ "Amistad-Stausee" ]
+    },
+    "Balsas River" : {
+      "de" : [ "Balsas" ],
+      "fr" : [ "Balsas" ]
+    },
+    "Chixoy River" : {
+      "de" : [ "Chixoy" ],
+      "fr" : [ "Chixoy" ]
+    },
+    "Colorado River" : {
+      "de" : [ "Colorado" ],
+      "fr" : [ "Colorado" ]
+    },
+    "Falcon International Reservoir" : {
+      "de" : [ "Falcon Lake" ],
+      "fr" : [ "Falcon International" ]
+    },
+    "Fuerte River" : {
+      "de" : [ "Fuerte" ],
+      "fr" : [ "Fuerte" ]
+    },
+    "Grijalva River" : {
+      "de" : [ "Grijalva" ],
+      "fr" : [ "Grijalva" ]
+    },
+    "Lake Chapala" : {
+      "de" : [ "Chapalasee" ],
+      "fr" : [ "Chapala" ]
+    },
+    "Lerma River" : {
+      "de" : [ "Lerma" ],
+      "fr" : [ "Lerma" ]
+    },
+    "Miguel Alemán Lake" : {
+      "de" : [ "Talsperre Miguel Alemán" ],
+      "fr" : [ "Presa Miguel Alemán" ]
+    },
+    "Moctezuma River" : {
+      "de" : [ "Rio Moctezuma" ],
+      "fr" : [ "Moctezuma" ]
+    },
+    "Rio Conchos" : {
+      "de" : [ "Conchos" ],
+      "fr" : [ "Conchos" ]
+    },
+    "Rio Grande" : {
+      "de" : [ "Grande" ],
+      "fr" : [ "Grande" ]
+    },
+    "Río Grande de Santiago" : {
+      "de" : [ "Grande de Santiago" ],
+      "fr" : [ "Grande de Santiago" ]
+    },
+    "Río Verde" : {
+      "de" : [ "Verde River" ],
+      "fr" : [ "Verde" ]
+    },
+    "Usumacinta River" : {
+      "de" : [ "Usumacinta" ],
+      "fr" : [ "Usumacinta" ]
+    },
+    "Yaqui River" : {
+      "de" : [ "Yaqui" ],
+      "fr" : [ "Yaqui" ]
+    }
+  }
 }

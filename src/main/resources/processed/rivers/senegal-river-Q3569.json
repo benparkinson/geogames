@@ -21,5 +21,9 @@
     "latitude" : 15.8057,
     "longitude" : -16.5423
   },
-  "countries" : [ "Mauritania", "Senegal", "Mali" ]
+  "countries" : [ "Mauritania", "Senegal", "Mali" ],
+  "translations" : {
+    "de" : [ "Senegal" ],
+    "fr" : [ "Sénégal" ]
+  }
 }

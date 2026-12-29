@@ -21,5 +21,9 @@
     "latitude" : -25.1913,
     "longitude" : 33.5292
   },
-  "countries" : [ "Mozambique", "South Africa", "Botswana", "Zimbabwe" ]
+  "countries" : [ "Mozambique", "South Africa", "Botswana", "Zimbabwe" ],
+  "translations" : {
+    "de" : [ "Limpopo" ],
+    "fr" : [ "Limpopo" ]
+  }
 }

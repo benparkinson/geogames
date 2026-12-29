@@ -21,5 +21,9 @@
     "latitude" : 8.9453,
     "longitude" : -61.1059
   },
-  "countries" : [ "Venezuela", "Colombia" ]
+  "countries" : [ "Venezuela", "Colombia" ],
+  "translations" : {
+    "de" : [ "Orinoco" ],
+    "fr" : [ "Orénoque" ]
+  }
 }

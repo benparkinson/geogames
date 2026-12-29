@@ -33,5 +33,141 @@
   "longestRiver" : "Ganges",
   "majorNames" : [ "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Ganges", "Indus", "Indus", "Indus", "Brahmaputra River", "Brahmaputra River", "Brahmaputra River", "Brahmaputra River" ],
   "minorNames" : [ "Kaladan River", "Kaladan River", "Son River", "Son River", "Son River", "Son River", null, null, null, null, null, null, "Betwa River", "Betwa River", "Betwa River", "Betwa River", "Parbati River", "Parbati River", "Parbati River", "Indravati River", "Indravati River", "Indravati River", null, null, "Ravi River", "Ravi River", "Ravi River", null, null, null, "Gandaki River", "Gandaki River", null, null, null, "Beas River", "Beas River", "Beas River", "Beas River", "Beas River", "Tungabhadra River", "Tungabhadra River", "Tungabhadra River", "Tungabhadra River", "Tungabhadra River", "Tungabhadra River", "Tungabhadra River", "Tungabhadra River", "Wainganga River", "Wainganga River", "Wainganga River", "Wainganga River", "Banas River", "Banas River", "Banas River", "Tel River", "Tel River", "Palar River", "Palar River", "Palar River", null, null, null, "Jhelum River", "Jhelum River", "Jhelum River", "Jhelum River", "Kaveri", "Kaveri", "Kaveri", "Kaveri", "Kaveri", "Kaveri", "Kaveri", "Kaveri", "Kaveri", "Chambal River", "Chambal River", "Chambal River", "Chambal River", "Chambal River", "Chambal River", "Chambal River", "Ghaghara River", "Ghaghara River", "Ghaghara River", null, null, "Manas River", "Manas River", "Bhima River", "Bhima River", "Bhima River", "Teesta River", "Teesta River", "Teesta River", "Mahi River", "Mahi River", "Mahi River", "Tapti River", "Tapti River", "Tapti River", null, null, "Penna River", "Penna River", "Penna River", "Penna River", "Brahmani River", "Brahmani River", "Sutlej", "Sutlej", "Sutlej", "Mahanadi", "Mahanadi", "Mahanadi", "Mahanadi", "Mahanadi", "Mahanadi", "Mahanadi", "Krishna River", "Krishna River", "Krishna River", "Krishna River", "Krishna River", "Krishna River", "Yamuna", "Yamuna", "Yamuna", "Yamuna", "Yamuna", "Narmada", "Narmada", "Narmada", "Narmada", "Narmada", "Chenab River", "Chenab River", "Godavari River", "Godavari River", "Godavari River", "Godavari River", "Godavari River", "Godavari River", "Godavari River" ],
-  "lakeNames" : [ null, null, null, null, null, "Pangong Tso", "Gobind Sagar", null, "Stanley Reservoir", null ]
+  "lakeNames" : [ null, null, null, null, null, "Pangong Tso", "Gobind Sagar", null, "Stanley Reservoir", null ],
+  "nameTranslations" : {
+    "Banas River" : {
+      "de" : [ "Banas" ],
+      "fr" : [ "Banas" ]
+    },
+    "Beas River" : {
+      "de" : [ "Beas" ],
+      "fr" : [ "Beas" ]
+    },
+    "Betwa River" : {
+      "de" : [ "Betwa" ],
+      "fr" : [ "Betwâ" ]
+    },
+    "Bhima River" : {
+      "de" : [ "Bhima" ],
+      "fr" : [ "Bhima" ]
+    },
+    "Brahmani River" : {
+      "de" : [ "Brahmani" ],
+      "fr" : [ "Brahmani" ]
+    },
+    "Brahmaputra River" : {
+      "de" : [ "Brahmaputra" ],
+      "fr" : [ "Brahmapoutre" ]
+    },
+    "Chambal River" : {
+      "de" : [ "Chambal" ],
+      "fr" : [ "Chambal" ]
+    },
+    "Chenab River" : {
+      "de" : [ "Chanab" ],
+      "fr" : [ "Chenab" ]
+    },
+    "Gandaki River" : {
+      "de" : [ "Kali Gandaki" ],
+      "fr" : [ "Gandaki" ]
+    },
+    "Ganges" : {
+      "fr" : [ "Gange" ]
+    },
+    "Ghaghara River" : {
+      "de" : [ "Ghaghara" ],
+      "fr" : [ "Karnali" ]
+    },
+    "Gobind Sagar" : {
+      "de" : [ "Gobindsagar-Stausee" ]
+    },
+    "Godavari River" : {
+      "de" : [ "Godavari" ],
+      "fr" : [ "Godâvarî" ]
+    },
+    "Indravati River" : {
+      "de" : [ "Indravati" ],
+      "fr" : [ "Indravati" ]
+    },
+    "Jhelum River" : {
+      "de" : [ "Jhelam" ],
+      "fr" : [ "Jhelum" ]
+    },
+    "Kaladan River" : {
+      "fr" : [ "Kaladan" ]
+    },
+    "Kaveri" : {
+      "fr" : [ "Kâverî" ]
+    },
+    "Krishna River" : {
+      "de" : [ "Krishna" ],
+      "fr" : [ "Krishnâ" ]
+    },
+    "Mahanadi" : {
+      "de" : [ "Mahäna Nadï" ],
+      "fr" : [ "Mahäna Nadï" ]
+    },
+    "Mahi River" : {
+      "de" : [ "Mahi" ],
+      "fr" : [ "Mahi" ]
+    },
+    "Manas River" : {
+      "de" : [ "Manas" ],
+      "fr" : [ "Manas" ]
+    },
+    "Narmada" : {
+      "fr" : [ "Narmadâ" ]
+    },
+    "Palar River" : {
+      "de" : [ "Palar" ],
+      "fr" : [ "Palar" ]
+    },
+    "Pangong Tso" : {
+      "fr" : [ "Pangong" ]
+    },
+    "Parbati River" : {
+      "de" : [ "Parbati" ],
+      "fr" : [ "Parbati" ]
+    },
+    "Penna River" : {
+      "de" : [ "Pennar" ],
+      "fr" : [ "Pennar" ]
+    },
+    "Ravi River" : {
+      "de" : [ "Ravi" ],
+      "fr" : [ "Ravi" ]
+    },
+    "Son River" : {
+      "de" : [ "Son" ],
+      "fr" : [ "Son" ]
+    },
+    "Stanley Reservoir" : {
+      "fr" : [ "Stanley" ]
+    },
+    "Sutlej" : {
+      "de" : [ "Satluj" ]
+    },
+    "Tapti River" : {
+      "de" : [ "Tapti" ],
+      "fr" : [ "Tapti" ]
+    },
+    "Teesta River" : {
+      "de" : [ "Tista" ],
+      "fr" : [ "Teesta" ]
+    },
+    "Tel River" : {
+      "de" : [ "Tel" ],
+      "fr" : [ "Tel" ]
+    },
+    "Tungabhadra River" : {
+      "de" : [ "Tungabhadra" ],
+      "fr" : [ "Tungabhadrâ" ]
+    },
+    "Wainganga River" : {
+      "fr" : [ "Wainganga" ]
+    },
+    "Yamuna" : {
+      "fr" : [ "Yamunâ" ]
+    }
+  }
 }

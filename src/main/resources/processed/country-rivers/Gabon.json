@@ -33,5 +33,27 @@
   "longestRiver" : "Ogooué River",
   "majorNames" : [ ],
   "minorNames" : [ "Ogooué River", "Ogooué River", "Ogooué River", "Ogooué River", "Ogooué River", "Ogooué River", "Ogooué River", "Ngounie River", "Ngounie River", "Ngounie River", null, null, "Ivindo River", "Ivindo River", "Benito River", "Benito River" ],
-  "lakeNames" : [ "Lac Onangué" ]
+  "lakeNames" : [ "Lac Onangué" ],
+  "nameTranslations" : {
+    "Benito River" : {
+      "de" : [ "Mbini" ],
+      "fr" : [ "Mbini" ]
+    },
+    "Ivindo River" : {
+      "de" : [ "Ivindo" ],
+      "fr" : [ "Ivindo" ]
+    },
+    "Lac Onangué" : {
+      "de" : [ "Onague-See" ],
+      "fr" : [ "Onangué" ]
+    },
+    "Ngounie River" : {
+      "de" : [ "Ngounié" ],
+      "fr" : [ "Ngounié" ]
+    },
+    "Ogooué River" : {
+      "de" : [ "Ogooué" ],
+      "fr" : [ "Ogooué" ]
+    }
+  }
 }

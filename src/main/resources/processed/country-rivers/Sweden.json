@@ -33,5 +33,26 @@
   "longestRiver" : "Dalälven",
   "majorNames" : [ ],
   "minorNames" : [ "Kalix River", "Kalix River", "Kalix River", "Kalix River", "Kalix River", "Kalix River", "Indalsälven", "Indalsälven", "Indalsälven", "Indalsälven", "Indalsälven", "Indalsälven", "Klarälven", "Klarälven", "Klarälven", "Klarälven", null, null, null, null, null, "Muonio River", "Muonio River", "Muonio River", "Ångermanälven", "Ångermanälven", "Ångermanälven", "Ångermanälven", "Ångermanälven", null, null, null, "Skellefte River", "Skellefte River", "Skellefte River", "Skellefte River", "Skellefte River", "Skellefte River", null, null, null, null, null, "Dalälven", "Dalälven", "Dalälven", "Dalälven", "Dalälven", "Dalälven", "Dalälven", "Dalälven", "Dalälven", null ],
-  "lakeNames" : [ "Vänern", "Vättern", "Mälaren", "Storsjön", "Hjälmaren", "Torneträsk", null, "Uddjaure", "Siljan", "Virihaure", null, "Stora Lulevatten", "Randijaure", null, "Akkajaure", "Storavan", "Storuman Lake", "Bolmen", null, null, null, "Hornavan", null, "Åsnen", null, null, null, null ]
+  "lakeNames" : [ "Vänern", "Vättern", "Mälaren", "Storsjön", "Hjälmaren", "Torneträsk", null, "Uddjaure", "Siljan", "Virihaure", null, "Stora Lulevatten", "Randijaure", null, "Akkajaure", "Storavan", "Storuman Lake", "Bolmen", null, null, null, "Hornavan", null, "Åsnen", null, null, null, null ],
+  "nameTranslations" : {
+    "Kalix River" : {
+      "de" : [ "Kalixälven" ],
+      "fr" : [ "Kalixälven" ]
+    },
+    "Muonio River" : {
+      "de" : [ "Muonio älv" ],
+      "fr" : [ "Muonio" ]
+    },
+    "Mälaren" : {
+      "fr" : [ "Mälar" ]
+    },
+    "Skellefte River" : {
+      "de" : [ "Skellefte älv" ],
+      "fr" : [ "Skellefteälven" ]
+    },
+    "Storuman Lake" : {
+      "de" : [ "Storuman" ],
+      "fr" : [ "Storuman" ]
+    }
+  }
 }

@@ -33,5 +33,15 @@
   "longestRiver" : "Ghaghara River",
   "majorNames" : [ ],
   "minorNames" : [ "Gandaki River", "Gandaki River", "Ghaghara River", "Ghaghara River", null ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Gandaki River" : {
+      "de" : [ "Kali Gandaki" ],
+      "fr" : [ "Gandaki" ]
+    },
+    "Ghaghara River" : {
+      "de" : [ "Ghaghara" ],
+      "fr" : [ "Karnali" ]
+    }
+  }
 }

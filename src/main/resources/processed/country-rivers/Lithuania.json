@@ -33,5 +33,10 @@
   "longestRiver" : "Neris",
   "majorNames" : [ ],
   "minorNames" : [ "Neris", "Neris", null, null ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Neris" : {
+      "fr" : [ "Néris" ]
+    }
+  }
 }

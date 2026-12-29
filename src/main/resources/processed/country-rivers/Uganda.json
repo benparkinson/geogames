@@ -33,5 +33,35 @@
   "longestRiver" : "White Nile",
   "majorNames" : [ "White Nile", "White Nile", "White Nile", "White Nile", "White Nile", "White Nile", "Kagera River", "Kagera River", "White Nile", "White Nile" ],
   "minorNames" : [ "Semliki River", "Semliki River", "Semliki River" ],
-  "lakeNames" : [ "Lake Victoria", "Lake Albert", "Lake Edward", "Lake Kyoga", "Lake Kwania" ]
+  "lakeNames" : [ "Lake Victoria", "Lake Albert", "Lake Edward", "Lake Kyoga", "Lake Kwania" ],
+  "nameTranslations" : {
+    "Kagera River" : {
+      "de" : [ "Kagera-Nil" ],
+      "fr" : [ "Kagera" ]
+    },
+    "Lake Albert" : {
+      "de" : [ "Albertsee" ],
+      "fr" : [ "Albert" ]
+    },
+    "Lake Edward" : {
+      "de" : [ "Eduardsee" ],
+      "fr" : [ "Édouard" ]
+    },
+    "Lake Kyoga" : {
+      "de" : [ "Kyogasee" ],
+      "fr" : [ "Kyoga" ]
+    },
+    "Lake Victoria" : {
+      "de" : [ "Victoriasee" ],
+      "fr" : [ "Victoria" ]
+    },
+    "Semliki River" : {
+      "de" : [ "Semliki" ],
+      "fr" : [ "Semliki" ]
+    },
+    "White Nile" : {
+      "de" : [ "Weißer Nil" ],
+      "fr" : [ "Nil Blanc" ]
+    }
+  }
 }

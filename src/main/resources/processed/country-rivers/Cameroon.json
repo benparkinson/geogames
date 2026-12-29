@@ -33,5 +33,42 @@
   "longestRiver" : "Dja River",
   "majorNames" : [ "Benue River", "Benue River", "Benue River" ],
   "minorNames" : [ null, null, null, null, null, null, "Dja River", "Dja River", "Dja River", "Mbam River", "Mbam River", "Mbam River", null, null, "Vina", "Vina", "Logone River", "Logone River", "Chari River", "Chari River", "Lom", "Lom", "Lom", "Kadeï", "Kadeï", "Kadeï", "Sanaga", "Sanaga" ],
-  "lakeNames" : [ "Lake Chad", "Mbakaou Reservoir" ]
+  "lakeNames" : [ "Lake Chad", "Mbakaou Reservoir" ],
+  "nameTranslations" : {
+    "Benue River" : {
+      "de" : [ "Benue" ],
+      "fr" : [ "Bénoué" ]
+    },
+    "Chari River" : {
+      "de" : [ "Schari" ],
+      "fr" : [ "Chari" ]
+    },
+    "Dja River" : {
+      "de" : [ "Dja" ],
+      "fr" : [ "Dja" ]
+    },
+    "Kadeï" : {
+      "de" : [ "Kadéï" ],
+      "fr" : [ "Kadéï" ]
+    },
+    "Lake Chad" : {
+      "de" : [ "Tschadsee" ],
+      "fr" : [ "Tchad" ]
+    },
+    "Logone River" : {
+      "de" : [ "Logone" ],
+      "fr" : [ "Logone" ]
+    },
+    "Mbakaou Reservoir" : {
+      "de" : [ "Mbakaou" ],
+      "fr" : [ "Mbakaou" ]
+    },
+    "Mbam River" : {
+      "de" : [ "Mbam" ],
+      "fr" : [ "Mbam" ]
+    },
+    "Vina" : {
+      "de" : [ "Vina River" ]
+    }
+  }
 }

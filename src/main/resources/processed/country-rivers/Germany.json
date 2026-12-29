@@ -33,5 +33,24 @@
   "longestRiver" : "Rhine",
   "majorNames" : [ "Rhine", "Rhine", "Oder", "Rhine", "Rhine", "Rhine", "Rhine", "Rhine", "Rhine", "Rhine", "Rhine", "Danube", "Danube", "Danube", "Danube", "Danube", "Danube" ],
   "minorNames" : [ "Inn", "Main", "Main", "Main", "Ems", "Ems", "Ems", "Meuse", "Moselle", "Weser", "Weser", "Weser", "Elbe", "Elbe", "Elbe", "Elbe", "Elbe" ],
-  "lakeNames" : [ "Lake Constance", "Müritz" ]
+  "lakeNames" : [ "Lake Constance", "Müritz" ],
+  "nameTranslations" : {
+    "Danube" : {
+      "de" : [ "Donau" ]
+    },
+    "Lake Constance" : {
+      "de" : [ "Bodensee" ],
+      "fr" : [ "Constance" ]
+    },
+    "Meuse" : {
+      "de" : [ "Maas" ]
+    },
+    "Moselle" : {
+      "de" : [ "Mosel" ]
+    },
+    "Rhine" : {
+      "de" : [ "Rhein" ],
+      "fr" : [ "Rhin" ]
+    }
+  }
 }

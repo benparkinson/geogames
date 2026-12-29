@@ -33,5 +33,19 @@
   "longestRiver" : "Tone River",
   "majorNames" : [ ],
   "minorNames" : [ "Tone River", "Tone River", "Tone River", null, null, "Ishikari River", "Ishikari River", "Ishikari River" ],
-  "lakeNames" : [ "Lake Biwa" ]
+  "lakeNames" : [ "Lake Biwa" ],
+  "nameTranslations" : {
+    "Ishikari River" : {
+      "de" : [ "Ishikari" ],
+      "fr" : [ "Ishikari-gawa" ]
+    },
+    "Lake Biwa" : {
+      "de" : [ "Biwa" ],
+      "fr" : [ "Biwa" ]
+    },
+    "Tone River" : {
+      "de" : [ "Tone" ],
+      "fr" : [ "Tone-gawa" ]
+    }
+  }
 }

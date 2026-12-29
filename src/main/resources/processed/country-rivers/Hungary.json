@@ -33,5 +33,21 @@
   "longestRiver" : "Tisza",
   "majorNames" : [ "Danube" ],
   "minorNames" : [ "Mureș River", null, null, "Mur", "Mur", "Mur", "Tisza", "Tisza", null, null, "Tisza" ],
-  "lakeNames" : [ "Lake Balaton" ]
+  "lakeNames" : [ "Lake Balaton" ],
+  "nameTranslations" : {
+    "Danube" : {
+      "de" : [ "Donau" ]
+    },
+    "Lake Balaton" : {
+      "de" : [ "Balaton" ],
+      "fr" : [ "Balaton" ]
+    },
+    "Mureș River" : {
+      "de" : [ "Mureș" ],
+      "fr" : [ "Mureș" ]
+    },
+    "Tisza" : {
+      "de" : [ "Theiß" ]
+    }
+  }
 }

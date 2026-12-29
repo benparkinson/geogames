@@ -21,5 +21,9 @@
     "latitude" : 38.819,
     "longitude" : -90.1331
   },
-  "countries" : [ "United States of America" ]
+  "countries" : [ "United States of America" ],
+  "translations" : {
+    "de" : [ "Missouri" ],
+    "fr" : [ "Missouri" ]
+  }
 }

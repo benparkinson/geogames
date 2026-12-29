@@ -21,5 +21,9 @@
     "latitude" : -27.3144,
     "longitude" : -58.6048
   },
-  "countries" : [ "Brazil", "Paraguay", "Argentina" ]
+  "countries" : [ "Brazil", "Paraguay", "Argentina" ],
+  "translations" : {
+    "de" : [ "Paraná" ],
+    "fr" : [ "Paraná" ]
+  }
 }

@@ -33,5 +33,11 @@
   "longestRiver" : "Oti River",
   "majorNames" : [ ],
   "minorNames" : [ "Oti River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Oti River" : {
+      "de" : [ "Oti" ],
+      "fr" : [ "Pendjari" ]
+    }
+  }
 }

@@ -237,4 +237,46 @@ class RiverAssemblerTest {
     assertThat(RiverAssembler.riverVariants("Rio River Grande"))
         .containsExactly("Rio River Grande");
   }
+
+  @Test
+  void translationsComeFromNaturalEarthAndAnOverrideReplacesThem() {
+    Map<String, List<String>> source = Map.of("de", List.of("Rhein"), "fr", List.of("Rhin"));
+    var feature = new NaturalEarthFeature("Q1", "Rhine", "Rhine", LONG_LINE, List.of(), source);
+    var plain =
+        assemble(Map.of("Q1", feature), Map.of("Q1", entry("Rhine", 5, "Europe")), Map.of());
+    var replaced =
+        assemble(
+            Map.of("Q1", feature),
+            Map.of("Q1", entry("Rhine", 5, "Europe")),
+            Map.of(
+                "Q1",
+                new RiverOverride(
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    Map.of("de", List.of("Rhein", "Der Rhein")))));
+
+    assertThat(plain.candidates().getFirst().translations()).isEqualTo(source);
+    assertThat(replaced.candidates().getFirst().translations())
+        .isEqualTo(Map.of("de", List.of("Rhein", "Der Rhein")));
+  }
+
+  @Test
+  void aRiverWithNoOtherLanguageNamesHasNoTranslations() {
+    var assembly =
+        assemble(
+            Map.of("Q1", group("Q1", "Odd", "Odd", LONG_LINE)),
+            Map.of("Q1", entry("Odd", 5, "Asia")),
+            Map.of());
+
+    assertThat(assembly.candidates().getFirst().translations()).isNull();
+  }
 }

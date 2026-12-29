@@ -33,5 +33,35 @@
   "longestRiver" : "Nile",
   "majorNames" : [ "Blue Nile", "Blue Nile", "Blue Nile", "Blue Nile", "Nile", "Nile", "Nile", "Nile", "Nile", "White Nile", "White Nile" ],
   "minorNames" : [ "Kotto River", "Atbarah River", "Atbarah River", "Atbarah River", "Tekezé River" ],
-  "lakeNames" : [ "Lake Nasser", null ]
+  "lakeNames" : [ "Lake Nasser", null ],
+  "nameTranslations" : {
+    "Atbarah River" : {
+      "de" : [ "Atbara" ],
+      "fr" : [ "Atbara" ]
+    },
+    "Blue Nile" : {
+      "de" : [ "Blauer Nil" ],
+      "fr" : [ "Nil Bleu" ]
+    },
+    "Kotto River" : {
+      "de" : [ "Kotto" ],
+      "fr" : [ "Kotto" ]
+    },
+    "Lake Nasser" : {
+      "de" : [ "Nassersee" ],
+      "fr" : [ "Nasser" ]
+    },
+    "Nile" : {
+      "de" : [ "Nil" ],
+      "fr" : [ "Nil" ]
+    },
+    "Tekezé River" : {
+      "de" : [ "Tekeze-Setit" ],
+      "fr" : [ "Tekezé" ]
+    },
+    "White Nile" : {
+      "de" : [ "Weißer Nil" ],
+      "fr" : [ "Nil Blanc" ]
+    }
+  }
 }

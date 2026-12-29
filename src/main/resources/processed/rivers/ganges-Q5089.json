@@ -21,5 +21,8 @@
     "latitude" : 22.598,
     "longitude" : 89.2931
   },
-  "countries" : [ "India", "Bangladesh" ]
+  "countries" : [ "India", "Bangladesh" ],
+  "translations" : {
+    "fr" : [ "Gange" ]
+  }
 }

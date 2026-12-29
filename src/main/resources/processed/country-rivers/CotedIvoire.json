@@ -33,5 +33,35 @@
   "longestRiver" : "Komoé River",
   "majorNames" : [ ],
   "minorNames" : [ "Bagoé", "Bagoé", "Bagoé", "Bagoé", "Bagoé", "Bagoé", null, null, "Komoé River", "Komoé River", "Komoé River", "Komoé River", null, null, "Bandama River", "Bandama River", "Bandama Blanc", "Bandama Blanc", "Baoulé", "Baoulé", "Sassandra River", "Sassandra River", "Sassandra River", "Sassandra River", "Sassandra River", "Sassandra River", "Sassandra River", "Black Volta" ],
-  "lakeNames" : [ "Lake Kossou", "Lake Buyo" ]
+  "lakeNames" : [ "Lake Kossou", "Lake Buyo" ],
+  "nameTranslations" : {
+    "Bandama Blanc" : {
+      "de" : [ "Weißer Bandama" ],
+      "fr" : [ "Bandama" ]
+    },
+    "Bandama River" : {
+      "de" : [ "Bandama" ],
+      "fr" : [ "Bandama" ]
+    },
+    "Black Volta" : {
+      "de" : [ "Schwarzer Volta" ],
+      "fr" : [ "Volta Noire" ]
+    },
+    "Komoé River" : {
+      "de" : [ "Comoé" ],
+      "fr" : [ "Comoé" ]
+    },
+    "Lake Buyo" : {
+      "de" : [ "Buyo-See" ],
+      "fr" : [ "Lac de Buyo" ]
+    },
+    "Lake Kossou" : {
+      "de" : [ "Kossoustausee" ],
+      "fr" : [ "Kossou" ]
+    },
+    "Sassandra River" : {
+      "de" : [ "Sassandra" ],
+      "fr" : [ "Sassandra" ]
+    }
+  }
 }

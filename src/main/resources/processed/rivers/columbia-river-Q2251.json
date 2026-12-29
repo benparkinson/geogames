@@ -21,5 +21,9 @@
     "latitude" : 46.1791,
     "longitude" : -123.1801
   },
-  "countries" : [ "United States of America", "Canada" ]
+  "countries" : [ "United States of America", "Canada" ],
+  "translations" : {
+    "de" : [ "Columbia" ],
+    "fr" : [ "fleuve Columbia" ]
+  }
 }

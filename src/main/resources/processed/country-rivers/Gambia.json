@@ -33,5 +33,11 @@
   "longestRiver" : null,
   "majorNames" : [ ],
   "minorNames" : [ "Gambia River", "Gambia River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Gambia River" : {
+      "de" : [ "Gambia" ],
+      "fr" : [ "Gambie" ]
+    }
+  }
 }

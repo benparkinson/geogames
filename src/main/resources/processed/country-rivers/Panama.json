@@ -33,5 +33,11 @@
   "longestRiver" : null,
   "majorNames" : [ ],
   "minorNames" : [ null, null, null, null ],
-  "lakeNames" : [ "Gatun Lake" ]
+  "lakeNames" : [ "Gatun Lake" ],
+  "nameTranslations" : {
+    "Gatun Lake" : {
+      "de" : [ "Gatúnsee" ],
+      "fr" : [ "Gatún" ]
+    }
+  }
 }

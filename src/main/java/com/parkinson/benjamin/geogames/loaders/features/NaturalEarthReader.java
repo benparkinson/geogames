@@ -27,6 +27,8 @@ public class NaturalEarthReader {
       JsonNode featureCollection, Set<String> skippedClasses) {
     Map<String, String> names = new LinkedHashMap<>();
     Map<String, String> namesEn = new LinkedHashMap<>();
+    Map<String, String> namesDe = new LinkedHashMap<>();
+    Map<String, String> namesFr = new LinkedHashMap<>();
     Map<String, List<List<double[]>>> lines = new LinkedHashMap<>();
     Map<String, List<List<List<double[]>>>> polygons = new LinkedHashMap<>();
 
@@ -55,6 +57,8 @@ public class NaturalEarthReader {
       }
       names.merge(qid, text(props.path("name")), (old, neu) -> old.isEmpty() ? neu : old);
       namesEn.merge(qid, text(props.path("name_en")), (old, neu) -> old.isEmpty() ? neu : old);
+      namesDe.merge(qid, text(props.path("name_de")), (old, neu) -> old.isEmpty() ? neu : old);
+      namesFr.merge(qid, text(props.path("name_fr")), (old, neu) -> old.isEmpty() ? neu : old);
     }
 
     Map<String, NaturalEarthFeature> result = new LinkedHashMap<>();
@@ -63,7 +67,12 @@ public class NaturalEarthReader {
             result.put(
                 qid,
                 new NaturalEarthFeature(
-                    qid, names.get(qid), namesEn.get(qid), parts, polygons.get(qid))));
+                    qid,
+                    names.get(qid),
+                    namesEn.get(qid),
+                    parts,
+                    polygons.get(qid),
+                    Translations.fromNames(namesDe.get(qid), namesFr.get(qid)))));
     return result;
   }
 

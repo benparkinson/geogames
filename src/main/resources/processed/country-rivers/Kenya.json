@@ -33,5 +33,23 @@
   "longestRiver" : "Tana River",
   "majorNames" : [ ],
   "minorNames" : [ null, null, "Tana River", "Tana River", "Tana River", "Tana River", "Tana River", "Tana River", "Tana River", null ],
-  "lakeNames" : [ "Lake Victoria", "Lake Turkana", "Lake Natron", null ]
+  "lakeNames" : [ "Lake Victoria", "Lake Turkana", "Lake Natron", null ],
+  "nameTranslations" : {
+    "Lake Natron" : {
+      "de" : [ "Natronsee" ],
+      "fr" : [ "Natron" ]
+    },
+    "Lake Turkana" : {
+      "de" : [ "Turkana" ],
+      "fr" : [ "Turkana" ]
+    },
+    "Lake Victoria" : {
+      "de" : [ "Victoriasee" ],
+      "fr" : [ "Victoria" ]
+    },
+    "Tana River" : {
+      "de" : [ "Tana" ],
+      "fr" : [ "Tana" ]
+    }
+  }
 }

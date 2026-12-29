@@ -33,5 +33,61 @@
   "longestRiver" : "Grande River",
   "majorNames" : [ "Grande River", "Grande River", "Grande River", "Grande River", "Mamoré River", "Guaporé River", "Madeira River", "Paraná River" ],
   "minorNames" : [ "San Miguel River", "San Miguel River", "San Miguel River", "San Miguel River", "San Miguel River", "San Miguel River", "San Miguel River", null, null, null, null, null, null, null, "Yapacaní River", "Yapacaní River", "Bermejo", "Bermejo", "Guaporé River", "Guaporé River", "Beni River", "Beni River", "Beni River", "Beni River", null, null, null, null, "Madre de Dios River", "Madre de Dios River", "Madre de Dios River", "Pilcomayo River", "Pilcomayo River", "Pilcomayo River" ],
-  "lakeNames" : [ "Titicaca", "Lake Poopó", null, "Laguna Huatunas", "Concepción Lake", null ]
+  "lakeNames" : [ "Titicaca", "Lake Poopó", null, "Laguna Huatunas", "Concepción Lake", null ],
+  "nameTranslations" : {
+    "Beni River" : {
+      "de" : [ "Beni" ],
+      "fr" : [ "Beni" ]
+    },
+    "Concepción Lake" : {
+      "de" : [ "Concepción" ],
+      "fr" : [ "Lagune Concepción" ]
+    },
+    "Grande River" : {
+      "de" : [ "Grande" ],
+      "fr" : [ "Grande" ]
+    },
+    "Guaporé River" : {
+      "de" : [ "Guaporé" ],
+      "fr" : [ "Guaporé" ]
+    },
+    "Laguna Huatunas" : {
+      "de" : [ "Huaytunas-See" ],
+      "fr" : [ "Lac Huay Tunas" ]
+    },
+    "Lake Poopó" : {
+      "de" : [ "Poopó" ],
+      "fr" : [ "Poopó" ]
+    },
+    "Madeira River" : {
+      "de" : [ "Madeira" ],
+      "fr" : [ "Madeira" ]
+    },
+    "Madre de Dios River" : {
+      "de" : [ "Madre de Dios" ],
+      "fr" : [ "Madre de Dios" ]
+    },
+    "Mamoré River" : {
+      "de" : [ "Mamoré" ],
+      "fr" : [ "Mamoré" ]
+    },
+    "Paraná River" : {
+      "de" : [ "Paraná" ],
+      "fr" : [ "Paraná" ]
+    },
+    "Pilcomayo River" : {
+      "de" : [ "Río Pilcomayo" ],
+      "fr" : [ "Pilcomayo" ]
+    },
+    "San Miguel River" : {
+      "fr" : [ "San Miguel" ]
+    },
+    "Titicaca" : {
+      "de" : [ "Titicacasee" ]
+    },
+    "Yapacaní River" : {
+      "de" : [ "Yapacaní" ],
+      "fr" : [ "Yapacaní" ]
+    }
+  }
 }

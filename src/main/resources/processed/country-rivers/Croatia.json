@@ -33,5 +33,18 @@
   "longestRiver" : "Sava",
   "majorNames" : [ "Danube" ],
   "minorNames" : [ "Sava", "Sava", "Mur", "Mur", "Mur", null, "Drava" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Danube" : {
+      "de" : [ "Donau" ]
+    },
+    "Drava" : {
+      "de" : [ "Drau" ],
+      "fr" : [ "Drave" ]
+    },
+    "Sava" : {
+      "de" : [ "Save" ],
+      "fr" : [ "Save" ]
+    }
+  }
 }

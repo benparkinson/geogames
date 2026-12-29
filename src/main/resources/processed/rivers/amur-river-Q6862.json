@@ -21,5 +21,9 @@
     "latitude" : 53.111,
     "longitude" : 140.7066
   },
-  "countries" : [ "Russia", "China" ]
+  "countries" : [ "Russia", "China" ],
+  "translations" : {
+    "de" : [ "Amur" ],
+    "fr" : [ "Amour" ]
+  }
 }

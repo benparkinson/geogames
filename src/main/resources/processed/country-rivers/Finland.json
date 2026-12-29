@@ -33,5 +33,33 @@
   "longestRiver" : "Kemijoki",
   "majorNames" : [ ],
   "minorNames" : [ "Jänisjoki", "Jänisjoki", "Muonio River", "Muonio River", "Muonio River", null, null, null, null, null, null, null, "Vuoksa", "Kemijoki", "Kemijoki", "Kemijoki", "Kemijoki", "Kemijoki", "Kemijoki", null ],
-  "lakeNames" : [ "Saimaa", "Päijänne", "Lake Inari", "Oulujärvi", "Pielinen", "Pyhäjärvi", null, null, "Lokka Reservoir", null, null, null, "Rikkavesi", null, "Porttipahta Reservoir", null, null, null, "Koitere", null, "Kemijärvi", null, null, null, null, "Pyhäjärvi", null, null, null, null, null ]
+  "lakeNames" : [ "Saimaa", "Päijänne", "Lake Inari", "Oulujärvi", "Pielinen", "Pyhäjärvi", null, null, "Lokka Reservoir", null, null, null, "Rikkavesi", null, "Porttipahta Reservoir", null, null, null, "Koitere", null, "Kemijärvi", null, null, null, null, "Pyhäjärvi", null, null, null, null, null ],
+  "nameTranslations" : {
+    "Lake Inari" : {
+      "de" : [ "Inarijärvi" ],
+      "fr" : [ "Inari" ]
+    },
+    "Lokka Reservoir" : {
+      "de" : [ "Lokka-Stausee" ],
+      "fr" : [ "Lokka" ]
+    },
+    "Muonio River" : {
+      "de" : [ "Muonio älv" ],
+      "fr" : [ "Muonio" ]
+    },
+    "Oulujärvi" : {
+      "fr" : [ "Oulu" ]
+    },
+    "Porttipahta Reservoir" : {
+      "de" : [ "Porttipahta-Stausee" ],
+      "fr" : [ "Porttipahta" ]
+    },
+    "Pyhäjärvi" : {
+      "fr" : [ "Pyhä" ]
+    },
+    "Vuoksa" : {
+      "de" : [ "Vuoksi" ],
+      "fr" : [ "Vuoksi" ]
+    }
+  }
 }

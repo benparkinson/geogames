@@ -33,5 +33,29 @@
   "longestRiver" : "Danube",
   "majorNames" : [ "Danube", "Danube", "Danube", "Danube", "Danube", "Danube", "Danube", null, null, null, null ],
   "minorNames" : [ "Ialomița River", "Ialomița River", "Ialomița River", "Olt River", "Olt River", "Olt River", "Mureș River", "Mureș River", "Mureș River", "Prut", "Prut", "Prut", null, "Tisza", "Tisza" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Danube" : {
+      "de" : [ "Donau" ]
+    },
+    "Ialomița River" : {
+      "de" : [ "Ialomița" ],
+      "fr" : [ "Ialomița" ]
+    },
+    "Mureș River" : {
+      "de" : [ "Mureș" ],
+      "fr" : [ "Mureș" ]
+    },
+    "Olt River" : {
+      "de" : [ "Olt" ],
+      "fr" : [ "Olt" ]
+    },
+    "Prut" : {
+      "de" : [ "Pruth" ],
+      "fr" : [ "Prout" ]
+    },
+    "Tisza" : {
+      "de" : [ "Theiß" ]
+    }
+  }
 }

@@ -33,5 +33,25 @@
   "longestRiver" : "Dnieper",
   "majorNames" : [ "Dnieper", "Dnieper" ],
   "minorNames" : [ null, "Western Bug", null, null, "Pripyat River", "Pripyat River", "Pripyat River", "Pripyat River", "Neris", "Neris", "Daugava" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Daugava" : {
+      "de" : [ "Düna" ]
+    },
+    "Dnieper" : {
+      "de" : [ "Dnepr" ],
+      "fr" : [ "Dniepr" ]
+    },
+    "Neris" : {
+      "fr" : [ "Néris" ]
+    },
+    "Pripyat River" : {
+      "de" : [ "Prypjat" ],
+      "fr" : [ "Pripiat" ]
+    },
+    "Western Bug" : {
+      "de" : [ "Bug" ],
+      "fr" : [ "Bug" ]
+    }
+  }
 }

@@ -33,5 +33,110 @@
   "longestRiver" : "Paraná River",
   "majorNames" : [ "Paraná River", "Neuquén River", "Neuquén River", "Río Negro", "Río Negro", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River", "Paraná River" ],
   "minorNames" : [ "Rio Chico (Santa Cruz)", "Rio Chico (Santa Cruz)", "Rio Chico (Santa Cruz)", "Gallegos River", "Gallegos River", "Gallegos River", null, null, "Carcarañá River", "Carcarañá River", "Limay River", "Limay River", "Limay River", "Limay River", null, "Chico River", "Chico River", "Dulce River", "Dulce River", "Dulce River", "Chico River", "Chico River", "Bermejo", "Bermejo", "Bermejo", "Bermejo", "Salado River", "Salado River", "Deseado River", "Deseado River", "Chubut River", "Chubut River", "Chubut River", "Chubut River", null, null, "Salado River", "Salado River", "Salado River", "Salado River", "Uruguay River", "Uruguay River", "Uruguay River", "Uruguay River", "Pilcomayo River", "Pilcomayo River", "San Juan River", "San Juan River", "Desaguadero River", "Colorado River", "Colorado River", "Colorado River", "Colorado River", "Santa Cruz River", "Santa Cruz River" ],
-  "lakeNames" : [ "Mar Chiquita", "Lake General Carrera", "Lake Argentino", "Viedma Lake", "O'Higgins/San Martín Lake", "Embalse Ezequiel Ramos Mexía", "Lake Colhué Huapi", "Lake Nahuel Huapi", "Lake Musters", "Cardiel Lake", null, "Laguna Iberá", "Laguna Iberá" ]
+  "lakeNames" : [ "Mar Chiquita", "Lake General Carrera", "Lake Argentino", "Viedma Lake", "O'Higgins/San Martín Lake", "Embalse Ezequiel Ramos Mexía", "Lake Colhué Huapi", "Lake Nahuel Huapi", "Lake Musters", "Cardiel Lake", null, "Laguna Iberá", "Laguna Iberá" ],
+  "nameTranslations" : {
+    "Carcarañá River" : {
+      "de" : [ "Carcarañá" ],
+      "fr" : [ "Carcarañá" ]
+    },
+    "Cardiel Lake" : {
+      "de" : [ "Cardiel-See" ],
+      "fr" : [ "Cardiel" ]
+    },
+    "Chico River" : {
+      "de" : [ "Chico" ]
+    },
+    "Chubut River" : {
+      "de" : [ "Chubut" ],
+      "fr" : [ "Chubut" ]
+    },
+    "Colorado River" : {
+      "de" : [ "Colorado" ],
+      "fr" : [ "Colorado" ]
+    },
+    "Desaguadero River" : {
+      "de" : [ "Salado del Oeste" ],
+      "fr" : [ "Desaguadero" ]
+    },
+    "Deseado River" : {
+      "de" : [ "Deseado" ],
+      "fr" : [ "Deseado" ]
+    },
+    "Dulce River" : {
+      "de" : [ "Río Dulce" ],
+      "fr" : [ "Dulce" ]
+    },
+    "Gallegos River" : {
+      "de" : [ "Gallegos" ],
+      "fr" : [ "Gallegos" ]
+    },
+    "Lake Argentino" : {
+      "de" : [ "Argentino" ],
+      "fr" : [ "Argentino" ]
+    },
+    "Lake Colhué Huapi" : {
+      "de" : [ "Lago Colhué Huapí" ],
+      "fr" : [ "Lac Colhué Huapi" ]
+    },
+    "Lake General Carrera" : {
+      "de" : [ "Buenos Aires / General Carrera" ],
+      "fr" : [ "Buenos Aires/General Carrera" ]
+    },
+    "Lake Musters" : {
+      "de" : [ "Lago Musters" ],
+      "fr" : [ "Musters" ]
+    },
+    "Lake Nahuel Huapi" : {
+      "de" : [ "Nahuel Huapi" ],
+      "fr" : [ "Nahuel Huapi" ]
+    },
+    "Limay River" : {
+      "de" : [ "Limay" ],
+      "fr" : [ "Limay" ]
+    },
+    "Neuquén River" : {
+      "de" : [ "Neuquén" ],
+      "fr" : [ "Neuquén" ]
+    },
+    "O'Higgins/San Martín Lake" : {
+      "de" : [ "O’Higgins" ],
+      "fr" : [ "O'Higgins" ]
+    },
+    "Paraná River" : {
+      "de" : [ "Paraná" ],
+      "fr" : [ "Paraná" ]
+    },
+    "Pilcomayo River" : {
+      "de" : [ "Río Pilcomayo" ],
+      "fr" : [ "Pilcomayo" ]
+    },
+    "Rio Chico (Santa Cruz)" : {
+      "de" : [ "Chico" ],
+      "fr" : [ "Chico" ]
+    },
+    "Río Negro" : {
+      "de" : [ "Negro" ],
+      "fr" : [ "Negro" ]
+    },
+    "Salado River" : {
+      "de" : [ "Río Salado" ],
+      "fr" : [ "Salado" ]
+    },
+    "San Juan River" : {
+      "de" : [ "San Juan" ],
+      "fr" : [ "San Juan" ]
+    },
+    "Santa Cruz River" : {
+      "de" : [ "Santa Cruz" ],
+      "fr" : [ "Santa Cruz" ]
+    },
+    "Uruguay River" : {
+      "de" : [ "Uruguay" ],
+      "fr" : [ "Uruguay" ]
+    },
+    "Viedma Lake" : {
+      "de" : [ "Viedma" ],
+      "fr" : [ "Viedma" ]
+    }
+  }
 }

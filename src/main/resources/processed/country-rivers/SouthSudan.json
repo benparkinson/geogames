@@ -33,5 +33,25 @@
   "longestRiver" : "White Nile",
   "majorNames" : [ "White Nile", "White Nile", "White Nile", "White Nile", "White Nile", "White Nile" ],
   "minorNames" : [ "Kangen River", "Kangen River", null, "Akobo River", "Sobat River", "Sobat River", "Bahr el Zeraf" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Akobo River" : {
+      "de" : [ "Akobo" ],
+      "fr" : [ "Akobo" ]
+    },
+    "Bahr el Zeraf" : {
+      "fr" : [ "Bahr el-Zeraf" ]
+    },
+    "Kangen River" : {
+      "fr" : [ "Kangen" ]
+    },
+    "Sobat River" : {
+      "de" : [ "Sobat" ],
+      "fr" : [ "Sobat" ]
+    },
+    "White Nile" : {
+      "de" : [ "Weißer Nil" ],
+      "fr" : [ "Nil Blanc" ]
+    }
+  }
 }

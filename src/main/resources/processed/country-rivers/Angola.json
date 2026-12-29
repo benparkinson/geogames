@@ -33,5 +33,53 @@
   "longestRiver" : "Okavango River",
   "majorNames" : [ "Zambezi", "Kasai River", "Kasai River", "Congo" ],
   "minorNames" : [ "Cuito River", "Cuito River", "Cuito River", "Cuito River", "Lungwebungu River", "Lungwebungu River", "Lucala River", "Lucala River", "Lucala River", "Kwilu River", "Kwilu River", null, null, null, "Cunene River", "Cunene River", "Cunene River", "Cunene River", "Cunene River", "Cuanza", "Cuanza", "Cuanza", "Cuanza", "Cuando River", "Cuando River", "Cuando River", "Okavango River", "Okavango River", "Okavango River", "Kwango River", "Kwango River", "Kwango River" ],
-  "lakeNames" : [ ]
+  "lakeNames" : [ ],
+  "nameTranslations" : {
+    "Congo" : {
+      "de" : [ "Kongo" ]
+    },
+    "Cuando River" : {
+      "de" : [ "Cuando" ],
+      "fr" : [ "Kwando" ]
+    },
+    "Cuanza" : {
+      "fr" : [ "Rio Cuanza" ]
+    },
+    "Cuito River" : {
+      "de" : [ "Cuito" ],
+      "fr" : [ "Rio Cuito" ]
+    },
+    "Cunene River" : {
+      "de" : [ "Kunene" ],
+      "fr" : [ "Kunene" ]
+    },
+    "Kasai River" : {
+      "de" : [ "Kasai" ],
+      "fr" : [ "Kasaï" ]
+    },
+    "Kwango River" : {
+      "de" : [ "Kwango" ],
+      "fr" : [ "Kwango" ]
+    },
+    "Kwilu River" : {
+      "de" : [ "Kwilu" ],
+      "fr" : [ "Kwilu" ]
+    },
+    "Lucala River" : {
+      "de" : [ "Lucala" ],
+      "fr" : [ "Lucala" ]
+    },
+    "Lungwebungu River" : {
+      "de" : [ "Lungwebungu" ],
+      "fr" : [ "Lungwebungu" ]
+    },
+    "Okavango River" : {
+      "de" : [ "Okavango" ],
+      "fr" : [ "Okavango" ]
+    },
+    "Zambezi" : {
+      "de" : [ "Sambesi" ],
+      "fr" : [ "Zambèze" ]
+    }
+  }
 }

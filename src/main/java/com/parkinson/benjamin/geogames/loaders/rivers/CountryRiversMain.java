@@ -142,6 +142,19 @@ public class CountryRiversMain {
       namesByCountry.put(country.name(), names);
     }
     Map<String, RiverCandidate> candidates = namedRivers(riversFile, wikidataFile, overridesFile);
+    Map<String, LakeCandidate> lakeCandidates =
+        lakeCandidates(lakesFile, lakesWikidataFile, lakesOverridesFile);
+    Map<String, Map<String, List<String>>> translationsByName = new HashMap<>();
+    for (LakeCandidate lake : lakeCandidates.values()) {
+      if (lake.translations() != null) {
+        translationsByName.putIfAbsent(lake.name(), lake.translations());
+      }
+    }
+    for (RiverCandidate river : candidates.values()) {
+      if (river.translations() != null) {
+        translationsByName.putIfAbsent(river.name(), river.translations());
+      }
+    }
     CountryLocator locator = new CountryLocator(countries, MIN_SHORE_KM);
     Map<String, Double> tolerances = new HashMap<>();
     for (Country country : countries) {
@@ -151,9 +164,7 @@ public class CountryRiversMain {
     }
 
     Clipped clipped = clipRivers(riversFile, overridesFile, locator);
-    Map<String, List<Lake>> lakesByCountry =
-        collectLakes(
-            lakesFile, lakeNames(lakesFile, lakesWikidataFile, lakesOverridesFile), locator);
+    Map<String, List<Lake>> lakesByCountry = collectLakes(lakesFile, lakeCandidates, locator);
 
     // One file for each country with at least one stretch of river.
     Files.createDirectories(outDir);
@@ -179,6 +190,7 @@ public class CountryRiversMain {
                       entry.getValue(),
                       candidates)
                   .orElse(null),
+              translationsByName,
               outDir);
       if (written.isEmpty()) {
         continue;
@@ -258,26 +270,27 @@ public class CountryRiversMain {
   }
 
   /**
-   * Every lake's name by Wikidata ID, as {@link com.parkinson.benjamin.geogames.loaders.lakes
-   * .LakeLoaderMain} spells them (names, aliases and overrides) but without its continent quotas.
+   * Every lake by Wikidata ID, as {@link com.parkinson.benjamin.geogames.loaders.lakes
+   * .LakeLoaderMain} builds them (names, aliases and overrides) but without its continent quotas.
    */
-  private static Map<String, String> lakeNames(
+  private static Map<String, LakeCandidate> lakeCandidates(
       Path lakesFile, Path wikidataFile, Path overridesFile) throws IOException {
     Map<String, WikidataEntry> wikidata = GeoJson.readValue(wikidataFile, new TypeReference<>() {});
     Map<String, LakeOverride> overrides =
         GeoJson.readValue(overridesFile, new TypeReference<>() {});
     Map<String, NaturalEarthFeature> groups = new NaturalEarthReader().read(lakesFile, Set.of());
-    Map<String, String> names = new HashMap<>();
+    Map<String, LakeCandidate> candidates = new HashMap<>();
     for (LakeCandidate candidate :
         new LakeAssembler().assemble(groups, wikidata, overrides).candidates()) {
-      names.put(candidate.qid(), candidate.name());
+      candidates.put(candidate.qid(), candidate);
     }
-    return names;
+    return candidates;
   }
 
   /** The big lakes, whole, given to every country on their shore. */
   private static Map<String, List<Lake>> collectLakes(
-      Path lakesFile, Map<String, String> namesByQid, CountryLocator locator) throws IOException {
+      Path lakesFile, Map<String, LakeCandidate> lakesByQid, CountryLocator locator)
+      throws IOException {
     Map<String, List<Lake>> lakesByCountry = new TreeMap<>();
     for (JsonNode feature : GeoJson.readTree(lakesFile).path("features")) {
       List<List<List<double[]>>> raw = GeoJsonCoordinates.polygons(feature.path("geometry"));
@@ -289,7 +302,12 @@ public class CountryRiversMain {
         continue;
       }
       String qid = NaturalEarthReader.wikidataId(feature.path("properties"));
-      Lake lake = new Lake(LakeGeometry.areaKm2(simplified), simplified, namesByQid.get(qid));
+      LakeCandidate candidate = lakesByQid.get(qid);
+      Lake lake =
+          new Lake(
+              LakeGeometry.areaKm2(simplified),
+              simplified,
+              candidate == null ? null : candidate.name());
       for (String country : locator.locateRings(simplified).countries()) {
         lakesByCountry.computeIfAbsent(country, key -> new ArrayList<>()).add(lake);
       }
@@ -308,6 +326,7 @@ public class CountryRiversMain {
       double tolerance,
       Map<String, RiverCandidate> candidates,
       String longestRiver,
+      Map<String, Map<String, List<String>>> translationsByName,
       Path outDir)
       throws IOException {
     List<Kept> kept = CountryRiverLimits.simplified(runs, tolerance);
@@ -334,6 +353,17 @@ public class CountryRiversMain {
     List<Kept> minor =
         kept.stream().filter(k -> k.run().scalerank() > MAJOR_MAX_SCALERANK).toList();
 
+    List<String> majorNames = lineNames(major, candidates);
+    List<String> minorNames = lineNames(minor, candidates);
+    List<String> lakeNames = CountryLakes.polygonNames(keptLakes);
+    Map<String, Map<String, List<String>>> nameTranslations =
+        nameTranslations(
+            translationsByName,
+            List.of(
+                longestRiver == null ? List.of() : List.of(longestRiver),
+                majorNames,
+                minorNames,
+                lakeNames));
     CountryRivers rivers =
         new CountryRivers(
             name,
@@ -341,9 +371,10 @@ public class CountryRiversMain {
             lineData(name, minor),
             CountryLakes.lakeData(name, keptLakes),
             longestRiver,
-            lineNames(major, candidates),
-            lineNames(minor, candidates),
-            CountryLakes.polygonNames(keptLakes));
+            majorNames,
+            minorNames,
+            lakeNames,
+            nameTranslations);
     String file = convertCountryNameToFileName(name);
     Path path = outDir.resolve(file);
     Files.writeString(path, GeoJson.prettyWriter().writeValueAsString(rivers) + "\n");
@@ -363,6 +394,23 @@ public class CountryRiversMain {
             droppedForSize,
             lakes.size() - keptLakes.size(),
             Files.size(path)));
+  }
+
+  /**
+   * The translations of every name in the lists that has any, by English name; null when none has.
+   */
+  private static Map<String, Map<String, List<String>>> nameTranslations(
+      Map<String, Map<String, List<String>>> translationsByName, List<List<String>> lists) {
+    Map<String, Map<String, List<String>>> result = new TreeMap<>();
+    for (List<String> list : lists) {
+      for (String name : list) {
+        Map<String, List<String>> translations = name == null ? null : translationsByName.get(name);
+        if (translations != null) {
+          result.put(name, translations);
+        }
+      }
+    }
+    return result.isEmpty() ? null : result;
   }
 
   /** The name of each line of {@link #lineData}: its river's, or null when it isn't a named one. */

@@ -21,5 +21,9 @@
     "latitude" : 51.8237,
     "longitude" : 4.9854
   },
-  "countries" : [ "Germany", "Switzerland", "France", "Netherlands", "Austria" ]
+  "countries" : [ "Germany", "Switzerland", "France", "Netherlands", "Austria" ],
+  "translations" : {
+    "de" : [ "Rhein" ],
+    "fr" : [ "Rhin" ]
+  }
 }

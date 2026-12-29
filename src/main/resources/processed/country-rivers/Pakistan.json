@@ -33,5 +33,22 @@
   "longestRiver" : "Indus",
   "majorNames" : [ "Indus", "Indus", "Indus", "Indus", "Indus", "Indus", "Indus", "Indus", "Indus", "Indus", "Indus" ],
   "minorNames" : [ "Ravi River", "Ravi River", "Ravi River", "Jhelum River", "Jhelum River", "Jhelum River", "Sutlej", "Sutlej", "Chenab River", "Chenab River", "Chenab River", "Chenab River", "Chenab River", "Chenab River" ],
-  "lakeNames" : [ null, null ]
+  "lakeNames" : [ null, null ],
+  "nameTranslations" : {
+    "Chenab River" : {
+      "de" : [ "Chanab" ],
+      "fr" : [ "Chenab" ]
+    },
+    "Jhelum River" : {
+      "de" : [ "Jhelam" ],
+      "fr" : [ "Jhelum" ]
+    },
+    "Ravi River" : {
+      "de" : [ "Ravi" ],
+      "fr" : [ "Ravi" ]
+    },
+    "Sutlej" : {
+      "de" : [ "Satluj" ]
+    }
+  }
 }
