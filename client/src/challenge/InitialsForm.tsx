@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { useSetInitials } from "../api/challenges";
 import { hasStatus } from "../api/http";
+import { useMessages } from "../i18n/useMessages";
 import { Button, Notice, Spinner } from "../ui";
 
 const MAX_LENGTH = 3;
@@ -9,6 +10,7 @@ const NOT_ALLOWED = /[^a-z.,'_!?&*-]/gi;
 
 /** Arcade-style initials for a score near the top of a leaderboard. They are entered once: saving removes the box. */
 export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.Element | null {
+  const m = useMessages().challenge;
   const inputId = useId();
   const [value, setValue] = useState("");
   const save = useSetInitials(gameId);
@@ -31,7 +33,7 @@ export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.
   return (
     <form className="gg-initials" onSubmit={handleSubmit}>
       <label className="gg-initials__label" htmlFor={inputId}>
-        Your initials for the leaderboard
+        {m.initialsLabel}
       </label>
       <div className="gg-initials__row">
         <input
@@ -51,17 +53,11 @@ export default function InitialsForm({ gameId }: { gameId: string }): React.JSX.
           onChange={handleChange}
         />
         <Button type="submit" variant="secondary" disabled={!value || save.isPending}>
-          {save.isPending ? <Spinner size="sm" /> : "Save"}
+          {save.isPending ? <Spinner size="sm" /> : m.save}
         </Button>
       </div>
-      <p className="gg-initials__caption gg-text-muted">So friends you challenge know who to beat.</p>
-      {save.isError && (
-        <Notice>
-          {hasStatus(save.error, 400)
-            ? "Those initials can't be used. Try others."
-            : "Couldn't save your initials. Try again."}
-        </Notice>
-      )}
+      <p className="gg-initials__caption gg-text-muted">{m.initialsCaption}</p>
+      {save.isError && <Notice>{hasStatus(save.error, 400) ? m.initialsRejected : m.initialsFailed}</Notice>}
     </form>
   );
 }

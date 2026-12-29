@@ -2,6 +2,7 @@ import type { AppProps } from "next/app";
 import Head from "next/head";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { useDocumentLanguage } from "../src/i18n/useMessages";
 import { queryClient } from "../src/api/queryClient";
 import { PageMeta } from "../src/components/PageMeta";
 import { UpdateNotice } from "../src/components/UpdateNotice";
@@ -15,6 +16,7 @@ import "../src/theme/components.css";
 import "../src/styles.css";
 
 export default function MyApp({ Component, pageProps }: AppProps): React.JSX.Element {
+  useDocumentLanguage();
   return (
     <>
       <Head>

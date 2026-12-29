@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useMessages } from "../i18n/useMessages";
 import { Button, type ButtonVariant } from "../ui";
 import { ShareIcon } from "../ui/icons";
 
@@ -21,8 +22,8 @@ function prefersShareSheet(): boolean {
  */
 export default function ShareButton({
   text,
-  label = "Copy result",
-  copiedLabel = "Copied",
+  label,
+  copiedLabel,
   variant = "primary",
 }: {
   text: string;
@@ -32,6 +33,7 @@ export default function ShareButton({
   /** What it briefly says after copying. */
   copiedLabel?: string;
 }): React.JSX.Element {
+  const m = useMessages().daily;
   const textareaId = useId();
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState(false);
@@ -70,15 +72,15 @@ export default function ShareButton({
         {/* Both labels share one grid cell, so the button keeps the wider width while the other is hidden. */}
         <span className="gg-share__labels">
           <span style={{ visibility: copied ? "hidden" : "visible" }}>
-            <ShareIcon aria-hidden="true" /> {label}
+            <ShareIcon aria-hidden="true" /> {label ?? m.copyResult}
           </span>
-          <span style={{ visibility: copied ? "visible" : "hidden" }}>{copiedLabel}</span>
+          <span style={{ visibility: copied ? "visible" : "hidden" }}>{copiedLabel ?? m.copied}</span>
         </span>
       </Button>
       {manual && (
         <div className="gg-share__manual">
           <label htmlFor={textareaId} className="gg-share__label gg-text-muted">
-            Copy this text
+            {m.copyThis}
           </label>
           <textarea
             id={textareaId}

@@ -1,21 +1,20 @@
+import { useMessages, type Messages } from "../i18n/useMessages";
 import { useDailyScore } from "../api/daily";
 import type { Difficulty } from "../api/types";
 import { MIN_PLAYERS, scoreBucket, topPercent } from "./dailyScore";
 
 /** Whose scores the chart shows, when it isn't the Normal leaderboard (for the alt text). */
-const LEADERBOARD_NAMES: Record<Difficulty, string> = {
-  EASY: " (Easy players)",
-  NORMAL: "",
-  HARD: " (Hard mode players)",
-};
+function leaderboardName(m: Messages["daily"], difficulty: Difficulty): string {
+  return difficulty === "EASY" ? m.easyPlayers : difficulty === "HARD" ? m.hardPlayers : "";
+}
 
 /** The lower bound of each of the 11 bands; the last is a perfect score. */
 function bandLabel(bucket: number, maxScore: number): string {
   return String(Math.round((bucket * maxScore) / 10));
 }
 
-function bandRange(bucket: number, maxScore: number): string {
-  if (bucket === 10) return `${maxScore} (perfect)`;
+function bandRange(m: Messages["daily"], bucket: number, maxScore: number): string {
+  if (bucket === 10) return m.perfect(maxScore);
   const low = Math.round((bucket * maxScore) / 10);
   const high = Math.round(((bucket + 1) * maxScore) / 10) - 1;
   return `${low}–${high}`;
@@ -72,14 +71,16 @@ function Comparison({
   score: number;
   height: number;
 }): React.JSX.Element {
+  const m = useMessages().daily;
   const { buckets, players, maxScore } = data;
   const mine = scoreBucket(score, maxScore);
   const tallest = Math.max(...buckets, 1);
   const percentOf = (count: number) => Math.round((100 * count) / players);
-  const alt =
-    `Scores today${LEADERBOARD_NAMES[difficulty]}: ` +
-    buckets.map((count, i) => `${bandRange(i, maxScore)}: ${percentOf(count)}%`).join(", ") +
-    `. Your band: ${bandRange(mine, maxScore)}.`;
+  const alt = m.chartAlt(
+    leaderboardName(m, difficulty),
+    buckets.map((count, i) => m.band(bandRange(m, i, maxScore), percentOf(count))).join(", "),
+    bandRange(m, mine, maxScore),
+  );
   return (
     <figure className="gg-daily-comparison">
       <div role="img" aria-label={alt}>
@@ -101,7 +102,7 @@ function Comparison({
         </div>
         <div className="gg-daily-chart__axis" aria-hidden="true">
           {buckets.map((_, i) => (
-            <span key={i}>{i === mine && <mark className="gg-mark">you</mark>}</span>
+            <span key={i}>{i === mine && <mark className="gg-mark">{m.you}</mark>}</span>
           ))}
         </div>
       </div>

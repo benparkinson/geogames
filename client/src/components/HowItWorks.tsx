@@ -1,3 +1,5 @@
+import { fill } from "../i18n/fill";
+import { useMessages } from "../i18n/useMessages";
 import { correctPoints, HINT_COST, WRONG_GUESS_COST } from "../games/common/scoring";
 import { HintIcon, LifeIcon } from "../ui/icons";
 
@@ -13,27 +15,25 @@ export default function HowItWorks({
   heading: string;
   children?: React.ReactNode;
 }): React.JSX.Element {
+  const m = useMessages().howItWorks;
   return (
     <>
       <h2 className="gg-page__section">{heading}</h2>
       {children}
-      <p>
-        A correct answer scores <strong>{correctPoints(HINT_COUNT, NORMAL_LIVES)}</strong>, and you get bonus points for
-        the hints and lives you don&apos;t use.
-      </p>
-      <ul className="gg-scoring" aria-label="What earns bonus points">
+      <p>{fill(m.correct, { points: <strong>{correctPoints(HINT_COUNT, NORMAL_LIVES)}</strong> })}</p>
+      <ul className="gg-scoring" aria-label={m.bonusList}>
         <li className="gg-scoring__row">
           <HintIcon aria-hidden="true" className="gg-token" data-kind="hint" data-state="unused" />
-          <span className="gg-scoring__what">Each hint you don&apos;t use</span>
+          <span className="gg-scoring__what">{m.eachHint}</span>
           <span className="gg-scoring__bonus">+{HINT_COST}</span>
         </li>
         <li className="gg-scoring__row">
           <LifeIcon aria-hidden="true" className="gg-token" data-kind="life" data-state="unused" />
-          <span className="gg-scoring__what">Each life you have left</span>
+          <span className="gg-scoring__what">{m.eachLife}</span>
           <span className="gg-scoring__bonus">+{WRONG_GUESS_COST}</span>
         </li>
       </ul>
-      <p>But if you don&apos;t get the correct answer, you score 0.</p>
+      <p>{m.wrong}</p>
     </>
   );
 }

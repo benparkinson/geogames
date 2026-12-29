@@ -1,4 +1,5 @@
 import { localDateString } from "../api/daily";
+import { useMessages } from "../i18n/useMessages";
 import { currentStreak, useDailyStreak } from "../daily/dailyStreak";
 import { useNowSeconds } from "../daily/useNowSeconds";
 import { StreakIcon } from "../ui/icons";
@@ -14,6 +15,7 @@ export default function SiteHeader({
   title: React.ReactNode;
   trailing?: React.ReactNode;
 }): React.JSX.Element {
+  const m = useMessages().daily;
   const nowSeconds = useNowSeconds();
   const today = nowSeconds === null ? null : localDateString(new Date(nowSeconds * 1000));
   const streak = currentStreak(useDailyStreak(), today);
@@ -25,7 +27,7 @@ export default function SiteHeader({
         <div className="gg-site-header__end">
           {streak >= 1 && (
             <span className="gg-site-header__streak gg-mono" data-streak={streak}>
-              <StreakIcon aria-hidden="true" /> {streak}-day streak
+              <StreakIcon aria-hidden="true" /> {m.streak(streak)}
             </span>
           )}
           {trailing}

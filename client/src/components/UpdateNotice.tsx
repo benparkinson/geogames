@@ -1,6 +1,7 @@
 import { SITE_NAME } from "../siteName";
 import { useState } from "react";
 import { useRouter } from "next/router";
+import { useMessages } from "../i18n/useMessages";
 import { useUpdateAvailable } from "../api/version";
 import { Button, Toast } from "../ui";
 
@@ -14,6 +15,7 @@ export const pageActions = {
  * round, and the jar can't reload `/games/{id}`.
  */
 export function UpdateNotice(): React.JSX.Element | null {
+  const m = useMessages().update;
   const router = useRouter();
   const { updateAvailable, latestBuildId } = useUpdateAvailable();
   // Kept in memory only: a dismissal needs no storage.
@@ -26,11 +28,11 @@ export function UpdateNotice(): React.JSX.Element | null {
       onDismiss={() => setDismissedId(latestBuildId)}
       action={
         <Button variant="primary" size="sm" onClick={pageActions.reload}>
-          Refresh
+          {m.refresh}
         </Button>
       }
     >
-      A new version of {SITE_NAME} is available.
+      {m.available(SITE_NAME)}
     </Toast>
   );
 }

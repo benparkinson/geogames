@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useCreateChallenge } from "../api/challenges";
 import type { Difficulty } from "../api/types";
+import { useMessages } from "../i18n/useMessages";
 import ShareButton from "../daily/ShareButton";
 import PageShell from "../components/PageShell";
 import Ticket from "../components/Ticket";
@@ -30,6 +31,7 @@ export default function ChallengeInvite({
   difficulty: Difficulty;
   onStart: () => void;
 }): React.JSX.Element {
+  const m = useMessages().challenge;
   const { data, isError } = useCreateChallenge(gameId);
 
   return (
@@ -38,37 +40,34 @@ export default function ChallengeInvite({
       aside={<ChallengeAside gameType={gameType} />}
       back={
         <Link href="/#free-play" className={buttonClass({ variant: "quiet", className: "gg-challenge__text-link" })}>
-          Back to free play
+          {m.backToFreePlay}
         </Link>
       }
     >
-      <Ticket variant="friend" stripTag="h1" meta={challengeMeta(gameTitle, roundCount)}>
-        <h2 className="gg-ticket__heading">Challenge a friend</h2>
-        <p className="gg-ticket__text gg-text-muted">
-          Your friend gets {sameRounds(gameType, roundCount)}. Send the link now, or after you play so they know the
-          score to beat.
-        </p>
+      <Ticket variant="friend" stripTag="h1" meta={challengeMeta(m, gameTitle, roundCount)}>
+        <h2 className="gg-ticket__heading">{m.heading}</h2>
+        <p className="gg-ticket__text gg-text-muted">{m.inviteText(sameRounds(m, gameType, roundCount))}</p>
         <p className="gg-ticket__text gg-challenge__preview">
           {challengeInviteLine(gameTitle, roundCount, difficulty)}
         </p>
         <div className="gg-challenge__copy">
           {isError ? (
-            <Notice>Couldn&apos;t make a challenge link</Notice>
+            <Notice>{m.linkFailed}</Notice>
           ) : data ? (
             <ShareButton
               text={challengeInviteText(gameTitle, roundCount, difficulty, data.id)}
-              label="Copy challenge link"
-              copiedLabel="Link copied"
+              label={m.copyLink}
+              copiedLabel={m.linkCopied}
               variant="secondary"
             />
           ) : (
             <Button variant="secondary" disabled>
-              <Spinner size="sm" decorative /> <ShareIcon aria-hidden="true" /> Copy challenge link
+              <Spinner size="sm" decorative /> <ShareIcon aria-hidden="true" /> {m.copyLink}
             </Button>
           )}
         </div>
         <Button variant="primary" block arrow className="gg-ticket__action" onClick={onStart}>
-          Start round 1
+          {m.startRound}
         </Button>
       </Ticket>
     </PageShell>

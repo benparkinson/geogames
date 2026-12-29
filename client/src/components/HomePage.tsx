@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMessages } from "../i18n/useMessages";
 import DailyCard from "./DailyCard";
 import FooterBar from "./FooterBar";
 import GameCardGrid from "./GameCardGrid";
@@ -10,13 +11,14 @@ import StartPanel from "./StartPanel";
 import WelcomeCard from "../intro/WelcomeCard";
 
 function HomePage(): React.JSX.Element {
+  const m = useMessages().home;
   const [selected, setSelected] = useState<string | null>(null);
 
   return (
     <div className="home page-bg">
       <SiteHeader title={<SiteHeading />} trailing={<SettingsMenu />} />
       <div className="home-layout">
-        <section className="home-daily" aria-label="Daily challenge">
+        <section className="home-daily" aria-label={m.dailySection}>
           <ResumeCard />
           <WelcomeCard />
           <DailyCard />

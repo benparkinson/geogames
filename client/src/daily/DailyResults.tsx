@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Difficulty } from "../api/types";
+import { useMessages } from "../i18n/useMessages";
 import PageShell from "../components/PageShell";
 import { ticketDate } from "../components/Ticket";
 import { DIFFICULTY_LABEL } from "../games/common/difficultyLabel";
@@ -32,6 +33,8 @@ export default function DailyResults({
   share: string | null;
   rounds?: { summary: GameSummaryView; onOpenRound: (round: number) => void };
 }): React.JSX.Element {
+  const messages = useMessages();
+  const m = messages.daily;
   const standing = useDailyStanding(date, difficulty, score);
   // The date of the finished game, from its stored `YYYY-MM-DD`.
   const [year, month, day] = date.split("-").map(Number);
@@ -41,24 +44,29 @@ export default function DailyResults({
       <div className="gg-results gg-daily-results">
         <h1 className="gg-daily-strip">
           <span className="gg-daily-strip__label">
-            <DailyIcon aria-hidden="true" /> Daily challenge
+            <DailyIcon aria-hidden="true" /> {m.challenge}
           </span>
-          <span className="gg-mono">{ticketDate(new Date(year, month - 1, day))}</span>
+          <span className="gg-mono">{ticketDate(new Date(year, month - 1, day), messages.date)}</span>
         </h1>
         <div className="gg-results__side">
           <ScoreHead
             score={score}
             maxScore={maxScore}
-            tag={standing && { highlight: `Top ${standing.topPercent}%`, rest: "today" }}
+            tag={
+              standing && {
+                highlight: messages.dailyCard.topPercent(standing.topPercent),
+                rest: messages.dailyCard.today,
+              }
+            }
           />
           {difficultyNote.length > 0 && (
             <p className="gg-results__difficulty gg-text-muted">{difficultyNote.join(" · ")}</p>
           )}
           <DailyComparison date={date} difficulty={difficulty} score={score} height={90} />
           <div className="gg-results__actions">
-            {share !== null && <ShareButton text={share} label="Share result" />}
+            {share !== null && <ShareButton text={share} label={m.shareResult} />}
             <Link href="/#free-play" className={buttonClass({ variant: "secondary" })}>
-              Free play
+              {m.freePlay}
             </Link>
           </div>
           <NextDaily date={date} />

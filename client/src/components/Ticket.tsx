@@ -1,16 +1,18 @@
+import { en } from "../i18n/messages/en";
+import { useMessages } from "../i18n/useMessages";
 import { DailyIcon, FriendChallengeIcon } from "../ui/icons";
 
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-/** A date as `Sun 22 Nov 2026`. */
-export function ticketDate(date: Date): string {
-  return `${DAYS[date.getDay()]} ${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+/** A date as `Sun 22 Nov 2026`, with the day and month names of `names` (English unless given). */
+export function ticketDate(
+  date: Date,
+  names: { days: readonly string[]; months: readonly string[] } = en.date,
+): string {
+  return `${names.days[date.getDay()]} ${date.getDate()} ${names.months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
 const VARIANTS = {
-  daily: { Icon: DailyIcon, label: "Daily challenge" },
-  friend: { Icon: FriendChallengeIcon, label: "Friend challenge" },
+  daily: { Icon: DailyIcon },
+  friend: { Icon: FriendChallengeIcon },
 };
 
 /**
@@ -22,7 +24,7 @@ const VARIANTS = {
 export default function Ticket({
   variant = "daily",
   meta = null,
-  label = VARIANTS[variant].label,
+  label,
   stripTag: Strip = "div",
   children,
 }: {
@@ -32,12 +34,13 @@ export default function Ticket({
   stripTag?: "div" | "h1";
   children: React.ReactNode;
 }): React.JSX.Element {
+  const m = useMessages().ticket;
   const { Icon } = VARIANTS[variant];
   return (
     <div className="gg-ticket" data-variant={variant}>
       <div className="gg-ticket__strip">
         <Strip className="gg-ticket__label">
-          <Icon aria-hidden="true" /> {label}
+          <Icon aria-hidden="true" /> {label ?? m[variant]}
         </Strip>
         {meta !== null && <span className="gg-mono gg-ticket__meta">{meta}</span>}
       </div>

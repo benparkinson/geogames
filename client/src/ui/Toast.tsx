@@ -1,3 +1,4 @@
+import { useMessages } from "../i18n/useMessages";
 import { Button } from "./Button";
 import { CloseIcon } from "./icons";
 
@@ -11,11 +12,12 @@ export function Toast({
   action?: React.ReactNode;
   children: React.ReactNode;
 }): React.JSX.Element {
+  const m = useMessages().common;
   return (
     <div role="status" className="gg-toast">
       <span>{children}</span>
       {action}
-      <Button variant="quiet" size="sm" aria-label="Dismiss" onClick={onDismiss}>
+      <Button variant="quiet" size="sm" aria-label={m.dismiss} onClick={onDismiss}>
         <CloseIcon aria-hidden="true" />
       </Button>
     </div>

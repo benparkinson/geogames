@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useMessages } from "../i18n/useMessages";
 import PageShell from "../components/PageShell";
 import RoundTable from "../games/common/RoundTable";
 import ScoreHead from "../games/common/ScoreHead";
@@ -14,16 +15,17 @@ export default function IntroResults({
   summary: GameSummaryView;
   onOpenRound: (round: number) => void;
 }): React.JSX.Element {
+  const m = useMessages().intro;
   const { start, isPending, errorMessage } = useStartIntro();
   return (
     <PageShell kofi layout="results">
       <div className="gg-results">
         <div className="gg-results__side">
           <ScoreHead
-            title="Intro round"
+            title={m.heading}
             score={summary.score}
             maxScore={summary.maxScore}
-            tag={summary.heading === "perfect" ? { highlight: "Perfect game" } : null}
+            tag={summary.heading === "perfect" ? { highlight: m.perfect } : null}
           />
           <div className="gg-results__actions">
             {errorMessage !== null && (
@@ -32,13 +34,13 @@ export default function IntroResults({
               </div>
             )}
             <Link href="/daily" className={buttonClass({ variant: "primary", className: "gg-results__daily" })}>
-              Play today&apos;s daily
+              {m.playDaily}
             </Link>
             <Link href="/" className={buttonClass({ variant: "secondary" })}>
-              All games
+              {m.allGames}
             </Link>
             <Button variant="secondary" onClick={start} disabled={isPending}>
-              {isPending ? <Spinner size="sm" /> : "Play the intro again"}
+              {isPending ? <Spinner size="sm" /> : m.playAgain}
             </Button>
           </div>
         </div>

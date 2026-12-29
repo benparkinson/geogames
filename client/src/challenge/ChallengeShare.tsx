@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useChallengeTable, useCreateChallenge } from "../api/challenges";
 import type { GameRoundView } from "../api/types";
+import { useMessages } from "../i18n/useMessages";
 import { ShareIcon } from "../ui/icons";
 import ShareButton from "../daily/ShareButton";
 import { resultFromGame } from "../daily/result";
@@ -23,6 +24,7 @@ export default function ChallengeShare({
   /** The type of the game's rounds, named in the copied text; null for a Mixed game. */
   gameTitle: string | null;
 }): React.JSX.Element {
+  const m = useMessages().challenge;
   const [open, setOpen] = useState(false);
   const { data, isError } = useCreateChallenge(gameId);
   // The leaderboard says whether the player made the challenge or took it.
@@ -31,13 +33,13 @@ export default function ChallengeShare({
   const friend = useChallengeScore(gameId);
 
   if (isError) {
-    return <Notice>Couldn&apos;t make a challenge link</Notice>;
+    return <Notice>{m.shareFailed}</Notice>;
   }
   // Wait for the table too: the button must not change its meaning under the player's finger.
   if (!data || table.isLoading) {
     return (
       <Button variant="primary" disabled>
-        <Spinner size="sm" decorative /> Challenge a friend
+        <Spinner size="sm" decorative /> {m.heading}
       </Button>
     );
   }
@@ -45,7 +47,7 @@ export default function ChallengeShare({
   const own = table.data?.entries.find((e) => e.you) ?? table.data?.yours;
   // Without a table, the plain invitation still shares the right link.
   if (!table.data || table.data.creator || !own) {
-    return <ShareButton text={challengeShareText(result, gameTitle, data.id)} label="Challenge a friend" />;
+    return <ShareButton text={challengeShareText(result, gameTitle, data.id)} label={m.heading} />;
   }
   const { entries, entryCount } = table.data;
   // The entries are in rank order, so the first that isn't this game's is the best of the others.
@@ -53,22 +55,22 @@ export default function ChallengeShare({
   return (
     <>
       <Button variant="primary" onClick={() => setOpen(true)}>
-        <ShareIcon aria-hidden="true" /> Share
+        <ShareIcon aria-hidden="true" /> {m.share}
       </Button>
       {open && (
-        <Dialog title="Share your result" variant="sheet" onClose={() => setOpen(false)}>
+        <Dialog title={m.shareTitle} variant="sheet" onClose={() => setOpen(false)}>
           <div className="gg-share__choice">
-            <p className="gg-text-muted">Tell the friend who challenged you how you did.</p>
+            <p className="gg-text-muted">{m.replyText}</p>
             <ShareButton
               text={challengeReplyText(result, gameTitle, friend?.score ?? bestOther, own.rank, entryCount, data.id)}
-              label="Reply with your score"
+              label={m.reply}
             />
           </div>
           <div className="gg-share__choice">
-            <p className="gg-text-muted">Send the challenge on to someone new.</p>
+            <p className="gg-text-muted">{m.passOnText}</p>
             <ShareButton
               text={challengePassOnText(result, gameTitle, own.rank, entryCount, bestOther, data.id)}
-              label="Pass it on"
+              label={m.passOn}
               variant="secondary"
             />
           </div>

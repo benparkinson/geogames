@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Link from "next/link";
+import { useMessages } from "../i18n/useMessages";
 import { useCreateGame } from "../api/games";
 import { creationErrorMessage } from "../api/http";
 import { LANDING, landingPath, type LandingType } from "../games/landing";
@@ -20,6 +21,7 @@ export default function StartPanel({
   option: MenuOption;
   howToPlayLink?: boolean;
 }): React.JSX.Element {
+  const m = useMessages().start;
   const { createGame, isLoading, error } = useCreateGame();
   const [difficulty] = useDifficulty();
   const [rounds, setRounds] = useState(5);
@@ -27,20 +29,20 @@ export default function StartPanel({
   const [invite, setInvite] = useState(false);
 
   return (
-    <aside className="home-start" aria-label="Start a game">
+    <aside className="home-start" aria-label={m.aria}>
       <div className="home-start__row">
         <div className="home-start__title">
           <option.Icon size={20} aria-hidden="true" />
           <span>{option.title}</span>
           {howToPlayLink && option.type in LANDING && (
             <Link className="home-start__help" href={landingPath(option.type as LandingType)}>
-              How to play
+              {m.howToPlay}
             </Link>
           )}
         </div>
         <div className="home-start__rounds">
           <span id="rounds-label" className="gg-label">
-            Rounds
+            {m.rounds}
           </span>
           <ToggleGroup
             size="sm"
@@ -55,12 +57,8 @@ export default function StartPanel({
           <DifficultyToggle hasClues={option.hasClues ?? false} easyDescription={option.easyDescription} />
         </div>
         <div className="home-start__invite">
-          <Checkbox label="Challenge a friend" checked={invite} onChange={setInvite} />
-          {invite && (
-            <span className="gg-difficulty__description gg-text-muted">
-              A shareable link will be created before the game
-            </span>
-          )}
+          <Checkbox label={m.challenge} checked={invite} onChange={setInvite} />
+          {invite && <span className="gg-difficulty__description gg-text-muted">{m.linkNote}</span>}
         </div>
         <Button
           variant="primary"
@@ -73,10 +71,10 @@ export default function StartPanel({
         >
           {isLoading ? (
             <>
-              <Spinner size="sm" decorative /> Starting…
+              <Spinner size="sm" decorative /> {m.starting}
             </>
           ) : (
-            "Start game"
+            m.start
           )}
         </Button>
       </div>

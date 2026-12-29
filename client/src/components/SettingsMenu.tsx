@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useMessages } from "../i18n/useMessages";
 import DistanceUnitSelector from "./DistanceUnitSelector";
 import ThemeSelector from "./ThemeSelector";
 import { SettingsIcon } from "../ui/icons";
 
 /** The site header's cog button and the small panel it opens. Closed on the server. */
 export default function SettingsMenu(): React.JSX.Element {
+  const m = useMessages().settings;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -36,7 +38,7 @@ export default function SettingsMenu(): React.JSX.Element {
         type="button"
         ref={buttonRef}
         className="gg-settings__button"
-        aria-label="Settings"
+        aria-label={m.title}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((wasOpen) => !wasOpen)}
@@ -46,7 +48,7 @@ export default function SettingsMenu(): React.JSX.Element {
       {open && (
         <div id={panelId} className="gg-settings__panel" role="group" aria-labelledby={headingId}>
           <h2 id={headingId} className="gg-settings__heading">
-            Settings
+            {m.title}
           </h2>
           <ThemeSelector />
           <DistanceUnitSelector />
