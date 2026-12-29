@@ -1,5 +1,6 @@
 import { normaliseString } from "../../helper/stringHelper";
 import { en } from "../../i18n/messages/en";
+import { placeLabel } from "../../i18n/placeLabels";
 import type { Messages } from "../../i18n/useMessages";
 
 /** What a game's hints say. How many there are comes from the backend: `round.hintCount`. */
@@ -38,7 +39,7 @@ const GENERIC_WORDS = new Set([
  * generic words ("Lake", "Rio") are skipped but never named: "Rio Negro" could give the answer away.
  */
 export function firstLetterHint(name: string, m: Messages = en): string | null {
-  const first = firstLetter(name);
+  const first = firstLetter(placeLabel(name));
   if (!first) {
     return null;
   }
@@ -89,7 +90,7 @@ export function firstLetter(name: string): { letter: string; prefix: string } | 
  * a name with no letters.
  */
 export function nameLengthHint(name: string, m: Messages = en): string | null {
-  const lengths = name
+  const lengths = placeLabel(name)
     .split(/[\s-]+/)
     .map((word) => word.match(/\p{L}/gu)?.length ?? 0)
     .filter((n) => n > 0);

@@ -5,11 +5,14 @@ import { queryKeys } from "./queryKeys";
 /** A family of answers with a list endpoint: GET /api/<kind>. */
 export type PlaceKind = "countries" | "rivers" | "lakes";
 
+/** A place's names in the other languages, by language code: the first is the display name, the rest are aliases. */
+export type PlaceTranslations = Partial<Record<string, string[]>>;
+
 export interface PlaceName {
   name: string;
   additionalNames: string[];
-  /** The name in other languages (`{ de: ["Rhein"] }`): the first is the display name, the rest aliases. */
-  translations?: Record<string, string[]>;
+  /** Absent for a place with no translation, and from an older backend. */
+  translations?: PlaceTranslations;
 }
 
 /**
@@ -21,7 +24,7 @@ export interface LocatedPlaceName extends PlaceName {
   lon?: number;
 }
 
-function placeNamesQuery<T extends PlaceName>(kind: PlaceKind) {
+export function placeNamesQuery<T extends PlaceName>(kind: PlaceKind) {
   return {
     queryKey: queryKeys.placeNames(kind),
     queryFn: () => fetchJson<T[]>(`/api/${kind}`, `load ${kind}`),

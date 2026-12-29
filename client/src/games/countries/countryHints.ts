@@ -1,7 +1,12 @@
 import { en } from "../../i18n/messages/en";
+import { placeLabel, placeTranslations, translatedName } from "../../i18n/placeLabels";
+import type { PlaceTranslations } from "../../api/placeNames";
 import type { Messages } from "../../i18n/useMessages";
 import { firstLetterHint as firstLetter, nameLengthHint as nameLength, revealsName } from "../common/hints";
 import type { City, HasCountry } from "./model";
+
+/** The longest river's name, and what other languages call the named rivers. */
+type RiverNames = { longestRiver: string | null; nameTranslations?: Record<string, PlaceTranslations> };
 
 /** A hint builder for a round with a country: the other rounds' builders only need what they use. */
 export type HintBuilder<T extends HasCountry = HasCountry> = (round: T, messages?: Messages) => string | null;
@@ -13,7 +18,7 @@ export type HintBuilder<T extends HasCountry = HasCountry> = (round: T, messages
  */
 export const longestBorderHint: HintBuilder = ({ country }, m = en) => {
   const longest = country.neighbours.find((n) => n.mainland) ?? country.neighbours[0];
-  return longest ? m.hints.longestBorder(longest.name) : null;
+  return longest ? m.hints.longestBorder(placeLabel(longest.name)) : null;
 };
 
 export const firstLetterHint: HintBuilder = ({ country }, m = en) => firstLetter(country.name, m);
@@ -26,9 +31,12 @@ export const coastHint: HintBuilder = ({ country }, m = en) =>
   country.coastKm > 0 ? m.hints.coastOnMap : m.hints.noCoast;
 
 /** The country's longest river, or null when it has none or its name would give the country away (the Niger). */
-export function namedLongestRiver(round: HasCountry & { longestRiver: string | null }): string | null {
+export function namedLongestRiver(round: HasCountry & RiverNames): string | null {
   const { longestRiver, country } = round;
-  return longestRiver && !revealsName(longestRiver, [country.name, ...country.additionalNames]) ? longestRiver : null;
+  const names = [country.name, ...country.additionalNames, ...placeTranslations(country.name)];
+  return longestRiver && !revealsName(translatedName(longestRiver, round.nameTranslations), names)
+    ? longestRiver
+    : null;
 }
 
 /**
@@ -36,9 +44,9 @@ export function namedLongestRiver(round: HasCountry & { longestRiver: string | n
  * narrows the answer down. Falls back to the length of the country's name when it has no named river or the river's
  * name shows the country's.
  */
-export const longestRiverHint: HintBuilder<HasCountry & { longestRiver: string | null }> = (round, m = en) => {
+export const longestRiverHint: HintBuilder<HasCountry & RiverNames> = (round, m = en) => {
   const river = namedLongestRiver(round);
-  return river ? m.hints.longestRiver(river) : nameLengthHint(round, m);
+  return river ? m.hints.longestRiver(translatedName(river, round.nameTranslations)) : nameLengthHint(round, m);
 };
 
 /**
@@ -49,7 +57,7 @@ export const longestRiverHint: HintBuilder<HasCountry & { longestRiver: string |
  */
 export const largeCityHint: HintBuilder<HasCountry & { cities: City[] }> = (round, m = en) => {
   const { country, cities } = round;
-  const names = [country.name, ...country.additionalNames];
+  const names = [country.name, ...country.additionalNames, ...placeTranslations(country.name)];
   const city = [...cities]
     .sort((a, b) => b.population - a.population)
     .slice(1)

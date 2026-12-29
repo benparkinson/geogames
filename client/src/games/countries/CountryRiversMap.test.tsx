@@ -9,6 +9,7 @@ import {
   RELIEF_TILE_URL,
 } from "../../map/constants";
 import type { MapProps } from "../../map/MapProps";
+import { resetLanguageForTests } from "../../settings/language";
 import { drawnLayers, drawnTileUrls, addedAttributions, fakeMap } from "../../test/leafletMock";
 import { makeCountryRiversRoundData, makeCountryShapeData } from "../../test/fixtures";
 import CountryRiversMap from "./CountryRiversMap";
@@ -128,6 +129,25 @@ describe("CountryRiversMap", () => {
     expect(minor.map((layer) => layer.tooltip)).toEqual([""]);
     expect(minor[0].interactive).toBe(false);
     expect(layers.map((layer) => layer.tooltip).filter(Boolean)).toEqual(["IJsselmeer", "Rhine"]);
+  });
+
+  it("names the rivers and lakes on hover in the player's language, and in English when it has no name", () => {
+    localStorage.setItem("gg-language", "de");
+    try {
+      renderMap(
+        { gameOver: true },
+        makeCountryRiversRoundData({ nameTranslations: { Rhine: { de: ["Rhein"], fr: ["Rhin"] } } }),
+      );
+
+      expect(drawnLayers().find((layer) => layer.tooltip === "Rhein")?.point).toBe(MAJOR);
+      expect(
+        drawnLayers()
+          .map((layer) => layer.tooltip)
+          .filter(Boolean),
+      ).toEqual(["IJsselmeer", "Rhein"]);
+    } finally {
+      resetLanguageForTests();
+    }
   });
 
   it("draws the rivers and lakes with no tooltips when the names are missing", () => {

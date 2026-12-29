@@ -20,7 +20,7 @@ import { CountryRiversRound } from "./model";
  * not labelled: its name would cover the map wherever the pointer missed a river.
  */
 function CountryRiversMap({
-  data: { country, major, minor, lakes, majorNames, minorNames, lakeNames },
+  data: { country, major, minor, lakes, majorNames, minorNames, lakeNames, nameTranslations },
   gameOver,
   gaveUp,
   hintsUsed,
@@ -34,17 +34,26 @@ function CountryRiversMap({
       {!gameOver && hintsUsed >= 2 && hasCoast && <HintLines data={country.coast} id={`${country.name}/coast`} />}
       {!gameOver && <RiverLines major={major} minor={minor} id={country.name} />}
       {gameOver && <AnswerOutline country={country} gaveUp={gaveUp} labelled={false} />}
-      {gameOver && hasLakes && <NamedLakeFills data={lakes} names={lakeNames} id={`${country.name}/lakes`} />}
+      {gameOver && hasLakes && (
+        <NamedLakeFills data={lakes} names={lakeNames} translations={nameTranslations} id={`${country.name}/lakes`} />
+      )}
       {gameOver && (
         <NamedRiverLines
           data={minor}
           names={minorNames}
+          translations={nameTranslations}
           id={`${country.name}/minor`}
           pathOptions={minorRiverOptions()}
         />
       )}
       {gameOver && (
-        <NamedRiverLines data={major} names={majorNames} id={`${country.name}/major`} pathOptions={clueLineOptions()} />
+        <NamedRiverLines
+          data={major}
+          names={majorNames}
+          translations={nameTranslations}
+          id={`${country.name}/major`}
+          pathOptions={clueLineOptions()}
+        />
       )}
       <FocusFit country={country} refitKey={String(gameOver)} />
     </GameMap>

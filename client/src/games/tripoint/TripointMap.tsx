@@ -1,6 +1,7 @@
 import { Marker, GeoJSON, Tooltip } from "react-leaflet";
 import { CenterUpdater } from "../../map/CenterUpdater";
 import { GameMap } from "../../map/GameMap";
+import { usePlaceLabel } from "../../i18n/placeLabels";
 import { MapProps } from "../../map/MapProps";
 import { ReliefTiles } from "../../map/ReliefTiles";
 import { answerPathOptions, foundPathOptions } from "../../map/constants";
@@ -15,12 +16,13 @@ function TripointMap({
   foundAtHint,
   found = [],
 }: MapProps<TripointRoundData>) {
+  const label = usePlaceLabel();
   const color = answerPathOptions(gaveUp);
   const position: [number, number] = [tripoint.coordinate.latitude, tripoint.coordinate.longitude];
 
   const answerBorders = tripoint.countries.map((country) => (
     <GeoJSON key={country.name} data={country.geoData} pathOptions={color}>
-      <Tooltip sticky>{country.name}</Tooltip>
+      <Tooltip sticky>{label(country.name)}</Tooltip>
     </GeoJSON>
   ));
 

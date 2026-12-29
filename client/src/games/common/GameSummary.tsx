@@ -6,6 +6,7 @@ import { useQueries } from "@tanstack/react-query";
 import { roundQuery, useCreateGame } from "../../api/games";
 import { creationErrorMessage } from "../../api/http";
 import { gameName } from "../names";
+import { usePlaceLabel } from "../../i18n/placeLabels";
 import { useMessages, type Messages } from "../../i18n/useMessages";
 import { summariseGame } from "./summaryView";
 import { difficultyLabel } from "./difficultyLabel";
@@ -56,6 +57,7 @@ export default function GameSummary({
   intro?: boolean;
 }): React.JSX.Element {
   const messages = useMessages();
+  usePlaceLabel();
   const results = useQueries({
     queries: Array.from({ length: totalRoundCount }, (_v, i) => roundQuery(gameId, i)),
   });

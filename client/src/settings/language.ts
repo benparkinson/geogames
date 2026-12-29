@@ -4,8 +4,8 @@ import { createLocalStore } from "./localStore";
 export const LANGUAGES = ["en", "de", "fr"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
-/** The languages the site has text for. A language is added here when its messages are written. */
-let available: readonly Language[] = ["en"];
+/** The languages the site has text for. */
+let available: readonly Language[] = LANGUAGES;
 
 const store = createLocalStore("gg-language", "gg-language-change");
 
@@ -37,6 +37,11 @@ function write(language: Language): void {
   store.write(language);
 }
 
+/** The active language, for code that is not a component. */
+export function currentLanguage(): Language {
+  return read();
+}
+
 /** The Language setting: the stored choice, else the browser's language, else English. English on the server. */
 export function useLanguage(): [Language, (language: Language) => void] {
   const language = useSyncExternalStore(store.subscribe, read, () => "en" as const);
@@ -50,6 +55,6 @@ export function setAvailableLanguagesForTests(languages: readonly Language[]): v
 
 /** Test helper: forget the in-memory state so each test starts clean. */
 export function resetLanguageForTests(): void {
-  available = ["en"];
+  available = LANGUAGES;
   store.resetForTests();
 }

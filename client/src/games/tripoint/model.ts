@@ -1,4 +1,5 @@
 import { en } from "../../i18n/messages/en";
+import { placeLabel } from "../../i18n/placeLabels";
 import type { Messages } from "../../i18n/useMessages";
 import type { Coordinate, Country } from "../common/country";
 
@@ -28,7 +29,9 @@ export function tripointHintText(
   if (name === undefined) {
     return null;
   }
-  return (foundAtHint[hintIndex] ?? []).includes(name) ? m.hints.tripointFound(name) : m.hints.tripointMissing;
+  return (foundAtHint[hintIndex] ?? []).includes(name)
+    ? m.hints.tripointFound(placeLabel(name))
+    : m.hints.tripointMissing;
 }
 
 /** The countries the hints outline, in the order they were taken. */

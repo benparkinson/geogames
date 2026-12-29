@@ -74,6 +74,17 @@ export const en = {
   settings: {
     title: "Settings",
   },
+  /** The Language control: each language is named in its own language. */
+  language: {
+    label: "Language",
+    en: "English",
+    de: "Deutsch",
+    fr: "Français",
+  },
+  privacy: {
+    /** The note at the top of the (English-only) privacy page, in the languages that have one. */
+    englishOnly: "",
+  },
   date: {
     days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -606,5 +617,14 @@ export const en = {
       items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`,
     dismiss: "Dismiss",
     close: "Close",
+  },
+  /** The six continents, keyed by the name the server sends. */
+  continents: {
+    Africa: "Africa",
+    Asia: "Asia",
+    Europe: "Europe",
+    "North America": "North America",
+    "South America": "South America",
+    Oceania: "Oceania",
   },
 } as const;

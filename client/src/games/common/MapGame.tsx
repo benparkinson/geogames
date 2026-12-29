@@ -1,4 +1,5 @@
 import { MapProps } from "../../map/MapProps";
+import { usePlaceLabel, useTranslatedAnswers } from "../../i18n/placeLabels";
 import { useMessages } from "../../i18n/useMessages";
 import { AnswerCandidate } from "./answers";
 import GameLayout from "./GameLayout";
@@ -28,9 +29,11 @@ function MapGame<Type>({
   clueFor,
   submitAnswer,
 }: MapGameProps<Type>): React.JSX.Element {
+  usePlaceLabel();
+  const matchable = useTranslatedAnswers(answers);
   const { state, submitGuess, giveUp, takeHint } = useRoundGuesses({
     round,
-    answers,
+    answers: matchable,
     answerCount,
     isKnownGuess,
     namesLoading,
